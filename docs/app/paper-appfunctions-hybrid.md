@@ -1,6 +1,6 @@
 # Paper evaluation
 
-[Paper (PDF)](https://qiming-zhu.github.io/OSNativeAgent-trajectories/paper.pdf) · [Result data](../assets/dynamicworld-results.json) · [DynamicWorld v4.3.0](../../benchmark/suite.json) · [Back to the repository](../../README.md)
+[Result data](../assets/dynamicworld-results.json) · [DynamicWorld v4.3.0](../../benchmark/suite.json) · [Back to the repository](../../README.md)
 
 The paper compares three complete systems on 88 tasks across 16 scenarios. Each system uses each of three models for three full runs. The archived main comparison therefore covers 27 suite runs. The experiment command below runs **one OS-native configuration once**.
 

@@ -1,35 +1,29 @@
 <h1 align="center">OS-Native Agents</h1>
 <p align="center"><strong>Autonomous Task Management in the Dynamic Mobile World</strong></p>
+<p align="center">🎉 <strong>Accepted at ICLR 2027</strong></p>
 <p align="center">
   Qiming Zhu · Shunian Chen · Wentao Ge · Zhengyang Tang · Xiaoguang Li · Pinjia He · Benyou Wang
 </p>
 <p align="center">
-  <a href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/paper.pdf"><strong>Paper (PDF)</strong></a> ·
   <a href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/">Project page</a> ·
-  <a href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase">Showcase</a> ·
+  <a href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase">Try a task</a> ·
   <a href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/demo/">Trajectory viewer</a> ·
-  <a href="benchmark/README.md">Benchmark</a> ·
+  <a href="#main-results">Results</a> ·
+  <a href="#framework">Framework</a> ·
+  <a href="#dynamicworld">DynamicWorld</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#citation">Cite</a>
 </p>
 
-**Delegate once. Stay on track.** Between model calls, Android watches for changes across apps. The agent resumes the right task and checks what you’ve authorized before acting.
+**OS-native agents manage mobile tasks from delegation through completion or cancellation.** Once you’ve booked a flight, you still have to watch for delays, decide whether you’ll miss your meeting and keep people informed. We give that work to the agent so you can reserve your attention for decisions like approving a payment.
 
-Two orders cost $39.99 each. A refund arrives, then the shop cancels the travel adapter. **Can the agent buy a replacement yet?**
+**Why does the agent need the OS?** A screen-based agent checking on a schedule can miss a delay between checks. Even with a booking API, it still needs to know *when to act* and *which task to resume*. Android delivers the delay as it happens. The agent matches it to your booking and 3 pm deadline, then uses app functions to update your secretary or rebook. Android checks permissions outside the model and asks you to approve payment.
 
-<p align="center">
-  <a href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase">
-    <img src="docs/assets/refund-decision.png" width="100%" alt="Try task T072. Compare two $39.99 orders, one for a travel adapter and one for packing cubes, and decide whether to buy the replacement.">
-  </a>
-</p>
-
-[**Choose an action**](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase) and compare your decision with the recorded actions of OS-native and MobileClaw on [DynamicWorld task T072](benchmark/scenarios/evening_errands/tasks/T072/README.md).
-
-[Compare systems](#main-results) · [Replay four scenarios](#demo) · [Inspect the framework](#framework) · [Explore DynamicWorld](#dynamicworld) · [Run an evaluation](#evaluation) · [Browse the documentation](#documentation)
+[Explore the flight example](https://qiming-zhu.github.io/OSNativeAgent-trajectories/) · [Compare recorded decisions](#demo) · [Run an evaluation](#evaluation) · [Browse the documentation](#documentation)
 
 ## Main results
 
-[DynamicWorld](#dynamicworld) tests **88 tasks in 16 scenarios** across **18 Android apps**. In each scenario, four to six tasks share one phone. With GPT-5.4, OS-native completed **78.4%** of tasks and made **51.1% fewer model calls** per scenario than MobileClaw (142.23 vs. 290.69).
+[DynamicWorld](#dynamicworld) tests **88 tasks in 16 scenarios** across **18 Android apps**. In each scenario, four to six tasks share one phone. Across three GPT-5.4 runs, OS-native completed **78.4%** of tasks compared with **47.0%** for MobileClaw, using **51.1% fewer model calls** per scenario (142.23 vs. 290.69).
 
 **Task success (%)** · Mean ± sample standard deviation over three full runs. Each row compares complete systems using the same model for all agent inference, including GUI execution.
 
@@ -39,16 +33,24 @@ Two orders cost $39.99 each. A refund arrives, then the shop cancels the travel 
 | GPT-5.4-mini | **36.7 ± 5.7** | 17.0 ± 3.4 | 4.5 ± 2.3 |
 | Gemini 3.5 Flash | **73.9 ± 1.1** | 51.9 ± 3.5 | 44.3 ± 2.3 |
 
-**What happens as changes accumulate?** On the 24 tasks with at least three relevant changes after delegation, success averaged **76.4% for OS-native**, **31.9% for MobileClaw** and **4.2% for MobileWorld** across three GPT-5.4 runs ([Table 3](https://qiming-zhu.github.io/OSNativeAgent-trajectories/paper.pdf#page=9)).
+**What does OS support contribute?** We disabled one component at a time in the GPT-5.4 agent. The full system averaged three runs. Each variant ran once.
 
-Across all 69 tasks with later changes, **92.5%** of OS-native’s initially successful outcomes stayed correct through the end of the scenario ([Table 4](https://qiming-zhu.github.io/OSNativeAgent-trajectories/paper.pdf#page=14)).
+| Component removed | Effect on DynamicWorld |
+| --- | --- |
+| Event delivery | Task success fell from **78.4% to 60.2%** even as the agent made 23% more model calls. |
+| Native operations | Working through screens required **42% more model calls** per scenario. |
+| Persistent task records | Success fell from **76.4% to 54.2%** on tasks with at least three changes. |
+
+**What happens as changes accumulate?** On the 24 tasks with at least three relevant changes after delegation, success averaged **76.4% for OS-native**, **31.9% for MobileClaw** and **4.2% for MobileWorld** across three GPT-5.4 runs.
+
+Across all 69 tasks with later changes, **92.5%** of OS-native’s initially successful outcomes stayed correct through the end of the scenario.
 
 [Interactive results](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#results) · [Data (JSON)](docs/assets/dynamicworld-results.json) · [Figure (SVG)](docs/assets/dynamicworld-results.svg) · [Check the numbers locally](docs/app/paper-appfunctions-hybrid.md#verify-the-reported-scores)
 
 <details>
 <summary><strong>Success by challenge and resource use for all nine configurations</strong></summary>
 
-**Task success (%) by primary challenge** · Each task belongs to one group. Columns follow Table 2 of the [paper](https://qiming-zhu.github.io/OSNativeAgent-trajectories/paper.pdf#page=8).
+**Task success (%) by primary challenge** · Each task belongs to one group.
 
 | Model | System | Timely action (21) | Plan adaptation (22) | Routine execution (5) | Authorized execution (11) | Intent clarification (8) | Information integration (21) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -222,14 +224,14 @@ The paper evaluation guide and runtime documentation are in English. The setup g
 
 ## Citation
 
-If you use OS-native Agents or DynamicWorld, please cite the [preprint](https://qiming-zhu.github.io/OSNativeAgent-trajectories/paper.pdf). Machine-readable metadata is available in [CITATION.cff](CITATION.cff).
+If you use OS-native Agents or DynamicWorld, please cite our ICLR 2027 paper.
 
 ```bibtex
-@misc{zhu2026osnative,
+@inproceedings{zhu2027osnative,
   title={OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World},
   author={Qiming Zhu and Shunian Chen and Wentao Ge and Zhengyang Tang and Xiaoguang Li and Pinjia He and Benyou Wang},
-  year={2026},
-  url={https://qiming-zhu.github.io/OSNativeAgent-trajectories/paper.pdf}
+  booktitle={International Conference on Learning Representations},
+  year={2027}
 }
 ```
 

@@ -1,0 +1,12 @@
+{
+  "protocol": "osnative.bundled_apps.v1",
+  "apps": [
+    {
+      "id": "email",
+      "display_name": "Email",
+      "package": "com.dynamicworld.email",
+      "apk": "apks/email.apk",
+      "sha256": "98f012e764c8e89feea49ae93571ad2ebeac5eeaeb7261c4ad3bf0262bdf5023"
+    }
+  ]
+}

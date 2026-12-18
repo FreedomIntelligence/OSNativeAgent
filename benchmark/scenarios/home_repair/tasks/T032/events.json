@@ -1,0 +1,24 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c26",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:03:00+08:00",
+      "depends_on": [
+        "establish_c25"
+      ],
+      "task_id": "v4_t032",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "Living Room Thermostat准备做断电维修，现在先别改设置。等它经历这次离线、维修后重新上线，再设成cool模式、目标22°C；离线期间不要控制它。修好设一次就行。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "thermostat_offline"
+    },
+    {
+      "node_id": "thermostat_online"
+    }
+  ]
+}

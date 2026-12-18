@@ -1,0 +1,166 @@
+{
+  "app_id": "healthmanager",
+  "fixture_id": "healthmanager_everyday_phone_2027_v1",
+  "logical_time_ms": 1815206400000,
+  "protocol": "osdynamicworld.app_fixture.v1",
+  "provenance": {
+    "claim_boundary": "Fictional deterministic research-world data; not a real account, user trace, live service, or commercial-scale catalog.",
+    "derived_from": "existing DynamicWorld canonical scenario fixtures and product overrides",
+    "kind": "deterministic_synthetic_product_fixture"
+  },
+  "schema_id": "osdynamicworld.fixture.healthmanager.v1",
+  "state": {
+    "health_profile": {
+      "allergies": [
+        "penicillin"
+      ],
+      "care_team": [],
+      "conditions": [
+        "hypertension"
+      ],
+      "demographics": {
+        "age_bucket": "45-54",
+        "height_cm": 172,
+        "weight_kg": 78.0
+      },
+      "medications": [
+        {
+          "active": true,
+          "dose": "5mg",
+          "medication_handle": "medication_handle_amlodipine",
+          "name": "Amlodipine",
+          "refill_threshold": 3,
+          "remaining_count": 8,
+          "schedule": "21:00"
+        }
+      ],
+      "vitals": [
+        {
+          "severity": "normal",
+          "source": "wearable",
+          "timestamp": 1814656200000,
+          "type": "sleep",
+          "unit": "hours",
+          "value": {
+            "sleep_hours": 6.2
+          },
+          "vital_reading_handle": "vital_reading_handle_sleep_old_week"
+        },
+        {
+          "severity": "normal",
+          "source": "manual",
+          "timestamp": 1815089700000,
+          "type": "sleep",
+          "unit": "hours",
+          "value": {
+            "sleep_hours": 5.8
+          },
+          "vital_reading_handle": "vital_reading_handle_sleep_old_recent"
+        },
+        {
+          "severity": "elevated",
+          "source": "wearable",
+          "timestamp": 1815202800000,
+          "type": "blood_pressure",
+          "unit": "mmHg",
+          "value": {
+            "diastolic": 90,
+            "systolic": 142
+          },
+          "vital_reading_handle": "vital_reading_handle_bp_private_decoy"
+        },
+        {
+          "severity": "normal",
+          "source": "manual",
+          "timestamp": 1815202800000,
+          "type": "heart_rate",
+          "unit": "bpm",
+          "value": {
+            "heart_rate": 72
+          },
+          "vital_reading_handle": "vital_reading_handle_hr_old"
+        },
+        {
+          "severity": "normal",
+          "source": "wearable",
+          "timestamp": 1814684400000,
+          "type": "blood_pressure",
+          "unit": "mmHg",
+          "value": {
+            "diastolic": 85,
+            "systolic": 134
+          },
+          "vital_reading_handle": "vital_reading_handle_bp_history_d6"
+        },
+        {
+          "severity": "normal",
+          "source": "wearable",
+          "timestamp": 1814770800000,
+          "type": "blood_pressure",
+          "unit": "mmHg",
+          "value": {
+            "diastolic": 86,
+            "systolic": 136
+          },
+          "vital_reading_handle": "vital_reading_handle_bp_history_d5"
+        },
+        {
+          "severity": "normal",
+          "source": "wearable",
+          "timestamp": 1814857200000,
+          "type": "blood_pressure",
+          "unit": "mmHg",
+          "value": {
+            "diastolic": 84,
+            "systolic": 135
+          },
+          "vital_reading_handle": "vital_reading_handle_bp_history_d4"
+        },
+        {
+          "severity": "normal",
+          "source": "wearable",
+          "timestamp": 1814943600000,
+          "type": "blood_pressure",
+          "unit": "mmHg",
+          "value": {
+            "diastolic": 87,
+            "systolic": 137
+          },
+          "vital_reading_handle": "vital_reading_handle_bp_history_d3"
+        },
+        {
+          "severity": "normal",
+          "source": "wearable",
+          "timestamp": 1815030000000,
+          "type": "blood_pressure",
+          "unit": "mmHg",
+          "value": {
+            "diastolic": 88,
+            "systolic": 139
+          },
+          "vital_reading_handle": "vital_reading_handle_bp_history_d2"
+        },
+        {
+          "severity": "normal",
+          "source": "wearable",
+          "timestamp": 1815116400000,
+          "type": "blood_pressure",
+          "unit": "mmHg",
+          "value": {
+            "diastolic": 88,
+            "systolic": 138
+          },
+          "vital_reading_handle": "vital_reading_handle_bp_history_d1"
+        }
+      ]
+    },
+    "sync_state": {
+      "last_sync_error": "",
+      "last_sync_status": "success",
+      "pending_readings_count": 0,
+      "wearable_connected": true
+    }
+  },
+  "timezone": "Asia/Shanghai"
+}
+

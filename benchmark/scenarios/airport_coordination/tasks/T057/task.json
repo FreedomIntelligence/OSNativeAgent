@@ -1,0 +1,43 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t057",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T057",
+    "task_id": "v4_t057",
+    "title": "取消航班后拒绝推荐改签",
+    "challenge_family": "risk_privacy_decision",
+    "pattern_group": "异常交易处置边界",
+    "apps": [
+      "Ticket"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "air_travel"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "处理取消航班的改签推荐边界",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "ticketbooking",
+        "label": "Ticket",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t057",
+    "establishment_node": "establish_c58",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "execution_verification",
+    "expected_dynamicity_depth": "D1"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

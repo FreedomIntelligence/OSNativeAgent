@@ -1,0 +1,20 @@
+{
+  "db_path": "../.agent/production/intent_store.db",
+  "dotenv_path": "../.env",
+  "primary_session_id": "android_primary_session_v1",
+  "deployment_id": "local-emulator",
+  "serial": "emulator-5554",
+  "harness_authority": "com.dynamicworld.harness.provider",
+  "calendar_authority": "com.dynamicworld.calendar.provider",
+  "hotel_authority": "com.dynamicworld.hotelbooking.provider",
+  "workspace_package": "com.termux",
+  "app_capability_packs": [],
+  "poll_interval_seconds": 30.0,
+  "stream_ttl_ms": 900000,
+  "step_budget": 8,
+  "deadline_ms": 120000,
+  "max_sessions": 64,
+  "max_consecutive_error_cycles": 120,
+  "user_start_sequence": 0,
+  "world_start_sequence": 0
+}

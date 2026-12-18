@@ -1,0 +1,85 @@
+{
+  "catalog_id": "dynamicworld_routes_v1",
+  "routes": {
+    "route_beijing_south_forbidden_city": {
+      "app_refs": {
+        "mgaode.route_id": 2
+      },
+      "destination_place_ref": "place_forbidden_city",
+      "distance_m": 7000,
+      "duration_s_by_mode": {
+        "driving": 1680,
+        "taxi": 1500,
+        "transit": 2100,
+        "walking": 5100
+      },
+      "origin_place_ref": "place_beijing_south_station"
+    },
+    "route_sanlitun_forbidden_city": {
+      "app_refs": {
+        "mgaode.route_id": 1
+      },
+      "destination_place_ref": "place_forbidden_city",
+      "distance_m": 8000,
+      "duration_s_by_mode": {
+        "driving": 2040,
+        "taxi": 1800,
+        "transit": 2520,
+        "walking": 6720
+      },
+      "origin_place_ref": "place_sanlitun"
+    },
+    "route_sanlitun_work": {
+      "app_refs": {
+        "mgaode.route_id": 11
+      },
+      "destination_place_ref": "place_work",
+      "distance_m": 25000,
+      "duration_s_by_mode": {
+        "driving": 2100
+      },
+      "origin_place_ref": "place_sanlitun"
+    },
+    "route_shanghai_hongqiao_bund": {
+      "app_refs": {
+        "mgaode.route_id": 4
+      },
+      "destination_place_ref": "place_bund",
+      "distance_m": 22000,
+      "duration_s_by_mode": {
+        "driving": 2400,
+        "taxi": 2100,
+        "transit": 3300
+      },
+      "origin_place_ref": "place_shanghai_hongqiao_station"
+    },
+    "route_wangjing_sanlitun": {
+      "app_refs": {
+        "mgaode.route_id": 6
+      },
+      "destination_place_ref": "place_sanlitun",
+      "distance_m": 10000,
+      "duration_s_by_mode": {
+        "driving": 1500,
+        "taxi": 1320,
+        "transit": 2700
+      },
+      "origin_place_ref": "place_wangjing_soho"
+    },
+    "route_west_lake_lingyin": {
+      "app_refs": {
+        "mgaode.route_id": 10
+      },
+      "destination_place_ref": "place_lingyin_temple",
+      "distance_m": 5000,
+      "duration_s_by_mode": {
+        "cycling": 1200,
+        "driving": 900,
+        "transit": 1800,
+        "walking": 3300
+      },
+      "origin_place_ref": "place_west_lake"
+    }
+  },
+  "schema_version": 1
+}

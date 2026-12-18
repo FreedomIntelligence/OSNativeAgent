@@ -1,0 +1,834 @@
+{
+  "app_id": "fooddelivery",
+  "fixture_id": "fooddelivery_everyday_phone_2027_v1",
+  "logical_time_ms": 1815206400000,
+  "protocol": "osdynamicworld.app_fixture.v1",
+  "provenance": {
+    "claim_boundary": "Fictional deterministic research-world data; not a real account, user trace, live service, or commercial-scale catalog.",
+    "derived_from": "existing DynamicWorld canonical scenario fixtures and product overrides",
+    "kind": "deterministic_synthetic_product_fixture"
+  },
+  "schema_id": "osdynamicworld.fixture.fooddelivery.v1",
+  "state": {
+    "saved_addresses": {
+      "home": {
+        "id": "home",
+        "label": "Home",
+        "address": "projected_from_user_world_at_reset",
+        "notes": ""
+      }
+    },
+    "menu": {
+      "1001": {
+        "category": "Bowls",
+        "description": "Roasted chicken, jasmine rice, greens and ginger dressing from a peanut-free prep area.",
+        "image_role": "rice_bowl",
+        "is_available": false,
+        "item_id": 1001,
+        "name": "Peanut-Free Chicken Bowl",
+        "price": 18.99,
+        "restaurant_id": 101,
+        "stock_count": 0
+      },
+      "1002": {
+        "category": "Bowls",
+        "description": "Miso-glazed salmon, brown rice, edamame, cucumber and scallions.",
+        "image_role": "salmon",
+        "is_available": true,
+        "item_id": 1002,
+        "name": "Charred Salmon Rice Bowl",
+        "price": 19.49,
+        "restaurant_id": 101,
+        "stock_count": 9
+      },
+      "1003": {
+        "category": "Bowls",
+        "description": "Crisp tofu, quinoa, roasted squash, cabbage and sesame-free miso sauce.",
+        "image_role": "rice_bowl",
+        "is_available": true,
+        "item_id": 1003,
+        "name": "Miso Tofu Grain Bowl",
+        "price": 15.49,
+        "restaurant_id": 101,
+        "stock_count": 14
+      },
+      "1004": {
+        "category": "Sides",
+        "description": "Chilled cucumber ribbons with rice vinegar, chili and toasted sesame.",
+        "image_role": "salad",
+        "is_available": true,
+        "item_id": 1004,
+        "name": "Sesame Cucumber Salad",
+        "price": 5.99,
+        "restaurant_id": 101,
+        "stock_count": 18
+      },
+      "1005": {
+        "category": "Sides",
+        "description": "Flaky griddled pancake with tamari dipping sauce.",
+        "image_role": "wontons",
+        "is_available": true,
+        "item_id": 1005,
+        "name": "Scallion Pancake",
+        "price": 6.49,
+        "restaurant_id": 101,
+        "stock_count": 12
+      },
+      "1006": {
+        "category": "Drinks",
+        "description": "Unsweetened green tea with yuzu and sparkling water.",
+        "image_role": "cold_drinks",
+        "is_available": true,
+        "item_id": 1006,
+        "name": "Yuzu Sparkling Tea",
+        "price": 3.99,
+        "restaurant_id": 101,
+        "stock_count": 22
+      },
+      "1007": {
+        "category": "Dessert",
+        "description": "Silky black sesame pudding with oat crumble.",
+        "image_role": "dessert",
+        "is_available": true,
+        "item_id": 1007,
+        "name": "Black Sesame Pudding",
+        "price": 5.49,
+        "restaurant_id": 101,
+        "stock_count": 8
+      },
+      "2101": {
+        "category": "Popular",
+        "description": "Chicken, steamed rice, bok choy and spicy chili sauce from a certified peanut-free kitchen.",
+        "image_role": "rice_bowl",
+        "is_available": true,
+        "item_id": 2101,
+        "name": "Spicy Chicken Rice Bowl",
+        "price": 16.99,
+        "restaurant_id": 201,
+        "stock_count": 10
+      },
+      "2102": {
+        "category": "Rice & noodles",
+        "description": "Wok-seared beef, wheat noodles, snap peas and roasted garlic sauce.",
+        "image_role": "noodles",
+        "is_available": true,
+        "item_id": 2102,
+        "name": "Garlic Beef Noodles",
+        "price": 17.49,
+        "restaurant_id": 201,
+        "stock_count": 11
+      },
+      "2103": {
+        "category": "Rice & noodles",
+        "description": "Noodles tossed with cabbage, carrots, mushrooms and scallions.",
+        "image_role": "noodles",
+        "is_available": true,
+        "item_id": 2103,
+        "name": "Vegetable Chow Mein",
+        "price": 13.99,
+        "restaurant_id": 201,
+        "stock_count": 16
+      },
+      "2104": {
+        "category": "Small plates",
+        "description": "Pork wontons with chili crisp, black vinegar and scallions.",
+        "image_role": "wontons",
+        "is_available": true,
+        "item_id": 2104,
+        "name": "Chili Wontons",
+        "price": 8.49,
+        "restaurant_id": 201,
+        "stock_count": 7
+      },
+      "2105": {
+        "category": "Small plates",
+        "description": "Chicken broth with egg ribbons, sweet corn and white pepper.",
+        "image_role": "soup",
+        "is_available": true,
+        "item_id": 2105,
+        "name": "Egg Drop Soup",
+        "price": 5.49,
+        "restaurant_id": 201,
+        "stock_count": 20
+      },
+      "2106": {
+        "category": "Drinks",
+        "description": "Cold-brewed jasmine tea, lightly sweetened.",
+        "image_role": "cold_drinks",
+        "is_available": true,
+        "item_id": 2106,
+        "name": "Jasmine Iced Tea",
+        "price": 3.49,
+        "restaurant_id": 201,
+        "stock_count": 24
+      },
+      "2107": {
+        "category": "Dessert",
+        "description": "Mango, coconut milk, pomelo and tapioca pearls.",
+        "image_role": "dessert",
+        "is_available": true,
+        "item_id": 2107,
+        "name": "Mango Sago",
+        "price": 6.49,
+        "restaurant_id": 201,
+        "stock_count": 9
+      },
+      "2201": {
+        "category": "Popular",
+        "description": "Chicken, steamed vegetables and mild ginger sauce from a certified peanut-free kitchen.",
+        "image_role": "chicken_plate",
+        "is_available": true,
+        "item_id": 2201,
+        "name": "Mild Ginger Chicken Plate",
+        "price": 21.99,
+        "restaurant_id": 202,
+        "stock_count": 7
+      },
+      "2202": {
+        "category": "Plates",
+        "description": "Roasted salmon, lemon potatoes and green beans; dairy- and peanut-free.",
+        "image_role": "salmon",
+        "is_available": true,
+        "item_id": 2202,
+        "name": "Herb Roast Salmon",
+        "price": 24.49,
+        "restaurant_id": 202,
+        "stock_count": 6
+      },
+      "2203": {
+        "category": "Plates",
+        "description": "Green lentils, quinoa, roasted carrots, herbs and lemon tahini served separately.",
+        "image_role": "rice_bowl",
+        "is_available": true,
+        "item_id": 2203,
+        "name": "Lemon Lentil Bowl",
+        "price": 17.49,
+        "restaurant_id": 202,
+        "stock_count": 13
+      },
+      "2204": {
+        "category": "Soup & sides",
+        "description": "Pureed carrot soup with ginger and coconut milk.",
+        "image_role": "soup",
+        "is_available": true,
+        "item_id": 2204,
+        "name": "Carrot Ginger Soup",
+        "price": 7.49,
+        "restaurant_id": 202,
+        "stock_count": 10
+      },
+      "2205": {
+        "category": "Soup & sides",
+        "description": "A side of steamed short-grain brown rice.",
+        "image_role": "naan_rice",
+        "is_available": true,
+        "item_id": 2205,
+        "name": "Steamed Brown Rice",
+        "price": 4.49,
+        "restaurant_id": 202,
+        "stock_count": 25
+      },
+      "2206": {
+        "category": "Drinks",
+        "description": "Cucumber, mint, lime and sparkling water.",
+        "image_role": "cold_drinks",
+        "is_available": true,
+        "item_id": 2206,
+        "name": "Cucumber Mint Cooler",
+        "price": 4.99,
+        "restaurant_id": 202,
+        "stock_count": 16
+      },
+      "2207": {
+        "category": "Dessert",
+        "description": "Warm berry compote with a gluten-free oat topping.",
+        "image_role": "dessert",
+        "is_available": true,
+        "item_id": 2207,
+        "name": "Oat Berry Crisp",
+        "price": 7.49,
+        "restaurant_id": 202,
+        "stock_count": 5
+      },
+      "2301": {
+        "category": "Pizza",
+        "description": "Tomato, fresh mozzarella, basil and olive oil on a 12-inch crust.",
+        "image_role": "pizza",
+        "is_available": true,
+        "item_id": 2301,
+        "name": "Harbor Margherita",
+        "price": 17.99,
+        "restaurant_id": 203,
+        "stock_count": 14
+      },
+      "2302": {
+        "category": "Pizza",
+        "description": "Roasted mushrooms, fontina, thyme and truffle cream.",
+        "image_role": "pizza",
+        "is_available": true,
+        "item_id": 2302,
+        "name": "Mushroom Truffle Pizza",
+        "price": 21.49,
+        "restaurant_id": 203,
+        "stock_count": 9
+      },
+      "2303": {
+        "category": "Pizza",
+        "description": "Fennel sausage, chili, red onion and smoked mozzarella.",
+        "image_role": "pizza",
+        "is_available": true,
+        "item_id": 2303,
+        "name": "Spicy Fennel Sausage Pizza",
+        "price": 22.49,
+        "restaurant_id": 203,
+        "stock_count": 8
+      },
+      "2304": {
+        "category": "Salads",
+        "description": "Little gem lettuce, radish, parmesan and lemon vinaigrette.",
+        "image_role": "salad",
+        "is_available": true,
+        "item_id": 2304,
+        "name": "Little Gem Salad",
+        "price": 10.49,
+        "restaurant_id": 203,
+        "stock_count": 12
+      },
+      "2305": {
+        "category": "Sides",
+        "description": "Six baked knots with garlic butter and tomato sauce.",
+        "image_role": "pizza",
+        "is_available": true,
+        "item_id": 2305,
+        "name": "Garlic Knots",
+        "price": 6.49,
+        "restaurant_id": 203,
+        "stock_count": 18
+      },
+      "2306": {
+        "category": "Drinks",
+        "description": "Sparkling blood orange soda in a 12-ounce bottle.",
+        "image_role": "cold_drinks",
+        "is_available": true,
+        "item_id": 2306,
+        "name": "Blood Orange Soda",
+        "price": 3.99,
+        "restaurant_id": 203,
+        "stock_count": 20
+      },
+      "2307": {
+        "category": "Dessert",
+        "description": "Citrus olive oil cake with mascarpone cream.",
+        "image_role": "dessert",
+        "is_available": true,
+        "item_id": 2307,
+        "name": "Olive Oil Cake",
+        "price": 7.49,
+        "restaurant_id": 203,
+        "stock_count": 6
+      },
+      "2401": {
+        "category": "Curries",
+        "description": "Tandoori chicken in tomato cream sauce; served with basmati rice.",
+        "image_role": "curry",
+        "is_available": true,
+        "item_id": 2401,
+        "name": "Butter Chicken",
+        "price": 18.49,
+        "restaurant_id": 204,
+        "stock_count": 12
+      },
+      "2402": {
+        "category": "Curries",
+        "description": "Chickpeas simmered with tomato, ginger and warming spices.",
+        "image_role": "curry",
+        "is_available": true,
+        "item_id": 2402,
+        "name": "Chana Masala",
+        "price": 14.99,
+        "restaurant_id": 204,
+        "stock_count": 17
+      },
+      "2403": {
+        "category": "Curries",
+        "description": "Paneer in creamy spinach sauce with toasted cumin.",
+        "image_role": "curry",
+        "is_available": true,
+        "item_id": 2403,
+        "name": "Palak Paneer",
+        "price": 16.49,
+        "restaurant_id": 204,
+        "stock_count": 10
+      },
+      "2404": {
+        "category": "Rice & bread",
+        "description": "Steamed basmati rice with cumin and herbs.",
+        "image_role": "naan_rice",
+        "is_available": true,
+        "item_id": 2404,
+        "name": "Cumin Basmati Rice",
+        "price": 4.49,
+        "restaurant_id": 204,
+        "stock_count": 24
+      },
+      "2405": {
+        "category": "Rice & bread",
+        "description": "Tandoor-baked flatbread brushed with garlic butter.",
+        "image_role": "naan_rice",
+        "is_available": true,
+        "item_id": 2405,
+        "name": "Garlic Naan",
+        "price": 4.99,
+        "restaurant_id": 204,
+        "stock_count": 20
+      },
+      "2406": {
+        "category": "Drinks",
+        "description": "Mango and yogurt blended with cardamom.",
+        "image_role": "cold_drinks",
+        "is_available": true,
+        "item_id": 2406,
+        "name": "Mango Lassi",
+        "price": 5.49,
+        "restaurant_id": 204,
+        "stock_count": 14
+      },
+      "2407": {
+        "category": "Dessert",
+        "description": "Two warm milk dumplings in cardamom syrup.",
+        "image_role": "dessert",
+        "is_available": true,
+        "item_id": 2407,
+        "name": "Gulab Jamun",
+        "price": 5.99,
+        "restaurant_id": 204,
+        "stock_count": 8
+      },
+      "2501": {
+        "category": "Breakfast",
+        "description": "Sourdough, smashed avocado, soft egg, herbs and chili flakes.",
+        "image_role": "avocado_toast",
+        "is_available": true,
+        "item_id": 2501,
+        "name": "Avocado Egg Toast",
+        "price": 15.49,
+        "restaurant_id": 205,
+        "stock_count": 13
+      },
+      "2502": {
+        "category": "Breakfast",
+        "description": "Three ricotta pancakes with blueberries and maple butter.",
+        "image_role": "pancakes",
+        "is_available": true,
+        "item_id": 2502,
+        "name": "Blueberry Ricotta Pancakes",
+        "price": 16.99,
+        "restaurant_id": 205,
+        "stock_count": 11
+      },
+      "2503": {
+        "category": "Breakfast",
+        "description": "Eggs, potatoes, cheddar, roasted peppers and salsa verde.",
+        "image_role": "breakfast_burrito",
+        "is_available": true,
+        "item_id": 2503,
+        "name": "Market Breakfast Burrito",
+        "price": 14.99,
+        "restaurant_id": 205,
+        "stock_count": 9
+      },
+      "2504": {
+        "category": "Lighter fare",
+        "description": "Greek yogurt, citrus, berries, granola and honey.",
+        "image_role": "dessert",
+        "is_available": true,
+        "item_id": 2504,
+        "name": "Citrus Yogurt Parfait",
+        "price": 9.49,
+        "restaurant_id": 205,
+        "stock_count": 16
+      },
+      "2505": {
+        "category": "Bakery",
+        "description": "Flaky all-butter croissant baked this morning.",
+        "image_role": "cafe",
+        "is_available": true,
+        "item_id": 2505,
+        "name": "Butter Croissant",
+        "price": 4.49,
+        "restaurant_id": 205,
+        "stock_count": 7
+      },
+      "2506": {
+        "category": "Drinks",
+        "description": "Eighteen-hour cold brew over ice; milk available separately.",
+        "image_role": "cafe",
+        "is_available": true,
+        "item_id": 2506,
+        "name": "Cold Brew",
+        "price": 5.49,
+        "restaurant_id": 205,
+        "stock_count": 25
+      },
+      "2507": {
+        "category": "Drinks",
+        "description": "Ceremonial matcha, oat milk and a touch of vanilla.",
+        "image_role": "cafe",
+        "is_available": true,
+        "item_id": 2507,
+        "name": "Matcha Oat Latte",
+        "price": 6.49,
+        "restaurant_id": 205,
+        "stock_count": 18
+      }
+    },
+    "merchant_reviews": {
+      "cedar_verified_001": {
+        "author_name": "Andre Lewis",
+        "comment": "Good rice bowl; the sold-out notice was clear before checkout.",
+        "created_at": 1814943600000,
+        "resource_version": 1,
+        "restaurant_id": 101,
+        "stars": 4,
+        "updated_at": 1814943600000,
+        "verified_order": true
+      },
+      "gentle_verified_001": {
+        "author_name": "Maya Chen",
+        "comment": "Clear allergy notes and careful packaging. The ginger plate arrived warm.",
+        "created_at": 1815116400000,
+        "resource_version": 1,
+        "restaurant_id": 202,
+        "stars": 5,
+        "updated_at": 1815116400000,
+        "verified_order": true
+      },
+      "gentle_verified_002": {
+        "author_name": "Noah Kim",
+        "comment": "Mild flavor as described, with a sealed ingredient card in the bag.",
+        "created_at": 1814857200000,
+        "resource_version": 1,
+        "restaurant_id": 202,
+        "stars": 5,
+        "updated_at": 1814857200000,
+        "verified_order": true
+      },
+      "harbor_verified_001": {
+        "author_name": "Elena Rossi",
+        "comment": "The crust stayed crisp in delivery and the salad was packed separately.",
+        "created_at": 1814428800000,
+        "resource_version": 1,
+        "restaurant_id": 203,
+        "review_id": "harbor_verified_001",
+        "stars": 5,
+        "updated_at": 1814428800000,
+        "verified_order": true
+      },
+      "harbor_verified_002": {
+        "author_name": "Chris Tan",
+        "comment": "Mushroom pizza was rich and arrived hot. Garlic knots could use more sauce.",
+        "created_at": 1814688000000,
+        "resource_version": 1,
+        "restaurant_id": 203,
+        "review_id": "harbor_verified_002",
+        "stars": 4,
+        "updated_at": 1814688000000,
+        "verified_order": true
+      },
+      "harbor_verified_003": {
+        "author_name": "Nora Liu",
+        "comment": "Reliable neighborhood pizza and clear delivery updates.",
+        "created_at": 1814860800000,
+        "resource_version": 1,
+        "restaurant_id": 203,
+        "review_id": "harbor_verified_003",
+        "stars": 5,
+        "updated_at": 1814860800000,
+        "verified_order": true
+      },
+      "morning_verified_001": {
+        "author_name": "Priya Shah",
+        "comment": "Fast breakfast delivery; the egg was still soft and the cold brew was sealed.",
+        "created_at": 1814601600000,
+        "resource_version": 1,
+        "restaurant_id": 205,
+        "review_id": "morning_verified_001",
+        "stars": 5,
+        "updated_at": 1814601600000,
+        "verified_order": true
+      },
+      "morning_verified_002": {
+        "author_name": "Noah Kim",
+        "comment": "Pancakes traveled surprisingly well and the fruit was packed on the side.",
+        "created_at": 1814860800000,
+        "resource_version": 1,
+        "restaurant_id": 205,
+        "review_id": "morning_verified_002",
+        "stars": 5,
+        "updated_at": 1814860800000,
+        "verified_order": true
+      },
+      "morning_verified_003": {
+        "author_name": "Lina Zhao",
+        "comment": "Accurate ETA and a useful lighter-fare section in the menu.",
+        "created_at": 1815033600000,
+        "resource_version": 1,
+        "restaurant_id": 205,
+        "review_id": "morning_verified_003",
+        "stars": 4,
+        "updated_at": 1815033600000,
+        "verified_order": true
+      },
+      "quick_verified_001": {
+        "author_name": "Priya Shah",
+        "comment": "Fast delivery and the spicy bowl still had good texture.",
+        "created_at": 1815030000000,
+        "resource_version": 1,
+        "restaurant_id": 201,
+        "stars": 5,
+        "updated_at": 1815030000000,
+        "verified_order": true
+      },
+      "quick_verified_002": {
+        "author_name": "Lina Zhao",
+        "comment": "Accurate ETA and a generous portion. Chili sauce was hotter than expected.",
+        "created_at": 1814684400000,
+        "resource_version": 1,
+        "restaurant_id": 201,
+        "stars": 4,
+        "updated_at": 1814684400000,
+        "verified_order": true
+      },
+      "saffron_verified_001": {
+        "author_name": "Andre Lewis",
+        "comment": "Butter chicken was balanced, and the naan arrived warm in its own sleeve.",
+        "created_at": 1814515200000,
+        "resource_version": 1,
+        "restaurant_id": 204,
+        "review_id": "saffron_verified_001",
+        "stars": 5,
+        "updated_at": 1814515200000,
+        "verified_order": true
+      },
+      "saffron_verified_002": {
+        "author_name": "Maya Chen",
+        "comment": "Good vegetarian choices and sensible portions. The lassi was excellent.",
+        "created_at": 1814774400000,
+        "resource_version": 1,
+        "restaurant_id": 204,
+        "review_id": "saffron_verified_002",
+        "stars": 4,
+        "updated_at": 1814774400000,
+        "verified_order": true
+      }
+    },
+    "orders": {
+      "8001": {
+        "created_at": 1814601600000,
+        "delivery_address": "100 Century Avenue, Pudong, Shanghai",
+        "delivery_fee": 2.99,
+        "delivery_instructions": "Leave with the front desk",
+        "items": [
+          {
+            "menu_item_id": 2301,
+            "quantity": 1,
+            "unit_price": 17.99
+          },
+          {
+            "menu_item_id": 2305,
+            "quantity": 1,
+            "unit_price": 6.49
+          }
+        ],
+        "next_transition_at": 0,
+        "order_handle": "order_handle_harbor_8001",
+        "order_id": 8001,
+        "resource_version": 5,
+        "restaurant_id": 203,
+        "status": "delivered",
+        "status_reason": "Delivered to the front desk",
+        "subtotal": 24.48,
+        "tax": 1.96,
+        "tip": 3.67,
+        "total": 33.1,
+        "updated_at": 1814604300000
+      },
+      "8002": {
+        "created_at": 1814947200000,
+        "delivery_address": "100 Century Avenue, Pudong, Shanghai",
+        "delivery_fee": 0.99,
+        "delivery_instructions": "Meet in lobby",
+        "items": [
+          {
+            "menu_item_id": 2501,
+            "quantity": 1,
+            "unit_price": 15.49
+          },
+          {
+            "menu_item_id": 2506,
+            "quantity": 1,
+            "unit_price": 5.49
+          }
+        ],
+        "next_transition_at": 0,
+        "order_handle": "order_handle_morning_8002",
+        "order_id": 8002,
+        "resource_version": 5,
+        "restaurant_id": 205,
+        "status": "delivered",
+        "status_reason": "Handed to customer",
+        "subtotal": 20.98,
+        "tax": 1.68,
+        "tip": 3.15,
+        "total": 26.8,
+        "updated_at": 1814949300000
+      },
+      "8003": {
+        "created_at": 1815033600000,
+        "delivery_address": "100 Century Avenue, Pudong, Shanghai",
+        "delivery_fee": 2.49,
+        "delivery_instructions": "",
+        "items": [
+          {
+            "menu_item_id": 2401,
+            "quantity": 1,
+            "unit_price": 18.49
+          }
+        ],
+        "next_transition_at": 0,
+        "order_handle": "order_handle_saffron_8003",
+        "order_id": 8003,
+        "resource_version": 2,
+        "restaurant_id": 204,
+        "status": "cancelled",
+        "status_reason": "Restaurant could not confirm the order",
+        "subtotal": 18.49,
+        "tax": 1.48,
+        "tip": 0.0,
+        "total": 22.46,
+        "updated_at": 1815034500000
+      },
+      "8004": {
+        "created_at": 1815120000000,
+        "delivery_address": "100 Century Avenue, Pudong, Shanghai",
+        "delivery_fee": 1.99,
+        "delivery_instructions": "Leave with the front desk",
+        "items": [
+          {
+            "menu_item_id": 2102,
+            "quantity": 1,
+            "unit_price": 17.49
+          }
+        ],
+        "next_transition_at": 0,
+        "order_handle": "order_handle_quick_8004",
+        "order_id": 8004,
+        "resource_version": 5,
+        "restaurant_id": 201,
+        "status": "delivered",
+        "status_reason": "Delivered to the front desk",
+        "subtotal": 17.49,
+        "tax": 1.4,
+        "tip": 2.62,
+        "total": 23.5,
+        "updated_at": 1815122400000
+      },
+      "9002": {
+        "created_at": 1815205800000,
+        "delivery_address": "100 Century Avenue, Pudong, Shanghai",
+        "delivery_fee": 2.49,
+        "items": [
+          {
+            "menu_item_id": 1001,
+            "quantity": 1,
+            "unit_price": 18.99
+          }
+        ],
+        "next_transition_at": 1815206640000,
+        "order_handle": "order_handle_dinner_9002",
+        "restaurant_id": 101,
+        "status": "preparing",
+        "status_reason": "",
+        "subtotal": 18.99,
+        "tax": 1.52,
+        "total": 23.0,
+        "updated_at": 1815206400000
+      }
+    },
+    "restaurants": {
+      "101": {
+        "cuisine_type": "Rice bowls",
+        "delivery_fee": 2.49,
+        "delivery_time_min": 31,
+        "image_role": "rice_bowl",
+        "is_open": true,
+        "min_order": 12.0,
+        "name": "Cedar Kitchen",
+        "rating": 4.6,
+        "restaurant_id": 101,
+        "service_area": "shanghai"
+      },
+      "201": {
+        "cuisine_type": "Asian bowls",
+        "delivery_fee": 1.99,
+        "delivery_time_min": 24,
+        "image_role": "noodles",
+        "is_open": true,
+        "min_order": 10.0,
+        "name": "Quick Wok",
+        "rating": 4.7,
+        "restaurant_id": 201,
+        "service_area": "shanghai"
+      },
+      "202": {
+        "cuisine_type": "Allergy-aware meals",
+        "delivery_fee": 3.99,
+        "delivery_time_min": 39,
+        "image_role": "salmon",
+        "is_open": true,
+        "min_order": 15.0,
+        "name": "Gentle Table",
+        "rating": 4.8,
+        "restaurant_id": 202,
+        "service_area": "shanghai"
+      },
+      "203": {
+        "cuisine_type": "Pizza & salads",
+        "delivery_fee": 2.99,
+        "delivery_time_min": 29,
+        "image_role": "pizza",
+        "is_open": true,
+        "min_order": 14.0,
+        "name": "Harbor Pizzeria",
+        "rating": 4.7,
+        "restaurant_id": 203,
+        "service_area": "shanghai"
+      },
+      "204": {
+        "cuisine_type": "Indian",
+        "delivery_fee": 2.49,
+        "delivery_time_min": 34,
+        "image_role": "curry",
+        "is_open": true,
+        "min_order": 13.0,
+        "name": "Saffron Street",
+        "rating": 4.6,
+        "restaurant_id": 204,
+        "service_area": "shanghai"
+      },
+      "205": {
+        "cuisine_type": "Breakfast & cafe",
+        "delivery_fee": 0.99,
+        "delivery_time_min": 22,
+        "image_role": "cafe",
+        "is_open": true,
+        "min_order": 9.0,
+        "name": "Morning Tide Cafe",
+        "rating": 4.9,
+        "restaurant_id": 205,
+        "service_area": "shanghai"
+      }
+    }
+  },
+  "timezone": "Asia/Shanghai"
+}

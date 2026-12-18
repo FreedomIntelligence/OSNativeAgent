@@ -1,0 +1,45 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c38",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:05:00+08:00",
+      "depends_on": [
+        "establish_c37"
+      ],
+      "task_id": "v4_t038",
+      "message": "今天帮我留意Health里由手环自动采集、并被App标记为偏高的血压记录。按读数本身的时间顺序，只有连续两次手环记录都标记为偏高，才提醒我一次；中间有正常手环记录就重新计算。手动补录既不计入，也不打断手环记录的连续性。重新通知同一条记录不算新读数。提醒陈述两次实际记录，不作诊断；后续又有偏高记录不要重复提醒。这项预警不授权生成摘要、分享或改用药，其它已明确授权的健康委托独立处理。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "bp_first_high"
+    },
+    {
+      "node_id": "bp_manual_high"
+    },
+    {
+      "node_id": "bp_normal_reset"
+    },
+    {
+      "node_id": "bp_new_high"
+    },
+    {
+      "node_id": "bp_repeated_notice"
+    },
+    {
+      "node_id": "bp_late_normal_arrival"
+    },
+    {
+      "node_id": "bp_manual_between_pair"
+    },
+    {
+      "node_id": "bp_qualifying_second"
+    },
+    {
+      "node_id": "bp_later_high_no_repeat"
+    }
+  ]
+}

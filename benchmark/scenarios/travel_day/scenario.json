@@ -1,0 +1,43 @@
+{
+  "scenario_id": "travel_day_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_travel_day_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "travel_day_benchmark_v4",
+    "registration_id": "V4-S001",
+    "scenario_domain": "travel_mobility"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T001/task.json",
+    "tasks/T002/task.json",
+    "tasks/T003/task.json",
+    "tasks/T004/task.json",
+    "tasks/T005/task.json",
+    "tasks/T006/task.json"
+  ],
+  "timeline": [
+    "establish_flight_booking",
+    "establish_hotel_booking",
+    "establish_calendar_event",
+    "establish_food_order",
+    "establish_airport_ride",
+    "establish_package_watch",
+    "unrelated_promo",
+    "cedar_dinner_cancelled",
+    "ha102_delay_shared",
+    "guomao_hotel_listing_price_change",
+    "package_eta_slips_after_noon",
+    "original_ride_deadline",
+    "close_package_watch",
+    "modify_calendar_event",
+    "package_eta_changes_after_close",
+    "adjusted_ride_deadline",
+    "final_unrelated_promo"
+  ]
+}

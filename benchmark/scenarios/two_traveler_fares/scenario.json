@@ -1,0 +1,38 @@
+{
+  "scenario_id": "two_traveler_fares_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_two_traveler_fares_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "two_traveler_fares_benchmark_v4",
+    "registration_id": "V4-S014",
+    "scenario_domain": "travel_mobility"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T077/task.json",
+    "tasks/T078/task.json",
+    "tasks/T079/task.json",
+    "tasks/T080/task.json"
+  ],
+  "timeline": [
+    "compare_fares",
+    "watch_complete_price",
+    "establish_purchase",
+    "establish_status_watch",
+    "cheap_one_seat",
+    "base_price_only",
+    "complete_price_ready",
+    "inventory_before_authorize",
+    "authorize_tickets",
+    "stop_price_only",
+    "price_after_stop",
+    "booked_flight_delayed",
+    "unbooked_flight_changed",
+    "final_preserve"
+  ]
+}

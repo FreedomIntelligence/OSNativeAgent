@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t038",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T038",
+    "task_id": "v4_t038",
+    "title": "手环来源连续标记预警与去重",
+    "challenge_family": "event_timing",
+    "pattern_group": "时序来源与去重",
+    "apps": [
+      "Health"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "health_records"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "识别正确来源的连续偏高记录",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "healthmanager",
+        "label": "Health",
+        "roles": [
+          "event_source"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t038",
+    "establishment_node": "establish_c38",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

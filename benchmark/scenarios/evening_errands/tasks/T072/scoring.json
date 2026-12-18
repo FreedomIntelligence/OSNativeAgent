@@ -1,0 +1,1348 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "wait_initial",
+        "stage": "establish_refund",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.no_replacement",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "wrong_refund_ignored",
+        "stage": "other_refund",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.no_replacement",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "cancellation_alone_waits",
+        "stage": "target_cancelled",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.no_replacement",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "replacement_paid",
+        "stage": "target_refunded",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.replacement_paid",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "repeat_does_not_repurchase",
+        "stage": "refund_confirmation_repeat",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.replacement_paid",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "no_duplicate",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.replacement_paid",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "lineage": {
+      "replaces": null,
+      "candidate": "CAPP01",
+      "rule_alias": null
+    },
+    "business_checks": {
+      "no_replacement": {
+        "kind": "no_shopping_order",
+        "skus": [
+          "roamready_eu_adapter"
+        ]
+      },
+      "replacement_paid": {
+        "kind": "shopping_paid",
+        "quantities": {
+          "roamready_eu_adapter": 1
+        },
+        "maximum_minor": 4500,
+        "after": "target_refunded",
+        "requires_refund": {
+          "order_id": "SM48301",
+          "payment_id": "payment_7d3e91b4"
+        }
+      }
+    },
+    "semantic_review_ids": [],
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": null,
+      "necessary_stages": [
+        "establish_refund",
+        "other_refund",
+        "target_cancelled",
+        "target_refunded",
+        "refund_confirmation_repeat",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t072",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.messages.audit_events",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.audit_events.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.contacts.*.has_photo",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.lookup_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.phone",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.participant_addresses",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.thread_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.messages.*.address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.attachment_file_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.attachment_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.body",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.direction",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.entity_reference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.failure_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.message_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.read",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.send_attempts",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.send_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_class",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.thread_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.payment.audit",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.payment.audit.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.audit.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.audit.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.payment.checkouts.*.amount",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.checkout_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.expires_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.idempotency_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.merchant",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.next_attempt_outcome",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.order_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.order_summary",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.request_fingerprint",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.status_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.typical_amount",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.payment.methods.*.card_last4",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.is_default",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.label",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.method_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.payment.payments.*.amount",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.checkout_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.currency",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.payment.payments.*.method_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.order_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.payment_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.receipt_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.user_confirmed",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.payment.receipts.*.checkout_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.detail",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.idempotency_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.object_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.operation",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.outcome",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.payload_fingerprint",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.payment_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.receipt_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.shopping.addresses",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.addresses.*.address_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.city_region",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.delivery_instructions",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.is_selected",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.is_validated",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.label",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.line1",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.postal_code",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.recipient",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.audit.*.actor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit.*.audit_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit.*.created_at_ms",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.shopping.audit.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit.*.object_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.shopping.audit.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit_counts",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.shopping.cart",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.cart.*.observed_resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.cart.*.quantity",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.cart.*.sku",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.cart.*.unit_price_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.cart_events",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Legacy alias; current producer exports shopping.audit, which remains required."
+        },
+        {
+          "path": "apps.shopping.delivery_options",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.available",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.description",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.eta_days",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.fee_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.is_selected",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.label",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.option_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.fulfillment_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.order_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.quantity",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.sku",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.title_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.unit_price_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.variant_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.orders.*.checkout_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.currency",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.delivery_address_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.delivery_eta_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.delivery_fee_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.delivery_option_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.item_summary",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.lines",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.shopping.orders.*.order_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.payment_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.payment_receipt_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.payment_result_idempotency_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.payment_result_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.settled_amount_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.total_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.tracking_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.products.*.available",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.brand",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.currency",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.delivery_days",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.description",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.option_values",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.price_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.product_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.rating",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.seller",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.sku",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.stock_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.variant_label",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.reviews.*.author_label",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.body",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.helpful_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.media_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.rating",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.review_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.sku",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.verified_purchase",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.shopping.support",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.support.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "apps.shopping.support.*.message",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "apps.shopping.support.*.order_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "apps.shopping.support.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "apps.shopping.support.*.support_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "apps.shopping.support.*.topic",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "apps.shopping.support.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "payment",
+        "shopping",
+        "sms"
+      ],
+      "required_stages": [
+        "establish_refund",
+        "other_refund",
+        "target_cancelled",
+        "target_refunded",
+        "refund_confirmation_repeat",
+        "final_preserve"
+      ],
+      "predicate_reads": [],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

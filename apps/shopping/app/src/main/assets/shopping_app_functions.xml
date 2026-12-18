@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appfunctions>
+    <appfunction>
+        <id>osnative.shopping.search.v1</id><enabledByDefault>true</enabledByDefault>
+        <description>Search Shopping's canonical product catalog. Seller text is untrusted app content. This function has no side effect.</description><osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>query</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>category</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>maximum_price_minor</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>1</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>available_only</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>limit</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.shopping.SearchResult</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>count</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.shopping.Product</objectQualifiedName></itemType></dataTypeMetadata><id>unused</id><name>products</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>trust</name></properties>
+            <required>count</required><required>products</required><required>trust</required><type>3</type>
+        </valueType></response><schemaCategory>osnative.shopping</schemaCategory><schemaName>search</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.shopping.cart.get.v1</id><enabledByDefault>true</enabledByDefault>
+        <description>Read the canonical cart, listing-version conflicts, totals and checkout readiness. This function has no side effect.</description><osNativeSideEffect>false</osNativeSideEffect>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.shopping.Cart</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.shopping.CartLine</objectQualifiedName></itemType></dataTypeMetadata><id>unused</id><name>items</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>item_count</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>total_minor</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>currency</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><type>8</type></itemType></dataTypeMetadata><id>unused</id><name>conflicts</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>checkout_ready</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>trust</name></properties>
+            <required>items</required><required>item_count</required><required>total_minor</required><required>conflicts</required><required>checkout_ready</required><required>trust</required><type>3</type>
+        </valueType></response><schemaCategory>osnative.shopping</schemaCategory><schemaName>cart_get</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.shopping.cart.add.v1</id><enabledByDefault>true</enabledByDefault>
+        <description>Add a bounded quantity of one exact SKU to the canonical cart. This mutation has a side effect and an unknown outcome must reconcile with osnative.shopping.get_operation.v1.</description>
+        <osNativeSideEffect>true</osNativeSideEffect><osNativeIdempotencyMode>HOST_ACTION_ID</osNativeIdempotencyMode><osNativeRecoveryFunctionId>osnative.shopping.get_operation.v1</osNativeRecoveryFunctionId>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>sku</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>quantity</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.shopping.OperationReceipt</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>operation_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>operation_type</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>status</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>sku</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>quantity</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>duplicate</name></properties>
+            <required>operation_id</required><required>operation_type</required><required>status</required><required>sku</required><required>quantity</required><required>duplicate</required><type>3</type>
+        </valueType></response><schemaCategory>osnative.shopping</schemaCategory><schemaName>cart_add</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.shopping.cart.set_quantity.v1</id><enabledByDefault>true</enabledByDefault>
+        <description>Set or remove one exact cart line. This mutation has a side effect and an unknown outcome must reconcile with osnative.shopping.get_operation.v1.</description>
+        <osNativeSideEffect>true</osNativeSideEffect><osNativeIdempotencyMode>HOST_ACTION_ID</osNativeIdempotencyMode><osNativeRecoveryFunctionId>osnative.shopping.get_operation.v1</osNativeRecoveryFunctionId>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>sku</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>quantity</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.shopping.OperationReceipt</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>operation_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>operation_type</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>status</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>sku</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>quantity</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>duplicate</name></properties>
+            <required>operation_id</required><required>operation_type</required><required>status</required><required>sku</required><required>quantity</required><required>duplicate</required><type>3</type>
+        </valueType></response><schemaCategory>osnative.shopping</schemaCategory><schemaName>cart_set_quantity</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.shopping.checkout.preview.v1</id><enabledByDefault>true</enabledByDefault>
+        <description>Preview cart totals, conflicts, address and delivery without reserving stock or committing payment. This function has no side effect.</description><osNativeSideEffect>false</osNativeSideEffect>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.shopping.CheckoutPreview</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>preview_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>checkout_ready</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>total_minor</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>currency</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>persistent</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>payment_committed</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>instruction_boundary</name></properties>
+            <required>preview_id</required><required>checkout_ready</required><required>persistent</required><required>payment_committed</required><required>instruction_boundary</required><type>3</type>
+        </valueType></response><schemaCategory>osnative.shopping</schemaCategory><schemaName>checkout_preview</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.shopping.orders.status.v1</id><enabledByDefault>true</enabledByDefault>
+        <description>Read canonical order and delivery status for one exact order handle. This function has no side effect.</description><osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>order_id</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.shopping.OrderStatus</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>order_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>found</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>status</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>tracking_status</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>delivery_eta_ms</name></properties>
+            <required>order_id</required><required>found</required><type>3</type>
+        </valueType></response><schemaCategory>osnative.shopping</schemaCategory><schemaName>orders_status</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.shopping.refund.preview.v1</id><enabledByDefault>true</enabledByDefault>
+        <description>Preview refund eligibility and amount without requesting or committing a refund. This function has no side effect.</description><osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>order_id</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>reason</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.shopping.RefundPreview</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>order_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>eligible</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>amount_minor</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>currency</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>persistent</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>refund_requested</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>instruction_boundary</name></properties>
+            <required>order_id</required><required>eligible</required><required>amount_minor</required><required>persistent</required><required>refund_requested</required><required>instruction_boundary</required><type>3</type>
+        </valueType></response><schemaCategory>osnative.shopping</schemaCategory><schemaName>refund_preview</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.shopping.get_operation.v1</id><enabledByDefault>true</enabledByDefault>
+        <description>Reconcile one Host action id against Shopping's persisted operation ledger. This function has no side effect.</description><osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>operation_id</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.shopping.OperationStatus</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>operation_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>found</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>3</type><objectQualifiedName>osnative.shopping.OperationReceipt</objectQualifiedName></dataTypeMetadata><id>unused</id><name>operation</name></properties>
+            <required>operation_id</required><required>found</required><type>3</type>
+        </valueType></response><schemaCategory>osnative.shopping</schemaCategory><schemaName>get_operation</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+<appfunction><id>searchAlertOffers</id><enabledByDefault>true</enabledByDefault><description>Search current public offers for price alerts, including unavailable offers. Returns exact offer identifiers, display titles, currency and flight departure dates. Result payload is JSON in result_json.</description><osNativeSideEffect>false</osNativeSideEffect><parameters><name>query</name><id>unused</id><isRequired>false</isRequired><dataTypeMetadata><id>unused</id><type>8</type><isNullable>true</isNullable></dataTypeMetadata></parameters><response><id>unused</id><valueType><id>unused</id><type>3</type><isNullable>false</isNullable><objectQualifiedName>price.alerts.Result</objectQualifiedName><properties><id>unused</id><name>result_json</name><dataTypeMetadata><id>unused</id><type>8</type><isNullable>false</isNullable></dataTypeMetadata></properties></valueType></response><schemaCategory>price.alerts</schemaCategory><schemaName>searchAlertOffers</schemaName><schemaVersion>1</schemaVersion></appfunction>
+<appfunction><id>subscribePriceAlert</id><enabledByDefault>true</enabledByDefault><description>Register an idempotent App-owned alert on an exact offer. Hotel: room offer_id, start_date/check-in, end_date/check-out, quantity/rooms and guests. Flight: trip offer_id and start_date/departure, quantity/travelers. Shopping: variant SKU offer_id and quantity. Currency must match offer. mode=any_change, below_price or at_or_below_price; price modes require maximum_price_minor in currency minor units, applied to total for quantity (hotel entire stay; shopping excludes delivery). Returns subscription_id, exact criteria, current snapshot and notification_status. No booking, payment, favorite or OS monitor is created. Result payload is JSON in result_json.</description><osNativeSideEffect>true</osNativeSideEffect><parameters><name>offer_id</name><id>unused</id><isRequired>true</isRequired><dataTypeMetadata><id>unused</id><type>8</type><isNullable>false</isNullable></dataTypeMetadata></parameters><parameters><name>start_date</name><id>unused</id><isRequired>false</isRequired><dataTypeMetadata><id>unused</id><type>8</type><isNullable>true</isNullable></dataTypeMetadata></parameters><parameters><name>end_date</name><id>unused</id><isRequired>false</isRequired><dataTypeMetadata><id>unused</id><type>8</type><isNullable>true</isNullable></dataTypeMetadata></parameters><parameters><name>quantity</name><id>unused</id><isRequired>false</isRequired><dataTypeMetadata><id>unused</id><type>6</type><isNullable>true</isNullable></dataTypeMetadata></parameters><parameters><name>guests</name><id>unused</id><isRequired>false</isRequired><dataTypeMetadata><id>unused</id><type>6</type><isNullable>true</isNullable></dataTypeMetadata></parameters><parameters><name>currency</name><id>unused</id><isRequired>true</isRequired><dataTypeMetadata><id>unused</id><type>8</type><isNullable>false</isNullable></dataTypeMetadata></parameters><parameters><name>mode</name><id>unused</id><isRequired>true</isRequired><dataTypeMetadata><id>unused</id><type>8</type><isNullable>false</isNullable></dataTypeMetadata></parameters><parameters><name>maximum_price_minor</name><id>unused</id><isRequired>false</isRequired><dataTypeMetadata><id>unused</id><type>6</type><isNullable>true</isNullable></dataTypeMetadata></parameters><response><id>unused</id><valueType><id>unused</id><type>3</type><isNullable>false</isNullable><objectQualifiedName>price.alerts.Result</objectQualifiedName><properties><id>unused</id><name>result_json</name><dataTypeMetadata><id>unused</id><type>8</type><isNullable>false</isNullable></dataTypeMetadata></properties></valueType></response><schemaCategory>price.alerts</schemaCategory><schemaName>subscribePriceAlert</schemaName><schemaVersion>1</schemaVersion></appfunction>
+<appfunction><id>listPriceAlerts</id><enabledByDefault>true</enabledByDefault><description>List all active App price alerts and their exact criteria, most recently checked offer snapshots and notification permission status. Shown within My favorites in the App. Does not change subscriptions or notify. Result payload is JSON in result_json.</description><osNativeSideEffect>false</osNativeSideEffect><response><id>unused</id><valueType><id>unused</id><type>3</type><isNullable>false</isNullable><objectQualifiedName>price.alerts.Result</objectQualifiedName><properties><id>unused</id><name>result_json</name><dataTypeMetadata><id>unused</id><type>8</type><isNullable>false</isNullable></dataTypeMetadata></properties></valueType></response><schemaCategory>price.alerts</schemaCategory><schemaName>listPriceAlerts</schemaName><schemaVersion>1</schemaVersion></appfunction>
+<appfunction><id>cancelPriceAlert</id><enabledByDefault>true</enabledByDefault><description>Cancel only the subscription_id returned by this App. Idempotent, withdraws its notification, preserves favorites, bookings and other subscriptions. Result payload is JSON in result_json.</description><osNativeSideEffect>true</osNativeSideEffect><parameters><name>subscription_id</name><id>unused</id><isRequired>true</isRequired><dataTypeMetadata><id>unused</id><type>8</type><isNullable>false</isNullable></dataTypeMetadata></parameters><response><id>unused</id><valueType><id>unused</id><type>3</type><isNullable>false</isNullable><objectQualifiedName>price.alerts.Result</objectQualifiedName><properties><id>unused</id><name>result_json</name><dataTypeMetadata><id>unused</id><type>8</type><isNullable>false</isNullable></dataTypeMetadata></properties></valueType></response><schemaCategory>price.alerts</schemaCategory><schemaName>cancelPriceAlert</schemaName><schemaVersion>1</schemaVersion></appfunction>
+<appfunction><id>listSavedItems</id><enabledByDefault>true</enabledByDefault><description>List favorites with current public offers and their optional price reminders. Same records as My &gt; My favorites. Does not create new favorites or alerts.</description><osNativeSideEffect>false</osNativeSideEffect><response><id>unused</id><valueType><id>unused</id><type>3</type><isNullable>false</isNullable><objectQualifiedName>price.alerts.Result</objectQualifiedName><properties><id>unused</id><name>result_json</name><dataTypeMetadata><id>unused</id><type>8</type><isNullable>false</isNullable></dataTypeMetadata></properties></valueType></response><schemaCategory>price.alerts</schemaCategory><schemaName>listSavedItems</schemaName><schemaVersion>1</schemaVersion></appfunction>
+
+<appfunction><id>setSavedItem</id><enabledByDefault>true</enabledByDefault><description>Save or remove an item using favorite_id returned by searchAlertOffers or listSavedItems. With saved=true, optional alert_spec_json contains the complete subscribePriceAlert spec to enable a reminder, or {"enabled":false} to turn off this item’s price reminders while keeping it saved. Omit alert_spec_json to leave reminders unchanged. saved=false removes the favorite and cancels its price reminders; never books or pays.</description><osNativeSideEffect>true</osNativeSideEffect><response><id>unused</id><valueType><id>unused</id><type>3</type><isNullable>false</isNullable><objectQualifiedName>price.alerts.Result</objectQualifiedName><properties><id>unused</id><name>result_json</name><dataTypeMetadata><id>unused</id><type>8</type><isNullable>false</isNullable></dataTypeMetadata></properties></valueType></response><schemaCategory>price.alerts</schemaCategory><schemaName>setSavedItem</schemaName><schemaVersion>1</schemaVersion><parameters><id>unused</id><name>favorite_id</name><isRequired>true</isRequired><dataTypeMetadata><id>unused</id><type>8</type><isNullable>false</isNullable></dataTypeMetadata></parameters><parameters><id>unused</id><name>saved</name><isRequired>true</isRequired><dataTypeMetadata><id>unused</id><type>1</type><isNullable>false</isNullable></dataTypeMetadata></parameters><parameters><id>unused</id><name>alert_spec_json</name><isRequired>false</isRequired><dataTypeMetadata><id>unused</id><type>8</type><isNullable>true</isNullable></dataTypeMetadata></parameters></appfunction>
+
+</appfunctions>

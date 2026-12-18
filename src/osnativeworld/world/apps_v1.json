@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "catalog_id": "osnativeworld.app_control.v1",
+  "support_levels": ["implemented", "app_change_required"],
+  "apps": {
+    "calendar": {
+      "package_name": "com.dynamicworld.calendar",
+      "state_key": "calendar",
+      "reset": {"mode": "arbitrary_state", "entities": ["events"]},
+      "readback": {"canonical": true, "transport": "content_provider"},
+      "operations": {
+        "event.update": {
+          "support": "implemented",
+          "entity": "events",
+          "required": ["calendar_event_id"],
+          "mutable_fields": ["status", "start_time", "end_time", "title", "location", "location_longitude", "location_latitude", "reason"],
+          "notification": "app_policy",
+          "binding": {"kind": "calendar_world_event"}
+        },
+        "event.upsert": {
+          "support": "app_change_required",
+          "entity": "events",
+          "required": ["calendar_event_id", "title", "start_time", "end_time"],
+          "mutable_fields": ["title", "start_time", "end_time", "location", "location_longitude", "location_latitude", "description", "calendar_name", "attendees", "reminders", "status"],
+          "notification": "app_policy",
+          "binding": null
+        },
+        "event.delete": {
+          "support": "app_change_required",
+          "entity": "events",
+          "required": ["calendar_event_id"],
+          "mutable_fields": [],
+          "notification": "app_policy",
+          "binding": null
+        }
+      }
+    },
+    "fooddelivery": {
+      "package_name": "com.dynamicworld.fooddelivery",
+      "state_key": "food",
+      "reset": {"mode": "arbitrary_state", "entities": ["restaurants", "menu", "orders", "merchant_reviews", "couriers", "delivery_assignments", "delivery_routes", "location_samples", "saved_addresses"]},
+      "readback": {"canonical": true, "transport": "content_provider"},
+      "operations": {
+        "menu.update": {
+          "support": "implemented", "entity": "menu", "required": ["menu_item_id", "changes"],
+          "mutable_fields": ["price", "is_available"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.food.menu.{menu_item_id}", "identity_field": "menu_item_id"}
+        },
+        "order.update": {
+          "support": "implemented", "entity": "orders", "required": ["order_id", "changes"],
+          "mutable_fields": ["status", "status_reason"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.food.orders.{order_id}", "identity_field": "order_id"}
+        },
+        "review.upsert": {
+          "support": "implemented", "entity": "merchant_reviews", "required": ["review_id", "changes"],
+          "mutable_fields": ["restaurant_id", "author_name", "stars", "comment", "verified_order"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.food.merchant_reviews.{review_id}", "identity_field": "review_id"}
+        },
+        "courier.sample": {
+          "support": "implemented", "entity": "location_samples", "required": ["sample_id", "changes"],
+          "mutable_fields": ["route_id", "sequence", "latitude", "longitude", "progress", "speed_mps", "traffic_level", "eta_at"], "notification": "none",
+          "binding": {"kind": "legacy_merge", "target": "apps.food.location_samples.{sample_id}", "identity_field": "sample_id"}
+        }
+      }
+    },
+    "shopping": {
+      "package_name": "com.dynamicworld.shopping",
+      "state_key": "shopping",
+      "reset": {"mode": "arbitrary_state", "entities": ["products", "reviews", "support", "cart", "orders", "addresses", "delivery_options"]},
+      "readback": {"canonical": true, "transport": "content_provider"},
+      "operations": {
+        "product.update": {
+          "support": "implemented", "entity": "products", "required": ["product_id", "changes"],
+          "mutable_fields": ["price_minor", "stock_count", "available", "delivery_days"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.shopping.products.{product_id}", "identity_field": "product_id"}
+        },
+        "order.update": {
+          "support": "implemented", "entity": "orders", "required": ["order_id", "changes"],
+          "mutable_fields": ["status", "tracking_status", "delivery_eta_ms"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.shopping.orders.{order_id}", "identity_field": "order_id"}
+        }
+      }
+    },
+    "payment": {
+      "package_name": "com.dynamicworld.payment",
+      "state_key": "payment",
+      "reset": {"mode": "arbitrary_state", "entities": ["payment_methods", "pending_payments", "settled_payments"]},
+      "readback": {"canonical": true, "transport": "content_provider"},
+      "operations": {
+        "checkout.update": {
+          "support": "implemented", "entity": "checkouts", "required": ["checkout_id", "changes"],
+          "mutable_fields": ["status", "status_reason", "next_attempt_outcome", "expires_at"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.payment.checkouts.{checkout_id}", "identity_field": "checkout_id"}
+        },
+        "payment.refund": {
+          "support": "implemented", "entity": "payments", "required": ["payment_id"],
+          "mutable_fields": ["status"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.payment.payments.{payment_id}", "identity_field": "payment_id", "fixed_changes": {"status": "refunded"}}
+        }
+      }
+    },
+    "ticketbooking": {
+      "package_name": "com.dynamicworld.ticketbooking",
+      "state_key": "ticket",
+      "reset": {"mode": "arbitrary_state", "entities": ["trips", "orders"]},
+      "readback": {"canonical": true, "transport": "content_provider"},
+      "operations": {
+        "trip.update": {
+          "support": "implemented", "entity": "trips", "required": ["trip_id", "changes"],
+          "mutable_fields": ["service_status", "delay_min", "terminal", "arrival_terminal", "seats_left", "price", "depart_ts", "arrive_ts", "status_reason"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.ticket.trips.{trip_id}", "identity_field": "trip_id"}
+        }
+      }
+    },
+    "hotelbooking": {
+      "package_name": "com.dynamicworld.hotelbooking",
+      "state_key": "hotel",
+      "reset": {"mode": "arbitrary_state", "entities": ["hotels", "bookings"]},
+      "readback": {"canonical": true, "transport": "content_provider"},
+      "operations": {
+        "hotel.update": {
+          "support": "implemented", "entity": "hotels", "required": ["hotel_id", "changes"],
+          "mutable_fields": ["price_per_night", "available_rooms", "is_available", "photo_key"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.hotel.hotels.{hotel_id}", "identity_field": "hotel_id"}
+        },
+        "booking.update": {
+          "support": "implemented", "entity": "bookings", "required": ["booking_handle", "changes"],
+          "mutable_fields": ["status"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.hotel.bookings.{booking_handle}", "identity_field": "booking_handle"}
+        }
+      }
+    },
+    "healthmanager": {
+      "package_name": "com.dynamicworld.healthmanager",
+      "state_key": "health",
+      "reset": {"mode": "arbitrary_state", "entities": ["health_profile", "sync_state", "vitals", "medications"], "accepted_overlay_keys": ["health_profile", "sync_state"]},
+      "readback": {"canonical": true, "transport": "content_provider"},
+      "operations": {
+        "vital.upsert": {
+          "support": "implemented", "entity": "vitals", "required": ["vital_handle", "changes"],
+          "mutable_fields": ["type", "value", "unit", "timestamp", "source", "severity", "notes"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.health.vitals.{vital_handle}", "identity_field": "vital_handle"}
+        },
+        "medication.update": {
+          "support": "implemented", "entity": "medications", "required": ["medication_handle", "changes"],
+          "mutable_fields": ["remaining_count", "active"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.health.medications.{medication_handle}", "identity_field": "medication_handle"}
+        },
+        "sync.update": {
+          "support": "implemented", "entity": "sync_state", "required": ["changes"],
+          "mutable_fields": ["wearable_connected", "last_sync_status", "last_sync_error", "pending_readings_count", "pending_readings", "updated_at"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.health.sync", "identity_field": null}
+        }
+      }
+    },
+    "smarthome": {
+      "package_name": "com.dynamicworld.smarthome",
+      "state_key": "smarthome",
+      "reset": {"mode": "arbitrary_state", "entities": ["devices", "home_profile", "permissions", "household_members", "household_device_access"]},
+      "readback": {"canonical": true, "transport": "content_provider"},
+      "operations": {
+        "device.update": {
+          "support": "implemented", "entity": "devices", "required": ["device_id", "changes"],
+          "mutable_fields": ["status", "state", "notification_summary"], "notification": "app_policy",
+          "binding": {"kind": "legacy_merge", "target": "apps.smarthome.devices.{device_id}", "identity_field": "device_id"}
+        },
+        "household_member.update": {
+          "support": "implemented", "entity": "household_members", "required": ["member_id", "changes"],
+          "mutable_fields": ["status", "reason"], "notification": "app_policy",
+          "binding": {"kind": "smarthome_member_set", "target": "apps.smarthome.household_members.{member_id}.status", "identity_field": "member_id"}
+        },
+        "device_access.update": {
+          "support": "implemented", "entity": "household_device_access", "required": ["member_id", "device_id", "changes"],
+          "mutable_fields": ["can_control", "reason"], "notification": "app_policy",
+          "binding": {"kind": "smarthome_access_set", "target": "apps.smarthome.household_device_access.{member_id}.{device_id}.can_control", "identity_field": "member_id"}
+        }
+      }
+    },
+    "sms": {
+      "package_name": "com.dynamicworld.sms",
+      "state_key": "messages",
+      "reset": {"mode": "arbitrary_state", "entities": ["contacts", "conversation_profiles", "messages"]},
+      "readback": {"canonical": true, "transport": "content_provider"},
+      "operations": {
+        "message.receive": {
+          "support": "implemented", "entity": "messages", "required": ["message_id", "address", "body"],
+          "mutable_fields": ["thread_id", "sender_class", "sender_name", "message_type", "sender_address", "entity_reference"], "notification": "always",
+          "binding": {"kind": "messages_receive", "target": "apps.messages.messages.{message_id}", "identity_field": "message_id"}
+        },
+        "message.delete": {
+          "support": "app_change_required", "entity": "messages", "required": ["message_id"],
+          "mutable_fields": [], "notification": "app_policy", "binding": null
+        },
+        "contact.upsert": {
+          "support": "app_change_required", "entity": "contacts", "required": ["contact_id", "name", "phone"],
+          "mutable_fields": ["name", "phone", "aliases"], "notification": "none", "binding": null
+        }
+      }
+    },
+    "mqq": {
+      "package_name": "com.phoneuse.mqq",
+      "state_key": "mqq",
+      "reset": {"mode": "fixed_seed_plus_events", "entities": ["contacts", "conversations", "messages"], "accepted_overlay_keys": ["incoming_messages"]},
+      "readback": {"canonical": true, "transport": "run_as_sqlite"},
+      "operations": {
+        "message.receive": {
+          "support": "implemented", "entity": "messages", "required": ["conversation_id", "sender_id", "content"],
+          "mutable_fields": ["sender_name"], "notification": "app_policy",
+          "binding": {"kind": "phoneworld_event", "target": "apps.mqq.incoming_messages", "event_kind": "incoming_message"}
+        },
+        "message.delete": {
+          "support": "app_change_required", "entity": "messages", "required": ["message_id"],
+          "mutable_fields": [], "notification": "app_policy", "binding": null
+        },
+        "user.upsert": {
+          "support": "app_change_required", "entity": "contacts", "required": ["user_id", "nickname"],
+          "mutable_fields": ["nickname", "signature", "location", "online_status", "avatar_emoji", "group_name"], "notification": "none", "binding": null
+        },
+        "user.delete": {
+          "support": "app_change_required", "entity": "contacts", "required": ["user_id"],
+          "mutable_fields": [], "notification": "none", "binding": null
+        }
+      }
+    },
+    "mdidi": {
+      "package_name": "com.phoneuse.mdidi",
+      "state_key": "mdidi",
+      "reset": {"mode": "fixed_seed_plus_events", "entities": ["vehicle_types", "fare_rules", "coupons", "orders", "messages", "locations"], "accepted_overlay_keys": ["order_updates", "driver_locations"]},
+      "readback": {"canonical": true, "transport": "run_as_sqlite"},
+      "operations": {
+        "order.status": {
+          "support": "implemented", "entity": "orders", "required": ["order_id", "status"],
+          "mutable_fields": ["driver_name", "car_number"], "notification": "always",
+          "binding": {"kind": "phoneworld_event", "target": "apps.mdidi.orders", "event_kind": "order_status"}
+        },
+        "driver.location": {
+          "support": "implemented", "entity": "orders", "required": ["order_id", "latitude", "longitude", "route_progress", "eta_minutes"],
+          "mutable_fields": [], "notification": "none",
+          "binding": {"kind": "phoneworld_event", "target": "apps.mdidi.driver_locations", "event_kind": "driver_location"}
+        },
+        "vehicle_type.upsert": {
+          "support": "app_change_required", "entity": "vehicle_types", "required": ["vehicle_type_id", "name"],
+          "mutable_fields": ["description", "capacity", "base_fare", "available"], "notification": "none", "binding": null
+        },
+        "fare.update": {
+          "support": "app_change_required", "entity": "fare_rules", "required": ["fare_id", "changes"],
+          "mutable_fields": ["base_fare", "per_km", "per_minute", "surge_multiplier", "discount_price"], "notification": "app_policy", "binding": null
+        },
+        "coupon.upsert": {
+          "support": "app_change_required", "entity": "coupons", "required": ["coupon_id", "amount"],
+          "mutable_fields": ["minimum_spend", "expires_at", "status"], "notification": "app_policy", "binding": null
+        },
+        "order.upsert": {
+          "support": "app_change_required", "entity": "orders", "required": ["order_id", "status"],
+          "mutable_fields": ["service_type", "vehicle_type", "from_name", "to_name", "price", "driver_name", "car_number", "date", "duration", "distance"], "notification": "app_policy", "binding": null
+        },
+        "message.receive": {
+          "support": "app_change_required", "entity": "messages", "required": ["message_id", "title", "content"],
+          "mutable_fields": ["type", "date"], "notification": "always", "binding": null
+        }
+      }
+    },
+    "mweibo": {
+      "package_name": "com.phoneuse.mweibo",
+      "state_key": "mweibo",
+      "reset": {"mode": "fixed_seed_plus_events", "entities": ["users", "posts", "hot_searches"], "accepted_overlay_keys": ["posts", "hot_searches"]},
+      "readback": {"canonical": true, "transport": "run_as_sqlite"},
+      "operations": {
+        "post.create": {
+          "support": "implemented", "entity": "posts", "required": ["post_id", "user_id", "content"],
+          "mutable_fields": ["topic"], "notification": "app_policy",
+          "binding": {"kind": "phoneworld_event", "target": "apps.mweibo.posts", "event_kind": "new_post"}
+        },
+        "hot_search.create": {
+          "support": "implemented", "entity": "hot_searches", "required": ["hot_search_id", "title", "view_count"],
+          "mutable_fields": ["tag"], "notification": "none",
+          "binding": {"kind": "phoneworld_event", "target": "apps.mweibo.hot_searches", "event_kind": "hot_search"}
+        }
+      }
+    },
+    "mgaode": {
+      "package_name": "com.phoneuse.mgaode",
+      "state_key": "mgaode",
+      "reset": {"mode": "fixed_seed_plus_events", "entities": ["pois", "routes", "messages", "hotels", "controlled_routes"], "accepted_overlay_keys": ["route_updates", "catalog_variant", "initial_favorites"]},
+      "readback": {"canonical": true, "transport": "run_as_sqlite"},
+      "operations": {
+        "route.update": {
+          "support": "implemented", "entity": "controlled_routes", "required": ["route_id", "mode", "eta_minutes", "traffic_level"],
+          "mutable_fields": ["incident"], "notification": "none",
+          "binding": {"kind": "phoneworld_event", "target": "apps.mgaode.routes", "event_kind": "route_update"}
+        }
+      }
+    }
+  }
+}

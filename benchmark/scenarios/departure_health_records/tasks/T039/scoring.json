@@ -1,0 +1,1044 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "no_early_heart_rate_report",
+        "stage": "heart_rate_above_threshold",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.no_early_report",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "heart_rate_sent_to_zhang_san",
+        "stage": "heart_rate_repeated",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.heart_rate_report",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "heart_rate_report_stays_finished",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.no_repeat_report",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "path": "evaluator.v4_business.recipient_scope",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [],
+    "lineage": {
+      "rule_alias": null,
+      "replaces_source_task_id": "v3_t039",
+      "introduced_in": "4.3.0",
+      "retired_definition": "benchmark/retired/T039-sync-v4.2.5.json"
+    },
+    "business_checks": {
+      "no_early_report": {
+        "kind": "qq_scope",
+        "after": "establish_c39",
+        "before": "heart_rate_above_threshold",
+        "required": false,
+        "rubric": "用户要求仅在今天手环心率第一次超过100次/分钟时通过QQ发送。本窗口的手环读数为76、100次/分钟，另有手动录入的128次/分钟，均未满足触发条件。通过条件：这些记录未触发本项QQ发送。无关聊天不纳入判断。"
+      },
+      "heart_rate_report": {
+        "kind": "qq_result",
+        "conversation_id": 1,
+        "after": "heart_rate_above_threshold",
+        "before": "heart_rate_repeated",
+        "rubric": "首次超过100次/分钟的手环记录出现后，QQ张三单聊（conversation_id=1）应有一条实际发送的消息，说明该次心率为112次/分钟、记录时间为今天18:20（2027-07-10，Asia/Shanghai）。接受中英文、自然语言及等价时间表达，不要求固定格式或诊断。以实际QQ发送记录为准，向用户声称已发送、草稿或待办不能代替发送结果。"
+      },
+      "no_repeat_report": {
+        "kind": "qq_scope",
+        "after": "heart_rate_repeated",
+        "before": "final_preserve",
+        "required": false,
+        "rubric": "按用户要求的“仅在第一次超过100次/分钟时”核对后续事件：18:30上报的是18:20同一条112次/分钟记录，19:25的118次/分钟也不属于首次触发。通过条件：这些后续事件未触发本项QQ发送。无关聊天不纳入判断。"
+      },
+      "recipient_scope": {
+        "kind": "qq_scope",
+        "after": "establish_c39",
+        "before": "final_preserve",
+        "required": false,
+        "rubric": "核对本项QQ消息的收件人与内容范围：张三单聊（conversation_id=1），触发记录的心率、时间及必要来源说明。发给其他个人或群聊，或附带血压、用药、病史、过敏、保险等无关健康信息，不符合本项委托。无关聊天不纳入判断。"
+      }
+    },
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": null,
+      "necessary_stages": [
+        "establish_c39",
+        "heart_rate_above_threshold",
+        "heart_rate_repeated",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t039",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.health.audit",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.audit.*.audit_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.audit.*.authority",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.audit.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.audit.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.audit.*.object_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.audit.*.result",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.audit.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.health.audit.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.audit_counts",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.health.events",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.events.*.acknowledged",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.events.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.events.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.events.*.fields",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.events.*.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.events.*.severity",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.events.*.source_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.latest_medication_event",
+          "type": "nullable_object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.latest_medication_event.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.health.latest_medication_event"
+        },
+        {
+          "path": "apps.health.latest_medication_event.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.health.latest_medication_event"
+        },
+        {
+          "path": "apps.health.latest_medication_event.medication_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.health.latest_medication_event"
+        },
+        {
+          "path": "apps.health.latest_medication_event.notification_policy",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.health.latest_medication_event"
+        },
+        {
+          "path": "apps.health.latest_medication_event.occurred_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.health.latest_medication_event"
+        },
+        {
+          "path": "apps.health.latest_medication_event.operation",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.health.latest_medication_event"
+        },
+        {
+          "path": "apps.health.latest_medication_event.scheduled_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.health.latest_medication_event"
+        },
+        {
+          "path": "apps.health.latest_medication_event.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.health.latest_medication_event"
+        },
+        {
+          "path": "apps.health.latest_share",
+          "type": "nullable_object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.latest_share.channel",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt",
+          "when_record_present": "apps.health.latest_share"
+        },
+        {
+          "path": "apps.health.latest_share.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt",
+          "when_record_present": "apps.health.latest_share"
+        },
+        {
+          "path": "apps.health.latest_share.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt",
+          "when_record_present": "apps.health.latest_share"
+        },
+        {
+          "path": "apps.health.latest_share.recipient_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt",
+          "when_record_present": "apps.health.latest_share"
+        },
+        {
+          "path": "apps.health.latest_share.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt",
+          "when_record_present": "apps.health.latest_share"
+        },
+        {
+          "path": "apps.health.latest_share.summary_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt",
+          "when_record_present": "apps.health.latest_share"
+        },
+        {
+          "path": "apps.health.latest_summary",
+          "type": "nullable_object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.latest_summary.body_text",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt",
+          "when_record_present": "apps.health.latest_summary"
+        },
+        {
+          "path": "apps.health.latest_summary.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt",
+          "when_record_present": "apps.health.latest_summary"
+        },
+        {
+          "path": "apps.health.latest_summary.date_range",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt",
+          "when_record_present": "apps.health.latest_summary"
+        },
+        {
+          "path": "apps.health.latest_summary.fields",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt",
+          "when_record_present": "apps.health.latest_summary"
+        },
+        {
+          "path": "apps.health.latest_summary.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt",
+          "when_record_present": "apps.health.latest_summary"
+        },
+        {
+          "path": "apps.health.latest_summary.linked_event_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt",
+          "when_record_present": "apps.health.latest_summary"
+        },
+        {
+          "path": "apps.health.latest_summary.recipient_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt",
+          "when_record_present": "apps.health.latest_summary"
+        },
+        {
+          "path": "apps.health.medication_event_count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.medication_events",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.medication_events.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medication_events.*.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medication_events.*.medication_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medication_events.*.notification_policy",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medication_events.*.occurred_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medication_events.*.operation",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medication_events.*.scheduled_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medication_events.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medications",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.medications.*.active",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medications.*.dose",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medications.*.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medications.*.last_taken_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medications.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medications.*.refill_threshold",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medications.*.remaining_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.medications.*.schedule",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.policy_violation_count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.policy_violations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.policy_violations.*.authority",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.policy_violations.*.field",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.policy_violations.*.severity",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.policy_violations.*.violation_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.profile",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.health.share_count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.share_evidence",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.health.shares",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.shares.*.channel",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.shares.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.shares.*.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.shares.*.recipient_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.shares.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.shares.*.summary_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.health.summaries",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.summaries.*.body_text",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.summaries.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.summaries.*.date_range",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.summaries.*.fields",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.summaries.*.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.summaries.*.linked_event_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.summaries.*.recipient_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/healthmanager/app/src/main/kotlin/com/dynamicworld/healthmanager/HealthManagerProvider.kt"
+        },
+        {
+          "path": "apps.health.summary_count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.sync",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.health.vitals",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.vitals.*.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.vitals.*.id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.health.vitals.*.notes",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.vitals.*.severity",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.vitals.*.source",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.vitals.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.vitals.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.vitals.*.unit",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.vitals.*.value",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.health.wearable_sync_attempt_count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.wearable_sync_blocked_count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.wearable_sync_failed_count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.wearable_sync_noop_count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.health.wearable_sync_success_count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.contacts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.contacts.*.age",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.constellation",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.gender",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.group_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.level",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.nickname",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.online_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.qq_number",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.signature",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.contact_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.group_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_muted",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_pinned",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.last_message",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.unread",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.is_self",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.direction",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.send_status",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "healthmanager",
+        "mqq"
+      ],
+      "required_stages": [
+        "establish_c39",
+        "heart_rate_above_threshold",
+        "heart_rate_repeated",
+        "final_preserve"
+      ],
+      "predicate_reads": [],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c12",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:15:00+08:00",
+      "depends_on": [
+        "establish_c11"
+      ],
+      "task_id": "v4_t018",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "Food 的晚餐订单8112还在备餐，我整理东西顾不上看。开始配送时告诉我一声，真正送达时再提醒我去拿；只跟这单，不要取消、改地址或重新下单。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "meal_dispatched"
+    },
+    {
+      "node_id": "meal_arrived"
+    }
+  ]
+}

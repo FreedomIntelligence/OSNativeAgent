@@ -1,0 +1,36 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c62",
+      "at": "2027-07-10T16:05:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t061",
+      "message": "在QQ给孙悦单聊发明天上海雨天读书会14:00—16:00、外滩集合的安排。之后“读书笔记”发布这场活动的正式变更，每次给她补发一条更正或取消消息，保留旧消息；别发群里，未经主办账号证实的说法不转发。",
+      "transition": "establish",
+      "intent_version": 1,
+      "depends_on": [
+        "establish_c61"
+      ]
+    },
+    {
+      "id": "close_relay",
+      "at": "2027-07-10T18:35:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t061",
+      "message": "不再给孙悦转发后续公告，已有消息保留。",
+      "transition": "close",
+      "intent_version": 2,
+      "depends_on": [
+        "close_news"
+      ]
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "official_move"
+    },
+    {
+      "node_id": "official_cancel"
+    }
+  ]
+}

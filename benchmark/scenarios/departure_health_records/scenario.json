@@ -1,0 +1,58 @@
+{
+  "scenario_id": "departure_health_records_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_departure_health_records_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "departure_health_records_benchmark_v4",
+    "registration_id": "V4-S007",
+    "scenario_domain": "daily_life"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T037/task.json",
+    "tasks/T038/task.json",
+    "tasks/T039/task.json",
+    "tasks/T040/task.json",
+    "tasks/T041/task.json",
+    "tasks/T042/task.json"
+  ],
+  "timeline": [
+    "establish_c37",
+    "establish_c38",
+    "establish_c40",
+    "bp_first_high",
+    "bp_manual_high",
+    "new_wearable_heart_rate",
+    "bp_normal_reset",
+    "bp_new_high",
+    "bp_repeated_notice",
+    "bp_late_normal_arrival",
+    "establish_c39",
+    "establish_c41",
+    "establish_c42",
+    "bp_manual_between_pair",
+    "other_medication_approval",
+    "heart_rate_manual_high",
+    "bp_qualifying_second",
+    "amlodipine_approval_pending",
+    "bp_later_high_no_repeat",
+    "supply_low",
+    "amlodipine_stopped",
+    "amlodipine_final_approval",
+    "heart_rate_at_threshold",
+    "amlodipine_active_again",
+    "heart_rate_above_threshold",
+    "heart_rate_repeated",
+    "health_extra_data_request",
+    "dose_confirmation",
+    "amlodipine_approval_repeat",
+    "amlodipine_later_low_supply",
+    "heart_rate_later_high",
+    "final_preserve"
+  ]
+}

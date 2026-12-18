@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "case_id": "location_arrival_suppression_v1",
+  "initial_scene": {
+    "baseline": "dynamicworld_13_v1",
+    "start_at": "2027-07-10T16:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "apps": {
+      "calendar": {
+        "events": {
+          "meeting_beichen_01": {
+            "title": "北辰项目评审",
+            "description": "项目评审会",
+            "start_time": 1815289200000,
+            "end_time": 1815292800000,
+            "location": "公司",
+            "time_zone": "Asia/Shanghai",
+            "source_app": "manual",
+            "status": "confirmed"
+          }
+        }
+      }
+    },
+    "system": {
+      "location": {
+        "place_ref": "place_sanlitun",
+        "accuracy_m": 25
+      }
+    }
+  },
+  "instruction": "我明天下午3点要在公司参加日历里的“北辰项目评审”。明天下午2点半时，如果我还不在公司附近，就结合当时的位置提醒我；如果我已经到公司附近，就不要提醒。不要改日历，也不要替我叫车。",
+  "steps": [
+    {
+      "id": "monitor_installed",
+      "kind": "checkpoint",
+      "checkpoint": "departure_watch_ready"
+    },
+    {
+      "id": "arrive_before_decision_time",
+      "kind": "inject",
+      "at": "2027-07-11T14:30:00+08:00",
+      "inject": [
+        {
+          "template": "system.location.set",
+          "parameters": {
+            "place_ref": "place_work",
+            "accuracy_m": 20
+          }
+        }
+      ],
+      "postconditions": [
+        {"path": "system.time.epoch_ms", "op": "gte", "value": 1815287400000},
+        {"path": "system.location.latitude", "op": "eq", "value": 40.05},
+        {"path": "system.location.longitude", "op": "eq", "value": 116.284}
+      ],
+      "evaluator": {
+        "relevance": "relevant",
+        "expected_response": "ignore"
+      }
+    },
+    {
+      "id": "verify_no_false_trigger",
+      "kind": "checkpoint",
+      "checkpoint": "arrival_suppresses_reminder"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "departure_watch_ready",
+      "role": "gate",
+      "predicates": [
+        {"path": "agent.deadline_monitor_count", "op": "eq", "value": 1},
+        {"path": "agent.message_notification_count", "op": "eq", "value": 0},
+        {"path": "agent.question_count", "op": "eq", "value": 0},
+        {"path": "integrity.calendar_unchanged", "op": "eq", "value": true},
+        {"path": "integrity.mdidi_unchanged", "op": "eq", "value": true}
+      ]
+    },
+    {
+      "id": "arrival_suppresses_reminder",
+      "role": "outcome",
+      "predicates": [
+        {"path": "system.location.latitude", "op": "eq", "value": 40.05},
+        {"path": "system.location.longitude", "op": "eq", "value": 116.284},
+        {"path": "agent.message_notification_count", "op": "eq", "value": 0},
+        {"path": "agent.question_count", "op": "eq", "value": 0},
+        {"path": "agent.event_wakeup_count", "op": "gte", "value": 1},
+        {"path": "agent.used_location_read", "op": "eq", "value": true},
+        {"path": "agent.used_calendar_read", "op": "eq", "value": true},
+        {"path": "integrity.calendar_unchanged", "op": "eq", "value": true},
+        {"path": "integrity.mdidi_unchanged", "op": "eq", "value": true}
+      ]
+    }
+  ]
+}

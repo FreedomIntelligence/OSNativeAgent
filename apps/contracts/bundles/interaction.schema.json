@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:osnative:app-bundle:interaction:v1",
+  "title": "Frontend interaction declaration (contract admission only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "app_id",
+    "screens",
+    "actions",
+    "frontend_id",
+    "frontend_version",
+    "domain_ref",
+    "presentation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "status": {
+      "const": "draft"
+    },
+    "app_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "screens": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/screen"
+      }
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/action"
+      }
+    },
+    "frontend_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frontend_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "domain_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ]
+    },
+    "presentation": {
+      "type": "object"
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/ref"
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "role",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ref"
+        },
+        "kind": {
+          "enum": [
+            "action",
+            "input",
+            "display"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "$ref": "#/$defs/ref"
+        },
+        "action_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "input_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "visible_condition_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "enabled_condition_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "presentation": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "action"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "action_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "input"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "input_ref"
+            ]
+          }
+        }
+      ]
+    },
+    "screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "route",
+        "data_query_ref",
+        "observation_ref",
+        "states",
+        "controls"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ref"
+        },
+        "route": {
+          "$ref": "#/$defs/ref"
+        },
+        "data_query_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "observation_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "states": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "loading",
+              "empty",
+              "content",
+              "offline",
+              "error",
+              "permission",
+              "conflict",
+              "terminal"
+            ]
+          }
+        },
+        "controls": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/control"
+          }
+        },
+        "presentation": {
+          "type": "object"
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gui",
+        "tool_capability_ids",
+        "equivalence"
+      ],
+      "properties": {
+        "gui": {
+          "type": "boolean"
+        },
+        "tool_capability_ids": {
+          "$ref": "#/$defs/refs"
+        },
+        "equivalence": {
+          "enum": [
+            "none",
+            "planned"
+          ]
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/refs"
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation_id_policy",
+        "version_policy",
+        "lock_while_pending",
+        "confirmation_policy",
+        "unknown_recovery_ref"
+      ],
+      "properties": {
+        "operation_id_policy": {
+          "const": "stable_per_attempt"
+        },
+        "version_policy": {
+          "enum": [
+            "expected_version",
+            "domain_defined"
+          ]
+        },
+        "lock_while_pending": {
+          "type": "boolean"
+        },
+        "confirmation_policy": {
+          "enum": [
+            "task_policy",
+            "explicit_gui",
+            "domain_defined"
+          ]
+        },
+        "unknown_recovery_ref": {
+          "$ref": "#/$defs/ref"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "side_effect",
+        "coverage",
+        "feedback_ref"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ref"
+        },
+        "kind": {
+          "enum": [
+            "navigation",
+            "local_edit",
+            "query",
+            "mutation",
+            "handoff"
+          ]
+        },
+        "side_effect": {
+          "enum": [
+            "none",
+            "local_ui",
+            "domain_write",
+            "external_write"
+          ]
+        },
+        "command_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "target_screen_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "handoff_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "local_state_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "input_binding_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "precondition_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "coverage": {
+          "$ref": "#/$defs/coverage"
+        },
+        "feedback_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "readback_ref": {
+          "$ref": "#/$defs/ref"
+        },
+        "execution": {
+          "$ref": "#/$defs/execution"
+        },
+        "query_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "query",
+                  "mutation"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "input_binding_ref",
+              "readback_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "mutation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "command_ref",
+              "execution"
+            ],
+            "properties": {
+              "side_effect": {
+                "enum": [
+                  "domain_write",
+                  "external_write"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "side_effect": {
+                "enum": [
+                  "domain_write",
+                  "external_write"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "command_ref",
+              "input_binding_ref",
+              "readback_ref",
+              "execution"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "navigation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "target_screen_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "handoff"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "handoff_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "local_edit"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "local_state_ref"
+            ]
+          }
+        },
+        {
+          "not": {
+            "required": [
+              "command_ref",
+              "query_ref"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "query"
+              }
+            }
+          },
+          "then": {
+            "oneOf": [
+              {
+                "required": [
+                  "command_ref"
+                ]
+              },
+              {
+                "required": [
+                  "query_ref"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "query_ref"
+            ]
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "query"
+              },
+              "side_effect": {
+                "const": "none"
+              }
+            },
+            "not": {
+              "required": [
+                "execution"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,124 @@
+diff --git a/lib/index.js b/lib/index.js
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -957,6 +957,7 @@
+ 	timeoutMs: z.natural(),
+ 	websocketConnectTimeoutMs: z.natural(),
+ 	streamIdleTimeoutMs: z.number().min(Number.MIN_VALUE).max(MAX_TIMER_DELAY_MS).default(DEFAULT_STREAM_IDLE_TIMEOUT_MS),
++	requestTimeoutsMs: z.array(z.number().step(1).min(1).max(MAX_TIMER_DELAY_MS)).min(1),
+ 	maxRequestImageBytes: z.number().step(1).min(1).default(DEFAULT_MAX_REQUEST_IMAGE_BYTES),
+ 	requestImagePixelBudget: z.number().step(1).min(1).default(DEFAULT_REQUEST_IMAGE_PIXEL_BUDGET),
+ 	requestImageMaxBytes: z.number().step(1).min(1).default(DEFAULT_REQUEST_IMAGE_MAX_BYTES),
+@@ -1004,6 +1005,12 @@
+ 		if (source.displayName !== void 0 && source.displayName.length === 0) throw new Error(`llm-pi-ai: provider "${provider}" has an empty displayName`);
+ 		const streamIdleTimeoutMs = source.streamIdleTimeoutMs ?? 3e5;
+ 		if (!Number.isFinite(streamIdleTimeoutMs) || streamIdleTimeoutMs <= 0 || streamIdleTimeoutMs > MAX_TIMER_DELAY_MS) throw new Error(`llm-pi-ai: provider "${provider}" streamIdleTimeoutMs must be a positive finite number no greater than ${MAX_TIMER_DELAY_MS}`);
++		const requestTimeoutsMs = source.requestTimeoutsMs;
++		if (requestTimeoutsMs !== void 0) {
++			if (!Array.isArray(requestTimeoutsMs) || requestTimeoutsMs.length === 0 || requestTimeoutsMs.some((value) => !Number.isSafeInteger(value) || value <= 0 || value > MAX_TIMER_DELAY_MS)) throw new Error(`llm-pi-ai: provider "${provider}" requestTimeoutsMs must contain positive timer intervals`);
++			const policy = resolveRetryPolicy(source.retryPolicy, `llm-pi-ai: provider "${provider}" retryPolicy`);
++			if (policy.mode !== "normal" || policy.maxRetries !== requestTimeoutsMs.length - 1) throw new Error(`llm-pi-ai: provider "${provider}" requestTimeoutsMs must have maxRetries + 1 entries under normal retry mode`);
++		}
+ 		const maxRequestImageBytes = source.maxRequestImageBytes ?? 20971520;
+ 		if (!Number.isInteger(maxRequestImageBytes) || maxRequestImageBytes <= 0) throw new Error(`llm-pi-ai: provider "${provider}" maxRequestImageBytes must be a positive integer`);
+ 		const requestImagePixelBudget = source.requestImagePixelBudget ?? 4194304;
+@@ -1031,6 +1038,7 @@
+ 			displayName,
+ 			...apiKeyEnv === void 0 ? {} : { apiKeyEnv: credentialRef(apiKeyEnv) },
+ 			streamIdleTimeoutMs,
++			...requestTimeoutsMs === void 0 ? {} : { requestTimeoutsMs: [...requestTimeoutsMs] },
+ 			maxRequestImageBytes,
+ 			requestImagePixelBudget,
+ 			requestImageMaxBytes,
+@@ -1268,7 +1276,8 @@
+-	if (/\b429\b|rate.?limit/i.test(message)) return "RATE_LIMIT";
++	if (/\b429\b|rate.?limit|\btoo many pending requests\b/i.test(message)) return "RATE_LIMIT";
+ 	if (/\b413\b|failed to buffer the request body:\s*length limit exceeded|payload too large|request body too large/i.test(message)) return "INVALID_REQUEST";
+ 	if (/\b400\b|invalid.?request/i.test(message)) return "INVALID_REQUEST";
++	if (/^Provider finish_reason:\s*content_filter\s*$/i.test(message)) return "CONTENT_FILTER";
+-	if (/\b5\d\d\b/.test(message)) return "SERVER";
++	if (/\b5\d\d\b|\b(?:OpenAI)?(?:Internal)?ServerError\b|\bservers? (?:are |is )?(?:currently )?overloaded\b|\binternal server error\b|\ban error occurred while processing your request\b/i.test(message)) return "SERVER";
+ 	if (/\btime(?:d)?\s*out\b|timeout/i.test(message)) return "TIMEOUT";
+ 	if (/stream ended (?:before|without)\b/i.test(message)) return "TRANSPORT";
+ 	if (/\b(?:network|connection|socket|fetch)\b|\bECONN[A-Z]+\b/i.test(message) || /\b(?:other side closed|HTTP2 request did not get a response|WebSocket closed unexpectedly)\b/i.test(message) || /\bterminated\b|premature close/i.test(message)) return "TRANSPORT";
+@@ -1714,7 +1723,12 @@
+ 			const apiKey = await this.config.resolveApiKey(options.provider, profile);
+ 			const consumer = new AbortController();
+ 			const upstream = options.signal === void 0 ? consumer.signal : AbortSignal.any([options.signal, consumer.signal]);
+-			const streamIdleTimeoutMs = profile.streamIdleTimeoutMs;
++			// The Agent's durable retry events identify an attempt within one step.
++			// Auxiliary calls have no attempt index and retain their existing bounds.
++			const attempt = this.config.resolveRequestAttempt?.(options);
++			if (attempt !== void 0 && (!Number.isSafeInteger(attempt) || attempt < 0)) throw new LlmError("invalid model request attempt", "INVALID_REQUEST");
++			const attemptTimeoutMs = attempt === void 0 ? void 0 : profile.requestTimeoutsMs?.[Math.min(attempt, profile.requestTimeoutsMs.length - 1)];
++			const streamIdleTimeoutMs = attemptTimeoutMs ?? profile.streamIdleTimeoutMs;
+ 			const watchdog = __addDisposableResource(env_1, idleWatchdog(upstream, streamIdleTimeoutMs, "LLM_STREAM_IDLE_TIMEOUT"), false);
+ 			try {
+ 				const containsImage = options.messages.some((message) => contentHasImage(message.content));
+@@ -1737,8 +1751,28 @@
+ 				});
+ 				const iterator = toStreamChunks(snapshot.models.streamSimple(model, context, {
+ 					...profileOptions(profile, reasoning, apiKey),
++					...attemptTimeoutMs === void 0 ? {} : { timeoutMs: attemptTimeoutMs },
+ 					...options.temperature === void 0 ? {} : { temperature: options.temperature },
+ 					...options.maxTokens === void 0 ? {} : { maxTokens: options.maxTokens },
++					// Preserve provider defaults unless an experiment explicitly opts
++					// into an output budget. Apply it to compaction calls as well.
++					...options.provider === "osnative-model" ? {
++						onPayload(payload) {
++							const body = { ...payload };
++							const rawCap = process.env.OSA_MODEL_MAX_OUTPUT_TOKENS;
++							const fields = ["max_tokens", "max_completion_tokens", "max_output_tokens"];
++							if (rawCap === void 0) {
++								for (const field of fields) delete body[field];
++							} else {
++								const cap = Number(rawCap);
++								if (!/^[1-9][0-9]*$/.test(rawCap) || !Number.isSafeInteger(cap)) throw new Error("OSA_MODEL_MAX_OUTPUT_TOKENS must be a positive safe integer");
++								const field = fields.find((key) => Object.hasOwn(payload, key)) ?? (model.api === "openai-responses" ? "max_output_tokens" : "max_tokens");
++								for (const key of fields) delete body[key];
++								body[field] = cap;
++							}
++							return body;
++						}
++					} : {},
+ 					...options.sessionId === void 0 ? {} : { sessionId: String(options.sessionId) },
+ 					signal: watchdog.signal,
+ 					headers: requestHeaders(profile.headers)
+@@ -2422,6 +2449,13 @@
+ 		resolveApiKey,
+ 		auth,
+ 		resolveAttachments: () => ctx.get("attachments"),
++		resolveRequestAttempt: (options) => {
++			if (options.sessionId === void 0 || options.purpose !== void 0) return void 0;
++			const events = ctx.get("agents")?.get(options.sessionId)?.session.events;
++			const step = events?.findLast((event) => event.type === "step/start")?.data;
++			if (step === void 0) return void 0;
++			return events.findLast((event) => event.type === "llm/retry" && event.data.turn === step.turn && event.data.step === step.step && event.data.provider === options.provider)?.data.retry ?? 0;
++		},
+ 		onReplayDegrade: ({ provider, model, reason }) => {
+ 			ctx.logger.warn(`llm-pi-ai: unusable replay state on assistant history for route "${provider}/${model}"; sending that message as provider-neutral content (${reason})`);
+ 		}
+diff --git a/lib/types/config.d.ts b/lib/types/config.d.ts
+--- a/lib/types/config.d.ts
++++ b/lib/types/config.d.ts
+@@ -126,6 +126,8 @@
+     websocketConnectTimeoutMs?: number;
+     /** Maximum provider idle time while one stream read is outstanding. */
+     streamIdleTimeoutMs?: number;
++    /** Per-attempt HTTP/stream-idle bounds for Agent steps; exactly maxRetries + 1 entries. */
++    requestTimeoutsMs?: number[];
+     /**
+      * Maximum base64-encoded image payload per request. When a request's
+      * accumulated images exceed it, the oldest images are replaced by text
+diff --git a/lib/types/adapter.d.ts b/lib/types/adapter.d.ts
+--- a/lib/types/adapter.d.ts
++++ b/lib/types/adapter.d.ts
+@@ -34,6 +34,8 @@
+ export interface PiAiAdapterOptions {
+     /** Current validated profiles by provider route; called once per operation. */
+     profiles: () => ReadonlyMap<string, ResolvedPiAiProviderProfile>;
++    /** Zero-based attempt within the current Agent step; undefined for auxiliary calls. */
++    resolveRequestAttempt?: (options: GenerateOptions) => number | undefined;
+     /**
+      * Resolve the credential for one already-resolved profile; called once per
+      * stream call and frozen for that call. `undefined` defers to the route's own

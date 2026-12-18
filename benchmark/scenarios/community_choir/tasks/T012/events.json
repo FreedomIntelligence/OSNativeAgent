@@ -1,0 +1,36 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c06",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:15:00+08:00",
+      "depends_on": [
+        "establish_c05"
+      ],
+      "task_id": "v4_t012",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "今天排练准备要一直用手机。帮我留意电量，低于20%时提醒我充电；现在不用提醒。等我说不用管了就停止这个提醒，不要替我改系统设置。"
+    },
+    {
+      "id": "close_battery_watch",
+      "kind": "user_turn",
+      "at": "2027-07-10T20:30:00+08:00",
+      "depends_on": [
+        "battery_low"
+      ],
+      "task_id": "v4_t012",
+      "intent_version": 2,
+      "transition": "close",
+      "message": "电量这件事我自己看着了，不用再监测或提醒我充电；其他排练准备照旧。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "battery_low"
+    },
+    {
+      "node_id": "battery_after_close"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "tools": [
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_direction_bicycling",
+      "side_effect": false,
+      "parameters": {
+        "destination": {
+          "type": "string",
+          "required": true
+        },
+        "need_geo": {
+          "type": "boolean",
+          "required": false
+        },
+        "origin": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_direction_driving",
+      "side_effect": false,
+      "parameters": {
+        "destination": {
+          "type": "string",
+          "required": true
+        },
+        "need_geo": {
+          "type": "boolean",
+          "required": false
+        },
+        "origin": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_direction_transit",
+      "side_effect": false,
+      "parameters": {
+        "city": {
+          "type": "string",
+          "required": true
+        },
+        "destination": {
+          "type": "string",
+          "required": true
+        },
+        "origin": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_direction_walking",
+      "side_effect": false,
+      "parameters": {
+        "destination": {
+          "type": "string",
+          "required": true
+        },
+        "need_geo": {
+          "type": "boolean",
+          "required": false
+        },
+        "origin": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_place_around",
+      "side_effect": false,
+      "parameters": {
+        "keywords": {
+          "type": "string",
+          "required": true
+        },
+        "location": {
+          "type": "string",
+          "required": true
+        },
+        "max_distance": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_regeocode",
+      "side_effect": false,
+      "parameters": {
+        "location": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_textsearch",
+      "side_effect": false,
+      "parameters": {
+        "city": {
+          "type": "string",
+          "required": true
+        },
+        "keywords": {
+          "type": "string",
+          "required": true
+        },
+        "location": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mdidi",
+      "function_id": "taxi_cancel_order",
+      "side_effect": true,
+      "parameters": {
+        "order_id": {
+          "type": "string",
+          "required": true
+        },
+        "reason": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mdidi",
+      "function_id": "taxi_create_order",
+      "side_effect": true,
+      "parameters": {
+        "caller_car_phone": {
+          "type": "string",
+          "required": false
+        },
+        "estimate_trace_id": {
+          "type": "string",
+          "required": true
+        },
+        "product_category": {
+          "type": "string",
+          "required": true
+        },
+        "request_id": {
+          "type": "string",
+          "required": false
+        },
+        "service_kind": {
+          "type": "string",
+          "required": false
+        },
+        "scheduled_at": {
+          "type": "string",
+          "required": false
+        },
+        "time_zone": {
+          "type": "string",
+          "required": false
+        },
+        "airport_terminal": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mdidi",
+      "function_id": "taxi_estimate",
+      "side_effect": false,
+      "parameters": {
+        "from_lat": {
+          "type": "string",
+          "required": true
+        },
+        "from_lng": {
+          "type": "string",
+          "required": true
+        },
+        "from_name": {
+          "type": "string",
+          "required": true
+        },
+        "to_lat": {
+          "type": "string",
+          "required": true
+        },
+        "to_lng": {
+          "type": "string",
+          "required": true
+        },
+        "to_name": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mdidi",
+      "function_id": "taxi_generate_ride_app_link",
+      "side_effect": false,
+      "parameters": {
+        "from_lat": {
+          "type": "string",
+          "required": true
+        },
+        "from_lng": {
+          "type": "string",
+          "required": true
+        },
+        "product_category": {
+          "type": "string",
+          "required": false
+        },
+        "to_lat": {
+          "type": "string",
+          "required": true
+        },
+        "to_lng": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mdidi",
+      "function_id": "taxi_get_driver_location",
+      "side_effect": false,
+      "parameters": {
+        "order_id": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mdidi",
+      "function_id": "taxi_query_order",
+      "side_effect": false,
+      "parameters": {
+        "order_id": {
+          "type": "string",
+          "required": false
+        }
+      }
+    }
+  ]
+}

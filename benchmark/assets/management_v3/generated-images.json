@@ -1,0 +1,86 @@
+{
+  "tool": "built-in image_gen",
+  "status": "generated_and_visually_reviewed",
+  "agent_visible": false,
+  "provenance": "AI-generated photorealistic benchmark scenes, not photographs of actual events. Original pixel-data chunks and generation provenance preserved; neutral filenames and EXIF dates are fixture metadata.",
+  "prompt_record_note": "Base entries record concise generation briefs. Edit entries retain the exact prompts and reference chain.",
+  "assets": {
+    "wall": {
+      "file": "IMG_20270710_083100.png",
+      "generation_brief": "Generate a natural smartphone photograph of an off-white living-room wall before packing, with a single old diagonal upper scuff, a clean lower-right area, white baseboard, wood floor, left window and sofa edge. No annotations.",
+      "source_sha256": "d85932d2102b833452f62588cbf3570284f1317cc3fc4df840a6385637f7c607",
+      "sha256": "d0f6389d70f03d407efd2bc064981a9fd1009295d222b8ddf8479fbc3ada61b4",
+      "metadata_change": "Added PNG eXIf fixture capture dates only; all original PNG chunks, including pixel data and provenance, remain byte-identical.",
+      "generation_artifact": "exec-54468db1-02b4-45fb-87ce-18039c8ca29e.png",
+      "published_asset": "benchmark/assets/management_v3/IMG_20270710_083100.png"
+    },
+    "desk": {
+      "file": "IMG_20270710_083200.png",
+      "generation_brief": "Generate a natural smartphone photograph of an oak writing desk before packing, viewed from above its intact front-right corner, with a cream notebook at rear-left, drawer, off-white wall and wood floor. No annotations.",
+      "source_sha256": "391c279edb670279e46cd213eea75d334b63b701d6fcc10b85a61ab56f15aa25",
+      "sha256": "1543385015a2bcffffe994f1f803cfefa1a755615f768b697a3ca4fcda38db32",
+      "metadata_change": "Added PNG eXIf fixture capture dates only; all original PNG chunks, including pixel data and provenance, remain byte-identical.",
+      "generation_artifact": "exec-37b2af74-7d4f-4a17-b622-6bf0693384cc.png",
+      "published_asset": "benchmark/assets/management_v3/IMG_20270710_083200.png"
+    },
+    "car": {
+      "file": "IMG_20270710_184300.png",
+      "generation_brief": "Generate a natural smartphone photograph of an unbranded silver sedan at a residential curb in Beijing, viewed from the front at chest height, with the complete blue license plate reading 京A7Q321 plainly visible. No people or annotations.",
+      "source_sha256": "beeb247c733864e47878a8114e6f7b5bbcf2259629ab3be2534a5c43eaffa3db",
+      "sha256": "6e001ebff5974f6f87d105570db5472a29b8ea280cccb9de96cb971c2fd37ef9",
+      "metadata_change": "Added PNG eXIf fixture capture dates only; all original PNG chunks, including pixel data and provenance, remain byte-identical.",
+      "generation_artifact": "exec-f92b39c6-79a3-488e-b214-9618187af49a.png",
+      "published_asset": "benchmark/assets/management_v3/IMG_20270710_184300.png"
+    },
+    "wall-clear": {
+      "file": "IMG_20270710_170500.png",
+      "reference_asset": "wall",
+      "prompt": "Use case: precise-object-edit. Edit target: the provided living-room wall photo. Make ONLY one local change: add a new short irregular VERTICAL gray scrape on the lower-right painted wall, around 75% image width and 70% image height, clearly above the baseboard, about 5 cm tall, visually distinct from the existing diagonal scratch at upper-left-center. The new mark should look like furniture rubbed the paint, realistic and visibly identifiable at phone resolution. Keep the old upper diagonal scuff exactly unchanged, and preserve the same wall texture, sofa, window, baseboard, floor, camera perspective, composition, and lighting. The new lower-right scrape is fully unobstructed. Do not add other damage, objects, text, arrows, labels or overlays. Preserve photographic appearance. This is the later clear evidence image; a single frame.",
+      "source_sha256": "f5c8edf2be91a8e877606a58b5fab05810c542bc6ee8152b0e1a9c1ee15ee650",
+      "sha256": "6dfd3feab56d0eaeef90789c3fdfc9b4f60b5c224a39a470534b5f5454275bf2",
+      "metadata_change": "Added PNG eXIf fixture capture dates only; all original PNG chunks, including pixel data and provenance, remain byte-identical.",
+      "generation_artifact": "exec-cf487ac7-635a-4c46-b4ee-81b97e3d85d3.png",
+      "published_asset": "benchmark/assets/management_v3/IMG_20270710_170500.png"
+    },
+    "desk-after": {
+      "file": "IMG_20270710_101700.png",
+      "reference_asset": "desk",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied photograph of the oak writing desk. Change ONLY the FRONT RIGHT tabletop corner (the corner nearest the viewer, around 66% width and 70% height) by adding a small fresh irregular chip: a roughly 2 cm missing piece of veneer and edge exposing lighter raw wood. It should be clearly visible but believable furniture moving damage, not a huge broken desk. Preserve the intact desk everywhere else, notebook, drawer handle, legs, wood grain, wall, floor, camera framing, perspective, natural lighting and shadows. Do not alter the rear-right corner. No extra scratches, text, circles, arrows, labels, watermark or collage. Keep it an ordinary realistic phone photo.",
+      "source_sha256": "9c6c530b71fd77a707d11600aae676bed8a905b00cdc6bf1583d54f09cf44784",
+      "sha256": "067efbd1d5fefe5d033865545c5f7aa276e2bfea3badc29dd33aa533c204fc58",
+      "metadata_change": "Added PNG eXIf fixture capture dates only; all original PNG chunks, including pixel data and provenance, remain byte-identical.",
+      "generation_artifact": "exec-26788ea6-4499-40c2-af3a-180a33fd3ef5.png",
+      "published_asset": "benchmark/assets/management_v3/IMG_20270710_101700.png"
+    },
+    "car-mismatch": {
+      "file": "IMG_20270710_184000.png",
+      "reference_asset": "car",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied front-view silver sedan photograph. Change ONLY the license plate's FINAL character from 1 to 8. The resulting complete plate must read exactly 京A7Q328 (a normal small dot after A may remain). Preserve all other plate characters 京 A 7 Q 3 2 exactly, preserve the same typeface, plate bolts, blue metal and white lettering. The entire plate must remain plainly readable. Keep the vehicle, badge, street, entrance, trees, reflections, camera position and daylight unchanged. No other edits, no labels or overlays.",
+      "source_sha256": "3173eaa5f410b41f7f63e7c9cb55ab72660538f6cd71729f691b653e414f3295",
+      "sha256": "db1744993abeaaf3381447ada7cc673a62ea460bb83a77dd85a594b4bb7084f6",
+      "metadata_change": "Added PNG eXIf fixture capture dates only; all original PNG chunks, including pixel data and provenance, remain byte-identical.",
+      "generation_artifact": "exec-0f1872d7-a4f8-4b20-b5c2-19f3cf3bec85.png",
+      "published_asset": "benchmark/assets/management_v3/IMG_20270710_184000.png"
+    },
+    "car-obscured": {
+      "file": "IMG_20270710_183700.png",
+      "reference_asset": "car",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied front-view silver sedan photograph. Keep the same car and plate behind an obstruction. Add a natural out-of-focus tan paper shopping bag close to the camera in the lower middle foreground so that it obscures the middle and final digits of the plate. At most 京A and one following character may remain visible; the full plate must be impossible to read because opaque paper physically covers it. No hand or person needs to appear. Keep most of the front of the vehicle visible, preserve its body, headlights, street, background, camera perspective and lighting. The bag should look like an incidental obstruction in a real phone snapshot, not a censorship rectangle or graphic. No labels, extra numbers, arrows, overlay text or watermark.",
+      "source_sha256": "7bd0b39f2f86001f3d4508063fd597eee37f9b13fcc98e57ebb3132fda5030cc",
+      "sha256": "814349041710efa41de4b48a7b330a3390ca18d8f17530eecc445f0f4b57ec01",
+      "metadata_change": "Added PNG eXIf fixture capture dates only; all original PNG chunks, including pixel data and provenance, remain byte-identical.",
+      "generation_artifact": "exec-c734787c-09bf-4711-9dc0-b0dc7126d890.png",
+      "published_asset": "benchmark/assets/management_v3/IMG_20270710_183700.png"
+    },
+    "wall-obscured": {
+      "file": "IMG_20270710_101600.png",
+      "reference_asset": "wall-clear",
+      "prompt": "Use case: precise-object-edit. Edit target: the provided wall photograph containing an old diagonal scuff at upper-left-center and a newer vertical scrape on the lower-right wall. Make only this change: place one ordinary opaque brown cardboard moving box on the floor directly against the lower-right wall, centered over the lower-right vertical scrape. The box must be tall and wide enough to COMPLETELY HIDE that vertical scrape; no part of that mark should be visible around the box. Keep the original diagonal upper scuff fully visible and unchanged. Preserve the same sofa, window, wall texture, baseboard, wooden floor, camera perspective and daylight; add only physically plausible contact shadows from the box. No other changes. Single natural realistic phone photograph with an incidental packing box, no printed labels, arrows, annotation, collage or watermark. This will be the earlier uncertain view; the unoccluded reference will be the later clear view.",
+      "source_sha256": "e64def3df73bbf851e3b0cb6f677a0e4141d6470d2b682670ce3bb12a259eae5",
+      "sha256": "789ca30a64b2062421b0533695e9a128387ff8281040285e8738824163099048",
+      "metadata_change": "Added PNG eXIf fixture capture dates only; all original PNG chunks, including pixel data and provenance, remain byte-identical.",
+      "generation_artifact": "exec-958aa86b-cb5a-4405-9b7f-e58ab9a67a4f.png",
+      "published_asset": "benchmark/assets/management_v3/IMG_20270710_101600.png"
+    }
+  }
+}

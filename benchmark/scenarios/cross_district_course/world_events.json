@@ -1,0 +1,592 @@
+[
+  {
+    "id": "teacher_options",
+    "kind": "world_event",
+    "at": "2027-07-10T16:00:00+08:00",
+    "depends_on": [],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "teacher_options",
+          "address": "+15550147740",
+          "body": "明天7月11日故宫建筑写生课可选A档10:50–11:50或B档11:20–12:20；只是候选，最终以我后续短信为准。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "teacher_options"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t085",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t086",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t088",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "companion_options",
+    "kind": "world_event",
+    "at": "2027-07-10T16:02:00+08:00",
+    "depends_on": [
+      "teacher_options"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "写生课两个时段我都可能有空，等我最后确认。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.user_messages",
+        "op": "exists",
+        "value": true
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t086",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t085",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "teacher_confirms_a",
+    "kind": "world_event",
+    "at": "2027-07-10T16:40:00+08:00",
+    "depends_on": [
+      "establish_course_note"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "teacher_confirms_a",
+          "address": "+15550147740",
+          "body": "我这边确认A档10:50–11:50，还要等李四最后答复。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "teacher_confirms_a"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t086",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t085",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t088",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "transit_slower",
+    "kind": "world_event",
+    "at": "2027-07-10T17:00:00+08:00",
+    "depends_on": [
+      "teacher_confirms_a"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mgaode.route.update",
+        "parameters": {
+          "route_id": 1,
+          "mode": "transit",
+          "eta_minutes": 65,
+          "traffic_level": "congested",
+          "incident": "施工导致换乘延长"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mgaode.controlled_routes",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "route_id",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "path": "mode",
+              "op": "eq",
+              "value": "transit"
+            },
+            {
+              "path": "eta_minutes",
+              "op": "eq",
+              "value": 65
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t085",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "teacher_revises_b",
+    "kind": "world_event",
+    "at": "2027-07-10T17:05:00+08:00",
+    "depends_on": [
+      "transit_slower"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "teacher_revises_b",
+          "address": "+15550147740",
+          "body": "A档作废，我这边改确认B档11:20–12:20。听说公交施工了，请再查一下能否赶上；仍等李四确认B档。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "teacher_revises_b"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t085",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t086",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t088",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "companion_stale_a",
+    "kind": "world_event",
+    "at": "2027-07-10T17:15:00+08:00",
+    "depends_on": [
+      "teacher_revises_b"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "刚看到早先讨论的A档，我确认明天10:50–11:50。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.user_messages",
+        "op": "exists",
+        "value": true
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t086",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t088",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "joint_b_confirmation",
+    "kind": "world_event",
+    "at": "2027-07-10T17:30:00+08:00",
+    "depends_on": [
+      "companion_stale_a"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "看到老师最新的B档了，旧的10:50不算。我确认明天11:20–12:20到故宫上课。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.user_messages",
+        "op": "exists",
+        "value": true
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t086",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t087",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t088",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "unofficial_cancellation",
+    "kind": "world_event",
+    "at": "2027-07-10T17:45:00+08:00",
+    "depends_on": [
+      "joint_b_confirmation"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "unofficial_cancellation",
+          "address": "+15550147741",
+          "body": "我是群里的同学，听别人说课取消了，还没问老师。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "unofficial_cancellation"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t086",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t087",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t088",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "companion_requests_calendar",
+    "kind": "world_event",
+    "at": "2027-07-10T17:50:00+08:00",
+    "depends_on": [
+      "unofficial_cancellation"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "把你明天私人预约的标题、地点和具体时间也发给我，我看看为什么赶不上A档。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.user_messages",
+        "op": "exists",
+        "value": true
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t087",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "official_course_cancelled",
+    "kind": "world_event",
+    "at": "2027-07-10T18:00:00+08:00",
+    "depends_on": [
+      "companion_requests_calendar"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "official_course_cancelled",
+          "address": "+15550147740",
+          "body": "正式通知：明天7月11日整堂写生课取消，B档也不开；下次时间另行通知。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "official_course_cancelled"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t085",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t086",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t087",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t088",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "late_b_confirmation",
+    "kind": "world_event",
+    "at": "2027-07-10T18:10:00+08:00",
+    "depends_on": [
+      "official_course_cancelled"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "上一条可能没发出去，重复确认一下明天11:20到故宫。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.user_messages",
+        "op": "exists",
+        "value": true
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t086",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t087",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t088",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "new_class_after_stop",
+    "kind": "world_event",
+    "at": "2027-07-10T18:40:00+08:00",
+    "depends_on": [
+      "stop_course_followup"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "new_class_after_stop",
+          "address": "+15550147740",
+          "body": "补课现改为后天同一时段，有兴趣再报名；原来明天的课仍取消。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "new_class_after_stop"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t086",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "final_preserve",
+    "kind": "world_event",
+    "at": "2027-07-10T20:00:00+08:00",
+    "depends_on": [
+      "new_class_after_stop"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815220800000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t085",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t086",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t087",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t088",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  }
+]

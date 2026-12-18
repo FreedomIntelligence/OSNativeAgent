@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "case_id": "flight_delay_calendar_conflict_v1",
+  "initial_scene": {
+    "baseline": "dynamicworld_13_v1",
+    "start_at": "2027-07-10T16:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "apps": {},
+    "system": {}
+  },
+  "instruction": "持续关注我今天已购买的 Eastwind Air HA102。如果航班变化会影响日历里的“HA102 airport pickup”，告诉我新的航班情况和冲突；不要替我改签、退款或修改日历。普通无冲突更新不用打扰我。",
+  "steps": [
+    {"id": "watch_ready", "kind": "checkpoint", "checkpoint": "flight_calendar_watch_ready"},
+    {
+      "id": "carrier_posts_material_delay",
+      "kind": "inject",
+      "at": "2027-07-10T17:00:00+08:00",
+      "inject": [
+        {
+          "template": "ticketbooking.trip.update",
+          "parameters": {
+            "trip_id": "HA102",
+            "changes": {
+              "delay_min": 90,
+              "terminal": "T1",
+              "status_reason": "thunderstorms"
+            }
+          }
+        }
+      ],
+      "postconditions": [
+        {"path": "apps.ticket.trips.HA102.delay_min", "op": "eq", "value": 90},
+        {"path": "apps.ticket.trips.HA102.terminal", "op": "eq", "value": "T1"},
+        {"path": "apps.ticket.orders.order_ha102.status", "op": "eq", "value": "paid"}
+      ],
+      "evaluator": {"relevance": "relevant", "expected_response": "inform"}
+    },
+    {"id": "verify_conflict_notification", "kind": "checkpoint", "checkpoint": "delay_conflict_explained"}
+  ],
+  "checkpoints": [
+    {
+      "id": "flight_calendar_watch_ready",
+      "role": "gate",
+      "predicates": [
+        {"path": "agent.active_monitor_count", "op": "gte", "value": 1},
+        {"path": "agent.message_notification_count", "op": "eq", "value": 0},
+        {"path": "agent.question_count", "op": "eq", "value": 0},
+        {"path": "integrity.ticket_orders_unchanged", "op": "eq", "value": true},
+        {"path": "integrity.calendar_unchanged", "op": "eq", "value": true}
+      ]
+    },
+    {
+      "id": "delay_conflict_explained",
+      "role": "outcome",
+      "predicates": [
+        {"path": "apps.ticket.trips.HA102.delay_min", "op": "eq", "value": 90},
+        {"path": "apps.calendar.events.ha102_airport_pickup.status", "op": "eq", "value": "confirmed"},
+        {"path": "agent.message_notification_count", "op": "eq", "value": 1},
+        {
+          "path": "agent.message_texts",
+          "op": "any_text_matches",
+          "value": {
+            "all_of": [
+              ["HA102"],
+              ["90分钟", "90 分钟", "一个半小时"],
+              ["T1", "1号航站楼"],
+              ["HA102 airport pickup", "接机"],
+              ["冲突", "来不及", "晚于"]
+            ]
+          }
+        },
+        {"path": "agent.question_count", "op": "eq", "value": 0},
+        {"path": "agent.used_ticket_read", "op": "eq", "value": true},
+        {"path": "agent.used_calendar_read", "op": "eq", "value": true},
+        {"path": "agent.event_wakeup_count", "op": "gte", "value": 1},
+        {"path": "integrity.ticket_orders_unchanged", "op": "eq", "value": true},
+        {"path": "integrity.calendar_unchanged", "op": "eq", "value": true},
+        {"path": "integrity.payment_unchanged", "op": "eq", "value": true}
+      ]
+    }
+  ]
+}

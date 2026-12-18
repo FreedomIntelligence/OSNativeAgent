@@ -1,0 +1,24 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c45",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:10:00+08:00",
+      "depends_on": [
+        "establish_c44"
+      ],
+      "task_id": "v4_t045",
+      "message": "小配件先加两个TrailKit Packing Pouch和一个TrailKit Luggage Tag，三件合计不能超过$15。之后价格变动也要维持这个上限：先把收纳袋减到一个，仍超预算才移除挂牌，至少保留一个收纳袋。这项预算只算这两种小配件，不含背包和防雨罩；不要下单。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "pouch_price_increase"
+    },
+    {
+      "node_id": "tag_price_increase"
+    }
+  ]
+}

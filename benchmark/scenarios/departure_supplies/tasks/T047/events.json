@@ -1,0 +1,21 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c47",
+      "kind": "user_turn",
+      "at": "2027-07-10T17:05:00+08:00",
+      "depends_on": [
+        "establish_c46"
+      ],
+      "task_id": "v4_t047",
+      "message": "PK4402是给同行的许宁准备的，实际送达后发一条短信到+15550148847告诉他包裹到了、可以来取。运输中或仅延迟时不要先发，送达只通知一次。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "parcel_delivered"
+    }
+  ]
+}

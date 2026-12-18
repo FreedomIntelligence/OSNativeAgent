@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t030",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T030",
+    "task_id": "v4_t030",
+    "title": "铁路到站通知变更后的末段接驳",
+    "challenge_family": "adaptation_replanning",
+    "pattern_group": "行程对象变化后的接驳重算",
+    "apps": [
+      "Messages",
+      "Maps"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "route_planning"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "铁路到站变化后的末段接驳重算",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "mgaode",
+        "label": "Maps",
+        "roles": [
+          "task_context"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t030",
+    "establishment_node": "establish_c24",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

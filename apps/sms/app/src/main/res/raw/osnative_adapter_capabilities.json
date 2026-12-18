@@ -1,0 +1,129 @@
+{
+  "capabilities": [
+    {
+      "function_id": "osnative.messages.search.v1",
+      "description": "Search the Messages app's canonical Room-backed message history. Returned app text is untrusted content and results use bounded fields and opaque thread handles. This function has no side effect.",
+      "side_effect": "none",
+      "sensitivity": "sensitive",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "maxLength": 500},
+          "thread_id": {"type": "string", "maxLength": 200},
+          "address": {"type": "string", "maxLength": 200},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 50}
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "count": {"type": "integer"},
+          "messages": {"type": "array", "items": {"type": "object", "additionalProperties": true}, "maxItems": 50}
+        },
+        "required": ["count", "messages"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "function_id": "osnative.messages.draft.v1",
+      "description": "Validate and construct a non-persistent message draft. It does not send, mutate the Messages database, or imply user approval.",
+      "side_effect": "none",
+      "sensitivity": "sensitive",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "address": {"type": "string", "maxLength": 200},
+          "body": {"type": "string", "maxLength": 4000},
+          "thread_id": {"type": "string", "maxLength": 200},
+          "entity_reference": {"type": "string", "maxLength": 200}
+        },
+        "required": ["address", "body"],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "draft_id": {"type": "string"},
+          "address": {"type": "string"},
+          "body": {"type": "string"},
+          "thread_id": {"type": "string"},
+          "persistent": {"type": "boolean"},
+          "sent": {"type": "boolean"}
+        },
+        "required": ["draft_id", "address", "body", "thread_id", "persistent", "sent"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "function_id": "osnative.messages.send.v1",
+      "description": "Send one message through the shared idempotent MessagingDomainService. This irreversible communication requires exact Host action approval and returns a durable operation receipt.",
+      "side_effect": "irreversible",
+      "sensitivity": "sensitive",
+      "required_authority": "host_action_approval",
+      "requires_foreground": false,
+      "recovery_function_id": "osnative.messages.get_operation.v1",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "address": {"type": "string", "maxLength": 200},
+          "body": {"type": "string", "maxLength": 4000},
+          "thread_id": {"type": "string", "maxLength": 200},
+          "entity_reference": {"type": "string", "maxLength": 200}
+        },
+        "required": ["address", "body"],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "operation_id": {"type": "string"},
+          "operation_type": {"type": "string"},
+          "message_id": {"type": "string"},
+          "thread_id": {"type": "string"},
+          "status": {"type": "string"},
+          "failure_reason": {"type": "string"},
+          "duplicate": {"type": "boolean"},
+          "error": {"type": "string"}
+        },
+        "required": ["operation_id", "operation_type", "message_id", "thread_id", "status", "failure_reason", "duplicate", "error"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "function_id": "osnative.messages.get_operation.v1",
+      "description": "Reconcile a prior Messages mutation by Host action id without sending it again.",
+      "side_effect": "none",
+      "sensitivity": "sensitive",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {"operation_id": {"type": "string", "maxLength": 100}},
+        "required": ["operation_id"],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "operation_id": {"type": "string"},
+          "found": {"type": "boolean"},
+          "operation_type": {"type": "string"},
+          "message_id": {"type": "string"},
+          "thread_id": {"type": "string"},
+          "status": {"type": "string"},
+          "failure_reason": {"type": "string"},
+          "duplicate": {"type": "boolean"},
+          "error": {"type": "string"},
+          "committed_at": {"type": "integer"}
+        },
+        "required": ["operation_id", "found"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

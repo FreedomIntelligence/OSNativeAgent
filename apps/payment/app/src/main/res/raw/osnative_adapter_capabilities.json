@@ -1,0 +1,111 @@
+{
+  "capabilities": [
+    {
+      "function_id": "osnative.payment.prepare.v1",
+      "description": "Return a normalized Payment preview for an existing merchant checkout. This never settles payment or exposes a credential.",
+      "side_effect": "none",
+      "sensitivity": "financial",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "checkout_id": {"type": "string", "maxLength": 160},
+          "order_handle": {"type": "string", "maxLength": 160}
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "checkout_id": {"type": "string"},
+          "order_handle_digest": {"type": "string"},
+          "merchant": {"type": "string"},
+          "amount": {"type": "number"},
+          "currency": {"type": "string"},
+          "status": {"type": "string"},
+          "version": {"type": "integer"},
+          "expires_at": {"type": "integer"},
+          "payment_id": {"type": ["string", "null"]},
+          "receipt_id": {"type": ["string", "null"]},
+          "settlement_performed": {"type": "boolean"}
+        },
+        "required": ["checkout_id", "order_handle_digest", "merchant", "amount", "currency", "status", "version", "expires_at", "payment_id", "receipt_id", "settlement_performed"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "function_id": "osnative.payment.commit.v1",
+      "description": "Issue an opaque immutable PendingIntent into Payment's trusted confirmation and device-authentication UI. The Binder call cannot commit payment.",
+      "side_effect": "reversible",
+      "sensitivity": "financial",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "checkout_id": {"type": "string", "maxLength": 160},
+          "order_handle": {"type": "string", "maxLength": 160},
+          "expected_version": {"type": "integer"}
+        },
+        "required": ["expected_version"],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "checkout_id": {"type": "string"},
+          "order_handle_digest": {"type": "string"},
+          "merchant": {"type": "string"},
+          "amount": {"type": "number"},
+          "currency": {"type": "string"},
+          "status": {"type": "string"},
+          "version": {"type": "integer"},
+          "expires_at": {"type": "integer"},
+          "payment_id": {"type": ["string", "null"]},
+          "receipt_id": {"type": ["string", "null"]},
+          "settlement_performed": {"type": "boolean"},
+          "trusted_confirmation_required": {"type": "boolean"}
+        },
+        "required": ["checkout_id", "order_handle_digest", "merchant", "amount", "currency", "status", "version", "expires_at", "payment_id", "receipt_id", "settlement_performed", "trusted_confirmation_required"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "function_id": "osnative.payment.status.v1",
+      "description": "Reconcile an existing checkout after trusted UI, timeout, decline, expiry, or unknown outcome without repeating settlement.",
+      "side_effect": "none",
+      "sensitivity": "financial",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "checkout_id": {"type": "string", "maxLength": 160},
+          "order_handle": {"type": "string", "maxLength": 160}
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "checkout_id": {"type": "string"},
+          "order_handle_digest": {"type": "string"},
+          "merchant": {"type": "string"},
+          "amount": {"type": "number"},
+          "currency": {"type": "string"},
+          "status": {"type": "string"},
+          "status_reason": {"type": "string"},
+          "version": {"type": "integer"},
+          "expires_at": {"type": "integer"},
+          "payment_id": {"type": ["string", "null"]},
+          "receipt_id": {"type": ["string", "null"]},
+          "receipt_outcome": {"type": ["string", "null"]},
+          "settlement_performed": {"type": "boolean"}
+        },
+        "required": ["checkout_id", "order_handle_digest", "merchant", "amount", "currency", "status", "status_reason", "version", "expires_at", "payment_id", "receipt_id", "receipt_outcome", "settlement_performed"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

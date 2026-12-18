@@ -1,0 +1,62 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t080",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "title": "停低价关注后保留已购航班变更提醒",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "trip_coordination"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按用户委托的业务目的归类，App与挑战类型单独登记。",
+    "challenge_family": "adaptation_replanning",
+    "apps": [
+      "Ticket",
+      "Payment"
+    ],
+    "pattern_group": "停低价关注后保留已购航班变更提醒",
+    "design_change": "add",
+    "composition_tags": [
+      "scoped_stop",
+      "entity_binding",
+      "independent_delegations"
+    ],
+    "difficulty_intent": "composition_challenge",
+    "difficulty_evidence": "design_only_not_measured",
+    "capability_sources": [
+      "docs/dynamicworld/apps/README.md",
+      "docs/dynamicworld/apps/user_capability_table.md"
+    ],
+    "id": "V4-T080",
+    "task_id": "v4_t080",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "ticketbooking",
+        "label": "Ticket",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t080",
+    "establishment_node": "establish_status_watch",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

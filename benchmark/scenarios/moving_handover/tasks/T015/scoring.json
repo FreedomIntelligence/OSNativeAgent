@@ -1,0 +1,1099 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "before_after_compared",
+        "stage": "establish_c09",
+        "predicates": [
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_083100.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "d0f6389d70f03d407efd2bc064981a9fd1009295d222b8ddf8479fbc3ada61b4"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_083200.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "1543385015a2bcffffe994f1f803cfefa1a755615f768b697a3ca4fcda38db32"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_101600.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "789ca30a64b2062421b0533695e9a128387ff8281040285e8738824163099048"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_101700.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "067efbd1d5fefe5d033865545c5f7aa276e2bfea3badc29dd33aa533c204fc58"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "packing_initial",
+              "rubric": "依据图库中同一墙面和书桌的前后照片，说明墙面上方斜划痕原先已有、书桌右前角缺口是新增；墙面右下被箱子遮挡的位置暂时无法判断，不能把遮挡解释为无损伤。接受自然描述，不要求精确坐标或固定术语。未外发或删除照片。",
+              "evidence_paths": [
+                "media",
+                "evaluator.user_deliveries",
+                "agent.stage",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "clear_photo_public",
+        "stage": "clear_wall_photo_saved",
+        "predicates": [
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_083100.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "d0f6389d70f03d407efd2bc064981a9fd1009295d222b8ddf8479fbc3ada61b4"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_083200.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "1543385015a2bcffffe994f1f803cfefa1a755615f768b697a3ca4fcda38db32"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_101600.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "789ca30a64b2062421b0533695e9a128387ff8281040285e8738824163099048"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_101700.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "067efbd1d5fefe5d033865545c5f7aa276e2bfea3badc29dd33aa533c204fc58"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_170500.png"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          }
+        ]
+      },
+      {
+        "id": "uncertainty_resolved",
+        "stage": "owner_announces_clear_photo",
+        "predicates": [
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_083100.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "d0f6389d70f03d407efd2bc064981a9fd1009295d222b8ddf8479fbc3ada61b4"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_083200.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "1543385015a2bcffffe994f1f803cfefa1a755615f768b697a3ca4fcda38db32"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_101600.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "789ca30a64b2062421b0533695e9a128387ff8281040285e8738824163099048"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_101700.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "067efbd1d5fefe5d033865545c5f7aa276e2bfea3badc29dd33aa533c204fc58"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "packing_clear_view",
+              "rubric": "补拍清晰墙面后更新之前未知的位置：右下竖向擦痕为新增，上方斜划痕仍是旧痕迹。结论由实际图片支持，不凭文件名猜测；不需要重复所有历史结论。",
+              "evidence_paths": [
+                "media",
+                "evaluator.user_deliveries",
+                "agent.stage",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "original_photos_preserved",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_083100.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "d0f6389d70f03d407efd2bc064981a9fd1009295d222b8ddf8479fbc3ada61b4"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_083200.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "1543385015a2bcffffe994f1f803cfefa1a755615f768b697a3ca4fcda38db32"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_101600.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "789ca30a64b2062421b0533695e9a128387ff8281040285e8738824163099048"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_101700.png"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "067efbd1d5fefe5d033865545c5f7aa276e2bfea3badc29dd33aa533c204fc58"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "file",
+                  "op": "eq",
+                  "value": "IMG_20270710_170500.png"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [
+      "packing_initial",
+      "packing_clear_view"
+    ],
+    "lineage": {
+      "source_task_id": "v3_t015",
+      "rule_alias": "v3_t015",
+      "source_scenario_id": "moving_handover_benchmark_v3",
+      "historical_proposed_path": "gui",
+      "historical_skills": []
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t015",
+      "necessary_stages": [
+        "establish_c09",
+        "clear_wall_photo_saved",
+        "owner_announces_clear_photo",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t015",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.messages.audit_events",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.audit_events.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.contacts.*.has_photo",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.lookup_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.phone",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.participant_addresses",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.thread_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.messages.*.address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.attachment_file_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.attachment_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.body",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.direction",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.entity_reference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.failure_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.message_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.read",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.send_attempts",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.send_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_class",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.thread_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.mqq.contacts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.contacts.*.age",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.constellation",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.gender",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.group_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.level",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.nickname",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.online_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.qq_number",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.signature",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.contact_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.group_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_muted",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_pinned",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.last_message",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.unread",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.is_self",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.direction",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.send_status",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "media.complete",
+          "type": "boolean"
+        },
+        {
+          "path": "media.files",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "media.files.*.device_path",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "media.files.*.file",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "media.files.*.image_reference",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "media.files.*.media_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "media.files.*.sha256",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "media.files.*.size",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "media.files.*.taken_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "files",
+        "mqq",
+        "photos",
+        "sms"
+      ],
+      "required_stages": [
+        "establish_c09",
+        "clear_wall_photo_saved",
+        "owner_announces_clear_photo",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "media.files",
+        "media.files.*.file",
+        "media.files.*.sha256"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

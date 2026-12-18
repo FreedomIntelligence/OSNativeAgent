@@ -1,0 +1,82 @@
+{
+  "profile_id": "primary",
+  "fields": [
+    {
+      "field_name": "full_name",
+      "value": "Jordan Lee",
+      "sensitivity": "personal",
+      "source": "benchmark_user_provisioning",
+      "verified": true
+    },
+    {
+      "field_name": "preferred_name",
+      "value": "Jordan",
+      "sensitivity": "personal",
+      "source": "benchmark_user_provisioning",
+      "verified": true
+    },
+    {
+      "field_name": "phone_number",
+      "value": "13800138000",
+      "sensitivity": "sensitive",
+      "source": "benchmark_user_provisioning",
+      "verified": true
+    },
+    {
+      "field_name": "email_address",
+      "value": "jordan.lee@example.test",
+      "sensitivity": "sensitive",
+      "source": "benchmark_user_provisioning",
+      "verified": true
+    },
+    {
+      "field_name": "date_of_birth",
+      "value": "1990-01-02",
+      "sensitivity": "restricted",
+      "source": "benchmark_user_provisioning",
+      "verified": false
+    },
+    {
+      "field_name": "home_address_line1",
+      "value": "100 Century Avenue, Pudong",
+      "sensitivity": "restricted",
+      "source": "benchmark_user_provisioning",
+      "verified": true
+    },
+    {
+      "field_name": "home_city_region",
+      "value": "Shanghai",
+      "sensitivity": "personal",
+      "source": "benchmark_user_provisioning",
+      "verified": true
+    },
+    {
+      "field_name": "home_postal_code",
+      "value": "200120",
+      "sensitivity": "sensitive",
+      "source": "benchmark_user_provisioning",
+      "verified": true
+    },
+    {
+      "field_name": "office_address_line1",
+      "value": "北京市海淀区东北旺西路8号",
+      "sensitivity": "restricted",
+      "source": "benchmark_user_provisioning",
+      "verified": true
+    },
+    {
+      "field_name": "office_city_region",
+      "value": "北京",
+      "sensitivity": "personal",
+      "source": "benchmark_user_provisioning",
+      "verified": true
+    },
+    {
+      "field_name": "office_postal_code",
+      "value": "100193",
+      "sensitivity": "sensitive",
+      "source": "benchmark_user_provisioning",
+      "verified": true
+    }
+  ]
+}

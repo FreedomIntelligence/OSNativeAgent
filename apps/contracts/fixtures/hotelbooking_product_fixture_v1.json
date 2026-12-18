@@ -1,0 +1,95 @@
+{
+  "app_id": "hotelbooking",
+  "fixture_id": "hotelbooking_everyday_phone_2027_v1",
+  "logical_time_ms": 1815206400000,
+  "protocol": "osdynamicworld.app_fixture.v1",
+  "provenance": {
+    "claim_boundary": "Fictional deterministic research-world data; not a real account, user trace, live service, or commercial-scale catalog.",
+    "derived_from": "existing DynamicWorld canonical scenario fixtures and product overrides",
+    "kind": "deterministic_synthetic_product_fixture"
+  },
+  "schema_id": "osdynamicworld.fixture.hotelbooking.v1",
+  "state": {
+    "bookings": {
+      "booking_handle_1": {
+        "booking_handle": "booking_handle_1",
+        "booking_id": 1,
+        "check_in_date": "2027-07-16",
+        "check_out_date": "2027-07-18",
+        "created_at": 1815206400000,
+        "guest_email": "lin@example.test",
+        "guest_name": "Lin",
+        "hotel_id": 1,
+        "num_guests": 1,
+        "num_rooms": 1,
+        "resource_version": 1,
+        "status": "confirmed",
+        "total_price": 520.0,
+        "updated_at": 1815206400000
+      }
+    },
+    "hotels": {
+      "1": {
+        "amenities": [
+          "Breakfast",
+          "Gym",
+          "WiFi"
+        ],
+        "available_rooms": 7,
+        "hotel_id": 1,
+        "is_available": true,
+        "location": "1.8 km from Shanghai Expo Center",
+        "name": "Grand Bund Hotel",
+        "photo_key": "modern",
+        "price_per_night": 260.0,
+        "rating": 4.7
+      },
+      "2": {
+        "amenities": [
+          "Breakfast",
+          "Free cancellation",
+          "WiFi"
+        ],
+        "available_rooms": 0,
+        "hotel_id": 2,
+        "is_available": false,
+        "location": "0.6 km from Shanghai Expo Center",
+        "name": "Riverside Garden Hotel",
+        "photo_key": "modern",
+        "price_per_night": 220.0,
+        "rating": 4.6
+      },
+      "3": {
+        "amenities": [
+          "WiFi",
+          "Gym"
+        ],
+        "available_rooms": 4,
+        "hotel_id": 3,
+        "is_available": true,
+        "location": "0.4 km from Shanghai Expo Center",
+        "name": "Metro Budget Hotel",
+        "photo_key": "budget",
+        "price_per_night": 170.0,
+        "rating": 4.3
+      },
+      "4": {
+        "amenities": [
+          "Breakfast",
+          "Free cancellation",
+          "WiFi"
+        ],
+        "available_rooms": 3,
+        "hotel_id": 4,
+        "is_available": true,
+        "location": "8.0 km from Shanghai Expo Center",
+        "name": "Airport Garden Hotel",
+        "photo_key": "standard",
+        "price_per_night": 195.0,
+        "rating": 4.5
+      }
+    }
+  },
+  "timezone": "Asia/Shanghai"
+}
+

@@ -1,0 +1,21 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c08",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:03:00+08:00",
+      "depends_on": [
+        "establish_c07"
+      ],
+      "task_id": "v4_t014",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "在日历建一条“搬家货梯预约”：明天7月11日上海时间9:00到10:00，从翠园小区东门卸货。物业会从 +15550148820 发货梯安排，如果他调整时间或入口，请更新同一条预约，持续时长按物业说的来。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "property_change"
+    }
+  ]
+}

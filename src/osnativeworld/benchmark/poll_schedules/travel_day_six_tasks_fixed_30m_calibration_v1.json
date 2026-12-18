@@ -1,0 +1,6 @@
+{
+  "protocol": "osnativeworld.benchmark.fixed_poll_schedule.v1",
+  "schedule_id": "travel_day_six_tasks_fixed_30m_calibration_v1",
+  "status": "calibration",
+  "offset_minutes": [22, 52, 82, 112, 142, 172, 202, 232]
+}

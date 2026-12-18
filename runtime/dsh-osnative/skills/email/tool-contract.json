@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "tools": [
+    {
+      "package": "com.dynamicworld.email",
+      "function_id": "list_messages",
+      "side_effect": false,
+      "parameters": {
+        "q": {
+          "type": "string",
+          "default": "",
+          "required": false
+        },
+        "maxResults": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 100,
+          "required": false
+        },
+        "pageToken": {
+          "type": "string",
+          "required": false
+        },
+        "labelIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "required": false
+        },
+        "includeSpamTrash": {
+          "type": "boolean",
+          "default": false,
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.email",
+      "function_id": "get_message",
+      "side_effect": false,
+      "parameters": {
+        "messageId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.email",
+      "function_id": "create_draft",
+      "side_effect": true,
+      "parameters": {
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "email",
+            "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+          },
+          "default": [],
+          "required": false
+        },
+        "cc": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "email",
+            "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+          },
+          "default": [],
+          "required": false
+        },
+        "bcc": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "email",
+            "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+          },
+          "default": [],
+          "required": false
+        },
+        "subject": {
+          "type": "string",
+          "default": "",
+          "required": false
+        },
+        "body": {
+          "type": "string",
+          "default": "",
+          "required": false
+        },
+        "htmlBody": {
+          "type": "string",
+          "default": "",
+          "required": false
+        },
+        "replyToMessageId": {
+          "type": "string",
+          "required": false
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "filename": {
+                "type": "string",
+                "default": "attachment.bin"
+              },
+              "mimeType": {
+                "type": "string",
+                "default": "application/octet-stream"
+              },
+              "content": {
+                "type": "string",
+                "contentEncoding": "base64",
+                "maxLength": 349528
+              },
+              "inline": {
+                "type": "boolean",
+                "default": false
+              }
+            },
+            "required": [
+              "content"
+            ],
+            "description": "Gmail create_draft attachment field shape; optional filename defaults locally to attachment.bin. MIME type must have valid type/subtype syntax; PNG/JPEG/PDF are target acceptance formats, not the only stored media types. Direct AppFunction base64 input is limited to 262144 decoded bytes in aggregate; GUI authorized-URI import permits 26214400 total attachment bytes (25 MiB), an explicit local size adaptation."
+          },
+          "default": [],
+          "required": false
+        },
+        "requestId": {
+          "type": "string",
+          "description": "Optional local idempotency key; same key/arguments returns admitted prior result, changed arguments fail.",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.email",
+      "function_id": "update_draft",
+      "side_effect": true,
+      "parameters": {
+        "draftId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "email",
+            "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+          },
+          "default": [],
+          "required": false
+        },
+        "cc": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "email",
+            "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+          },
+          "default": [],
+          "required": false
+        },
+        "bcc": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "email",
+            "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+          },
+          "default": [],
+          "required": false
+        },
+        "subject": {
+          "type": "string",
+          "default": "",
+          "required": false
+        },
+        "body": {
+          "type": "string",
+          "default": "",
+          "required": false
+        },
+        "htmlBody": {
+          "type": "string",
+          "default": "",
+          "required": false
+        },
+        "replyToMessageId": {
+          "type": "string",
+          "required": false
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "filename": {
+                "type": "string",
+                "default": "attachment.bin"
+              },
+              "mimeType": {
+                "type": "string",
+                "default": "application/octet-stream"
+              },
+              "content": {
+                "type": "string",
+                "contentEncoding": "base64",
+                "maxLength": 349528
+              },
+              "inline": {
+                "type": "boolean",
+                "default": false
+              }
+            },
+            "required": [
+              "content"
+            ],
+            "description": "Gmail create_draft attachment field shape; optional filename defaults locally to attachment.bin. MIME type must have valid type/subtype syntax; PNG/JPEG/PDF are target acceptance formats, not the only stored media types. Direct AppFunction base64 input is limited to 262144 decoded bytes in aggregate; GUI authorized-URI import permits 26214400 total attachment bytes (25 MiB), an explicit local size adaptation."
+          },
+          "default": [],
+          "required": false
+        },
+        "requestId": {
+          "type": "string",
+          "description": "Optional local idempotency key; same key/arguments returns admitted prior result, changed arguments fail.",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.email",
+      "function_id": "send_draft",
+      "side_effect": true,
+      "parameters": {
+        "draftId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "requestId": {
+          "type": "string",
+          "description": "Optional local idempotency key; same key/arguments returns admitted prior result, changed arguments fail.",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.email",
+      "function_id": "modify_message",
+      "side_effect": true,
+      "parameters": {
+        "messageId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "addLabelIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "required": false
+        },
+        "removeLabelIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "required": false
+        },
+        "requestId": {
+          "type": "string",
+          "description": "Optional local idempotency key; same key/arguments returns admitted prior result, changed arguments fail.",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.email",
+      "function_id": "get_attachment",
+      "side_effect": false,
+      "parameters": {
+        "messageId": {
+          "type": "string",
+          "required": true
+        },
+        "attachmentId": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.email",
+      "function_id": "attach_to_draft",
+      "side_effect": true,
+      "parameters": {
+        "draftId": {
+          "type": "string",
+          "required": true
+        },
+        "attachmentId": {
+          "type": "string",
+          "required": true
+        },
+        "inline": {
+          "type": "boolean",
+          "default": false,
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.email",
+      "function_id": "remove_attachment",
+      "side_effect": true,
+      "parameters": {
+        "draftId": {
+          "type": "string",
+          "required": true
+        },
+        "attachmentId": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.email",
+      "function_id": "list_drafts",
+      "side_effect": false,
+      "parameters": {
+        "q": {
+          "type": "string",
+          "default": "",
+          "required": false
+        },
+        "maxResults": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 100,
+          "required": false
+        },
+        "pageToken": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.email",
+      "function_id": "delete_draft",
+      "side_effect": true,
+      "parameters": {
+        "draftId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "requestId": {
+          "type": "string",
+          "description": "Optional local idempotency key; same key/arguments returns admitted prior result, changed arguments fail.",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.email",
+      "function_id": "import_attachment",
+      "side_effect": true,
+      "parameters": {
+        "draftId": {
+          "type": "string",
+          "minLength": 1,
+          "required": true
+        },
+        "uri": {
+          "type": "string",
+          "description": "Existing authorized content:// URI only.",
+          "required": true
+        }
+      }
+    }
+  ]
+}

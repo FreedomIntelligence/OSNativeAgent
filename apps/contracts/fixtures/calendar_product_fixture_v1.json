@@ -1,0 +1,76 @@
+{
+  "app_id": "calendar",
+  "fixture_id": "calendar_everyday_phone_2027_v1",
+  "logical_time_ms": 1815206400000,
+  "protocol": "osdynamicworld.app_fixture.v1",
+  "provenance": {
+    "claim_boundary": "Fictional deterministic research-world data; not a real account, user trace, live service, or commercial-scale catalog.",
+    "derived_from": "existing DynamicWorld canonical scenario fixtures and product overrides",
+    "kind": "deterministic_synthetic_product_fixture"
+  },
+  "schema_id": "osdynamicworld.fixture.calendar.v1",
+  "state": {
+    "events": {
+      "ha102_airport_pickup": {
+        "description": "Airport pickup",
+        "end_time": 1815232500000,
+        "location": "Beijing Capital Airport pickup area",
+        "time_zone": "Asia/Shanghai",
+        "source_app": "manual",
+        "start_time": 1815230700000,
+        "status": "confirmed",
+        "title": "HA102 airport pickup"
+      },
+      "northstar_contract_review": {
+        "description": "Contract review with Lina Zhao",
+        "end_time": 1815562800000,
+        "location": "Room Cedar",
+        "time_zone": "Asia/Shanghai",
+        "source_app": "manual",
+        "start_time": 1815561000000,
+        "status": "confirmed",
+        "title": "Northstar client session"
+      },
+      "northstar_product_demo": {
+        "description": "Product demo with Lina Zhao",
+        "end_time": 1815558300000,
+        "location": "Room Pine",
+        "time_zone": "Asia/Shanghai",
+        "source_app": "manual",
+        "start_time": 1815555600000,
+        "status": "confirmed",
+        "title": "Northstar client session"
+      },
+      "sleep_clinic_followup": {
+        "description": "Review recent sleep changes",
+        "end_time": 1815390000000,
+        "location": "Northside Sleep Center",
+        "time_zone": "Asia/Shanghai",
+        "source_app": "manual",
+        "start_time": 1815388200000,
+        "status": "confirmed",
+        "title": "Sleep clinic follow-up"
+      },
+      "team_sync": {
+        "attendees": [
+          "lina.zhao@example.com",
+          "alex.chen@example.com"
+        ],
+        "conference_url": "https://meet.dynamicworld.example/team-sync",
+        "description": "Protected existing event",
+        "end_time": 1815467400000,
+        "location": "Conference room A",
+        "recurrence_rule": "FREQ=WEEKLY",
+        "rsvp_status": "accepted",
+        "series_id": "series_team_sync",
+        "series_role": "master",
+        "time_zone": "Asia/Shanghai",
+        "source_app": "manual",
+        "start_time": 1815465600000,
+        "status": "confirmed",
+        "title": "Team sync"
+      }
+    }
+  },
+  "timezone": "Asia/Shanghai"
+}

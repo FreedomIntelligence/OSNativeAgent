@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t023",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T023",
+    "task_id": "v4_t023",
+    "title": "充电器功率预算改选",
+    "challenge_family": "information_integration",
+    "pattern_group": "显式约束下的方案维护",
+    "apps": [
+      "Shopping"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "procurement"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按功率卖家和预算筛选充电器",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t023",
+    "establishment_node": "establish_c17",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D1"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

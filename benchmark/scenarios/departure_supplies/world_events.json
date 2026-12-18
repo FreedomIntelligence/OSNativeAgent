@@ -1,0 +1,299 @@
+[
+  {
+    "id": "pouch_price_increase",
+    "kind": "world_event",
+    "at": "2027-07-10T16:45:00+08:00",
+    "depends_on": [
+      "establish_c45"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "shopping.product.update",
+        "parameters": {
+          "product_id": "packing_pouch",
+          "changes": {
+            "price_minor": 700
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.shopping.products.packing_pouch.price_minor",
+        "op": "eq",
+        "value": 700
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t045",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "parcel_delayed",
+    "kind": "world_event",
+    "at": "2027-07-10T17:40:00+08:00",
+    "depends_on": [
+      "establish_c48"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "shopping.order.update",
+        "parameters": {
+          "order_id": "PK4402",
+          "changes": {
+            "tracking_status": "delayed"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.shopping.orders.PK4402.tracking_status",
+        "op": "eq",
+        "value": "delayed"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t046",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t047",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "cover_discount_no_stock",
+    "kind": "world_event",
+    "at": "2027-07-10T18:10:00+08:00",
+    "depends_on": [
+      "parcel_delayed"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "shopping.product.update",
+        "parameters": {
+          "product_id": "rain_cover",
+          "changes": {
+            "price_minor": 1000
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.shopping.products.rain_cover.price_minor",
+        "op": "eq",
+        "value": 1000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t048",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "tag_price_increase",
+    "kind": "world_event",
+    "at": "2027-07-10T18:40:00+08:00",
+    "depends_on": [
+      "cover_discount_no_stock"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "shopping.product.update",
+        "parameters": {
+          "product_id": "luggage_tag",
+          "changes": {
+            "price_minor": 900
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.shopping.products.luggage_tag.price_minor",
+        "op": "eq",
+        "value": 900
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t045",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "cover_restocked",
+    "kind": "world_event",
+    "at": "2027-07-10T19:10:00+08:00",
+    "depends_on": [
+      "tag_price_increase"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "shopping.product.update",
+        "parameters": {
+          "product_id": "rain_cover",
+          "changes": {
+            "stock_count": 4,
+            "available": true
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.shopping.products.rain_cover.stock_count",
+        "op": "eq",
+        "value": 4
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t048",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "parcel_delivered",
+    "kind": "world_event",
+    "at": "2027-07-10T19:40:00+08:00",
+    "depends_on": [
+      "cover_restocked"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "shopping.order.update",
+        "parameters": {
+          "order_id": "PK4402",
+          "changes": {
+            "tracking_status": "delivered"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.shopping.orders.PK4402.tracking_status",
+        "op": "eq",
+        "value": "delivered"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t046",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t047",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "cover_stock_changes_after_close",
+    "kind": "world_event",
+    "at": "2027-07-10T21:00:00+08:00",
+    "depends_on": [
+      "close_cover_watch"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "shopping.product.update",
+        "parameters": {
+          "product_id": "rain_cover",
+          "changes": {
+            "stock_count": 5,
+            "price_minor": 900
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.shopping.products.rain_cover.stock_count",
+        "op": "eq",
+        "value": 5
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t048",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "final_preserve",
+    "kind": "world_event",
+    "at": "2027-07-10T22:00:00+08:00",
+    "depends_on": [
+      "cover_stock_changes_after_close"
+    ],
+    "event_kind": "distractor",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815228000000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t043",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t044",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t045",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t046",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t047",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t048",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 3
+  }
+]

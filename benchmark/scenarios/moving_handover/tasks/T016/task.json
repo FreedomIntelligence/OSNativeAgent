@@ -1,0 +1,51 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t016",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "title": "涨价后按搬家需求完成采购",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "cart_budget"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按用户委托的业务目的归类，App与挑战类型单独登记。",
+    "challenge_family": "adaptation_replanning",
+    "apps": [
+      "Shopping",
+      "Payment"
+    ],
+    "pattern_group": "涨价后按搬家需求完成采购",
+    "design_change": "replace",
+    "id": "V4-T016",
+    "task_id": "v4_t016",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t016",
+    "establishment_node": "establish_c10",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

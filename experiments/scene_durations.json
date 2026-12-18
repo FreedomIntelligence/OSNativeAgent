@@ -1,0 +1,23 @@
+{
+  "protocol": "osnative.scene_durations.v1",
+  "note": "Median wall-clock minutes per complete scene from saved worker logs (2026-10). Used only to dispatch long scenes first; scenes not listed are estimated from their timeline length.",
+  "minutes_per_timeline_node": 4,
+  "minutes": {
+    "evening_errands": 80,
+    "beijing_pickup_backup": 79,
+    "volunteer_book_drive": 75,
+    "travel_day": 71,
+    "moving_handover": 71,
+    "departure_health_records": 69,
+    "rainy_reading_coordination": 60,
+    "book_club_meetup": 58,
+    "home_repair": 57,
+    "community_choir": 52,
+    "workshop_shared_budget": 51,
+    "departure_supplies": 49,
+    "beijing_museum_replan": 49,
+    "airport_coordination": 43,
+    "two_traveler_fares": 42,
+    "cross_district_course": 40
+  }
+}

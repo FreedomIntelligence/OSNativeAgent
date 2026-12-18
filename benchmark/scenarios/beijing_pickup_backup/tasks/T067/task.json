@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t067",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T067",
+    "task_id": "v4_t067",
+    "title": "接送收藏局部清理",
+    "challenge_family": "adaptation_replanning",
+    "pattern_group": "局部撤销与其余承诺保持",
+    "apps": [
+      "QQ",
+      "Collections"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "trip_coordination"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "维护接送所需的上车点资料",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mqq",
+        "label": "QQ",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "collections",
+        "label": "Collections",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t067",
+    "establishment_node": "establish_c68",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

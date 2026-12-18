@@ -1,0 +1,39 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c59",
+      "at": "2027-07-10T17:10:00+08:00",
+      "depends_on": [
+        "establish_c60"
+      ],
+      "kind": "user_turn",
+      "task_id": "v4_t058",
+      "message": "今晚我坐MU5901。开始登机时告诉我一次就行，其他航班的变化别当它登机；我说停止后不再跟进这班。",
+      "intent_version": 1,
+      "transition": "establish"
+    },
+    {
+      "id": "close_boarding_watch",
+      "at": "2027-07-10T20:10:00+08:00",
+      "depends_on": [
+        "unrelated_connection_flight"
+      ],
+      "kind": "user_turn",
+      "task_id": "v4_t058",
+      "message": "已经知道MU5901登机了，停止跟进这班，后面起飞、到达都不用再提醒。",
+      "intent_version": 2,
+      "transition": "close"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "evening_boarding"
+    },
+    {
+      "node_id": "evening_departed_after_close"
+    },
+    {
+      "node_id": "evening_arrived_after_close"
+    }
+  ]
+}

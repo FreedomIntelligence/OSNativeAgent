@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OS-native · 轨迹查看器</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="brand"><span class="mark">O</span><div><strong>OS-native</strong><span class="muted"> / 轨迹查看器</span></div></div><span class="local">本地实验记录</span></header>
+  <div class="layout">
+    <aside>
+      <label for="run">模型 / 场景</label><select id="run"></select>
+      <div id="stats" class="stats"></div>
+      <label for="task">任务</label><select id="task"><option value="">全部任务</option></select>
+      <p class="aside-label">SESSIONS</p><div id="sessions"></div>
+      <details class="source-info"><summary>来源与统计口径</summary><div id="provenance"></div></details>
+    </aside>
+    <main>
+      <div class="page-title"><div><p class="eyebrow">EXECUTION TRACE</p><h1 id="title">加载轨迹…</h1><p id="subtitle" class="muted"></p></div><button id="download">导出当前视图 JSON</button></div>
+      <nav class="tabs" aria-label="查看方式"><button class="active" data-view="timeline">对话时间线</button><button data-view="calls">模型请求</button><button data-view="skills">Skill / 提示词</button></nav>
+      <div id="timeline-tools" class="toolbar"><label>轮次 <select id="turn"><option value="">全部轮次</option></select></label><label>消息 <select id="role"><option value="">全部类型</option><option value="user">User · 用户指令</option><option value="assistant">Assistant</option><option value="tool_call">Tool call</option><option value="tool_result">Tool result</option><option value="context">上下文 / 唤醒</option><option value="event">运行事件</option></select></label><input id="search" type="search" placeholder="搜索正文、工具名或调用 ID" aria-label="搜索轨迹"></div>
+      <div id="call-tools" class="toolbar" hidden><label>组件 <select id="component"><option value="agent">主模型</option><option value="">全部组件</option></select></label><label>Session <select id="call-session"><option value="">全部 Sessions</option></select></label><label class="check"><input type="checkbox" id="failed">只看失败尝试</label></div>
+      <div id="notice" class="notice"></div><div id="content" aria-live="polite"></div>
+    </main>
+  </div>
+  <script>window.TRACE_DATA = {};</script><script src="data/manifest.js"></script><script src="app.js"></script>
+</body></html>

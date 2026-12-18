@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t049",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T049",
+    "task_id": "v4_t049",
+    "title": "游览收藏局部取消",
+    "challenge_family": "adaptation_replanning",
+    "pattern_group": "局部撤销与其余承诺保持",
+    "apps": [
+      "Maps"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "sightseeing"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "维护游览地点收藏",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mgaode",
+        "label": "Maps",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t049",
+    "establishment_node": "establish_c49",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "grounding_intent",
+    "expected_dynamicity_depth": "D1"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

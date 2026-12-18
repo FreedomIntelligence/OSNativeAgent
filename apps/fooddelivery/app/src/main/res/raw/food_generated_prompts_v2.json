@@ -1,0 +1,36 @@
+{
+  "protocol": "osdynamicworld.generated_content_prompts.v2",
+  "created_at": "2026-10-15",
+  "generation_mode": "built-in image_gen",
+  "use": "Fictional menu serving suggestions; not evidence of actual ingredients, allergens or portions.",
+  "historical_prompt_coverage": "This record contains the three new v2 assets. The previously referenced v1 prompt file is absent from this checkout; earlier prompts have not been reconstructed.",
+  "assets": [
+    {
+      "id": "croissant",
+      "resource": "food_butter_croissant_original_v2.png",
+      "role": "butter_croissant",
+      "title": "Illustrative butter croissant",
+      "prompt": "Use case: product-mockup. Create a single square photorealistic food catalog photograph for a fictional restaurant menu item Butter Croissant. One authentic golden crescent French butter croissant on a plain cream ceramic plate, visibly flaky laminated pastry layers and airy torn pastry crumb, not a smooth bread roll. Natural cafe window light, warm neutral table, no hands, no people, no packaging, no logo, no lettering, no watermark, no fillings or toppings. Close realistic restaurant serving suggestion, entire croissant comfortably within the frame, clean composition suitable for a mobile food menu thumbnail and detail page. Opaque background.",
+      "source_asset": "imagegen/exec-772f1bcb-e419-47d8-9973-ccd4e135b105.png",
+      "prompt_id": "croissant_v2"
+    },
+    {
+      "id": "garlic_knots",
+      "resource": "food_garlic_knots_original_v2.png",
+      "role": "garlic_knots",
+      "title": "Illustrative garlic bread knots",
+      "prompt": "Use case: product-mockup. Create a single square photorealistic food catalog photograph for a fictional restaurant menu item Garlic Knots. A small serving of clearly knotted oven-baked bread rolls, golden crust, lightly brushed with garlic butter and a little chopped parsley, on a plain cream ceramic plate. The shapes must be visibly bread knots, not dumplings or croissants. Natural restaurant window light, warm neutral table, no people, hands, packaging, branding, lettering, watermark, extra dishes, dipping sauce, or cheese. Close realistic serving suggestion, all rolls comfortably in frame, suitable for a mobile food menu thumbnail and detail page. Opaque background.",
+      "source_asset": "imagegen/exec-badf85be-e5ad-40e5-8e39-06537287271b.png",
+      "prompt_id": "garlic_knots_v2"
+    },
+    {
+      "id": "cold_brew",
+      "resource": "food_cold_brew_original_v2.png",
+      "role": "cold_brew",
+      "title": "Illustrative black iced cold-brew coffee",
+      "prompt": "Use case: product-mockup. Create a single square photorealistic beverage catalog photograph for a fictional restaurant menu item Cold Brew. One unbranded clear straight-sided glass of dark black cold-brew coffee over clear ice cubes, no milk, cream, foam, whipped topping, syrups, garnish, straw, logos, text, or packaging. Natural cafe window light, warm neutral tabletop, realistic light condensation on the glass, no hands or people. Clean single-product restaurant serving suggestion, entire glass comfortably in frame, suitable for a mobile food ordering menu thumbnail and detail page. Opaque background.",
+      "source_asset": "imagegen/exec-7eba043f-5ddb-4c1a-9d50-6f670f5809d7.png",
+      "prompt_id": "cold_brew_v2"
+    }
+  ]
+}

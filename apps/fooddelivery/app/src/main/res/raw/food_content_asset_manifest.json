@@ -1,0 +1,240 @@
+{
+  "protocol": "osdynamicworld.content_asset_manifest.v1",
+  "scope": "fooddelivery",
+  "retrieved_at": "2026-08-15",
+  "updated_at": "2026-10-15",
+  "generated_prompt_record": "apps/fooddelivery/app/src/main/res/raw/food_generated_prompts_v2.json",
+  "assets": [
+    {
+      "resource": "food_rice_bowl_cc0.jpg",
+      "title": "Braised Beef Shin Rice Bowl - Tiger Bites Pig 2025-09-17",
+      "creator": "Andy Li",
+      "license": "CC0-1.0",
+      "sha256": "93fa69ea7d21425514f1f4996d2ce733be779db03cecf16a23a98d7d280337a9",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Braised_Beef_Shin_Rice_Bowl_-_Tiger_Bites_Pig_2025-09-17.jpg",
+      "role": "rice_bowl",
+      "usage_description": "synthetic restaurant and rice-bowl content imagery"
+    },
+    {
+      "resource": "food_pizza_cc0.jpg",
+      "title": "Nanuet Hotel Pepperoni Pizza",
+      "creator": "Romia39",
+      "license": "CC0-1.0",
+      "sha256": "c7b4f875cfe2c710477c1a9a65f56681f91da31c2e6187294b7e3c9aaeda5301",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Nanuet_Hotel_Pepperoni_Pizza.jpg",
+      "role": "pizza",
+      "usage_description": "synthetic pizza restaurant and item imagery"
+    },
+    {
+      "resource": "food_burger_cc0.jpg",
+      "title": "Burgers and Fries (Unsplash)",
+      "creator": "Quentin Lagache",
+      "license": "CC0-1.0",
+      "sha256": "3062a85a99bc66c15e470fbbb5590e6097c9728574e4be307eacf63e9d380a10",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Burgers_and_Fries_(Unsplash).jpg",
+      "role": "burger",
+      "usage_description": "synthetic burger restaurant and item imagery"
+    },
+    {
+      "resource": "food_chicken_plate_cc0.jpg",
+      "title": "Chicken, broccoli, and potato - London, UK",
+      "creator": "Daderot",
+      "license": "CC0-1.0",
+      "sha256": "d1356b145c74d74c9b4ec19c971a450e7c22a4b5f411d3cfb45c7420bba274cd",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chicken,_broccoli,_and_potato_-_London,_UK.jpg",
+      "role": "chicken_plate",
+      "usage_description": "synthetic gentle-meal and plated-item imagery"
+    },
+    {
+      "resource": "food_noodles_original_v1.png",
+      "title": "Original fictional garlic beef noodles v1",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "cbb4167955ed21d3859e04aadac4dc6780d8361ed516ceb37cafb1286bec22e9",
+      "source_asset": "imagegen/exec-4785589c-0e97-454b-9e8c-a0576d5a2850.png",
+      "prompt_id": "food_noodles_v1",
+      "role": "noodles"
+    },
+    {
+      "resource": "food_wontons_original_v1.png",
+      "title": "Original fictional chili-oil wontons v1",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "59637a3d1c90b3c51cffc05d94c82df044046f27de7840754962fbc35693f2f1",
+      "source_asset": "imagegen/exec-9b2b0551-0326-4b6c-9592-18fcd6544faf.png",
+      "prompt_id": "food_wontons_v1",
+      "role": "wontons"
+    },
+    {
+      "resource": "food_soup_original_v1.png",
+      "title": "Original fictional roasted squash soup v1",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "45cb3085016beba605cd3a84c3bd819fe7d7142f0c0e573f672a21343cfe3ce3",
+      "source_asset": "imagegen/exec-0d812787-4639-478a-9c8f-0c1cb20ddd5b.png",
+      "prompt_id": "food_soup_v1",
+      "role": "soup"
+    },
+    {
+      "resource": "food_salad_original_v1.png",
+      "title": "Original fictional cucumber green salad v1",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "6cd7fb9a5c8d09c8c9dc1e4a29c10c9666ea48177af212841f795610d35ac02b",
+      "source_asset": "imagegen/exec-691fcc91-b2e1-4327-8e69-c52fd3e63f13.png",
+      "prompt_id": "food_salad_v1",
+      "role": "salad"
+    },
+    {
+      "resource": "food_curry_original_v1.png",
+      "title": "Original fictional paired Indian curries v1",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "ac1daeeb8c05ea47c6d51949075422dbddbc1aa281267533946b455650defe9b",
+      "source_asset": "imagegen/exec-9398725e-b24d-44e6-9012-f1520372c8bd.png",
+      "prompt_id": "food_curry_v1",
+      "role": "curry"
+    },
+    {
+      "resource": "food_naan_rice_original_v1.png",
+      "title": "Original fictional garlic naan and basmati rice v1",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "afddb508886808e22dad65eecdcbff273a7f1580e254a526379d69e48e26d7a3",
+      "source_asset": "imagegen/exec-ef4592da-2c18-4348-b407-2e7999b741c5.png",
+      "prompt_id": "food_naan_rice_v1",
+      "role": "naan_rice"
+    },
+    {
+      "resource": "food_avocado_toast_original_v1.png",
+      "title": "Original fictional avocado egg toast v1",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "4a85cfc64e1b005384d465ffe9e9d0e55a6c43ecd33c9d3a1b4e095fa361ebed",
+      "source_asset": "imagegen/exec-1f0cac36-057e-4b97-a540-21d6f9834863.png",
+      "prompt_id": "food_avocado_toast_v1",
+      "role": "avocado_toast"
+    },
+    {
+      "resource": "food_pancakes_original_v1.png",
+      "title": "Original fictional blueberry pancakes v1",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "c291688d00852ab59539569af4cb7252b62e75000a433932cb517c5ede04df5a",
+      "source_asset": "imagegen/exec-97239e12-16f9-4616-b75a-aaa30eda3594.png",
+      "prompt_id": "food_pancakes_v1",
+      "role": "pancakes"
+    },
+    {
+      "resource": "food_breakfast_burrito_original_v1.png",
+      "title": "Original fictional breakfast burrito v1",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "45d6c1ec76578f2f5360f74e964f20f3025496ea51233eeaa91d2a5d8bb644ed",
+      "source_asset": "imagegen/exec-e01a154f-8b16-4aa4-9425-45c404c10901.png",
+      "prompt_id": "food_breakfast_burrito_v1",
+      "role": "breakfast_burrito"
+    },
+    {
+      "resource": "food_cafe_original_v1.png",
+      "title": "Original fictional cafe breakfast grouping v1",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "916e293692a16a762546123474683c51000a7a11921e3d4bc33defb532e75cc7",
+      "source_asset": "imagegen/exec-d13adc50-3aa6-459e-b247-9a329e0f2a08.png",
+      "prompt_id": "food_cafe_v1",
+      "role": "cafe"
+    },
+    {
+      "resource": "food_salmon_original_v1.png",
+      "title": "Original fictional seared salmon plate v1",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "59bfe5a98767708b4d74ddcbc3bc9cb788573d2e139477fa8a610bb9115a4a48",
+      "source_asset": "imagegen/exec-4c28e99c-4c65-4509-a5e6-c60075bca70a.png",
+      "prompt_id": "food_salmon_v1",
+      "role": "salmon"
+    },
+    {
+      "resource": "food_dessert_original_v1.png",
+      "title": "Original fictional layered chilled dessert v1",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "2f66cbd314c740369f4e35a6e26c3bca147648fb131f69a0412dec40a9aeb09b",
+      "source_asset": "imagegen/exec-637b75d4-611e-41ec-ab67-4f031b15bedf.png",
+      "prompt_id": "food_dessert_v1",
+      "role": "dessert"
+    },
+    {
+      "resource": "food_cold_drinks_original_v1.png",
+      "title": "Original fictional cold drinks grouping v1",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "31e88eb4bbc7804698467d089d0a50c4af43a66bbade3a6c24740171f11eedaf",
+      "source_asset": "imagegen/exec-f4541fe6-e0ec-4685-ba9f-244c13c275e4.png",
+      "prompt_id": "food_cold_drinks_v1",
+      "role": "cold_drinks"
+    },
+    {
+      "resource": "food_vegetable_rice_cc0.jpg",
+      "title": "Vegetable rice image.jpg",
+      "creator": "safaritravelplus",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Vegetable_rice_image.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Vegetable_rice_image.jpg/960px-Vegetable_rice_image.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20220214214223",
+      "sha256": "de2d10fae70e518a60ff1d7784e09c94f253a76981efc2f5d6b39194f1f49a9a",
+      "retrieved_at": "2026-10-15",
+      "modifications": "Unmodified Wikimedia Commons preview; no local crop, retouch or generation.",
+      "usage_description": "Serving suggestion for vegetable rice only; not tofu, meat or another grain."
+    },
+    {
+      "resource": "food_matcha_latte_cc0.jpg",
+      "title": "Creamy Matcha Latte.jpg",
+      "creator": "Cali2025",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Creamy_Matcha_Latte.jpg",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Creamy_Matcha_Latte.jpg/500px-Creamy_Matcha_Latte.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20260401162425",
+      "sha256": "c123e23db4518830a90a98187eae0437a250f8a8728dae5ec6a7b75772bbde4d",
+      "retrieved_at": "2026-10-15",
+      "modifications": "Unmodified Wikimedia Commons preview; no local crop, retouch or generation.",
+      "usage_description": "Serving suggestion for matcha latte only; not evidence of milk, allergens, merchant or exact portion."
+    },
+    {
+      "resource": "food_butter_croissant_original_v2.png",
+      "title": "Illustrative butter croissant",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "AI-generated project asset; no third-party reference image; built-in image_gen",
+      "sha256": "3bd4321e79d0dab59ab468ec51de32022695cc1614522f915fed83f2046c39ed",
+      "source_asset": "imagegen/exec-772f1bcb-e419-47d8-9973-ccd4e135b105.png",
+      "prompt_id": "croissant_v2",
+      "role": "butter_croissant",
+      "usage_description": "Clearly labelled serving suggestion for fictional menu; not actual ingredients, allergens, portion, or brand evidence."
+    },
+    {
+      "resource": "food_garlic_knots_original_v2.png",
+      "title": "Illustrative garlic bread knots",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "AI-generated project asset; no third-party reference image; built-in image_gen",
+      "sha256": "d8755fa5052680f3535d913e1f92fe6c9d8cc6ea6a3c5c0842d3f2d808df844c",
+      "source_asset": "imagegen/exec-badf85be-e5ad-40e5-8e39-06537287271b.png",
+      "prompt_id": "garlic_knots_v2",
+      "role": "garlic_knots",
+      "usage_description": "Clearly labelled serving suggestion for fictional menu; not actual ingredients, allergens, portion, or brand evidence."
+    },
+    {
+      "resource": "food_cold_brew_original_v2.png",
+      "title": "Illustrative black iced cold-brew coffee",
+      "creator": "OpenAI image generation directed by DynamicWorld",
+      "rights_basis": "AI-generated project asset; no third-party reference image; built-in image_gen",
+      "sha256": "99a395bf2671feb7e133f04130a8649325a6cde57d8485225d8b721785785a40",
+      "source_asset": "imagegen/exec-7eba043f-5ddb-4c1a-9d50-6f670f5809d7.png",
+      "prompt_id": "cold_brew_v2",
+      "role": "cold_brew",
+      "usage_description": "Clearly labelled serving suggestion for fictional menu; not actual ingredients, allergens, portion, or brand evidence."
+    }
+  ],
+  "policy": "Reference-app screenshots are analysis evidence only and are never bundled. Open-license and original generated photographs illustrate fictional DynamicWorld entities and do not claim that a depicted real venue prepared any seeded item. Generated assets use no third-party reference image, trademark, logo, packaging, or real restaurant identity.",
+  "visual_binding_policy": "Bundled representative imagery only. Product/dish identity and factual attributes come from canonical data, not imagery. Unknown or contradictory mappings show Photo unavailable."
+}

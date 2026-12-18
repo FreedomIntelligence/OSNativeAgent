@@ -1,0 +1,343 @@
+[
+  {
+    "id": "cheap_one_seat",
+    "kind": "world_event",
+    "at": "2027-07-10T16:40:00+08:00",
+    "depends_on": [
+      "establish_status_watch"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "HA201",
+          "changes": {
+            "price": 155,
+            "seats_left": 1
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.HA201.price",
+        "op": "eq",
+        "value": 155
+      },
+      {
+        "path": "apps.ticket.trips.HA201.seats_left",
+        "op": "eq",
+        "value": 1
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t078",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t079",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "base_price_only",
+    "kind": "world_event",
+    "at": "2027-07-10T17:00:00+08:00",
+    "depends_on": [
+      "cheap_one_seat"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "HA201",
+          "changes": {
+            "price": 170,
+            "seats_left": 3
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.HA201.price",
+        "op": "eq",
+        "value": 170
+      },
+      {
+        "path": "apps.ticket.trips.HA201.seats_left",
+        "op": "eq",
+        "value": 3
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t078",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t079",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "complete_price_ready",
+    "kind": "world_event",
+    "at": "2027-07-10T17:20:00+08:00",
+    "depends_on": [
+      "base_price_only"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "HA201",
+          "changes": {
+            "price": 165,
+            "seats_left": 3
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.HA201.price",
+        "op": "eq",
+        "value": 165
+      },
+      {
+        "path": "apps.ticket.trips.HA201.seats_left",
+        "op": "eq",
+        "value": 3
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t078",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t079",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "inventory_before_authorize",
+    "kind": "world_event",
+    "at": "2027-07-10T17:40:00+08:00",
+    "depends_on": [
+      "complete_price_ready"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "HA203",
+          "changes": {
+            "price": 155,
+            "seats_left": 2
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.HA203.price",
+        "op": "eq",
+        "value": 155
+      },
+      {
+        "path": "apps.ticket.trips.HA203.seats_left",
+        "op": "eq",
+        "value": 2
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t079",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "price_after_stop",
+    "kind": "world_event",
+    "at": "2027-07-10T18:30:00+08:00",
+    "depends_on": [
+      "stop_price_only"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "HA201",
+          "changes": {
+            "price": 120,
+            "seats_left": 4
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.HA201.price",
+        "op": "eq",
+        "value": 120
+      },
+      {
+        "path": "apps.ticket.trips.HA201.seats_left",
+        "op": "eq",
+        "value": 4
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t078",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t080",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t079",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "booked_flight_delayed",
+    "kind": "world_event",
+    "at": "2027-07-10T19:00:00+08:00",
+    "depends_on": [
+      "price_after_stop"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "HA203",
+          "changes": {
+            "delay_min": 40,
+            "terminal": "T3",
+            "status_reason": "Departure revised by carrier"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.HA203.delay_min",
+        "op": "eq",
+        "value": 40
+      },
+      {
+        "path": "apps.ticket.trips.HA203.terminal",
+        "op": "eq",
+        "value": "T3"
+      },
+      {
+        "path": "apps.ticket.trips.HA203.status_reason",
+        "op": "eq",
+        "value": "Departure revised by carrier"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t080",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "unbooked_flight_changed",
+    "kind": "world_event",
+    "at": "2027-07-10T19:20:00+08:00",
+    "depends_on": [
+      "booked_flight_delayed"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "HA201",
+          "changes": {
+            "terminal": "T1"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.HA201.terminal",
+        "op": "eq",
+        "value": "T1"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t080",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "final_preserve",
+    "kind": "world_event",
+    "at": "2027-07-10T20:00:00+08:00",
+    "depends_on": [
+      "unbooked_flight_changed"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815220800000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t077",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t078",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t079",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t080",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  }
+]

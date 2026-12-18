@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "tools": [
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_direction_bicycling",
+      "side_effect": false,
+      "parameters": {
+        "destination": {
+          "type": "string",
+          "required": true
+        },
+        "need_geo": {
+          "type": "boolean",
+          "required": false
+        },
+        "origin": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_direction_driving",
+      "side_effect": false,
+      "parameters": {
+        "destination": {
+          "type": "string",
+          "required": true
+        },
+        "need_geo": {
+          "type": "boolean",
+          "required": false
+        },
+        "origin": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_direction_transit",
+      "side_effect": false,
+      "parameters": {
+        "city": {
+          "type": "string",
+          "required": true
+        },
+        "destination": {
+          "type": "string",
+          "required": true
+        },
+        "origin": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_direction_walking",
+      "side_effect": false,
+      "parameters": {
+        "destination": {
+          "type": "string",
+          "required": true
+        },
+        "need_geo": {
+          "type": "boolean",
+          "required": false
+        },
+        "origin": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_place_around",
+      "side_effect": false,
+      "parameters": {
+        "keywords": {
+          "type": "string",
+          "required": true
+        },
+        "location": {
+          "type": "string",
+          "required": true
+        },
+        "max_distance": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_regeocode",
+      "side_effect": false,
+      "parameters": {
+        "location": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.phoneuse.mgaode",
+      "function_id": "maps_textsearch",
+      "side_effect": false,
+      "parameters": {
+        "city": {
+          "type": "string",
+          "required": true
+        },
+        "keywords": {
+          "type": "string",
+          "required": true
+        },
+        "location": {
+          "type": "string",
+          "required": false
+        }
+      }
+    }
+  ]
+}

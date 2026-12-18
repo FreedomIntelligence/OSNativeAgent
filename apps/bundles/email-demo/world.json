@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "app_id": "email",
+  "events": [
+    {
+      "id": "email.incoming.v1",
+      "command_ref": "email.world.inject_incoming.v1",
+      "public_observation_ref": "email.public.incoming"
+    }
+  ],
+  "lifecycle": {
+    "reset_ref": "email.world.reset.v1",
+    "seed_ref": "email.world.seed.v1",
+    "snapshot_ref": "email.world.snapshot.v1",
+    "readback_ref": "email.world_snapshot"
+  }
+}

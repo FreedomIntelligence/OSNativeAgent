@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "tools": [
+    {
+      "package": "com.dynamicworld.hotelbooking",
+      "function_id": "searchHotels",
+      "side_effect": false,
+      "parameters": {
+        "query": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.hotelbooking",
+      "function_id": "subscribeHotel",
+      "side_effect": true,
+      "parameters": {
+        "hotel_id": {
+          "type": "integer",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.hotelbooking",
+      "function_id": "unsubscribeHotel",
+      "side_effect": true,
+      "parameters": {
+        "hotel_id": {
+          "type": "integer",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.hotelbooking",
+      "function_id": "listHotelWatches",
+      "side_effect": false,
+      "parameters": {}
+    },
+    {
+      "package": "com.dynamicworld.hotelbooking",
+      "function_id": "searchAlertOffers",
+      "side_effect": false,
+      "parameters": {
+        "query": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.hotelbooking",
+      "function_id": "subscribePriceAlert",
+      "side_effect": true,
+      "parameters": {
+        "offer_id": {
+          "type": "string",
+          "required": true
+        },
+        "start_date": {
+          "type": "string",
+          "required": false
+        },
+        "end_date": {
+          "type": "string",
+          "required": false
+        },
+        "quantity": {
+          "type": "integer",
+          "required": false
+        },
+        "guests": {
+          "type": "integer",
+          "required": false
+        },
+        "currency": {
+          "type": "string",
+          "required": true
+        },
+        "mode": {
+          "type": "string",
+          "required": true
+        },
+        "maximum_price_minor": {
+          "type": "integer",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.hotelbooking",
+      "function_id": "listPriceAlerts",
+      "side_effect": false,
+      "parameters": {}
+    },
+    {
+      "package": "com.dynamicworld.hotelbooking",
+      "function_id": "cancelPriceAlert",
+      "side_effect": true,
+      "parameters": {
+        "subscription_id": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.hotelbooking",
+      "function_id": "listSavedItems",
+      "side_effect": false,
+      "parameters": {}
+    },
+    {
+      "package": "com.dynamicworld.hotelbooking",
+      "function_id": "setSavedItem",
+      "side_effect": true,
+      "parameters": {
+        "favorite_id": {
+          "type": "string",
+          "required": true
+        },
+        "saved": {
+          "type": "boolean",
+          "required": true
+        },
+        "alert_spec_json": {
+          "type": "string",
+          "required": false
+        }
+      }
+    }
+  ]
+}

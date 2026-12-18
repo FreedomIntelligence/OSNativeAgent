@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t063",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T063",
+    "task_id": "v4_t063",
+    "title": "住宿预算修订与预约保持",
+    "challenge_family": "risk_privacy_decision",
+    "pattern_group": "有约束的交易与订单保持",
+    "apps": [
+      "Hotel",
+      "Payment"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "lodging"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "预算调整后购买并保持私人住宿",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "hotelbooking",
+        "label": "Hotel",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t063",
+    "establishment_node": "establish_c64",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

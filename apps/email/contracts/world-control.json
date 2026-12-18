@@ -1,0 +1,15 @@
+{
+  "protocol": "osnative.email.development_world.v1",
+  "app": "email",
+  "package": "com.dynamicworld.email",
+  "adapter": "osnativeworld.benchmark.android_email_world.EmailAndroidWorldAdapter",
+  "runner": "osnativeworld.benchmark.dynamic_world.DynamicMobileWorldRunner",
+  "provider": "com.dynamicworld.email.world",
+  "methods": ["reset", "apply_event", "snapshot"],
+  "authorization": "Android Binder caller UID 0, shell 2000, or Email app UID; denied to ordinary apps",
+  "target": "apps.email.messages.<message_id>",
+  "mutations": {"set": "receive_message", "merge": "upsert_message", "delete": "delete_message"},
+  "public_signals": {"receive_message": "ordinary Android notification after commit", "upsert_message": "GUI/current-query update", "delete_message": "GUI/current-query update"},
+  "snapshot_tables": ["messages", "drafts", "attachments", "message_attachments", "operations", "world_events", "deliveries", "state"],
+  "admission": "Opt-in development extension; not part of the frozen 13-App World or 18-App/88-task formal release"
+}

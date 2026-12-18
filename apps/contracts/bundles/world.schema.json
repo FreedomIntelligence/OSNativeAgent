@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:osnative:app-bundle:world:v1",
+  "title": "world",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "app_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "events": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "command_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "public_observation_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "command_ref",
+          "public_observation_ref"
+        ]
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reset_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "readback_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "reset_ref",
+        "seed_ref",
+        "snapshot_ref",
+        "readback_ref"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "app_id",
+    "events",
+    "lifecycle"
+  ]
+}

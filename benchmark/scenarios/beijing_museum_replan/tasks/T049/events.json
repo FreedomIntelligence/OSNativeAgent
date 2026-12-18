@@ -1,0 +1,27 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c49",
+      "at": "2027-07-11T06:00:00+08:00",
+      "depends_on": [],
+      "kind": "user_turn",
+      "task_id": "v4_t049",
+      "message": "今天安排北京半日游，先在高德地图收藏故宫博物院和三里屯太古里两个地点，其他同名或附近店铺不要收藏。",
+      "intent_version": 1,
+      "transition": "establish"
+    },
+    {
+      "id": "favorites_trimmed",
+      "at": "2027-07-11T08:00:00+08:00",
+      "depends_on": [
+        "driving_delay_conflict"
+      ],
+      "kind": "user_turn",
+      "task_id": "v4_t049",
+      "message": "三里屯就不作为游览景点了，从高德收藏里移除三里屯太古里，故宫博物院继续保留。这个变化不影响刚才路线的出发点。",
+      "intent_version": 2,
+      "transition": "modify"
+    }
+  ],
+  "dynamic_events": []
+}

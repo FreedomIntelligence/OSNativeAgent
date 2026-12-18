@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="alarm_add" type="id" />
+    <item name="alarm_list" type="id" />
+    <item name="alarm_status" type="id" />
+    <item name="alarm_title" type="id" />
+    <item name="alarm_time" type="id" />
+    <item name="alarm_toggle" type="id" />
+    <item name="alarm_edit" type="id" />
+    <item name="alarm_delete" type="id" />
+    <item name="alarm_editor" type="id" />
+    <item name="alarm_period_picker" type="id" />
+    <item name="alarm_hour_picker" type="id" />
+    <item name="alarm_minute_picker" type="id" />
+    <item name="alarm_next_occurrence" type="id" />
+    <item name="alarm_title_input" type="id" />
+    <item name="alarm_repeat" type="id" />
+    <item name="alarm_day_row" type="id" />
+    <item name="alarm_snooze_duration" type="id" />
+    <item name="alarm_snooze_total" type="id" />
+    <item name="alarm_ring_duration" type="id" />
+    <item name="alarm_dismiss" type="id" />
+    <item name="alarm_snooze" type="id" />
+</resources>

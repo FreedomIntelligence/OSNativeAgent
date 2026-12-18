@@ -1,0 +1,23 @@
+packages:
+  - dsh-osnative
+  - profile
+
+allowBuilds:
+  # Restore node-pty spawn-helper executable permissions.
+  '@deepseek-ai/dsh-subprocess-local': true
+  # Published preinstall only echoes a no-op; no generated assets required.
+  '@google/genai': false
+  # Select/validate the native FFI prebuild (or build it locally).
+  koffi: true
+  # Select/build the PTY native module and prepare platform helper files.
+  node-pty: true
+  # Package-local dependency version compatibility check.
+  protobufjs: true
+
+patchedDependencies:
+  '@deepseek-ai/dsh-llm-pi-ai@0.1.1-rc.2': patches/@deepseek-ai__dsh-llm-pi-ai@0.1.1-rc.2.patch
+  '@deepseek-ai/dsh-repeat-tool-reminder@0.1.1-rc.2': patches/@deepseek-ai__dsh-repeat-tool-reminder@0.1.1-rc.2.patch
+
+peerDependencyRules:
+  allowedVersions:
+    react: '>=16.8.0'

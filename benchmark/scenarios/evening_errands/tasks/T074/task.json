@@ -1,0 +1,51 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t074",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "title": "充电宝有货且达价才通知，停止后保持",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "price_watch"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按用户委托的业务目的归类，App与挑战类型单独登记。",
+    "challenge_family": "event_timing",
+    "apps": [
+      "Shopping",
+      "Payment"
+    ],
+    "pattern_group": "充电宝有货且达价才通知，停止后保持",
+    "design_change": "add",
+    "id": "V4-T074",
+    "task_id": "v4_t074",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t074",
+    "establishment_node": "establish_powerbank_watch",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

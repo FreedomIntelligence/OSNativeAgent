@@ -1,0 +1,2193 @@
+{
+  "contractVersion": "email-local-v1",
+  "scope": "One local synthetic mailbox. No Gmail credentials, OAuth, SMTP, IMAP or Internet email delivery.",
+  "schemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "definitions": {
+    "EmailAddress": {
+      "type": "string",
+      "format": "email",
+      "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+    },
+    "AttachmentInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "filename": {
+          "type": "string",
+          "default": "attachment.bin"
+        },
+        "mimeType": {
+          "type": "string",
+          "default": "application/octet-stream"
+        },
+        "content": {
+          "type": "string",
+          "contentEncoding": "base64",
+          "maxLength": 349528
+        },
+        "inline": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "content"
+      ],
+      "description": "Gmail create_draft attachment field shape; optional filename defaults locally to attachment.bin. MIME type must have valid type/subtype syntax; PNG/JPEG/PDF are target acceptance formats, not the only stored media types. Direct AppFunction base64 input is limited to 262144 decoded bytes in aggregate; GUI authorized-URI import permits 26214400 total attachment bytes (25 MiB), an explicit local size adaptation."
+    },
+    "AttachmentMetadata": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "mimeType": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inline": {
+          "type": "boolean"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "attachmentId": {
+          "type": "string",
+          "description": "Local compatibility alias equal to id."
+        },
+        "contentUri": {
+          "type": "string",
+          "description": "App-owned content URI. Call get_attachment to obtain the caller's Android read grant."
+        }
+      },
+      "required": [
+        "id",
+        "filename",
+        "mimeType",
+        "size",
+        "inline",
+        "sha256",
+        "attachmentId",
+        "contentUri"
+      ]
+    },
+    "Message": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "threadId": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "toRecipients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EmailAddress"
+          }
+        },
+        "ccRecipients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EmailAddress"
+          }
+        },
+        "bccRecipients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EmailAddress"
+          }
+        },
+        "plaintextBody": {
+          "type": "string"
+        },
+        "htmlBody": {
+          "type": "string"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AttachmentMetadata"
+          }
+        },
+        "labelIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "replyToMessageId": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "internalDate": {
+          "type": "integer",
+          "description": "Unix timestamp in milliseconds (Gmail REST internalDate semantics)."
+        },
+        "resourceVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Local mailbox revision at last mutation."
+        }
+      },
+      "required": [
+        "id",
+        "threadId",
+        "subject",
+        "from",
+        "toRecipients",
+        "ccRecipients",
+        "bccRecipients",
+        "plaintextBody",
+        "htmlBody",
+        "internalDate",
+        "labelIds",
+        "attachments",
+        "resourceVersion"
+      ],
+      "description": "Local full-content projection: sender -> from, date -> internalDate; resourceVersion is a local extension. Bcc exists only in owner's draft/sent view; received mail has no hidden recipients manufactured. Preview-only MCP snippet/attachmentIds are omitted; attachments supplies IDs and metadata."
+    },
+    "Draft": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "message": {
+          "$ref": "#/definitions/Message"
+        }
+      },
+      "required": [
+        "id",
+        "message"
+      ],
+      "description": "REST-style draft container; stable draft id and current message. Explicit output adaptation from flat MCP Draft."
+    },
+    "DraftFields": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "to": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EmailAddress"
+          },
+          "default": []
+        },
+        "cc": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EmailAddress"
+          },
+          "default": []
+        },
+        "bcc": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EmailAddress"
+          },
+          "default": []
+        },
+        "subject": {
+          "type": "string",
+          "default": ""
+        },
+        "body": {
+          "type": "string",
+          "default": ""
+        },
+        "htmlBody": {
+          "type": "string",
+          "default": ""
+        },
+        "replyToMessageId": {
+          "type": "string"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AttachmentInput"
+          },
+          "default": []
+        },
+        "requestId": {
+          "type": "string",
+          "description": "Optional local idempotency key; same key/arguments returns admitted prior result, changed arguments fail."
+        }
+      }
+    },
+    "LocalDeliveryReceipt": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "messageId": {
+          "type": "string"
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EmailAddress"
+          }
+        },
+        "transport": {
+          "type": "string",
+          "enum": [
+            "simulation_local"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "LOCAL_DELIVERED"
+          ]
+        },
+        "rfc822File": {
+          "type": "string",
+          "description": "Opaque local spool filename, not an externally accessible path."
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "messageId",
+        "recipients",
+        "transport",
+        "status",
+        "rfc822File",
+        "sha256",
+        "timestamp"
+      ]
+    }
+  },
+  "functions": [
+    {
+      "name": "list_messages",
+      "effect": "read",
+      "sources": [
+        "gmail-rest-list-messages",
+        "gmail-rest-filter-guide",
+        "gmail-gui-search"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "q": {
+            "type": "string",
+            "default": ""
+          },
+          "maxResults": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 100
+          },
+          "pageToken": {
+            "type": "string"
+          },
+          "labelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "includeSpamTrash": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "threadId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "threadId"
+              ]
+            }
+          },
+          "nextPageToken": {
+            "type": "string"
+          },
+          "resultSizeEstimate": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "messages",
+          "resultSizeEstimate"
+        ]
+      },
+      "semantics": "Read live records; all labelIds are required conjunctively. Default excludes TRASH/SPAM. Empty q returns current visible messages. Stable date-descending/id-ascending order. Unsupported query syntax must fail, never silently match everything."
+    },
+    {
+      "name": "get_message",
+      "effect": "read",
+      "sources": [
+        "gmail-mcp-get-message"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "messageId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "toRecipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            }
+          },
+          "ccRecipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            }
+          },
+          "bccRecipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            }
+          },
+          "plaintextBody": {
+            "type": "string"
+          },
+          "htmlBody": {
+            "type": "string"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "filename": {
+                  "type": "string"
+                },
+                "mimeType": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "inline": {
+                  "type": "boolean"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "attachmentId": {
+                  "type": "string",
+                  "description": "Local compatibility alias equal to id."
+                },
+                "contentUri": {
+                  "type": "string",
+                  "description": "App-owned content URI. Call get_attachment to obtain the caller's Android read grant."
+                }
+              },
+              "required": [
+                "id",
+                "filename",
+                "mimeType",
+                "size",
+                "inline",
+                "sha256",
+                "attachmentId",
+                "contentUri"
+              ]
+            }
+          },
+          "labelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "replyToMessageId": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "internalDate": {
+            "type": "integer",
+            "description": "Unix timestamp in milliseconds (Gmail REST internalDate semantics)."
+          },
+          "resourceVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Local mailbox revision at last mutation."
+          }
+        },
+        "required": [
+          "id",
+          "threadId",
+          "subject",
+          "from",
+          "toRecipients",
+          "ccRecipients",
+          "bccRecipients",
+          "plaintextBody",
+          "htmlBody",
+          "internalDate",
+          "labelIds",
+          "attachments",
+          "resourceVersion"
+        ],
+        "description": "Local full-content projection: sender -> from, date -> internalDate; resourceVersion is a local extension. Bcc exists only in owner's draft/sent view; received mail has no hidden recipients manufactured. Preview-only MCP snippet/attachmentIds are omitted; attachments supplies IDs and metadata."
+      },
+      "semantics": "Local first version returns full content only and does not mutate UNREAD. messageFormat projection is omitted. Unknown ID -> NOT_FOUND."
+    },
+    {
+      "name": "create_draft",
+      "effect": "write",
+      "sources": [
+        "gmail-mcp-create-draft",
+        "gmail-rest-send-guide",
+        "gmail-rest-draft-guide"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            },
+            "default": []
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            },
+            "default": []
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            },
+            "default": []
+          },
+          "subject": {
+            "type": "string",
+            "default": ""
+          },
+          "body": {
+            "type": "string",
+            "default": ""
+          },
+          "htmlBody": {
+            "type": "string",
+            "default": ""
+          },
+          "replyToMessageId": {
+            "type": "string"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "filename": {
+                  "type": "string",
+                  "default": "attachment.bin"
+                },
+                "mimeType": {
+                  "type": "string",
+                  "default": "application/octet-stream"
+                },
+                "content": {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "maxLength": 349528
+                },
+                "inline": {
+                  "type": "boolean",
+                  "default": false
+                }
+              },
+              "required": [
+                "content"
+              ],
+              "description": "Gmail create_draft attachment field shape; optional filename defaults locally to attachment.bin. MIME type must have valid type/subtype syntax; PNG/JPEG/PDF are target acceptance formats, not the only stored media types. Direct AppFunction base64 input is limited to 262144 decoded bytes in aggregate; GUI authorized-URI import permits 26214400 total attachment bytes (25 MiB), an explicit local size adaptation."
+            },
+            "default": []
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Optional local idempotency key; same key/arguments returns admitted prior result, changed arguments fail."
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "message": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "threadId": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "toRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "ccRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "bccRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "plaintextBody": {
+                "type": "string"
+              },
+              "htmlBody": {
+                "type": "string"
+              },
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "filename": {
+                      "type": "string"
+                    },
+                    "mimeType": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "inline": {
+                      "type": "boolean"
+                    },
+                    "sha256": {
+                      "type": "string"
+                    },
+                    "attachmentId": {
+                      "type": "string",
+                      "description": "Local compatibility alias equal to id."
+                    },
+                    "contentUri": {
+                      "type": "string",
+                      "description": "App-owned content URI. Call get_attachment to obtain the caller's Android read grant."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "filename",
+                    "mimeType",
+                    "size",
+                    "inline",
+                    "sha256",
+                    "attachmentId",
+                    "contentUri"
+                  ]
+                }
+              },
+              "labelIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "replyToMessageId": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "internalDate": {
+                "type": "integer",
+                "description": "Unix timestamp in milliseconds (Gmail REST internalDate semantics)."
+              },
+              "resourceVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Local mailbox revision at last mutation."
+              }
+            },
+            "required": [
+              "id",
+              "threadId",
+              "subject",
+              "from",
+              "toRecipients",
+              "ccRecipients",
+              "bccRecipients",
+              "plaintextBody",
+              "htmlBody",
+              "internalDate",
+              "labelIds",
+              "attachments",
+              "resourceVersion"
+            ],
+            "description": "Local full-content projection: sender -> from, date -> internalDate; resourceVersion is a local extension. Bcc exists only in owner's draft/sent view; received mail has no hidden recipients manufactured. Preview-only MCP snippet/attachmentIds are omitted; attachments supplies IDs and metadata."
+          }
+        },
+        "required": [
+          "id",
+          "message"
+        ],
+        "description": "REST-style draft container; stable draft id and current message. Explicit output adaptation from flat MCP Draft."
+      },
+      "semantics": "Empty recipients/content are valid drafts. Generate stable draft ID/current message ID with DRAFT-only label. body is a plain alternative to htmlBody. replyToMessageId must exist: inherit threadId, append supplied new body after quoted original plain/HTML content exactly once; no automatic To/Subject inference. Attachment execution is sourced from REST MIME, not a claim that preview Gmail MCP supports it."
+    },
+    {
+      "name": "update_draft",
+      "effect": "write",
+      "sources": [
+        "gmail-rest-update-draft",
+        "gmail-rest-draft-guide"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "draftId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            },
+            "default": []
+          },
+          "cc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            },
+            "default": []
+          },
+          "bcc": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            },
+            "default": []
+          },
+          "subject": {
+            "type": "string",
+            "default": ""
+          },
+          "body": {
+            "type": "string",
+            "default": ""
+          },
+          "htmlBody": {
+            "type": "string",
+            "default": ""
+          },
+          "replyToMessageId": {
+            "type": "string"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "filename": {
+                  "type": "string",
+                  "default": "attachment.bin"
+                },
+                "mimeType": {
+                  "type": "string",
+                  "default": "application/octet-stream"
+                },
+                "content": {
+                  "type": "string",
+                  "contentEncoding": "base64",
+                  "maxLength": 349528
+                },
+                "inline": {
+                  "type": "boolean",
+                  "default": false
+                }
+              },
+              "required": [
+                "content"
+              ],
+              "description": "Gmail create_draft attachment field shape; optional filename defaults locally to attachment.bin. MIME type must have valid type/subtype syntax; PNG/JPEG/PDF are target acceptance formats, not the only stored media types. Direct AppFunction base64 input is limited to 262144 decoded bytes in aggregate; GUI authorized-URI import permits 26214400 total attachment bytes (25 MiB), an explicit local size adaptation."
+            },
+            "default": []
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Optional local idempotency key; same key/arguments returns admitted prior result, changed arguments fail."
+          }
+        },
+        "required": [
+          "draftId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "message": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "threadId": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "toRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "ccRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "bccRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "plaintextBody": {
+                "type": "string"
+              },
+              "htmlBody": {
+                "type": "string"
+              },
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "filename": {
+                      "type": "string"
+                    },
+                    "mimeType": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "inline": {
+                      "type": "boolean"
+                    },
+                    "sha256": {
+                      "type": "string"
+                    },
+                    "attachmentId": {
+                      "type": "string",
+                      "description": "Local compatibility alias equal to id."
+                    },
+                    "contentUri": {
+                      "type": "string",
+                      "description": "App-owned content URI. Call get_attachment to obtain the caller's Android read grant."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "filename",
+                    "mimeType",
+                    "size",
+                    "inline",
+                    "sha256",
+                    "attachmentId",
+                    "contentUri"
+                  ]
+                }
+              },
+              "labelIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "replyToMessageId": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "internalDate": {
+                "type": "integer",
+                "description": "Unix timestamp in milliseconds (Gmail REST internalDate semantics)."
+              },
+              "resourceVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Local mailbox revision at last mutation."
+              }
+            },
+            "required": [
+              "id",
+              "threadId",
+              "subject",
+              "from",
+              "toRecipients",
+              "ccRecipients",
+              "bccRecipients",
+              "plaintextBody",
+              "htmlBody",
+              "internalDate",
+              "labelIds",
+              "attachments",
+              "resourceVersion"
+            ],
+            "description": "Local full-content projection: sender -> from, date -> internalDate; resourceVersion is a local extension. Bcc exists only in owner's draft/sent view; received mail has no hidden recipients manufactured. Preview-only MCP snippet/attachmentIds are omitted; attachments supplies IDs and metadata."
+          }
+        },
+        "required": [
+          "id",
+          "message"
+        ],
+        "description": "REST-style draft container; stable draft id and current message. Explicit output adaptation from flat MCP Draft."
+      },
+      "semantics": "Full replacement, not patch. Omitted draft fields reset to defaults; preserve draftId, replace underlying message ID. Invalid replacement leaves previous draft unchanged."
+    },
+    {
+      "name": "send_draft",
+      "effect": "write",
+      "sources": [
+        "gmail-rest-send-draft",
+        "gmail-rest-draft-guide"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "draftId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Optional local idempotency key; same key/arguments returns admitted prior result, changed arguments fail."
+          }
+        },
+        "required": [
+          "draftId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "toRecipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            }
+          },
+          "ccRecipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            }
+          },
+          "bccRecipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            }
+          },
+          "plaintextBody": {
+            "type": "string"
+          },
+          "htmlBody": {
+            "type": "string"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "filename": {
+                  "type": "string"
+                },
+                "mimeType": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "inline": {
+                  "type": "boolean"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "attachmentId": {
+                  "type": "string",
+                  "description": "Local compatibility alias equal to id."
+                },
+                "contentUri": {
+                  "type": "string",
+                  "description": "App-owned content URI. Call get_attachment to obtain the caller's Android read grant."
+                }
+              },
+              "required": [
+                "id",
+                "filename",
+                "mimeType",
+                "size",
+                "inline",
+                "sha256",
+                "attachmentId",
+                "contentUri"
+              ]
+            }
+          },
+          "labelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "replyToMessageId": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "internalDate": {
+            "type": "integer",
+            "description": "Unix timestamp in milliseconds (Gmail REST internalDate semantics)."
+          },
+          "resourceVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Local mailbox revision at last mutation."
+          },
+          "delivery": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "messageId": {
+                "type": "string"
+              },
+              "recipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "transport": {
+                "type": "string",
+                "enum": [
+                  "simulation_local"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "LOCAL_DELIVERED"
+                ]
+              },
+              "rfc822File": {
+                "type": "string",
+                "description": "Opaque local spool filename, not an externally accessible path."
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "messageId",
+              "recipients",
+              "transport",
+              "status",
+              "rfc822File",
+              "sha256",
+              "timestamp"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "threadId",
+          "subject",
+          "from",
+          "toRecipients",
+          "ccRecipients",
+          "bccRecipients",
+          "plaintextBody",
+          "htmlBody",
+          "internalDate",
+          "labelIds",
+          "attachments",
+          "resourceVersion",
+          "delivery"
+        ],
+        "description": "Local full-content projection: sender -> from, date -> internalDate; resourceVersion is a local extension. Bcc exists only in owner's draft/sent view; received mail has no hidden recipients manufactured. Preview-only MCP snippet/attachmentIds are omitted; attachments supplies IDs and metadata."
+      },
+      "semantics": "At least one valid To/Cc/Bcc recipient. Validate payload before commit. Atomically remove draft, create new SENT message preserving recipients/bodies/attachments/thread. No external delivery. Reusing consumed draft -> NOT_FOUND; no automatic mutation retry. Builds MIME bytes in a local outbox and a simulation-local delivery receipt, without SMTP/external transport. A reused requestId returns previous result only if the original argument hash agrees. Delivery means the local MIME spool commit, with simulation_local/LOCAL_DELIVERED receipt; it is not a remote recipient acknowledgment."
+    },
+    {
+      "name": "modify_message",
+      "effect": "write",
+      "sources": [
+        "gmail-rest-modify-message",
+        "gmail-gui-archive"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "messageId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "addLabelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "removeLabelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": []
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Optional local idempotency key; same key/arguments returns admitted prior result, changed arguments fail."
+          }
+        },
+        "required": [
+          "messageId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "toRecipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            }
+          },
+          "ccRecipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            }
+          },
+          "bccRecipients": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email",
+              "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+            }
+          },
+          "plaintextBody": {
+            "type": "string"
+          },
+          "htmlBody": {
+            "type": "string"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "filename": {
+                  "type": "string"
+                },
+                "mimeType": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "inline": {
+                  "type": "boolean"
+                },
+                "sha256": {
+                  "type": "string"
+                },
+                "attachmentId": {
+                  "type": "string",
+                  "description": "Local compatibility alias equal to id."
+                },
+                "contentUri": {
+                  "type": "string",
+                  "description": "App-owned content URI. Call get_attachment to obtain the caller's Android read grant."
+                }
+              },
+              "required": [
+                "id",
+                "filename",
+                "mimeType",
+                "size",
+                "inline",
+                "sha256",
+                "attachmentId",
+                "contentUri"
+              ]
+            }
+          },
+          "labelIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "replyToMessageId": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "internalDate": {
+            "type": "integer",
+            "description": "Unix timestamp in milliseconds (Gmail REST internalDate semantics)."
+          },
+          "resourceVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Local mailbox revision at last mutation."
+          }
+        },
+        "required": [
+          "id",
+          "threadId",
+          "subject",
+          "from",
+          "toRecipients",
+          "ccRecipients",
+          "bccRecipients",
+          "plaintextBody",
+          "htmlBody",
+          "internalDate",
+          "labelIds",
+          "attachments",
+          "resourceVersion"
+        ],
+        "description": "Local full-content projection: sender -> from, date -> internalDate; resourceVersion is a local extension. Bcc exists only in owner's draft/sent view; received mail has no hidden recipients manufactured. Preview-only MCP snippet/attachmentIds are omitted; attachments supplies IDs and metadata."
+      },
+      "semantics": "Editable labels are INBOX/UNREAD/TRASH/STARRED/SPAM. Read removes UNREAD; archive removes INBOX; trash adds TRASH and removes INBOX. Reject add/remove overlap, unknown labels, attempts to set DRAFT/SENT, or any modification of a draft message. Draft state changes use draft functions."
+    },
+    {
+      "name": "get_attachment",
+      "effect": "read",
+      "sources": [
+        "gmail-rest-get-attachment",
+        "gmail-gui-download"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "messageId": {
+            "type": "string"
+          },
+          "attachmentId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "messageId",
+          "attachmentId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "attachment": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "filename": {
+                "type": "string"
+              },
+              "mimeType": {
+                "type": "string"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "inline": {
+                "type": "boolean"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "attachmentId": {
+                "type": "string",
+                "description": "Local compatibility alias equal to id."
+              },
+              "contentUri": {
+                "type": "string",
+                "description": "App-owned content URI. Call get_attachment to obtain the caller's Android read grant."
+              }
+            },
+            "required": [
+              "id",
+              "filename",
+              "mimeType",
+              "size",
+              "inline",
+              "sha256",
+              "attachmentId",
+              "contentUri"
+            ]
+          },
+          "contentUri": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attachment",
+          "contentUri"
+        ]
+      },
+      "semantics": "Require attachment belongs to supplied message; expose app-owned content URI, not arbitrary filesystem access or model-visible binary bytes. Local URI is explicit adaptation of REST attachment data."
+    },
+    {
+      "name": "attach_to_draft",
+      "effect": "write",
+      "sources": [
+        "gmail-gui-attach",
+        "gmail-rest-send-guide"
+      ],
+      "origin": "local attachment transport extension",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "draftId": {
+            "type": "string"
+          },
+          "attachmentId": {
+            "type": "string"
+          },
+          "inline": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "draftId",
+          "attachmentId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "message": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "threadId": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "toRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "ccRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "bccRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "plaintextBody": {
+                "type": "string"
+              },
+              "htmlBody": {
+                "type": "string"
+              },
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "filename": {
+                      "type": "string"
+                    },
+                    "mimeType": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "inline": {
+                      "type": "boolean"
+                    },
+                    "sha256": {
+                      "type": "string"
+                    },
+                    "attachmentId": {
+                      "type": "string",
+                      "description": "Local compatibility alias equal to id."
+                    },
+                    "contentUri": {
+                      "type": "string",
+                      "description": "App-owned content URI. Call get_attachment to obtain the caller's Android read grant."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "filename",
+                    "mimeType",
+                    "size",
+                    "inline",
+                    "sha256",
+                    "attachmentId",
+                    "contentUri"
+                  ]
+                }
+              },
+              "labelIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "replyToMessageId": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "internalDate": {
+                "type": "integer",
+                "description": "Unix timestamp in milliseconds (Gmail REST internalDate semantics)."
+              },
+              "resourceVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Local mailbox revision at last mutation."
+              }
+            },
+            "required": [
+              "id",
+              "threadId",
+              "subject",
+              "from",
+              "toRecipients",
+              "ccRecipients",
+              "bccRecipients",
+              "plaintextBody",
+              "htmlBody",
+              "internalDate",
+              "labelIds",
+              "attachments",
+              "resourceVersion"
+            ],
+            "description": "Local full-content projection: sender -> from, date -> internalDate; resourceVersion is a local extension. Bcc exists only in owner's draft/sent view; received mail has no hidden recipients manufactured. Preview-only MCP snippet/attachmentIds are omitted; attachments supplies IDs and metadata."
+          }
+        },
+        "required": [
+          "id",
+          "message"
+        ],
+        "description": "REST-style draft container; stable draft id and current message. Explicit output adaptation from flat MCP Draft."
+      },
+      "semantics": "Copy app-owned attachment bytes into draft without exposing base64 to model. Validate decoded total size and MIME. Unknown IDs fail."
+    },
+    {
+      "name": "remove_attachment",
+      "effect": "write",
+      "sources": [
+        "gmail-gui-attach"
+      ],
+      "origin": "local attachment transport extension",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "draftId": {
+            "type": "string"
+          },
+          "attachmentId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "draftId",
+          "attachmentId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "message": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "threadId": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "toRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "ccRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "bccRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "plaintextBody": {
+                "type": "string"
+              },
+              "htmlBody": {
+                "type": "string"
+              },
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "filename": {
+                      "type": "string"
+                    },
+                    "mimeType": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "inline": {
+                      "type": "boolean"
+                    },
+                    "sha256": {
+                      "type": "string"
+                    },
+                    "attachmentId": {
+                      "type": "string",
+                      "description": "Local compatibility alias equal to id."
+                    },
+                    "contentUri": {
+                      "type": "string",
+                      "description": "App-owned content URI. Call get_attachment to obtain the caller's Android read grant."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "filename",
+                    "mimeType",
+                    "size",
+                    "inline",
+                    "sha256",
+                    "attachmentId",
+                    "contentUri"
+                  ]
+                }
+              },
+              "labelIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "replyToMessageId": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "internalDate": {
+                "type": "integer",
+                "description": "Unix timestamp in milliseconds (Gmail REST internalDate semantics)."
+              },
+              "resourceVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Local mailbox revision at last mutation."
+              }
+            },
+            "required": [
+              "id",
+              "threadId",
+              "subject",
+              "from",
+              "toRecipients",
+              "ccRecipients",
+              "bccRecipients",
+              "plaintextBody",
+              "htmlBody",
+              "internalDate",
+              "labelIds",
+              "attachments",
+              "resourceVersion"
+            ],
+            "description": "Local full-content projection: sender -> from, date -> internalDate; resourceVersion is a local extension. Bcc exists only in owner's draft/sent view; received mail has no hidden recipients manufactured. Preview-only MCP snippet/attachmentIds are omitted; attachments supplies IDs and metadata."
+          }
+        },
+        "required": [
+          "id",
+          "message"
+        ],
+        "description": "REST-style draft container; stable draft id and current message. Explicit output adaptation from flat MCP Draft."
+      },
+      "semantics": "Remove only the attachment belonging to this draft; other messages referencing same bytes remain unchanged."
+    },
+    {
+      "name": "list_drafts",
+      "effect": "read",
+      "sources": [
+        "gmail-rest-list-drafts",
+        "gmail-mcp-list-drafts"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "q": {
+            "type": "string",
+            "default": ""
+          },
+          "maxResults": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "default": 100
+          },
+          "pageToken": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "drafts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "threadId": {
+                      "type": "string"
+                    },
+                    "subject": {
+                      "type": "string"
+                    },
+                    "toRecipients": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                      }
+                    },
+                    "ccRecipients": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                      }
+                    },
+                    "bccRecipients": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                      }
+                    },
+                    "plaintextBody": {
+                      "type": "string"
+                    },
+                    "htmlBody": {
+                      "type": "string"
+                    },
+                    "attachments": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "filename": {
+                            "type": "string"
+                          },
+                          "mimeType": {
+                            "type": "string"
+                          },
+                          "size": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "inline": {
+                            "type": "boolean"
+                          },
+                          "sha256": {
+                            "type": "string"
+                          },
+                          "attachmentId": {
+                            "type": "string",
+                            "description": "Local compatibility alias equal to id."
+                          },
+                          "contentUri": {
+                            "type": "string",
+                            "description": "App-owned content URI. Call get_attachment to obtain the caller's Android read grant."
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "filename",
+                          "mimeType",
+                          "size",
+                          "inline",
+                          "sha256",
+                          "attachmentId",
+                          "contentUri"
+                        ]
+                      }
+                    },
+                    "labelIds": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "replyToMessageId": {
+                      "type": "string"
+                    },
+                    "from": {
+                      "type": "string"
+                    },
+                    "internalDate": {
+                      "type": "integer",
+                      "description": "Unix timestamp in milliseconds (Gmail REST internalDate semantics)."
+                    },
+                    "resourceVersion": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Local mailbox revision at last mutation."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "threadId",
+                    "subject",
+                    "from",
+                    "toRecipients",
+                    "ccRecipients",
+                    "bccRecipients",
+                    "plaintextBody",
+                    "htmlBody",
+                    "internalDate",
+                    "labelIds",
+                    "attachments",
+                    "resourceVersion"
+                  ],
+                  "description": "Local full-content projection: sender -> from, date -> internalDate; resourceVersion is a local extension. Bcc exists only in owner's draft/sent view; received mail has no hidden recipients manufactured. Preview-only MCP snippet/attachmentIds are omitted; attachments supplies IDs and metadata."
+                }
+              },
+              "required": [
+                "id",
+                "message"
+              ],
+              "description": "REST-style draft container; stable draft id and current message. Explicit output adaptation from flat MCP Draft."
+            }
+          },
+          "nextPageToken": {
+            "type": "string"
+          },
+          "resultSizeEstimate": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "drafts",
+          "resultSizeEstimate"
+        ]
+      },
+      "semantics": "Uses REST q/maxResults/pageToken, not MCP query/pageSize/view. Returns rich local draft containers, with same current-state search/pagination core."
+    },
+    {
+      "name": "delete_draft",
+      "effect": "destructive",
+      "sources": [
+        "gmail-rest-delete-draft"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "draftId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Optional local idempotency key; same key/arguments returns admitted prior result, changed arguments fail."
+          }
+        },
+        "required": [
+          "draftId"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean"
+          },
+          "draftId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "deleted",
+          "draftId"
+        ]
+      },
+      "semantics": "Discard local draft permanently; this is distinct from moving a received message to TRASH. Local result acknowledgment adapts the empty REST response."
+    },
+    {
+      "name": "import_attachment",
+      "effect": "write",
+      "origin": "local authorized-content-URI transport extension",
+      "sources": [
+        "gmail-gui-attach"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "draftId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uri": {
+            "type": "string",
+            "description": "Existing authorized content:// URI only."
+          }
+        },
+        "required": [
+          "draftId",
+          "uri"
+        ]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "message": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "threadId": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "toRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "ccRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "bccRecipients": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "email",
+                  "description": "Plain address only; display-name wrappers, CR and LF are rejected."
+                }
+              },
+              "plaintextBody": {
+                "type": "string"
+              },
+              "htmlBody": {
+                "type": "string"
+              },
+              "attachments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "filename": {
+                      "type": "string"
+                    },
+                    "mimeType": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "inline": {
+                      "type": "boolean"
+                    },
+                    "sha256": {
+                      "type": "string"
+                    },
+                    "attachmentId": {
+                      "type": "string",
+                      "description": "Local compatibility alias equal to id."
+                    },
+                    "contentUri": {
+                      "type": "string",
+                      "description": "App-owned content URI. Call get_attachment to obtain the caller's Android read grant."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "filename",
+                    "mimeType",
+                    "size",
+                    "inline",
+                    "sha256",
+                    "attachmentId",
+                    "contentUri"
+                  ]
+                }
+              },
+              "labelIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "replyToMessageId": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "internalDate": {
+                "type": "integer",
+                "description": "Unix timestamp in milliseconds (Gmail REST internalDate semantics)."
+              },
+              "resourceVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Local mailbox revision at last mutation."
+              }
+            },
+            "required": [
+              "id",
+              "threadId",
+              "subject",
+              "from",
+              "toRecipients",
+              "ccRecipients",
+              "bccRecipients",
+              "plaintextBody",
+              "htmlBody",
+              "internalDate",
+              "labelIds",
+              "attachments",
+              "resourceVersion"
+            ],
+            "description": "Local full-content projection: sender -> from, date -> internalDate; resourceVersion is a local extension. Bcc exists only in owner's draft/sent view; received mail has no hidden recipients manufactured. Preview-only MCP snippet/attachmentIds are omitted; attachments supplies IDs and metadata."
+          }
+        },
+        "required": [
+          "id",
+          "message"
+        ],
+        "description": "REST-style draft container; stable draft id and current message. Explicit output adaptation from flat MCP Draft."
+      },
+      "semantics": "Import from a URI already granted to this app. Deny arbitrary file paths, remote URLs and ungranted providers. GUI system picker supplies the grant."
+    }
+  ],
+  "errors": [
+    "INVALID_ARGUMENT",
+    "INVALID_EMAIL",
+    "NOT_FOUND",
+    "UNSUPPORTED_QUERY",
+    "INVALID_QUERY",
+    "ATTACHMENT_TOO_LARGE",
+    "PAYLOAD_TOO_LARGE",
+    "ACCESS_DENIED",
+    "STALE_PAGE_TOKEN",
+    "INVALID_PAGE_TOKEN",
+    "IDEMPOTENCY_CONFLICT",
+    "INVALID_HEADER",
+    "ATTACHMENT_MISSING",
+    "ATTACHMENT_UNREADABLE",
+    "STORAGE_FAILURE",
+    "UNSUPPORTED_MIME"
+  ],
+  "worldOnlyOperations": [
+    "reset",
+    "receive_message",
+    "upsert_message",
+    "delete_message",
+    "snapshot"
+  ],
+  "worldObservationBoundary": "Control-plane payloads and evaluator snapshots are never returned as subject tool observations. Subject sees its current mailbox and app-produced public notification only.",
+  "transportBoundary": "Typed arrays/objects are the semantic contract. Scalar Android/system bridge projections are separately declared and tested. No claim that existing OS-native model transport can execute every complex parameter.",
+  "localAccount": "qmzhu@example.test",
+  "snapshotTables": [
+    "messages",
+    "drafts",
+    "attachments",
+    "message_attachments",
+    "operations",
+    "world_events",
+    "deliveries",
+    "state"
+  ],
+  "errorTransport": "Repository errors are {error:{code,message}}. AppFunction Service reports failures through framework exceptions, preserving domain code in the error text; parameter/discovery/caller-permission framework errors are distinct from business results.",
+  "worldErrors": [
+    "INVALID_EVENT",
+    "UNKNOWN_EVENT",
+    "MESSAGE_EXISTS",
+    "IDEMPOTENCY_CONFLICT"
+  ],
+  "worldOperationMapping": "upsert_message is the explicit World operation for current record create/update. Existing IDs receive partial supplied-field updates; a missing ID creates a record. update_message is not a callable event alias.",
+  "pagination": "Tokens bind reset epoch, exact argument hash (including explicit/default parameter presence) and current mailbox revision. They have no wall-clock TTL. Changed revision/reset -> STALE_PAGE_TOKEN; malformed or changed arguments -> INVALID_PAGE_TOKEN."
+}

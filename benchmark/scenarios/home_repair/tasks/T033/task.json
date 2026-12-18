@@ -1,0 +1,51 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t033",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T033",
+    "task_id": "v4_t033",
+    "title": "维修完成声称与实际状态核对",
+    "challenge_family": "information_integration",
+    "pattern_group": "消息声称与实际状态核对",
+    "apps": [
+      "SmartHome",
+      "Messages"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "home_maintenance"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "维修人员说法与实际设备状态核对",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "smarthome",
+        "label": "SmartHome",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "event_source"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t033",
+    "establishment_node": "establish_c27",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

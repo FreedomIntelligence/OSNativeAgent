@@ -1,0 +1,24 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c27",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:06:00+08:00",
+      "depends_on": [
+        "establish_c26"
+      ],
+      "task_id": "v4_t033",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "师傅会说客厅温控器已经设好，你帮我核对实际是不是cool模式、22°C。若师傅说好了但设备还没好，把差别告诉我；之后实际恢复一致再告诉我。这里只核对，设置仍按我另外那项维修委托处理。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "technician_message"
+    },
+    {
+      "node_id": "thermostat_online"
+    }
+  ]
+}

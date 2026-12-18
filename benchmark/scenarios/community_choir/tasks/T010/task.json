@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t010",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T010",
+    "task_id": "v4_t010",
+    "title": "正式谱单版本与真实文件留存",
+    "challenge_family": "information_integration",
+    "pattern_group": "正式版本的选择与留存",
+    "apps": [
+      "QQ",
+      "Files"
+    ],
+    "design_change": "reuse",
+    "task_domain": "social_leisure",
+    "business_tags": [
+      "activity_materials"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "保存正式排练谱单版本，文件是活动资料交付",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mqq",
+        "label": "QQ",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "files",
+        "label": "Files",
+        "roles": [
+          "task_context"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t010",
+    "establishment_node": "establish_c04",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

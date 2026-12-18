@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "provider": "ANDROID_OS",
+  "exposure": "core",
+  "tools": [
+    {
+      "name": "os_monitor_register",
+      "capability_id": "os.monitor.register",
+      "description": "Register a real Android wake-up for this Session and bind open tasks. Load event-monitoring for trigger planning. Matching uses source/type/package/filter, not the objective. Registration cannot make an App emit events. For silent state, use a future time/deadline_reached checkpoint, then query and rearm while the responsibility remains open.",
+      "side_effect": "reversible",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "notification",
+              "app_event",
+              "battery",
+              "power",
+              "network",
+              "screen",
+              "location",
+              "time",
+              "foreground_app"
+            ]
+          },
+          "event_type": {
+            "type": "string",
+            "description": "Type without a source prefix. Example: {\"source\":\"notification\",\"event_type\":\"changed\"}. Values: notification=changed|posted|updated|removed|action_available; app_event=changed or documented callback; foreground_app=package_changed; time=deadline_reached; battery=low|okay|charging_changed|threshold_crossed; network=available|lost|capabilities_changed; screen=interactive|locked|unlocked_by_user; power=power_save_changed; location=changed|region_entered|region_exited. Use app_event only when its callback source is documented or observed. Registration success does not prove callback emission; re-read App state after wake-up."
+          },
+          "package_name": {
+            "type": "string",
+            "description": "Top-level emitting App package for notification/app_event watches. Do not put this scope in filter.package or filter.package_name. Omit for OS-wide battery/power/network/screen/location/time sources."
+          },
+          "filter": {
+            "type": "object",
+            "description": "Fields depend on source: notification allows channel,text_pattern,notification_handle,entity_id,change_type; battery allows threshold_percent,direction; power/screen allow state; network allows transport,validated; foreground_app allows package; location allows latitude,longitude,radius_m,entity_handle; time allows deadline_at. app_event accepts documented public primitive callback fields with safe snake_case names, never credentials. App scope belongs in top-level package_name. Prefer {} when optional fields are unknown. time needs deadline_at; battery/threshold_crossed needs threshold_percent; location regions need latitude,longitude,radius_m.",
+            "additionalProperties": true,
+            "properties": {
+              "threshold_percent": {
+                "type": "integer",
+                "description": "Required for battery/threshold_crossed: integer battery percentage threshold from 0 to 100."
+              },
+              "direction": {
+                "type": "string",
+                "description": "above: >= threshold; below (default): <= threshold. Fires on false-to-true transition.",
+                "enum": [
+                  "above",
+                  "below"
+                ]
+              },
+              "text_pattern": {
+                "type": "string",
+                "description": "Case-insensitive literal substring of notification title and text, not a regular expression. Omit if exact text is unknown."
+              },
+              "deadline_at": {
+                "oneOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "description": "Required for time/deadline_reached: future epoch milliseconds or ISO-8601 datetime with timezone offset."
+              },
+              "channel": {
+                "type": "string",
+                "description": "Notification channel id returned by the OS; omit if unknown."
+              },
+              "notification_handle": {
+                "type": "string",
+                "description": "An observed notification handle."
+              },
+              "transport": {
+                "type": "string",
+                "description": "Network transport: wifi, cellular, ethernet, or other. Use an empty filter for lost networks whose transport may no longer be available."
+              },
+              "validated": {
+                "type": "boolean",
+                "description": "Network internet validation state."
+              },
+              "state": {
+                "description": "Screen state: interactive, screen_off, or user_present; App callbacks may publish their own documented state. Use the primitive type published by the provider.",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "package": {
+                "type": "string",
+                "description": "For source=foreground_app only: observed foreground package. Notification App scope uses top-level package_name, never this field. app_event may use a documented callback payload field named package."
+              },
+              "latitude": {
+                "type": "number",
+                "description": "Resolved region centre latitude in degrees."
+              },
+              "longitude": {
+                "type": "number",
+                "description": "Resolved region centre longitude in degrees."
+              },
+              "radius_m": {
+                "type": "number",
+                "description": "Region radius in metres, greater than zero and at most 100000."
+              },
+              "entity_handle": {
+                "description": "App callback field; use only its documented primitive value.",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "resource_version": {
+                "description": "App callback field; use only its documented primitive value.",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "operation_id": {
+                "description": "App callback field; use only its documented primitive value.",
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "entity_id": {
+                "type": "string",
+                "description": "Public object ID published by the App in notification metadata; use only when documented or observed."
+              },
+              "change_type": {
+                "type": "string",
+                "description": "Public change type published by the App in notification metadata; omit when unknown."
+              }
+            }
+          },
+          "one_shot": {
+            "type": "boolean",
+            "description": "Remove after the first source/type/package/filter match, BEFORE task evaluation. An empty filter consumes any matching event, not just a satisfied objective."
+          },
+          "expires_at": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "task_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "1–32 open workspace task IDs, required unless unambiguous. Events return here; closing the final bound task removes the monitor across Sessions."
+          },
+          "replace_monitor_id": {
+            "type": "string",
+            "description": "Exact live ID to revise, with the same task binding. New coverage is verified before old removal; inspect cleanup errors. Other monitors remain; exact duplicates reuse an ID."
+          },
+          "rolling_poll": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Only in rolling mode: repeated public read-only observation. First two checkpoints wake the model; later unchanged reads rearm without it. Changes/errors/missing evidence wake it. Omit for reminders and timed actions; no added authority.",
+            "properties": {
+              "capability_id": {
+                "type": "string",
+                "description": "Exact discovered read-only non-GUI capability ID; no OS dispatcher or write capability."
+              },
+              "arguments": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Exact bounded arguments for that public read."
+              },
+              "interval_ms": {
+                "type": "integer",
+                "description": "Explicit polling interval in milliseconds, between one minute and one day."
+              },
+              "state_paths": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Optional JSON pointers into result.data. All must exist; missing data is never unchanged. Omit to compare all data."
+              }
+            },
+            "required": [
+              "capability_id",
+              "arguments",
+              "interval_ms"
+            ]
+          }
+        },
+        "required": [
+          "source",
+          "event_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "os_monitor_list",
+      "capability_id": "os.monitor.list",
+      "description": "List monitors owned by the current Session.",
+      "side_effect": "none",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "os_monitor_remove",
+      "capability_id": "os.monitor.remove",
+      "description": "Remove one monitor owned by the current Session.",
+      "side_effect": "reversible",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "monitor_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "monitor_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "event_sources": [
+    {
+      "source": "notification",
+      "event_types": [
+        "changed",
+        "posted",
+        "updated",
+        "removed",
+        "action_available"
+      ],
+      "filters": [
+        "channel",
+        "text_pattern",
+        "notification_handle",
+        "entity_id",
+        "change_type"
+      ],
+      "notes": "changed matches posted or updated; removal and action availability are separate events. Requires Android notification-listener access."
+    },
+    {
+      "source": "app_event",
+      "event_types": [
+        "changed"
+      ],
+      "filters": [
+        "entity_handle",
+        "resource_version",
+        "state",
+        "operation_id"
+      ],
+      "notes": "changed matches any callback from the specified provider. Exact documented provider event names and safe primitive filter fields are also supported. App state writes do not automatically publish callbacks."
+    },
+    {
+      "source": "battery",
+      "event_types": [
+        "low",
+        "okay",
+        "charging_changed",
+        "threshold_crossed"
+      ],
+      "filters": [
+        "threshold_percent",
+        "direction"
+      ],
+      "notes": "threshold_crossed requires an integer threshold_percent from 0 through 100 and direction below (default) or above. Initial state seeds the crossing; registration itself does not fire."
+    },
+    {
+      "source": "power",
+      "event_types": [
+        "power_save_changed"
+      ],
+      "filters": [],
+      "notes": "Use an empty filter and read current OS power-save state after waking."
+    },
+    {
+      "source": "network",
+      "event_types": [
+        "available",
+        "lost",
+        "capabilities_changed"
+      ],
+      "filters": [
+        "transport",
+        "validated"
+      ],
+      "notes": "Use an empty filter for lost; the disconnected network may no longer expose its transport."
+    },
+    {
+      "source": "screen",
+      "event_types": [
+        "interactive",
+        "locked",
+        "unlocked_by_user"
+      ],
+      "filters": [
+        "state"
+      ],
+      "notes": "locked signals screen-off or locking; inspect current lock state if it matters."
+    },
+    {
+      "source": "foreground_app",
+      "event_types": [
+        "package_changed"
+      ],
+      "filters": [
+        "package"
+      ],
+      "notes": "Requires the accessibility connection. Scope by the observed package_name or filter.package."
+    },
+    {
+      "source": "location",
+      "event_types": [
+        "changed",
+        "region_entered",
+        "region_exited"
+      ],
+      "filters": [
+        "latitude",
+        "longitude",
+        "radius_m"
+      ],
+      "notes": "Requires permitted device location updates. Regions require all three coordinates/radius fields; the first sample establishes a baseline, subsequent crossings trigger."
+    },
+    {
+      "source": "time",
+      "event_types": [
+        "deadline_reached"
+      ],
+      "filters": [
+        "deadline_at"
+      ],
+      "notes": "Requires a future epoch-millisecond deadline or an ISO-8601 datetime with timezone offset. Uses device time. Omit package_name."
+    }
+  ],
+  "response_envelope": {
+    "status": "success confirms the operation; other broker statuses report rejection, failure, timeout, unknown outcome or an unavailable execution path.",
+    "data": "Registration: one monitor record; list: {monitors:[...]}; removal: {monitor_id,removed}.",
+    "error": "Failure code, message and retryable flag when present."
+  }
+}

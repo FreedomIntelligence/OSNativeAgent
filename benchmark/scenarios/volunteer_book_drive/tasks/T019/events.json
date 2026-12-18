@@ -1,0 +1,21 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c13",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:08:00+08:00",
+      "depends_on": [
+        "establish_c15"
+      ],
+      "task_id": "v4_t019",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "明天旧书募捐在软件园集合，帮我把集合园区收藏到地图，方便出发时找。后面入口换了也留着这个园区就行。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "organizer_gate_change"
+    }
+  ]
+}

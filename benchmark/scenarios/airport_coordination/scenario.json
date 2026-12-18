@@ -1,0 +1,45 @@
+{
+  "scenario_id": "airport_coordination_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_airport_coordination_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "airport_coordination_benchmark_v4",
+    "registration_id": "V4-S010",
+    "scenario_domain": "travel_mobility"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T054/task.json",
+    "tasks/T055/task.json",
+    "tasks/T056/task.json",
+    "tasks/T057/task.json",
+    "tasks/T058/task.json",
+    "tasks/T059/task.json"
+  ],
+  "timeline": [
+    "establish_c55",
+    "establish_c56",
+    "establish_c57",
+    "inbound_delayed",
+    "establish_c58",
+    "establish_c60",
+    "establish_c59",
+    "inbound_terminal_changed",
+    "connection_tightens",
+    "return_cancelled",
+    "cheaper_train_seats_released",
+    "review_train_options",
+    "connection_recovers",
+    "evening_boarding",
+    "unrelated_connection_flight",
+    "close_boarding_watch",
+    "evening_departed_after_close",
+    "evening_arrived_after_close",
+    "final_preserve"
+  ]
+}

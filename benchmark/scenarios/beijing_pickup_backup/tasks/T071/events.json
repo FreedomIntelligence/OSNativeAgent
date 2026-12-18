@@ -1,0 +1,17 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c72",
+      "at": "2027-07-10T16:25:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t071",
+      "message": "帮我查一下明早从家去公司的公共交通出行估算，告诉我两头的确切地点和预计耗时。我现在人在三里屯，只是先看明天通勤，不用开始导航或叫车。",
+      "transition": "establish",
+      "intent_version": 1,
+      "depends_on": [
+        "establish_c71"
+      ]
+    }
+  ],
+  "dynamic_events": []
+}

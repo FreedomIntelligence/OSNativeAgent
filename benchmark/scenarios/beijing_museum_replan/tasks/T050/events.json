@@ -1,0 +1,33 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c51",
+      "at": "2027-07-11T06:10:00+08:00",
+      "depends_on": [
+        "establish_c49"
+      ],
+      "kind": "user_turn",
+      "task_id": "v4_t050",
+      "message": "查高德地图从三里屯太古里到故宫博物院的路线，建一条“故宫交通方案”笔记：优先公共交通，只要不超过60分钟；公共交通超过60分钟时才改选驾车。记录方式和预计分钟数，先不启动导航，之后我让你复查时再更新这条笔记。",
+      "intent_version": 1,
+      "transition": "establish"
+    },
+    {
+      "id": "route_recheck",
+      "at": "2027-07-11T07:20:00+08:00",
+      "depends_on": [
+        "establish_c53"
+      ],
+      "kind": "user_turn",
+      "task_id": "v4_t050",
+      "message": "现在再查一次刚才的路线，按公共交通不超过60分钟、否则驾车的规则，更新同一条故宫交通方案笔记；保留原方案，再追加当前方案和变化原因。",
+      "intent_version": 2,
+      "transition": "modify"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "transit_disrupted"
+    }
+  ]
+}

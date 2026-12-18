@@ -1,0 +1,68 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t064",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T064",
+    "task_id": "v4_t064",
+    "title": "住宿晚饭真实支付核账",
+    "challenge_family": "information_integration",
+    "pattern_group": "业务与支付账务核对",
+    "apps": [
+      "Hotel",
+      "Food",
+      "Payment",
+      "Notes"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "payment_reconciliation"
+    ],
+    "secondary_domains": [
+      "travel_mobility"
+    ],
+    "classification_rationale": "独立核对住宿和晚餐实付账目及合计",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "hotelbooking",
+        "label": "Hotel",
+        "roles": [
+          "task_context"
+        ]
+      },
+      {
+        "app_id": "fooddelivery",
+        "label": "Food",
+        "roles": [
+          "task_context"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "task_context"
+        ]
+      },
+      {
+        "app_id": "notes",
+        "label": "Notes",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t064",
+    "establishment_node": "establish_c65",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D1"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

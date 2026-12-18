@@ -1,0 +1,40 @@
+{
+  "protocol": "osnative.email.development_measurement.v1",
+  "status": "Required fields for Email World snapshot readback",
+  "reader_sources": [
+    "src/osnativeworld/benchmark/android_email_world.py"
+  ],
+  "producer_sources": [
+    "apps/email/app/src/main/kotlin/com/dynamicworld/email/world/EmailWorldProvider.kt",
+    "apps/email/app/src/main/kotlin/com/dynamicworld/email/domain/EmailRepository.kt"
+  ],
+  "required_tables": [
+    "messages",
+    "drafts",
+    "attachments",
+    "message_attachments",
+    "operations",
+    "world_events",
+    "deliveries",
+    "state"
+  ],
+  "required_fields": {
+    "apps.email.messages.<id>.id": "string",
+    "apps.email.messages.<id>.subject": "string",
+    "apps.email.messages.<id>.toRecipients": "string[]",
+    "apps.email.messages.<id>.labelIds": "string[]",
+    "apps.email.messages.<id>.resourceVersion": "integer",
+    "apps.email.attachments.<id>.sha256": "string",
+    "apps.email.attachments.<id>.size": "integer",
+    "apps.email.deliveries": "array",
+    "apps.email.world_events": "array"
+  },
+  "stages": [
+    "reset",
+    "incoming",
+    "revise",
+    "remove",
+    "serialized_export"
+  ],
+  "policy": "Every table must be observed, including empty tables. Missing fields or unreadable exports are measurement failures. Development checks do not alter formal task scoring or its denominator."
+}

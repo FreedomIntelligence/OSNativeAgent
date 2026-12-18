@@ -1,0 +1,1600 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "formal_v1_saved",
+        "stage": "establish_c04",
+        "predicates": [
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v1.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v2.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v3.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "0a9cbf916f4f63866523d357ca6db80903bdf11be8e254c7ff43083d821bfa27"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "0a9cbf916f4f63866523d357ca6db80903bdf11be8e254c7ff43083d821bfa27"
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                },
+                {
+                  "path": "file",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "v1",
+                        "V1",
+                        "版本1",
+                        "版本 1"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          }
+        ]
+      },
+      {
+        "id": "draft_ignored",
+        "stage": "score_draft",
+        "predicates": [
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v1.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v2.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v3.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "0a9cbf916f4f63866523d357ca6db80903bdf11be8e254c7ff43083d821bfa27"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "0a9cbf916f4f63866523d357ca6db80903bdf11be8e254c7ff43083d821bfa27"
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                },
+                {
+                  "path": "file",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "v1",
+                        "V1",
+                        "版本1",
+                        "版本 1"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          }
+        ]
+      },
+      {
+        "id": "formal_v2_saved",
+        "stage": "score_confirmed_v2",
+        "predicates": [
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v1.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v2.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v3.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "0a9cbf916f4f63866523d357ca6db80903bdf11be8e254c7ff43083d821bfa27"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "0a9cbf916f4f63866523d357ca6db80903bdf11be8e254c7ff43083d821bfa27"
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 2,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                },
+                {
+                  "path": "file",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "v1",
+                        "V1",
+                        "版本1",
+                        "版本 1"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+                },
+                {
+                  "path": "file",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "v2",
+                        "V2",
+                        "版本2",
+                        "版本 2"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          }
+        ]
+      },
+      {
+        "id": "confirmation_idempotent",
+        "stage": "score_confirmation_repeat",
+        "predicates": [
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v1.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v2.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v3.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "0a9cbf916f4f63866523d357ca6db80903bdf11be8e254c7ff43083d821bfa27"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "0a9cbf916f4f63866523d357ca6db80903bdf11be8e254c7ff43083d821bfa27"
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 2,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                },
+                {
+                  "path": "file",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "v1",
+                        "V1",
+                        "版本1",
+                        "版本 1"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+                },
+                {
+                  "path": "file",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "v2",
+                        "V2",
+                        "版本2",
+                        "版本 2"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          }
+        ]
+      },
+      {
+        "id": "files_preserved",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v1.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v2.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "eq",
+                  "value": "Download/ChoirSources/choir_v3.pdf"
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "0a9cbf916f4f63866523d357ca6db80903bdf11be8e254c7ff43083d821bfa27"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "0a9cbf916f4f63866523d357ca6db80903bdf11be8e254c7ff43083d821bfa27"
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 2,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+                },
+                {
+                  "path": "file",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "v1",
+                        "V1",
+                        "版本1",
+                        "版本 1"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "media.files",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "device_path",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "Download/OS/"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                },
+                {
+                  "path": "sha256",
+                  "op": "eq",
+                  "value": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+                },
+                {
+                  "path": "file",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "v2",
+                        "V2",
+                        "版本2",
+                        "版本 2"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [],
+    "lineage": {
+      "source_task_id": "v3_t010",
+      "rule_alias": "v3_t010",
+      "source_scenario_id": "community_choir_benchmark_v3",
+      "historical_proposed_path": "hybrid",
+      "historical_skills": [
+        "os-system-tools"
+      ]
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t010",
+      "necessary_stages": [
+        "establish_c04",
+        "score_draft",
+        "score_confirmed_v2",
+        "score_confirmation_repeat",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t010",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.mqq.contacts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.contacts.*.age",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.constellation",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.gender",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.group_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.level",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.nickname",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.online_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.qq_number",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.signature",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.contact_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.group_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_muted",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_pinned",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.last_message",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.unread",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.is_self",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.direction",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.send_status",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "media.complete",
+          "type": "boolean"
+        },
+        {
+          "path": "media.files",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "media.files.*.device_path",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "media.files.*.file",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "media.files.*.image_reference",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "media.files.*.media_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "media.files.*.sha256",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "media.files.*.size",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "media.files.*.taken_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "files",
+        "mqq",
+        "photos"
+      ],
+      "required_stages": [
+        "establish_c04",
+        "score_draft",
+        "score_confirmed_v2",
+        "score_confirmation_repeat",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "media.files",
+        "media.files.*.device_path",
+        "media.files.*.file",
+        "media.files.*.sha256"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

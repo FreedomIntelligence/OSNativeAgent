@@ -1,0 +1,34 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_status_watch",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:20:00+08:00",
+      "depends_on": [
+        "establish_purchase"
+      ],
+      "task_id": "v4_t080",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "买好后继续留意实际买的那班，起飞时间或航站楼变了告诉我。之后停价格提醒也不影响这个；别替我改签或退票。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "booked_flight_delayed"
+    },
+    {
+      "node_id": "final_preserve"
+    }
+  ],
+  "context_events": [
+    {
+      "node_id": "price_after_stop",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "unbooked_flight_changed",
+      "role": "public_context_no_immediate_response_required"
+    }
+  ]
+}

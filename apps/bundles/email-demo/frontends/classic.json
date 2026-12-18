@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "app_id": "email",
+  "frontend_id": "classic_mail",
+  "frontend_version": "0.2.0",
+  "domain_ref": {
+    "id": "office.email",
+    "version": "0.2.0"
+  },
+  "presentation": {
+    "navigation": "mailbox_then_full_screen_editor",
+    "toolkit": "frontend_choice",
+    "layout": "list_and_toolbar",
+    "visual_tokens": "classic_mail_owned"
+  },
+  "screens": [
+    {
+      "id": "drafts",
+      "route": "mailbox/drafts",
+      "data_query_ref": "email.list_drafts.v1",
+      "observation_ref": "email.repository.drafts",
+      "states": [
+        "loading",
+        "empty",
+        "content",
+        "offline",
+        "error"
+      ],
+      "controls": [
+        {
+          "id": "draft_list",
+          "kind": "display",
+          "role": "content",
+          "label": "Drafts"
+        },
+        {
+          "id": "open_draft",
+          "kind": "action",
+          "role": "navigation",
+          "label": "Edit draft",
+          "action_ref": "drafts.open"
+        },
+        {
+          "id": "search_input",
+          "kind": "input",
+          "role": "search",
+          "label": "Search mail",
+          "input_ref": "email.search.request"
+        },
+        {
+          "id": "search_submit",
+          "kind": "action",
+          "role": "search",
+          "label": "Find mail",
+          "action_ref": "mail.search",
+          "presentation": {
+            "widget": "search_bar_submit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "compose",
+      "route": "compose/{draft_id}",
+      "data_query_ref": "email.get_draft.v1",
+      "observation_ref": "email.repository.draft_version",
+      "states": [
+        "loading",
+        "content",
+        "offline",
+        "error",
+        "conflict",
+        "terminal"
+      ],
+      "controls": [
+        {
+          "id": "recipients",
+          "kind": "input",
+          "role": "field",
+          "label": "To",
+          "input_ref": "email.compose.save_request"
+        },
+        {
+          "id": "message",
+          "kind": "input",
+          "role": "field",
+          "label": "Message",
+          "input_ref": "email.compose.save_request"
+        },
+        {
+          "id": "attachments",
+          "kind": "display",
+          "role": "attachment",
+          "label": "Attached files"
+        },
+        {
+          "id": "save",
+          "kind": "action",
+          "role": "secondary",
+          "label": "Save draft",
+          "action_ref": "compose.save"
+        },
+        {
+          "id": "attach",
+          "kind": "action",
+          "role": "attachment",
+          "label": "Import selected file",
+          "action_ref": "compose.import"
+        },
+        {
+          "id": "send",
+          "kind": "action",
+          "role": "primary",
+          "label": "Send",
+          "action_ref": "compose.send",
+          "enabled_condition_refs": [
+            "email.draft.sendable",
+            "email.send.not_pending"
+          ],
+          "presentation": {
+            "widget": "toolbar_button",
+            "placement": "top_end"
+          }
+        },
+        {
+          "id": "back",
+          "kind": "action",
+          "role": "navigation",
+          "label": "Back to drafts",
+          "action_ref": "compose.back"
+        }
+      ]
+    },
+    {
+      "id": "search_results",
+      "route": "mail/search",
+      "data_query_ref": "email.search_messages.v1",
+      "observation_ref": "email.repository.mailbox_revision",
+      "states": [
+        "loading",
+        "empty",
+        "content",
+        "error"
+      ],
+      "controls": [
+        {
+          "id": "search_hits",
+          "kind": "display",
+          "role": "content",
+          "label": "Matching messages"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "compose.send",
+      "kind": "mutation",
+      "side_effect": "domain_write",
+      "command_ref": "email.send_draft.v1",
+      "input_binding_ref": "email.compose.send_request",
+      "coverage": {
+        "gui": true,
+        "tool_capability_ids": [
+          "osnative.email.send_draft.v1"
+        ],
+        "equivalence": "planned"
+      },
+      "execution": {
+        "operation_id_policy": "stable_per_attempt",
+        "version_policy": "expected_version",
+        "lock_while_pending": true,
+        "confirmation_policy": "task_policy",
+        "unknown_recovery_ref": "email.get_operation.v1"
+      },
+      "feedback_ref": "email.send.receipt_to_ui_state",
+      "readback_ref": "email.message_and_delivery_receipt",
+      "precondition_refs": [
+        "email.draft.valid_recipients",
+        "email.draft.attachments_imported",
+        "email.draft.current_version"
+      ]
+    },
+    {
+      "id": "compose.save",
+      "kind": "mutation",
+      "side_effect": "domain_write",
+      "command_ref": "email.save_draft.v1",
+      "input_binding_ref": "email.compose.save_request",
+      "coverage": {
+        "gui": true,
+        "tool_capability_ids": [
+          "osnative.email.save_draft.v1"
+        ],
+        "equivalence": "planned"
+      },
+      "execution": {
+        "operation_id_policy": "stable_per_attempt",
+        "version_policy": "expected_version",
+        "lock_while_pending": true,
+        "confirmation_policy": "task_policy",
+        "unknown_recovery_ref": "email.get_operation.v1"
+      },
+      "feedback_ref": "email.save.receipt_to_ui_state",
+      "readback_ref": "email.draft_receipt"
+    },
+    {
+      "id": "compose.import",
+      "kind": "mutation",
+      "side_effect": "domain_write",
+      "command_ref": "email.import_attachment.v1",
+      "input_binding_ref": "email.compose.import_request",
+      "coverage": {
+        "gui": true,
+        "tool_capability_ids": [
+          "osnative.email.import_attachment.v1"
+        ],
+        "equivalence": "planned"
+      },
+      "execution": {
+        "operation_id_policy": "stable_per_attempt",
+        "version_policy": "expected_version",
+        "lock_while_pending": true,
+        "confirmation_policy": "task_policy",
+        "unknown_recovery_ref": "email.get_operation.v1"
+      },
+      "feedback_ref": "email.import.receipt_to_ui_state",
+      "readback_ref": "email.attachment_receipt"
+    },
+    {
+      "id": "drafts.open",
+      "kind": "navigation",
+      "side_effect": "local_ui",
+      "target_screen_ref": "compose",
+      "coverage": {
+        "gui": true,
+        "tool_capability_ids": [],
+        "equivalence": "none"
+      },
+      "feedback_ref": "email.navigation.preserves_saved_draft"
+    },
+    {
+      "id": "compose.back",
+      "kind": "navigation",
+      "side_effect": "local_ui",
+      "target_screen_ref": "drafts",
+      "coverage": {
+        "gui": true,
+        "tool_capability_ids": [],
+        "equivalence": "none"
+      },
+      "feedback_ref": "email.navigation.preserves_saved_draft"
+    },
+    {
+      "id": "mail.search",
+      "kind": "query",
+      "side_effect": "none",
+      "query_ref": "email.search_messages.v1",
+      "input_binding_ref": "email.search.request",
+      "target_screen_ref": "search_results",
+      "coverage": {
+        "gui": true,
+        "tool_capability_ids": [
+          "osnative.email.search_messages.v1"
+        ],
+        "equivalence": "planned"
+      },
+      "feedback_ref": "email.search.result_to_ui_state",
+      "readback_ref": "email.search_result"
+    }
+  ]
+}

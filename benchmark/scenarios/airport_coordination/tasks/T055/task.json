@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t055",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T055",
+    "task_id": "v4_t055",
+    "title": "仅航站楼变化才通知司机",
+    "challenge_family": "event_timing",
+    "pattern_group": "有效进展的选择性同步",
+    "apps": [
+      "Ticket",
+      "Messages"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "trip_coordination"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "向接机司机更正航站楼",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "ticketbooking",
+        "label": "Ticket",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t055",
+    "establishment_node": "establish_c56",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

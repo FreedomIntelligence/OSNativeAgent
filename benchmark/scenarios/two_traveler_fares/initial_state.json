@@ -1,0 +1,85 @@
+{
+  "baseline": "dynamicworld_13_v1",
+  "start_at": "2027-07-10T16:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "apps": {
+    "ticketbooking": {
+      "trips": {
+        "HA201": {
+          "mode": "flight",
+          "origin": "Beijing",
+          "destination": "Shanghai",
+          "carrier": "Eastline Air",
+          "depart_ts": 1815296400000,
+          "arrive_ts": 1815303600000,
+          "duration_min": 120,
+          "price": 170,
+          "seats_left": 4,
+          "service_status": "scheduled",
+          "delay_min": 0,
+          "terminal": "T2",
+          "arrival_terminal": "T2",
+          "cabin_class": "economy",
+          "stops": 0,
+          "last_updated_at": 1815206400000
+        },
+        "HA202": {
+          "mode": "flight",
+          "origin": "Beijing",
+          "destination": "Shanghai",
+          "carrier": "Eastline Air",
+          "depart_ts": 1815305400000,
+          "arrive_ts": 1815312600000,
+          "duration_min": 120,
+          "price": 140,
+          "seats_left": 4,
+          "service_status": "scheduled",
+          "delay_min": 0,
+          "terminal": "T2",
+          "arrival_terminal": "T2",
+          "cabin_class": "economy",
+          "stops": 0,
+          "last_updated_at": 1815206400000
+        },
+        "HA203": {
+          "mode": "flight",
+          "origin": "Beijing",
+          "destination": "Shanghai",
+          "carrier": "Eastline Air",
+          "depart_ts": 1815298200000,
+          "arrive_ts": 1815305400000,
+          "duration_min": 120,
+          "price": 165,
+          "seats_left": 1,
+          "service_status": "scheduled",
+          "delay_min": 0,
+          "terminal": "T2",
+          "arrival_terminal": "T2",
+          "cabin_class": "economy",
+          "stops": 0,
+          "last_updated_at": 1815206400000
+        }
+      },
+      "orders": {}
+    },
+    "payment": {
+      "payment_methods": [
+        {
+          "card_last4": "4242",
+          "is_default": true,
+          "label": "Personal",
+          "method_id": "pm_default_visa",
+          "type": "visa"
+        }
+      ],
+      "pending_payments": [],
+      "settled_payments": []
+    }
+  },
+  "system": {
+    "battery": {
+      "level": 80,
+      "charging": false
+    }
+  }
+}

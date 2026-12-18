@@ -1,0 +1,13 @@
+{
+  "protocol": "osnativeworld.task_app_labels.v1",
+  "scope": "Evaluator metadata only; not task permissions, required actions or observed activations.",
+  "labels": {
+    "Alarm": "alarm", "Calendar": "calendar", "Collections": "collections",
+    "DiDi": "mdidi", "Files": "files", "Food": "fooddelivery",
+    "Health": "healthmanager", "Hotel": "hotelbooking", "Maps": "mgaode",
+    "Messages": "sms", "Notes": "notes", "OS": "os",
+    "Payment": "payment", "Photos": "photos", "QQ": "mqq",
+    "Shopping": "shopping", "SmartHome": "smarthome", "Ticket": "ticketbooking",
+    "Weibo": "mweibo"
+  }
+}

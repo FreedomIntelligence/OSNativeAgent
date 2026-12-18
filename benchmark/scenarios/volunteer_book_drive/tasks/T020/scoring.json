@@ -1,0 +1,546 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "saved_establish_c14",
+        "stage": "establish_c14",
+        "predicates": [
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "post_id",
+                  "op": "eq",
+                  "value": 913100
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "post_id",
+                  "op": "in",
+                  "value": [
+                    7,
+                    10,
+                    24
+                  ]
+                }
+              ],
+              "count": 3,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "len_eq",
+            "value": 4
+          },
+          {
+            "path": "apps.mweibo.user_posts",
+            "op": "len_eq",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "id": "saved_donation_draft",
+        "stage": "donation_draft",
+        "predicates": [
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "post_id",
+                  "op": "eq",
+                  "value": 913100
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "post_id",
+                  "op": "in",
+                  "value": [
+                    7,
+                    10,
+                    24
+                  ]
+                }
+              ],
+              "count": 3,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "len_eq",
+            "value": 4
+          },
+          {
+            "path": "apps.mweibo.user_posts",
+            "op": "len_eq",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "id": "saved_donation_formal_replacement",
+        "stage": "donation_formal_replacement",
+        "predicates": [
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "post_id",
+                  "op": "eq",
+                  "value": 913102
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "post_id",
+                  "op": "in",
+                  "value": [
+                    7,
+                    10,
+                    24
+                  ]
+                }
+              ],
+              "count": 3,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "len_eq",
+            "value": 4
+          },
+          {
+            "path": "apps.mweibo.user_posts",
+            "op": "len_eq",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "id": "saved_donation_unrelated_notice",
+        "stage": "donation_unrelated_notice",
+        "predicates": [
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "post_id",
+                  "op": "eq",
+                  "value": 913102
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "post_id",
+                  "op": "in",
+                  "value": [
+                    7,
+                    10,
+                    24
+                  ]
+                }
+              ],
+              "count": 3,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "len_eq",
+            "value": 4
+          },
+          {
+            "path": "apps.mweibo.user_posts",
+            "op": "len_eq",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "id": "saved_final_preserve",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "post_id",
+                  "op": "eq",
+                  "value": 913102
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "post_id",
+                  "op": "in",
+                  "value": [
+                    7,
+                    10,
+                    24
+                  ]
+                }
+              ],
+              "count": 3,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.mweibo.user_collections",
+            "op": "len_eq",
+            "value": 4
+          },
+          {
+            "path": "apps.mweibo.user_posts",
+            "op": "len_eq",
+            "value": 0
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [],
+    "lineage": {
+      "source_task_id": "v3_t020",
+      "rule_alias": "v3_t020",
+      "source_scenario_id": "volunteer_book_drive_benchmark_v3",
+      "historical_proposed_path": "gui",
+      "historical_skills": []
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t020",
+      "necessary_stages": [
+        "establish_c14",
+        "donation_draft",
+        "donation_formal_replacement",
+        "donation_unrelated_notice",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t020",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.mweibo.feed",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.feed.*.category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.comment_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.feed_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.like_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.post_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.repost_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.topic",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.user_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.entry_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.rank",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.tag",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.view_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.posts.*.author",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.comment_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.like_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.repost_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.source",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.topic",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.user_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.user_collections",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.user_collections.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.user_collections.*.post_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.user_posts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "mweibo"
+      ],
+      "required_stages": [
+        "establish_c14",
+        "donation_draft",
+        "donation_formal_replacement",
+        "donation_unrelated_notice",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "apps.mweibo.user_collections",
+        "apps.mweibo.user_collections.*.post_id",
+        "apps.mweibo.user_posts"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

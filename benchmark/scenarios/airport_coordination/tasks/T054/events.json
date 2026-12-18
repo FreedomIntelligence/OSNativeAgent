@@ -1,0 +1,22 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c55",
+      "at": "2027-07-10T16:00:00+08:00",
+      "depends_on": [],
+      "kind": "user_turn",
+      "task_id": "v4_t054",
+      "message": "明天7月11日接MU5501，查实际预计到达时间，在日历建“机场接人”：从预计到达后30分钟开始，预留30分钟，地点写到达航站楼。航班延误或航站楼变更时修改同一条日程，不新建重复日程。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "inbound_delayed"
+    },
+    {
+      "node_id": "inbound_terminal_changed"
+    }
+  ]
+}

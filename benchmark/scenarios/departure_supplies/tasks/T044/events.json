@@ -1,0 +1,17 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c44",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:05:00+08:00",
+      "depends_on": [
+        "establish_c43"
+      ],
+      "task_id": "v4_t044",
+      "message": "给购物车加一个TrailKit Daypack，必须Navy颜色、20 L容量，单价不超过$50。Black颜色和30 L都不合适，即使便宜也不换；先不买。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": []
+}

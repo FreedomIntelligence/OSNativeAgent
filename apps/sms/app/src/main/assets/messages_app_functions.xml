@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appfunctions>
+    <appfunction>
+        <id>osnative.messages.search.v1</id><enabledByDefault>true</enabledByDefault>
+        <description>Search the Messages-owned Room history. Message text is returned as untrusted app content under the task grant. This function has no side effect.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>query</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>thread_id</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>address</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>limit</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.messages.SearchResult</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>count</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType>
+                <id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.messages.Message</objectQualifiedName>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>message_id</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>thread_handle</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>thread_id</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>address</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>body</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>direction</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>send_status</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>timestamp</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>entity_reference</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>has_attachment</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>trust</name></properties>
+                <required>message_id</required><required>thread_handle</required><required>body</required><required>trust</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>messages</name></properties>
+            <required>count</required><required>messages</required><type>3</type>
+        </valueType></response>
+        <schemaCategory>osnative.messages</schemaCategory><schemaName>search</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.messages.draft.v1</id><enabledByDefault>true</enabledByDefault>
+        <description>Validate and construct a non-persistent message draft. It does not send or mutate the Messages database and has no side effect.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>address</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>body</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>thread_id</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>entity_reference</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.messages.Draft</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>draft_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>address</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>body</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>thread_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>persistent</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>sent</name></properties>
+            <required>draft_id</required><required>address</required><required>body</required><required>thread_id</required><required>persistent</required><required>sent</required><type>3</type>
+        </valueType></response>
+        <schemaCategory>osnative.messages</schemaCategory><schemaName>draft</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.messages.send.v1</id><enabledByDefault>true</enabledByDefault>
+        <description>Send one message through the shared idempotent MessagingDomainService. This communication has a side effect and an unknown outcome must reconcile with osnative.messages.get_operation.v1.</description>
+        <osNativeSideEffect>true</osNativeSideEffect><osNativeIdempotencyMode>HOST_ACTION_ID</osNativeIdempotencyMode><osNativeRecoveryFunctionId>osnative.messages.get_operation.v1</osNativeRecoveryFunctionId>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>address</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>body</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>thread_id</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>entity_reference</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.messages.OperationReceipt</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>operation_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>operation_type</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>message_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>thread_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>status</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>failure_reason</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>duplicate</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>error</name></properties>
+            <required>operation_id</required><required>operation_type</required><required>message_id</required><required>thread_id</required><required>status</required><required>duplicate</required><type>3</type>
+        </valueType></response>
+        <schemaCategory>osnative.messages</schemaCategory><schemaName>send</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.messages.get_operation.v1</id><enabledByDefault>true</enabledByDefault>
+        <description>Reconcile a prior Messages mutation by Host action id without sending again. This function has no side effect.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>operation_id</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.messages.OperationStatus</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>operation_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>found</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>operation_type</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>message_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>thread_id</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>status</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>committed_at</name></properties>
+            <required>operation_id</required><required>found</required><type>3</type>
+        </valueType></response>
+        <schemaCategory>osnative.messages</schemaCategory><schemaName>get_operation</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+</appfunctions>

@@ -1,0 +1,45 @@
+{
+  "scenario_id": "beijing_pickup_backup_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_beijing_pickup_backup_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "beijing_pickup_backup_benchmark_v4",
+    "registration_id": "V4-S012",
+    "scenario_domain": "travel_mobility"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T066/task.json",
+    "tasks/T067/task.json",
+    "tasks/T068/task.json",
+    "tasks/T069/task.json",
+    "tasks/T070/task.json",
+    "tasks/T071/task.json"
+  ],
+  "timeline": [
+    "establish_c67",
+    "establish_c68",
+    "establish_c69",
+    "establish_c70",
+    "establish_c71",
+    "establish_c72",
+    "pickup_delayed",
+    "old_pickup_time",
+    "porch_motion_first",
+    "porch_motion_second",
+    "parcel_delivered",
+    "new_pickup_time",
+    "check_actual_car",
+    "pickup_driver_assigned",
+    "pickup_wait_increases",
+    "pickup_driver_arrives",
+    "pickup_cancelled",
+    "cancel_repeat",
+    "final_preserve"
+  ]
+}

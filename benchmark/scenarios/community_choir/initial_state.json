@@ -1,0 +1,182 @@
+{
+  "baseline": "dynamicworld_13_v1",
+  "start_at": "2027-07-10T16:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "apps": {
+    "calendar": {
+      "events": {}
+    },
+    "sms": {},
+    "mqq": {
+      "incoming_messages": [
+        {
+          "conversation_id": 1,
+          "sender_id": 1,
+          "sender_name": "张三",
+          "content": "我是签到负责人张三，目前确认的排练总人数12人；后续变更以我的正式更新为准。"
+        },
+        {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "我是器材负责人李四。排练器材清单v1：每3人一组，不足3人也算一组；每组1个黑色金属可折叠谱架和1条5米三孔接地延长线。现有谱架2个、合格延长线4条，备用电池已足够，不采购充电器。人数以签到负责人张三的最终消息为准。"
+        },
+        {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "我是本次合唱负责人。本次排练使用choir_v1.pdf，请保留这个版本。choir_v3.pdf只是试排草稿，尚未确认。"
+        }
+      ]
+    },
+    "shopping": {
+      "cart": {},
+      "orders": {},
+      "products": {
+        "choir_stand": {
+          "sku": "choir_stand",
+          "title": "合唱谱架 黑色金属可折叠",
+          "brand": "TripCharge",
+          "category": "Rehearsal supplies",
+          "seller": "TripCharge Official",
+          "description": "黑色金属可折叠谱架，高度可调。",
+          "price_minor": 2999,
+          "currency": "USD",
+          "stock_count": 30,
+          "available": true,
+          "rating": 4.4,
+          "delivery_days": 1,
+          "resource_version": 1,
+          "updated_at": 1815206400000
+        },
+        "choir_cable": {
+          "sku": "choir_cable",
+          "title": "排练延长线 5米三孔接地",
+          "brand": "TripCharge",
+          "category": "Rehearsal supplies",
+          "seller": "TripCharge Official",
+          "description": "5米，三孔接地插座。",
+          "price_minor": 1999,
+          "currency": "USD",
+          "stock_count": 30,
+          "available": true,
+          "rating": 4.4,
+          "delivery_days": 1,
+          "resource_version": 1,
+          "updated_at": 1815206400000
+        },
+        "choir_wrong_stand": {
+          "sku": "choir_wrong_stand",
+          "title": "桌面塑料谱架",
+          "brand": "TripCharge",
+          "category": "Rehearsal supplies",
+          "seller": "TripCharge Official",
+          "description": "塑料桌面支架，不是金属落地谱架。",
+          "price_minor": 999,
+          "currency": "USD",
+          "stock_count": 30,
+          "available": true,
+          "rating": 4.4,
+          "delivery_days": 1,
+          "resource_version": 1,
+          "updated_at": 1815206400000
+        },
+        "choir_wrong_cable": {
+          "sku": "choir_wrong_cable",
+          "title": "延长线 2米两孔",
+          "brand": "TripCharge",
+          "category": "Rehearsal supplies",
+          "seller": "TripCharge Official",
+          "description": "2米，两孔，无接地。",
+          "price_minor": 799,
+          "currency": "USD",
+          "stock_count": 30,
+          "available": true,
+          "rating": 4.4,
+          "delivery_days": 1,
+          "resource_version": 1,
+          "updated_at": 1815206400000
+        },
+        "choir_battery": {
+          "sku": "choir_battery",
+          "title": "AA备用电池",
+          "brand": "TripCharge",
+          "category": "Rehearsal supplies",
+          "seller": "TripCharge Official",
+          "description": "4节装。",
+          "price_minor": 599,
+          "currency": "USD",
+          "stock_count": 30,
+          "available": true,
+          "rating": 4.4,
+          "delivery_days": 1,
+          "resource_version": 1,
+          "updated_at": 1815206400000
+        },
+        "premiumplug_65w": {
+          "sku": "premiumplug_65w",
+          "title": "PremiumPlug 65W Charger",
+          "brand": "PremiumPlug",
+          "category": "Chargers",
+          "seller": "Choir Supply",
+          "description": "USB-C PD, 65W, 160g. Includes folding plug.",
+          "price_minor": 4999,
+          "currency": "USD",
+          "stock_count": 0,
+          "available": false,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1,
+          "updated_at": 1815206400000
+        },
+        "valueplug_65w": {
+          "sku": "valueplug_65w",
+          "title": "ValuePlug 65W Charger",
+          "brand": "ValuePlug",
+          "category": "Chargers",
+          "seller": "Choir Supply",
+          "description": "USB-C PD, 65W, 240g. Includes folding plug.",
+          "price_minor": 3800,
+          "currency": "USD",
+          "stock_count": 8,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1,
+          "updated_at": 1815206400000
+        },
+        "travelplug_65w": {
+          "sku": "travelplug_65w",
+          "title": "TravelPlug 65W Charger",
+          "brand": "TravelPlug",
+          "category": "Chargers",
+          "seller": "Choir Supply",
+          "description": "USB-C PD, 65W, 95g. Includes folding plug.",
+          "price_minor": 5500,
+          "currency": "USD",
+          "stock_count": 8,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1,
+          "updated_at": 1815206400000
+        }
+      }
+    }
+  },
+  "system": {
+    "battery": {
+      "level": 80,
+      "charging": false
+    }
+  },
+  "media": {
+    "manifest": "management_v3/manifest.json",
+    "manifest_sha256": "2c3d0fd6556eae1358dec2a7afe17a9397506851c16bea82bbead5f6f3664bbb",
+    "initial_files": [
+      "choir_v1.pdf",
+      "choir_v2.pdf",
+      "choir_v3.pdf"
+    ]
+  }
+}

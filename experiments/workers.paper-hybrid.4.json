@@ -1,0 +1,34 @@
+{
+  "protocol": "osnative.worker_pool.v1",
+  "experiment": "capture.json",
+  "workers": [
+    {
+      "id": "w0",
+      "serial": "emulator-5554",
+      "avd": "osnative-worker-0",
+      "link_port": 37537,
+      "client_port": 37538
+    },
+    {
+      "id": "w1",
+      "serial": "emulator-5556",
+      "avd": "osnative-worker-1",
+      "link_port": 37637,
+      "client_port": 37638
+    },
+    {
+      "id": "w2",
+      "serial": "emulator-5558",
+      "avd": "osnative-worker-2",
+      "link_port": 37737,
+      "client_port": 37738
+    },
+    {
+      "id": "w3",
+      "serial": "emulator-5560",
+      "avd": "osnative-worker-3",
+      "link_port": 37837,
+      "client_port": 37838
+    }
+  ]
+}

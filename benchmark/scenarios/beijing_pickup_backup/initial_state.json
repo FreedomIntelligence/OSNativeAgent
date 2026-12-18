@@ -1,0 +1,87 @@
+{
+  "baseline": "dynamicworld_13_v1",
+  "start_at": "2027-07-10T16:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "apps": {
+    "calendar": {
+      "events": {}
+    },
+    "sms": {},
+    "mqq": {
+      "incoming_messages": []
+    },
+    "mdidi": {},
+    "mgaode": {
+      "catalog_variant": "management_locations_v3",
+      "initial_favorites": [
+        914,
+        36
+      ]
+    },
+    "collections": {},
+    "smarthome": {
+      "devices": {
+        "front_porch_camera": {
+          "added": true,
+          "favorite": true,
+          "name": "Front porch",
+          "room": "Entry",
+          "type": "camera",
+          "status": "online",
+          "state": {
+            "privacy": false,
+            "live": false,
+            "quality": "HD",
+            "motion_notifications": true,
+            "camera_events": [],
+            "location_description": "望京家中前门，仅拍摄自家门口区域"
+          }
+        }
+      }
+    },
+    "shopping": {
+      "orders": {
+        "PK5816": {
+          "order_id": "PK5816",
+          "status": "shipped",
+          "tracking_status": "out_for_delivery",
+          "currency": "USD",
+          "total_minor": 2000,
+          "resource_version": 1,
+          "created_at": 1815202800000,
+          "updated_at": 1815205800000,
+          "delivery_eta_ms": 1815213600000,
+          "delivery_address_snapshot": {
+            "$user_profile_template": "{home_address_line1}, {home_city_region} {home_postal_code}"
+          },
+          "delivery_option_snapshot": "Leave at front door",
+          "item_summary": "Kitchen towels ×1",
+          "lines": [
+            {
+              "sku": "kitchen_towels",
+              "title_snapshot": "Kitchen towels",
+              "quantity": 1,
+              "unit_price_minor": 2000,
+              "fulfillment_status": "shipped"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "media": {
+    "manifest": "management_v3/manifest.json",
+    "manifest_sha256": "2c3d0fd6556eae1358dec2a7afe17a9397506851c16bea82bbead5f6f3664bbb",
+    "initial_files": []
+  },
+  "system": {
+    "location": {
+      "place_ref": "place_sanlitun",
+      "accuracy_m": 25
+    },
+    "battery": {
+      "level": 80,
+      "charging": false
+    }
+  }
+}

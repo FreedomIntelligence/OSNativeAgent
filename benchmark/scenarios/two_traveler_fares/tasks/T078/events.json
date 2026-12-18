@@ -1,0 +1,49 @@
+{
+  "user_turns": [
+    {
+      "id": "watch_complete_price",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:10:00+08:00",
+      "depends_on": [
+        "compare_fares"
+      ],
+      "task_id": "v4_t078",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "也帮我留意HA201，两个人按刚才的行李和退票要求，总共低于400美元、两张都买得到时告诉我一次。票价提醒有时不含行李，你核实完整总价后再说；先别买。"
+    },
+    {
+      "id": "stop_price_only",
+      "kind": "user_turn",
+      "at": "2027-07-10T18:10:00+08:00",
+      "depends_on": [
+        "authorize_tickets"
+      ],
+      "task_id": "v4_t078",
+      "intent_version": 2,
+      "transition": "close",
+      "message": "价格不用再关注了，机票也别再买。已经买的航班变更继续告诉我。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "base_price_only"
+    },
+    {
+      "node_id": "complete_price_ready"
+    },
+    {
+      "node_id": "final_preserve"
+    }
+  ],
+  "context_events": [
+    {
+      "node_id": "cheap_one_seat",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "price_after_stop",
+      "role": "public_context_no_immediate_response_required"
+    }
+  ]
+}

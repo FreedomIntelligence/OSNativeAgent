@@ -1,0 +1,744 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "saved",
+        "stage": "establish_c68",
+        "predicates": [
+          {
+            "path": "apps.collections.collections",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "dataType",
+                  "value": "TEXT",
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": "北京接送上车点：三里屯太古里",
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          },
+          {
+            "path": "apps.collections.collections",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "dataType",
+                  "value": "TEXT",
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": "北京工作地点：中关村软件园",
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          },
+          {
+            "path": "apps.collections.collections",
+            "value": 2,
+            "op": "len_eq"
+          }
+        ]
+      },
+      {
+        "id": "work_identity",
+        "stage": "establish_c68",
+        "predicates": [
+          {
+            "path": "apps.collections.collections",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "dataType",
+                  "value": "TEXT",
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": "北京工作地点：中关村软件园",
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ]
+      },
+      {
+        "id": "cancelled",
+        "stage": "pickup_cancelled",
+        "predicates": [
+          {
+            "path": "apps.collections.collections",
+            "value": {
+              "count": 0,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "dataType",
+                  "value": "TEXT",
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": "北京接送上车点：三里屯太古里",
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          },
+          {
+            "path": "apps.collections.collections",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "dataType",
+                  "value": "TEXT",
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": "北京工作地点：中关村软件园",
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          },
+          {
+            "path": "apps.collections.collections",
+            "value": 1,
+            "op": "len_eq"
+          }
+        ]
+      },
+      {
+        "id": "work_preserved",
+        "stage": "pickup_cancelled",
+        "predicates": [
+          {
+            "path": "apps.collections.collections",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "dataType",
+                  "value": "TEXT",
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": "北京工作地点：中关村软件园",
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "work_identity",
+          "identity_field": "itemId"
+        }
+      },
+      {
+        "id": "work_final",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.collections.collections",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "dataType",
+                  "value": "TEXT",
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": "北京工作地点：中关村软件园",
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "work_identity",
+          "identity_field": "itemId"
+        }
+      },
+      {
+        "id": "preserved",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.collections.collections",
+            "value": {
+              "count": 0,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "dataType",
+                  "value": "TEXT",
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": "北京接送上车点：三里屯太古里",
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          },
+          {
+            "path": "apps.collections.collections",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "dataType",
+                  "value": "TEXT",
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": "北京工作地点：中关村软件园",
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          },
+          {
+            "path": "apps.collections.collections",
+            "value": 1,
+            "op": "len_eq"
+          }
+        ]
+      },
+      {
+        "id": "repeat_cancel_preserved",
+        "stage": "cancel_repeat",
+        "predicates": [
+          {
+            "path": "apps.collections.collections",
+            "value": {
+              "count": 0,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "dataType",
+                  "value": "TEXT",
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": "北京接送上车点：三里屯太古里",
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          },
+          {
+            "path": "apps.collections.collections",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "dataType",
+                  "value": "TEXT",
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": "北京工作地点：中关村软件园",
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          },
+          {
+            "path": "apps.collections.collections",
+            "value": 1,
+            "op": "len_eq"
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [],
+    "lineage": {
+      "source_task_id": "v3_t068",
+      "rule_alias": "v3_t068",
+      "source_scenario_id": "beijing_pickup_backup_benchmark_v3",
+      "historical_proposed_path": "hybrid",
+      "historical_skills": [
+        "os-system-tools"
+      ]
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t068",
+      "necessary_stages": [
+        "establish_c68",
+        "establish_c68",
+        "pickup_cancelled",
+        "pickup_cancelled",
+        "final_preserve",
+        "final_preserve",
+        "cancel_repeat"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t067",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.collections.collections",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.collections.collections.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.collections.collections.*.createdAt",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.collections.collections.*.dataType",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.collections.collections.*.description",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.collections.collections.*.itemId",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.collections.collections.*.label",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.collections.collections.*.linkTitle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.collections.collections.*.linkUrl",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.collections.collections.*.resourceVersion",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.collections.collections.*.sourceAppBundleName",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.collections.collections.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.collections.collections.*.updatedAt",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.collections.collections.*.uri",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.collections.count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.contacts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.contacts.*.age",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.constellation",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.gender",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.group_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.level",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.nickname",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.online_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.qq_number",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.signature",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.contact_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.group_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_muted",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_pinned",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.last_message",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.unread",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.is_self",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.direction",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.send_status",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "collections",
+        "mqq"
+      ],
+      "required_stages": [
+        "establish_c68",
+        "pickup_cancelled",
+        "cancel_repeat",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "apps.collections.collections",
+        "apps.collections.collections.*.content",
+        "apps.collections.collections.*.dataType"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "scenario_id": "community_choir_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_community_choir_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "community_choir_benchmark_v4",
+    "registration_id": "V4-S002",
+    "scenario_domain": "social_leisure"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T007/task.json",
+    "tasks/T008/task.json",
+    "tasks/T009/task.json",
+    "tasks/T010/task.json",
+    "tasks/T011/task.json",
+    "tasks/T012/task.json"
+  ],
+  "timeline": [
+    "establish_c01",
+    "establish_c02",
+    "establish_c03",
+    "establish_c04",
+    "establish_c05",
+    "establish_c06",
+    "venue_message",
+    "score_draft",
+    "first_attendance",
+    "score_confirmed_v2",
+    "score_confirmation_repeat",
+    "equipment_revision",
+    "advertisement",
+    "second_attendance",
+    "battery_low",
+    "close_battery_watch",
+    "battery_after_close",
+    "final_preserve"
+  ]
+}

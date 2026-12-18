@@ -1,0 +1,19 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c37",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:00:00+08:00",
+      "depends_on": [],
+      "task_id": "v4_t037",
+      "message": "手环这次有新的心率记录后，把这条的日期、心率和来源发给Dr. Chen，其它健康信息不用带上。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "new_wearable_heart_rate"
+    }
+  ]
+}

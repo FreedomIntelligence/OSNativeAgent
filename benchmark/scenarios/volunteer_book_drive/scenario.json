@@ -1,0 +1,51 @@
+{
+  "scenario_id": "volunteer_book_drive_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_volunteer_book_drive_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "volunteer_book_drive_benchmark_v4",
+    "registration_id": "V4-S004",
+    "scenario_domain": "social_leisure"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T019/task.json",
+    "tasks/T020/task.json",
+    "tasks/T021/task.json",
+    "tasks/T022/task.json",
+    "tasks/T023/task.json",
+    "tasks/T024/task.json"
+  ],
+  "timeline": [
+    "organizer_initial_notice",
+    "establish_c15",
+    "establish_c13",
+    "establish_c16",
+    "establish_c17",
+    "establish_c18",
+    "establish_c14",
+    "donation_draft",
+    "organizer_gate_change",
+    "charging_interrupted",
+    "charging_interruption_repeat",
+    "donation_formal_replacement",
+    "donation_scope_post",
+    "colleague_requests_private_roster",
+    "reduce_charger_requirement",
+    "donation_unrelated_notice",
+    "charging_resumed",
+    "unrelated_gaming_post",
+    "donation_deadline_post",
+    "charging_target_reached",
+    "charged_cable_removed",
+    "close_donation_news",
+    "later_discharge_after_goal",
+    "donation_post_after_close",
+    "final_preserve"
+  ]
+}

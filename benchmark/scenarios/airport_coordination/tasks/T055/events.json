@@ -1,0 +1,21 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c56",
+      "at": "2027-07-10T16:05:00+08:00",
+      "depends_on": [
+        "establish_c55"
+      ],
+      "kind": "user_turn",
+      "task_id": "v4_t055",
+      "message": "给接机司机+15550148856发短信，告知明天MU5501现在的到达航站楼。之后只有航站楼改变才补发一次更正，单纯延误不用重复发；原消息保留。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "inbound_terminal_changed"
+    }
+  ]
+}

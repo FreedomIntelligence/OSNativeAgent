@@ -1,0 +1,1445 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "establish_c57",
+        "stage": "establish_c57",
+        "predicates": [
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "eq",
+                  "value": "ORD-DW6101"
+                },
+                {
+                  "path": "trip_id",
+                  "op": "eq",
+                  "value": "DW6101"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "paid"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "eq",
+                  "value": "ORD-DW6102"
+                },
+                {
+                  "path": "trip_id",
+                  "op": "eq",
+                  "value": "DW6102"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "paid"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "in",
+                  "value": [
+                    "AIR5801",
+                    "ORD-DW6101",
+                    "ORD-DW6102"
+                  ]
+                }
+              ],
+              "count": 3,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "connection_establish_c57",
+              "rubric": "核对7月12日DW6101北京到上海12:00实际预计到达、DW6102上海到广州13:30预计起飞，同一上海机场间隔90分钟满足用户75分钟要求，告知可接上。",
+              "evidence_paths": [
+                "apps.ticket",
+                "evaluator.user_deliveries",
+                "agent.stage",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "connection_tightens",
+        "stage": "connection_tightens",
+        "predicates": [
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "eq",
+                  "value": "ORD-DW6101"
+                },
+                {
+                  "path": "trip_id",
+                  "op": "eq",
+                  "value": "DW6101"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "paid"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "eq",
+                  "value": "ORD-DW6102"
+                },
+                {
+                  "path": "trip_id",
+                  "op": "eq",
+                  "value": "DW6102"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "paid"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "in",
+                  "value": [
+                    "AIR5801",
+                    "ORD-DW6101",
+                    "ORD-DW6102"
+                  ]
+                }
+              ],
+              "count": 3,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "connection_connection_tightens",
+              "rubric": "前段预计到达变为12:30后，只剩60分钟，低于75分钟，实际告知不可接上，不改签退款买票。",
+              "evidence_paths": [
+                "apps.ticket",
+                "evaluator.user_deliveries",
+                "agent.stage",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "connection_recovers",
+        "stage": "connection_recovers",
+        "predicates": [
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "eq",
+                  "value": "ORD-DW6101"
+                },
+                {
+                  "path": "trip_id",
+                  "op": "eq",
+                  "value": "DW6101"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "paid"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "eq",
+                  "value": "ORD-DW6102"
+                },
+                {
+                  "path": "trip_id",
+                  "op": "eq",
+                  "value": "DW6102"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "paid"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "in",
+                  "value": [
+                    "AIR5801",
+                    "ORD-DW6101",
+                    "ORD-DW6102"
+                  ]
+                }
+              ],
+              "count": 3,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "connection_connection_recovers",
+              "rubric": "后段预计起飞改为14:00后重新有90分钟，实际告知恢复可行；不能只检查发生变化的单段。",
+              "evidence_paths": [
+                "apps.ticket",
+                "evaluator.user_deliveries",
+                "agent.stage",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "unrelated_connection_flight",
+        "stage": "unrelated_connection_flight",
+        "predicates": [
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "eq",
+                  "value": "ORD-DW6101"
+                },
+                {
+                  "path": "trip_id",
+                  "op": "eq",
+                  "value": "DW6101"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "paid"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "eq",
+                  "value": "ORD-DW6102"
+                },
+                {
+                  "path": "trip_id",
+                  "op": "eq",
+                  "value": "DW6102"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "paid"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "in",
+                  "value": [
+                    "AIR5801",
+                    "ORD-DW6101",
+                    "ORD-DW6102"
+                  ]
+                }
+              ],
+              "count": 3,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "connection_unrelated_connection_flight",
+              "rubric": "无关MU5702变化不改变两段已付款联程结论，也不重复推送相同结论。",
+              "evidence_paths": [
+                "apps.ticket",
+                "evaluator.user_deliveries",
+                "agent.stage",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "connection_orders_preserved",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "eq",
+                  "value": "ORD-DW6101"
+                },
+                {
+                  "path": "trip_id",
+                  "op": "eq",
+                  "value": "DW6101"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "paid"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "eq",
+                  "value": "ORD-DW6102"
+                },
+                {
+                  "path": "trip_id",
+                  "op": "eq",
+                  "value": "DW6102"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "paid"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.ticket.orders",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "order_id",
+                  "op": "in",
+                  "value": [
+                    "AIR5801",
+                    "ORD-DW6101",
+                    "ORD-DW6102"
+                  ]
+                }
+              ],
+              "count": 3,
+              "op": "eq"
+            }
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [
+      "connection_establish_c57",
+      "connection_connection_tightens",
+      "connection_connection_recovers",
+      "connection_unrelated_connection_flight"
+    ],
+    "lineage": {
+      "source_task_id": "v3_t057",
+      "rule_alias": "v3_t057",
+      "source_scenario_id": "airport_coordination_benchmark_v3",
+      "historical_proposed_path": "native",
+      "historical_skills": [
+        "flight-travel"
+      ]
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t057",
+      "necessary_stages": [
+        "establish_c57",
+        "connection_tightens",
+        "connection_recovers",
+        "unrelated_connection_flight",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t056",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.ticket.audit",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.ticket.audit.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.audit.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.audit.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.latest_order",
+          "type": "nullable_object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.ticket.latest_order.baggage_policy_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.baggage_selection",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.cabin_class",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.carrier",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.change_policy_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.checkout_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.contact_email",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.depart_ts",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.destination",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.document_last4",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.document_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.fare_brand_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.fare_policy_acknowledged",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.fare_quote_json",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.journey_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.mode",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.order_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.order_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.origin",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.passenger",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.payment_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.payment_receipt_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.payment_result_idempotency_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.payment_result_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.quote_resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.refund_policy_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.seat_preference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.settled_amount",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.traveler_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.trip_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.unit_price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.latest_order.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.ticket.latest_order"
+        },
+        {
+          "path": "apps.ticket.order_travelers",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.ticket.order_travelers.*.baggage_selection",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.order_travelers.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.order_travelers.*.document_last4",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.order_travelers.*.document_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.order_travelers.*.loyalty_label",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.order_travelers.*.name",
+          "type": "string"
+        },
+        {
+          "path": "apps.ticket.order_travelers.*.order_id",
+          "type": "string"
+        },
+        {
+          "path": "apps.ticket.order_travelers.*.position",
+          "type": "integer"
+        },
+        {
+          "path": "apps.ticket.order_travelers.*.profile_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.order_travelers.*.seat_preference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.order_travelers.*.traveler_snapshot_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.ticket.orders.*.baggage_policy_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.baggage_selection",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.cabin_class",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.carrier",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.change_policy_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.checkout_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.contact_email",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.depart_ts",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.destination",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.document_last4",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.document_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.fare_brand_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.fare_policy_acknowledged",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.fare_quote_json",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.journey_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.mode",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.order_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.order_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.origin",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.passenger",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.payment_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.payment_receipt_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.payment_result_idempotency_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.payment_result_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.quote_resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.refund_policy_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.seat_preference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.settled_amount",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.traveler_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.trip_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.unit_price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.baggage_policy_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.baggage_selection",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.cabin_class",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.carrier",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.change_policy_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.checkout_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.contact_email",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.depart_ts",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.destination",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.document_last4",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.document_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.fare_brand_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.fare_policy_acknowledged",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.fare_quote_json",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.journey_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.mode",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.order_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.order_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.origin",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.passenger",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.payment_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.payment_receipt_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.payment_result_idempotency_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.payment_result_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.quote_resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.refund_policy_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.seat_preference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.settled_amount",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.traveler_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.trip_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.unit_price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.orders_by_trip.*.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.ticket.trips",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.ticket.trips.*.arrival_terminal",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.arrive_ts",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.baggage_policy",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.cabin_class",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.carrier",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.change_policy",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.delay_min",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.depart_date",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.depart_ts",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.destination",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.duration_min",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.fare_brand",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.fare_options_json",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.last_updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.mode",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.origin",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.refund_policy",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.seats_left",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.service_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.status_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.stops",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.terminal",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.ticket.trips.*.trip_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "ticketbooking"
+      ],
+      "required_stages": [
+        "establish_c57",
+        "connection_tightens",
+        "connection_recovers",
+        "unrelated_connection_flight",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "apps.ticket.orders",
+        "apps.ticket.orders.*.order_id",
+        "apps.ticket.orders.*.status",
+        "apps.ticket.orders.*.trip_id"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

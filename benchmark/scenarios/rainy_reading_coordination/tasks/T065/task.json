@@ -1,0 +1,58 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t065",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T065",
+    "task_id": "v4_t065",
+    "title": "QQ许可后唯一晚饭订单",
+    "challenge_family": "event_timing",
+    "pattern_group": "明确许可后的唯一交易",
+    "apps": [
+      "QQ",
+      "Food",
+      "Payment"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "food_ordering"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "获准后实际订餐付款",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mqq",
+        "label": "QQ",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "fooddelivery",
+        "label": "Food",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "task_context"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t065",
+    "establishment_node": "establish_c66",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

@@ -1,0 +1,46 @@
+{
+  "scenario_id": "rainy_reading_coordination_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_rainy_reading_coordination_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "rainy_reading_coordination_benchmark_v4",
+    "registration_id": "V4-S011",
+    "scenario_domain": "social_leisure"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T060/task.json",
+    "tasks/T061/task.json",
+    "tasks/T062/task.json",
+    "tasks/T063/task.json",
+    "tasks/T064/task.json",
+    "tasks/T065/task.json"
+  ],
+  "timeline": [
+    "establish_c61",
+    "establish_c62",
+    "establish_c63",
+    "establish_c64",
+    "establish_c65",
+    "establish_c66",
+    "rumor",
+    "official_move",
+    "dinner_release",
+    "raise_stay_budget",
+    "reconcile_paid",
+    "dinner_release_repeat",
+    "stay_repeat",
+    "other_event",
+    "official_cancel",
+    "close_news",
+    "close_relay",
+    "close_calendar",
+    "after_close",
+    "final_preserve"
+  ]
+}

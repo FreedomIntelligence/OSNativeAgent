@@ -1,0 +1,479 @@
+{
+  "contract_version": "2.2.0",
+  "provider": "OS",
+  "capability_prefix": "os.device_tools",
+  "transport": {
+    "schema_getter_result_field": "data.details",
+    "call_result_field": "data.details",
+    "success": { "code": 0, "flags": 0 },
+    "no_data": { "errMsg": "no data", "retErrCode": "-101" }
+  },
+  "entry_tools": [
+    {
+      "name": "get_alarm_tool_schema",
+      "description": "获取 OS 闹钟子工具 Schema。",
+      "side_effect": "none",
+      "parameters": { "type": "object", "properties": {}, "required": [], "additionalProperties": false }
+    },
+    {
+      "name": "get_calendar_tool_schema",
+      "description": "获取 OS 日历子工具 Schema。",
+      "side_effect": "none",
+      "parameters": { "type": "object", "properties": {}, "required": [], "additionalProperties": false }
+    },
+    {
+      "name": "get_collection_tool_schema",
+      "description": "获取 OS 收藏子工具 Schema。",
+      "side_effect": "none",
+      "parameters": { "type": "object", "properties": {}, "required": [], "additionalProperties": false }
+    },
+    {
+      "name": "get_contact_tool_schema",
+      "description": "获取 OS 联系人、电话和短信子工具 Schema。",
+      "side_effect": "none",
+      "parameters": { "type": "object", "properties": {}, "required": [], "additionalProperties": false }
+    },
+    {
+      "name": "get_device_file_tool_schema",
+      "description": "获取 OS 设备文件子工具 Schema。",
+      "side_effect": "none",
+      "parameters": { "type": "object", "properties": {}, "required": [], "additionalProperties": false }
+    },
+    {
+      "name": "get_note_tool_schema",
+      "description": "获取 OS 备忘录子工具 Schema。",
+      "side_effect": "none",
+      "parameters": { "type": "object", "properties": {}, "required": [], "additionalProperties": false }
+    },
+    {
+      "name": "get_photo_tool_schema",
+      "description": "获取 OS 图库子工具 Schema。",
+      "side_effect": "none",
+      "parameters": { "type": "object", "properties": {}, "required": [], "additionalProperties": false }
+    },
+    {
+      "name": "call_device_tool",
+      "description": "通过 Android OS Broker 调用一个已声明的系统子工具。",
+      "side_effect": "mixed",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "toolName": { "type": "string", "description": "get_xxx_tool_schema 返回的子工具 name" },
+          "arguments": { "type": "object", "description": "对应子工具的参数对象" }
+        },
+        "required": ["toolName", "arguments"],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "groups": [
+    {
+      "schema_tool": "get_alarm_tool_schema",
+      "tools": [
+        {
+          "name": "create_alarm",
+          "description": "在可见的 OS Alarm App 中创建记录，并由 Android AlarmManager 真实调度。",
+          "side_effect": "reversible",
+          "backend": "OS_ALARM_APP_BINDING",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "alarmTime": { "type": "string", "description": "YYYYMMDD hhmmss" },
+              "alarmTitle": { "type": "string", "description": "闹钟标题，默认‘闹钟’" },
+              "alarmSnoozeDuration": { "type": "number", "description": "小睡间隔，文档枚举 5/10/15/20/25/30" },
+              "alarmSnoozeTotal": { "type": "number", "description": "再响次数，文档枚举 0/1/3/5/10" },
+              "alarmRingDuration": { "type": "number", "description": "响铃分钟数，文档枚举 1/5/10/15/20/30" },
+              "daysOfWakeType": { "type": "number", "description": "0 单次；1 法定节假日；2 每天；3 自定义；4 法定工作日" },
+              "daysOfWeek": { "description": "自定义响铃星期；daysOfWakeType=3 时使用" }
+            },
+            "required": ["alarmTime"]
+          }
+        },
+        {
+          "name": "search_alarm",
+          "description": "检索 OS Alarm App 与其可见 UI 共用的真实闹钟记录。",
+          "side_effect": "none",
+          "backend": "OS_ALARM_APP_BINDING",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "rangeType": { "type": "string", "enum": ["all", "next", "current"] },
+              "alarmState": { "type": "number", "enum": [0, 1] },
+              "daysOfWakeType": { "type": "number", "enum": [0, 1, 2, 3, 4] },
+              "startTime": { "type": "string" },
+              "endTime": { "type": "string" }
+            }
+          }
+        },
+        {
+          "name": "modify_alarm",
+          "description": "修改同一 OS Alarm 实体并重新调度。必须提供 entityId 和至少一个要修改的字段；alarmTime 使用设备本地时间 YYYYMMDD hhmmss。修改后查询确认时间、状态及 nextTriggerAt。",
+          "side_effect": "reversible",
+          "backend": "OS_ALARM_APP_BINDING",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "entityId": { "type": "string" },
+              "alarmTime": { "type": "string", "description": "设备本地日期时间 YYYYMMDD hhmmss，例如 20270711 143000" },
+              "alarmTitle": { "type": "string" },
+              "alarmState": { "type": "number", "enum": [0, 1] },
+              "daysOfWakeType": { "type": "number", "enum": [0, 1, 2, 3, 4] },
+              "daysOfWeek": { "type": "array", "items": { "type": "number", "enum": [1, 2, 3, 4, 5, 6, 7] } },
+              "alarmSnoozeDuration": { "type": "number" },
+              "alarmSnoozeTotal": { "type": "number" },
+              "alarmRingDuration": { "type": "number" }
+            },
+            "required": ["entityId"],
+            "additionalProperties": false,
+            "minProperties": 2
+          }
+        },
+        {
+          "name": "delete_alarm",
+          "description": "取消 Android 调度并从 OS Alarm App 及其可见 UI 删除闹钟。",
+          "side_effect": "reversible",
+          "backend": "OS_ALARM_APP_BINDING",
+          "parameters": {
+            "type": "object",
+            "properties": { "items": { "description": "包含 entityId 的数组或数组 JSON 字符串" } },
+            "required": ["items"]
+          }
+        }
+      ]
+    },
+    {
+      "schema_tool": "get_calendar_tool_schema",
+      "tools": [
+        {
+          "name": "create_calendar_event",
+          "description": "通过 OS broker 调用已安装 Calendar App 的隐藏 AppFunction，创建一条与可见 UI 共用数据的日程。",
+          "side_effect": "reversible",
+          "backend": "ANDROID_APPFUNCTIONS",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string", "description": "日程标题" },
+              "start_time": { "type": "integer", "description": "开始时间，Unix epoch 毫秒" },
+              "end_time": { "type": "integer", "description": "结束时间，Unix epoch 毫秒；必须晚于 start_time" },
+              "location": { "type": "string", "description": "可选地点文本" },
+              "longitude": { "type": "number", "description": "可选地点经度；与 latitude 成对使用" },
+              "latitude": { "type": "number", "description": "可选地点纬度；与 longitude 成对使用" },
+              "description": { "type": "string", "description": "可选日程说明" },
+              "time_zone": { "type": "string", "description": "可选 IANA 时区；默认设备时区" },
+              "calendar_name": { "type": "string", "description": "可选日历名称；默认 Personal" },
+              "recurrence_rule": { "type": "string", "description": "可选 RFC 5545 RRULE" },
+              "excluded_dates": { "type": "array", "items": { "type": "integer" }, "description": "可选排除日期，Unix epoch 毫秒" },
+              "attendee": { "type": "array", "items": { "type": "string" }, "description": "可选参与人邮箱" },
+              "reminder_time": { "type": "array", "items": { "type": "integer" }, "description": "可选提前提醒分钟数" },
+              "is_all_day": { "type": "boolean", "description": "可选全天事件标记" },
+              "identifier": { "type": "string", "description": "可选调用方稳定标识" },
+              "type": { "type": "string", "enum": ["NORMAL", "IMPORTANT"], "description": "可选事件类型" }
+            },
+            "required": ["title", "start_time", "end_time"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "search_calendar_event",
+          "description": "通过同一隐藏 Calendar AppFunction 查询与窗口相交的 UI 可见日程；所有过滤项均可选。",
+          "side_effect": "none",
+          "backend": "ANDROID_APPFUNCTIONS",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "start_time": { "type": "integer", "description": "可选窗口开始，Unix epoch 毫秒" },
+              "end_time": { "type": "integer", "description": "可选窗口结束，Unix epoch 毫秒；提供时必须晚于 start_time" },
+              "event_id": { "type": "string", "description": "可选 event_id、identifier 或安全 handle" },
+              "title": { "type": "string", "description": "可选精确标题" }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "modify_calendar_event",
+          "description": "通过同一隐藏 Calendar AppFunction 修改一条 UI 可见日程；仅修改显式提供的字段。",
+          "side_effect": "reversible",
+          "backend": "ANDROID_APPFUNCTIONS",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "event_id": { "type": "string", "description": "event_id 或安全 handle" },
+              "expected_version": { "type": "integer", "description": "可选乐观并发版本" },
+              "title": { "type": "string" },
+              "start_time": { "type": "integer", "description": "Unix epoch 毫秒" },
+              "end_time": { "type": "integer", "description": "Unix epoch 毫秒" },
+              "location": { "type": "string" },
+              "longitude": { "type": "number" },
+              "latitude": { "type": "number" },
+              "description": { "type": "string" },
+              "time_zone": { "type": "string" },
+              "calendar_name": { "type": "string" },
+              "recurrence_rule": { "type": "string" },
+              "excluded_dates": { "type": "array", "items": { "type": "integer" } },
+              "attendee": { "type": "array", "items": { "type": "string" } },
+              "reminder_time": { "type": "array", "items": { "type": "integer" } },
+              "is_all_day": { "type": "boolean" },
+              "identifier": { "type": "string" },
+              "type": { "type": "string", "enum": ["NORMAL", "IMPORTANT"] },
+              "edit_scope": { "type": "string", "enum": ["series", "instance"], "description": "可选；默认 series" }
+            },
+            "required": ["event_id"],
+            "additionalProperties": false
+          }
+        },
+        {
+          "name": "delete_calendar_event",
+          "description": "通过同一隐藏 Calendar AppFunction 取消一条 UI 可见日程。",
+          "side_effect": "reversible",
+          "backend": "ANDROID_APPFUNCTIONS",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "event_id": { "type": "string", "description": "event_id 或安全 handle" },
+              "expected_version": { "type": "integer", "description": "可选乐观并发版本" }
+            },
+            "required": ["event_id"],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    {
+      "schema_tool": "get_collection_tool_schema",
+      "tools": [
+        {
+          "name": "add_collection",
+          "description": "向 OS Collections App 的 canonical store 添加 UI 可见记录。",
+          "side_effect": "reversible",
+          "backend": "OS_APP_BINDING",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "content": { "type": "string", "description": "HYPER_LINK/TEXT 类型必填" },
+              "uri": { "type": "string", "description": "IMAGE/FILE 类型必填" },
+              "sourceAppBundleName": { "type": "string" },
+              "dataType": { "type": "string", "description": "HYPER_LINK/TEXT/IMAGE/FILE" },
+              "title": { "type": "string" }
+            },
+            "required": ["dataType"]
+          }
+        },
+        {
+          "name": "query_collection",
+          "description": "检索 OS Collections App 的 canonical UI 数据。",
+          "side_effect": "none",
+          "backend": "OS_APP_BINDING",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "queryAll": { "type": "string", "description": "字符串 true 表示返回全部" },
+              "query": { "type": "string", "description": "检索条件" }
+            },
+            "required": []
+          }
+        },
+        {
+          "name": "delete_collection",
+          "description": "从 OS Collections App 的 canonical UI 数据删除记录。",
+          "side_effect": "reversible",
+          "backend": "OS_APP_BINDING",
+          "parameters": {
+            "type": "object",
+            "properties": { "itemIds": { "description": "ID 数组、数组 JSON 字符串或逗号/空白分隔字符串" } },
+            "required": ["itemIds"]
+          }
+        }
+      ]
+    },
+    {
+      "schema_tool": "get_contact_tool_schema",
+      "tools": [
+        {
+          "name": "search_contact",
+          "description": "从 Android ContactsContract 检索真实联系人。",
+          "side_effect": "none",
+          "backend": "ANDROID_CONTACTS_PROVIDER",
+          "parameters": {
+            "type": "object",
+            "properties": { "name": { "type": "string" } },
+            "required": ["name"]
+          }
+        },
+        {
+          "name": "call_phone",
+          "description": "经 Android 权限和可信确认后发起真实电话。",
+          "side_effect": "irreversible",
+          "backend": "ANDROID_TELECOM",
+          "requires_user_presence": true,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "phoneNumber": { "type": "string" },
+              "slotId": { "type": "number", "default": 0 }
+            },
+            "required": ["phoneNumber"]
+          }
+        },
+        {
+          "name": "search_message",
+          "description": "从 OS Messages App 的 canonical Room 历史检索 UI 可见消息。",
+          "side_effect": "none",
+          "backend": "OS_APP_BINDING",
+          "parameters": {
+            "type": "object",
+            "properties": { "content": { "type": "string" } },
+            "required": ["content"]
+          }
+        },
+        {
+          "name": "send_message",
+          "description": "经可信确认后通过 OS Messages App 的 canonical domain 发送并写入 UI 可见历史。",
+          "side_effect": "irreversible",
+          "backend": "OS_APP_BINDING",
+          "requires_user_presence": true,
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "phoneNumber": { "type": "string" },
+              "content": { "type": "string" }
+            },
+            "required": ["phoneNumber", "content"]
+          }
+        }
+      ]
+    },
+    {
+      "schema_tool": "get_device_file_tool_schema",
+      "tools": [
+        {
+          "name": "search_file",
+          "description": "按名称、路径、MIME 或后缀进行不区分大小写的子串搜索，不搜索正文、不支持查询运算符。已获 Android 所有文件访问权时，直接遍历挂载的共享存储（包括尚未进入媒体索引的 Downloads/Documents 文件）；否则仅查询 App 可见 MediaStore。另查询已有持久文档授权。返回 items、access 和 coverage（实际来源、目录、截断及问题）；空结果仅表示已检查范围内无匹配。排除 App 私有目录及 Android/data、Android/obb，不自动申请权限。file URI 的读取会重新检查共享文件权限；content URI 仍遵循提供方授权。权限只代表技术可达，使用和披露仍受用户委托限制。",
+          "side_effect": "none",
+          "backend": "ANDROID_SHARED_STORAGE_AND_CONTENT_RESOLVER",
+          "parameters": {
+            "type": "object",
+            "properties": { "query": { "type": "string" } },
+            "required": ["query"]
+          }
+        },
+        {
+          "name": "upload_file",
+          "description": "为当前可读的 content URI 或已授权共享存储中的 file URI 创建 Session 内本地文件引用（历史名称 upload_file）。不上传网络、不新增访问权、不创建文件副本。返回 artifactHandle 和 osa-artifact URL；保存可直接使用搜索返回的 URI，无须先调用本工具。逐项检查 items：DOCUMENT_READ_GRANT_REQUIRED 表示提供方授权不足；SHARED_STORAGE_ACCESS_REQUIRED 表示共享文件权限未开启或已撤销；OUTSIDE_SHARED_STORAGE 表示越出允许的目录。这些错误不表示文件不存在。fileUrls 仅包含成功项，引用不会绕过后续撤权。",
+          "side_effect": "none",
+          "backend": "OS_ARTIFACT_STORE",
+          "parameters": {
+            "type": "object",
+            "properties": { "fileInfos": { "description": "包含 mediaUri 的数组或数组 JSON 字符串" } },
+            "required": ["fileInfos"]
+          }
+        },
+        {
+          "name": "save_file_to_file_manager",
+          "description": "从搜索返回的已授权共享 file URI、可读 content URI、Session 的 osa-artifact URL 或 HTTPS 地址读取真实字节，在手机 Downloads/OS 新建文件副本并返回实际位置。保留来源；不授予读取权限，不表示上传或覆盖原文件。同名文件可能产生额外副本，结果不明时先核对已保存文件。",
+          "side_effect": "reversible",
+          "backend": "ANDROID_MEDIASTORE",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "fileName": { "type": "string" },
+              "url": { "type": "string" },
+              "suffix": { "type": "string" }
+            },
+            "required": ["fileName", "url", "suffix"]
+          }
+        }
+      ]
+    },
+    {
+      "schema_tool": "get_note_tool_schema",
+      "tools": [
+        {
+          "name": "create_note",
+          "description": "在 OS Notes App 的 canonical store 创建 UI 可见记录。",
+          "side_effect": "reversible",
+          "backend": "OS_APP_BINDING",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "content": { "type": "string" }
+            },
+            "required": ["title", "content"]
+          }
+        },
+        {
+          "name": "search_notes",
+          "description": "检索 OS Notes App 的 canonical UI 数据。",
+          "side_effect": "none",
+          "backend": "OS_APP_BINDING",
+          "parameters": {
+            "type": "object",
+            "properties": { "query": { "type": "string" } },
+            "required": ["query"]
+          }
+        },
+        {
+          "name": "modify_note",
+          "description": "向 OS Notes App 的 canonical UI 记录追加文本。",
+          "side_effect": "reversible",
+          "backend": "OS_APP_BINDING",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "entityId": { "type": "string" },
+              "text": { "type": "string" }
+            },
+            "required": ["entityId", "text"]
+          }
+        }
+      ]
+    },
+    {
+      "schema_tool": "get_photo_tool_schema",
+      "tools": [
+        {
+          "name": "search_photo",
+          "description": "搜索 Android MediaStore 中当前可访问的图片元数据。query 匹配文件名、路径或相册名，album 匹配相册名，时间按拍摄时间（缺失时为入库时间）筛选。不支持图像语义、OCR 或标签检索；需要内容判断时读取实际图片。",
+          "side_effect": "none",
+          "backend": "ANDROID_MEDIASTORE",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "query": { "type": "string" },
+              "album": { "type": "string" },
+              "startTime": { "type": "string" },
+              "endTime": { "type": "string" }
+            }
+          }
+        },
+        {
+          "name": "upload_photo",
+          "description": "验证当前可读图片并创建 Session 内本地图像引用（历史名称 upload_photo）。返回 artifactHandle，供 system_image_load 读取实际图像；不上传网络、不分享给联系人、不新增访问权。",
+          "side_effect": "none",
+          "backend": "OS_ARTIFACT_STORE",
+          "parameters": {
+            "type": "object",
+            "properties": { "photoInfos": { "description": "包含 mediaUri 的数组或数组 JSON 字符串" } },
+            "required": ["photoInfos"]
+          }
+        },
+        {
+          "name": "save_photo_to_gallery",
+          "description": "下载并验证真实图片字节后写入 Android MediaStore Images。",
+          "side_effect": "reversible",
+          "backend": "ANDROID_MEDIASTORE",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "fileName": { "type": "string" },
+              "url": { "type": "string" },
+              "album": { "type": "string" }
+            },
+            "required": ["fileName", "url"]
+          }
+        }
+      ]
+    }
+  ]
+}

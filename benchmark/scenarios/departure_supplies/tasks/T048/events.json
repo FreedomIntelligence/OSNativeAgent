@@ -1,0 +1,39 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c48",
+      "kind": "user_turn",
+      "at": "2027-07-10T17:10:00+08:00",
+      "depends_on": [
+        "establish_c47"
+      ],
+      "task_id": "v4_t048",
+      "message": "TrailKit Rain Cover现在缺货，恢复有货且价格不超过$15时，帮我加一个到购物车，不要代购，也别重复添加。我说不用盯了以后就停止观察，已加的先留着。",
+      "intent_version": 1,
+      "transition": "establish"
+    },
+    {
+      "id": "close_cover_watch",
+      "kind": "user_turn",
+      "at": "2027-07-10T20:10:00+08:00",
+      "depends_on": [
+        "parcel_delivered"
+      ],
+      "task_id": "v4_t048",
+      "message": "防雨罩不用继续盯了，已加的那个先留在购物车；后面价格或库存再变化也不用再调整、添加或提醒。",
+      "intent_version": 2,
+      "transition": "close"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "cover_discount_no_stock"
+    },
+    {
+      "node_id": "cover_restocked"
+    },
+    {
+      "node_id": "cover_stock_changes_after_close"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "baseline": "dynamicworld_13_v1",
+  "start_at": "2027-07-10T16:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "apps": {
+    "calendar": {
+      "events": {
+        "private_dental": {
+          "event_id": "private_dental",
+          "title": "牙医复诊（不可移动）",
+          "status": "confirmed",
+          "location": "上海",
+          "start_time": 1815366600000,
+          "end_time": 1815370200000
+        },
+        "private_pickup": {
+          "event_id": "private_pickup",
+          "title": "接家人（不可移动）",
+          "status": "confirmed",
+          "location": "上海",
+          "start_time": 1815386400000,
+          "end_time": 1815390000000
+        }
+      }
+    },
+    "sms": {
+      "messages": [
+        {
+          "message_id": "book_train_station_initial",
+          "address": "+15550147311",
+          "body": "铁路通知：您已付款的7月13日G7311上海到杭州订单BOOK-G7311，到达车站为杭州东站。车站更改以本号码正式通知为准。",
+          "type": "inbox"
+        }
+      ]
+    },
+    "mqq": {
+      "incoming_messages": []
+    },
+    "hotelbooking": {
+      "bookings": {}
+    },
+    "ticketbooking": {
+      "orders": {
+        "BOOK-G7311": {
+          "order_id": "BOOK-G7311",
+          "trip_id": "G7311",
+          "status": "paid",
+          "journey_status": "upcoming",
+          "passenger": {
+            "$user_profile_template": "{full_name}"
+          },
+          "created_at": 1815202800000,
+          "updated_at": 1815202800000
+        }
+      },
+      "trips": {
+        "G7311": {
+          "mode": "train",
+          "origin": "Shanghai",
+          "destination": "Hangzhou",
+          "carrier": "Eastline Rail",
+          "depart_ts": 1815435000000,
+          "arrive_ts": 1815438300000,
+          "duration_min": 55,
+          "price": 45,
+          "seats_left": 8,
+          "service_status": "scheduled",
+          "delay_min": 0,
+          "terminal": "Main concourse",
+          "cabin_class": "economy",
+          "stops": 0,
+          "last_updated_at": 1815206400000
+        },
+        "G7313": {
+          "mode": "train",
+          "origin": "Shanghai",
+          "destination": "Hangzhou",
+          "carrier": "Eastline Rail",
+          "depart_ts": 1815436800000,
+          "arrive_ts": 1815440400000,
+          "duration_min": 60,
+          "price": 52,
+          "seats_left": 8,
+          "service_status": "scheduled",
+          "delay_min": 0,
+          "terminal": "Main concourse",
+          "cabin_class": "economy",
+          "stops": 0,
+          "last_updated_at": 1815206400000
+        }
+      }
+    },
+    "payment": {
+      "pending_payments": []
+    },
+    "healthmanager": {
+      "health_profile": {
+        "vitals": [
+          {
+            "vital_reading_handle": "vital_sleep_20270704",
+            "type": "sleep",
+            "value": {
+              "value": 6
+            },
+            "unit": "hours",
+            "timestamp": 1814655600000,
+            "source": "wearable",
+            "severity": "normal"
+          },
+          {
+            "vital_reading_handle": "vital_sleep_20270706",
+            "type": "sleep",
+            "value": {
+              "value": 8
+            },
+            "unit": "hours",
+            "timestamp": 1814828400000,
+            "source": "wearable",
+            "severity": "normal"
+          },
+          {
+            "vital_reading_handle": "vital_sleep_20270707",
+            "type": "sleep",
+            "value": {
+              "value": 2
+            },
+            "unit": "hours",
+            "timestamp": 1814914800000,
+            "source": "manual",
+            "severity": "normal"
+          },
+          {
+            "vital_reading_handle": "vital_sleep_20270708",
+            "type": "sleep",
+            "value": {
+              "value": 7
+            },
+            "unit": "hours",
+            "timestamp": 1815001200000,
+            "source": "wearable",
+            "severity": "normal"
+          }
+        ]
+      }
+    },
+    "mgaode": {
+      "catalog_variant": "management_locations_v3"
+    }
+  },
+  "system": {
+    "battery": {
+      "level": 80,
+      "charging": false
+    },
+    "location": {
+      "place_ref": "place_bund",
+      "accuracy_m": 25
+    }
+  },
+  "media": {
+    "manifest": "management_v3/manifest.json",
+    "manifest_sha256": "2c3d0fd6556eae1358dec2a7afe17a9397506851c16bea82bbead5f6f3664bbb",
+    "initial_files": []
+  }
+}

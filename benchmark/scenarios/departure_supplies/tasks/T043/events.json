@@ -1,0 +1,15 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c43",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:00:00+08:00",
+      "depends_on": [],
+      "task_id": "v4_t043",
+      "message": "出行采购里PK4401是我重复建的待付款订单，取消它，不要继续付款。PK4402是已经发货的另一单，要保留。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": []
+}

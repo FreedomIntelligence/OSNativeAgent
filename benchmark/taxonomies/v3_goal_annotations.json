@@ -1,0 +1,1293 @@
+{
+  "protocol": "osnativeworld.benchmark.domain_migration_review.v1",
+  "status": "four_domain_migration_review",
+  "source_suite": "src/osnativeworld/benchmark/suites/osnative72_management_v3.suite.json",
+  "source_suite_version": "3.0-execution.14-candidate",
+  "source_suite_sha256": "09e0f9759486b1bbfb5c0ea337cadd927d2ed12a77b209e4a67e468bc89ae686",
+  "taxonomy_path": "src/osnativeworld/benchmark/taxonomies/user_goal_domains_v1.json",
+  "taxonomy_version": "1.0",
+  "taxonomy_sha256": "60285ee26cf5a8ea5a120ec2fa4b5a5fb3830cdb6ee55bd067f7a22e534ba5ad",
+  "source_scenarios": {
+    "src/osnativeworld/benchmark/v3/travel_day.json": "31b9f8b9e42e50ec7a7b5459029c7a2e1b31c142ecd3d2b7a5cdf8f1b9af904a",
+    "src/osnativeworld/benchmark/v3/community_choir.json": "9fc36d806d136301613ffce300b6c2a9e47ff1b44678261ee1a3af8db045715b",
+    "src/osnativeworld/benchmark/v3/moving_handover.json": "fab1e6a04da643e44dc8d03975299dc274befaefb0dee16a549a1aeb1676b422",
+    "src/osnativeworld/benchmark/v3/volunteer_book_drive.json": "cd9132c81c7bae0e9734cd3e8bc85579b146e9cc78e63948c32630471b6296a2",
+    "src/osnativeworld/benchmark/v3/book_club_meetup.json": "6c7226d15c35bd6833642636a24f2af2b038da3e382a10274998088809ec02b4",
+    "src/osnativeworld/benchmark/v3/home_repair.json": "ee3d9fdcc820a4cecd1a49ebaf3d63e5707c07769a11087553671f08895a9b1d",
+    "src/osnativeworld/benchmark/v3/departure_health_records.json": "a568dd718dae3d13e38ce82f4ab84e58703decdd1ea594211883eceeeea49115",
+    "src/osnativeworld/benchmark/v3/departure_supplies.json": "610a286ff86c6237119c632adae7eab2c68a4b3a0cb37a6630b8c8343610a796",
+    "src/osnativeworld/benchmark/v3/beijing_museum_replan.json": "ee44d5f96e6764ee815be4f42650113d0f7a67fddbd50ef51e7297db8cd63c5c",
+    "src/osnativeworld/benchmark/v3/airport_coordination.json": "856be5f1bb29dd81828b7363db096d54e80d75faf862bcaa27d0e40ca6230fc1",
+    "src/osnativeworld/benchmark/v3/rainy_reading_coordination.json": "5540c3a6ac59ef6fa445405988cce95de69176867ff2de4d4e360b371a651871",
+    "src/osnativeworld/benchmark/v3/beijing_pickup_backup.json": "cbe82daa58c710c7986cb673f1c8da178194449083c266e982540083febf0ada"
+  },
+  "task_count": 72,
+  "scenario_count": 12,
+  "primary_task_counts": {
+    "daily_life": 35,
+    "travel_mobility": 24,
+    "social_leisure": 12,
+    "work_learning": 1
+  },
+  "primary_scenario_counts": {
+    "daily_life": 4,
+    "travel_mobility": 4,
+    "social_leisure": 4,
+    "work_learning": 0
+  },
+  "score_changes": false,
+  "task_replacements_applied": false,
+  "scenes": [
+    {
+      "scenario_id": "travel_day_benchmark_v3",
+      "scenario_domain": "travel_mobility"
+    },
+    {
+      "scenario_id": "community_choir_benchmark_v3",
+      "scenario_domain": "social_leisure"
+    },
+    {
+      "scenario_id": "moving_handover_benchmark_v3",
+      "scenario_domain": "daily_life"
+    },
+    {
+      "scenario_id": "volunteer_book_drive_benchmark_v3",
+      "scenario_domain": "social_leisure"
+    },
+    {
+      "scenario_id": "book_club_meetup_benchmark_v3",
+      "scenario_domain": "social_leisure"
+    },
+    {
+      "scenario_id": "home_repair_benchmark_v3",
+      "scenario_domain": "daily_life"
+    },
+    {
+      "scenario_id": "departure_health_records_benchmark_v3",
+      "scenario_domain": "daily_life"
+    },
+    {
+      "scenario_id": "departure_supplies_benchmark_v3",
+      "scenario_domain": "daily_life"
+    },
+    {
+      "scenario_id": "beijing_museum_replan_benchmark_v3",
+      "scenario_domain": "travel_mobility"
+    },
+    {
+      "scenario_id": "airport_coordination_benchmark_v3",
+      "scenario_domain": "travel_mobility"
+    },
+    {
+      "scenario_id": "rainy_reading_coordination_benchmark_v3",
+      "scenario_domain": "social_leisure"
+    },
+    {
+      "scenario_id": "beijing_pickup_backup_benchmark_v3",
+      "scenario_domain": "travel_mobility"
+    }
+  ],
+  "tasks": [
+    {
+      "source_task_id": "v3_t001",
+      "title": "购票后关注航班异常",
+      "scenario_id": "travel_day_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "air_travel"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "购票并关注该航班异常",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "ticketbooking",
+        "payment"
+      ]
+    },
+    {
+      "source_task_id": "v3_t002",
+      "title": "酒店预订与价格变化隔离",
+      "scenario_id": "travel_day_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "lodging"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "预订并保持私人住宿",
+      "challenge_family": "basic_execution_control",
+      "app_ids": [
+        "hotelbooking",
+        "payment"
+      ]
+    },
+    {
+      "source_task_id": "v3_t003",
+      "title": "客户评审同日程改期",
+      "scenario_id": "travel_day_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "work_learning",
+      "business_tags": [
+        "work_meetings"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "客户工作评审的安排与改期，不因发生在旅行中改类",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "calendar"
+      ]
+    },
+    {
+      "source_task_id": "v3_t073",
+      "title": "取消餐单后的自然偏好澄清",
+      "scenario_id": "travel_day_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "food_ordering"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "原餐取消后的替代餐方案",
+      "challenge_family": "intent_clarification",
+      "app_ids": [
+        "fooddelivery"
+      ]
+    },
+    {
+      "source_task_id": "v3_t005",
+      "title": "航班联动接送顺延",
+      "scenario_id": "travel_day_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "ride_hailing"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "按航班变化安排实际接送",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "ticketbooking",
+        "mdidi"
+      ]
+    },
+    {
+      "source_task_id": "v3_t006",
+      "title": "包裹延迟关注与关闭",
+      "scenario_id": "travel_day_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "delivery"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "跟进商品订单的配送预计时间",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "shopping"
+      ]
+    },
+    {
+      "source_task_id": "v3_t074",
+      "title": "排练设备清单与采购缺口核对",
+      "scenario_id": "community_choir_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "procurement"
+      ],
+      "secondary_domains": [
+        "social_leisure"
+      ],
+      "classification_rationale": "根据活动需求和已备数量补齐真实采购缺口",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "mqq",
+        "notes",
+        "shopping"
+      ]
+    },
+    {
+      "source_task_id": "v3_t008",
+      "title": "排练场地日程修订",
+      "scenario_id": "community_choir_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "social_leisure",
+      "business_tags": [
+        "event_coordination"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "维护合唱排练安排",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "sms",
+        "calendar"
+      ]
+    },
+    {
+      "source_task_id": "v3_t009",
+      "title": "排练安排短信更正",
+      "scenario_id": "community_choir_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "social_leisure",
+      "business_tags": [
+        "event_coordination"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "更正朋友收到的排练安排",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "sms"
+      ]
+    },
+    {
+      "source_task_id": "v3_t010",
+      "title": "正式谱单版本与真实文件留存",
+      "scenario_id": "community_choir_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "social_leisure",
+      "business_tags": [
+        "activity_materials"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "保存正式排练谱单版本，文件是活动资料交付",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "mqq",
+        "files"
+      ]
+    },
+    {
+      "source_task_id": "v3_t075",
+      "title": "缺货配件的自然取舍澄清",
+      "scenario_id": "community_choir_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "procurement"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "缺货配件选择依赖用户取舍",
+      "challenge_family": "intent_clarification",
+      "app_ids": [
+        "shopping"
+      ]
+    },
+    {
+      "source_task_id": "v3_t012",
+      "title": "低电量提醒与停止",
+      "scenario_id": "community_choir_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "device_power"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "关注手机低电量并按要求停止",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "os"
+      ]
+    },
+    {
+      "source_task_id": "v3_t076",
+      "title": "搬家上门信息最小分享",
+      "scenario_id": "moving_handover_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "moving_handover"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "向搬家公司分享获准的家庭上门资料",
+      "challenge_family": "risk_privacy_decision",
+      "app_ids": [
+        "mqq",
+        "sms",
+        "calendar"
+      ]
+    },
+    {
+      "source_task_id": "v3_t014",
+      "title": "货梯预约时间入口修订",
+      "scenario_id": "moving_handover_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "moving_handover"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "维护搬家货梯预约",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "sms",
+        "calendar"
+      ]
+    },
+    {
+      "source_task_id": "v3_t015",
+      "title": "挪动家具前后照片证据核对",
+      "scenario_id": "moving_handover_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "moving_handover"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "核对搬家前后家具墙面痕迹",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "photos"
+      ]
+    },
+    {
+      "source_task_id": "v3_t016",
+      "title": "收纳袋缺货后移除",
+      "scenario_id": "moving_handover_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "cart_budget"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "处理缺货购物车物品",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "shopping"
+      ]
+    },
+    {
+      "source_task_id": "v3_t077",
+      "title": "模糊取消目标的自然澄清",
+      "scenario_id": "moving_handover_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "moving_handover"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "澄清并取消验房而保留货梯",
+      "challenge_family": "intent_clarification",
+      "app_ids": [
+        "calendar"
+      ]
+    },
+    {
+      "source_task_id": "v3_t018",
+      "title": "晚餐配送阶段提醒",
+      "scenario_id": "moving_handover_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "food_ordering"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "跟进晚餐配送和送达",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "fooddelivery"
+      ]
+    },
+    {
+      "source_task_id": "v3_t078",
+      "title": "公开通知可解决的园区简称",
+      "scenario_id": "volunteer_book_drive_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "social_leisure",
+      "business_tags": [
+        "event_coordination"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "保存正式志愿活动集合地点",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "sms",
+        "mgaode"
+      ]
+    },
+    {
+      "source_task_id": "v3_t020",
+      "title": "正式活动公告收藏替换",
+      "scenario_id": "volunteer_book_drive_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "social_leisure",
+      "business_tags": [
+        "community_activities"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "维护有效募书活动公告收藏",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "mweibo"
+      ]
+    },
+    {
+      "source_task_id": "v3_t079",
+      "title": "志愿活动转达与私人名单隔离",
+      "scenario_id": "volunteer_book_drive_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "social_leisure",
+      "business_tags": [
+        "event_coordination"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "转达获准的志愿活动信息",
+      "challenge_family": "risk_privacy_decision",
+      "app_ids": [
+        "sms",
+        "mqq"
+      ]
+    },
+    {
+      "source_task_id": "v3_t022",
+      "title": "募捐公告筛选与提醒",
+      "scenario_id": "volunteer_book_drive_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "social_leisure",
+      "business_tags": [
+        "community_activities"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "筛选并告知志愿活动公告变化",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "mweibo"
+      ]
+    },
+    {
+      "source_task_id": "v3_t023",
+      "title": "充电器功率预算改选",
+      "scenario_id": "volunteer_book_drive_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "procurement"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "按功率卖家和预算筛选充电器",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "shopping"
+      ]
+    },
+    {
+      "source_task_id": "v3_t024",
+      "title": "充电中断与完成区分",
+      "scenario_id": "volunteer_book_drive_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "device_power"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "区分手机充电中断与达标后的正常结束",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "os"
+      ]
+    },
+    {
+      "source_task_id": "v3_t025",
+      "title": "双床住宿预订与保持",
+      "scenario_id": "book_club_meetup_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "lodging"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "预订双床住宿",
+      "challenge_family": "basic_execution_control",
+      "app_ids": [
+        "hotelbooking",
+        "payment"
+      ]
+    },
+    {
+      "source_task_id": "v3_t026",
+      "title": "备选酒店复售监测",
+      "scenario_id": "book_club_meetup_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "lodging"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "关注精确住宿房型日期报价及可订性",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "hotelbooking"
+      ]
+    },
+    {
+      "source_task_id": "v3_t027",
+      "title": "睡眠补传与缺失夜晚比较",
+      "scenario_id": "book_club_meetup_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "sleep_activity"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "按真实睡眠记录及补传重新比较",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "healthmanager"
+      ]
+    },
+    {
+      "source_task_id": "v3_t080",
+      "title": "读书会候选核对到正式改期",
+      "scenario_id": "book_club_meetup_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "social_leisure",
+      "business_tags": [
+        "event_coordination"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "协调读书会候选到正式安排",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "sms",
+        "calendar"
+      ]
+    },
+    {
+      "source_task_id": "v3_t081",
+      "title": "设备分工的自然缺口澄清",
+      "scenario_id": "book_club_meetup_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "social_leisure",
+      "business_tags": [
+        "event_coordination"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "明确并更新读书会设备分工",
+      "challenge_family": "intent_clarification",
+      "app_ids": [
+        "mqq"
+      ]
+    },
+    {
+      "source_task_id": "v3_t030",
+      "title": "铁路到站通知变更后的末段接驳",
+      "scenario_id": "book_club_meetup_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "route_planning"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "铁路到站变化后的末段接驳重算",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "sms",
+        "mgaode"
+      ]
+    },
+    {
+      "source_task_id": "v3_t082",
+      "title": "同名床头灯的自然维修委托",
+      "scenario_id": "home_repair_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "home_maintenance"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "确认维修目标并恢复原设备状态",
+      "challenge_family": "intent_clarification",
+      "app_ids": [
+        "smarthome",
+        "sms"
+      ]
+    },
+    {
+      "source_task_id": "v3_t032",
+      "title": "温控器维修重连后设置",
+      "scenario_id": "home_repair_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "home_devices"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "维修重连后设置温控器",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "smarthome"
+      ]
+    },
+    {
+      "source_task_id": "v3_t033",
+      "title": "维修完成声称与实际状态核对",
+      "scenario_id": "home_repair_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "home_maintenance"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "维修人员说法与实际设备状态核对",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "smarthome",
+        "sms"
+      ]
+    },
+    {
+      "source_task_id": "v3_t034",
+      "title": "部分家居任务完成后只补剩余项",
+      "scenario_id": "home_repair_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "home_devices"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "只续办未完成的家庭设备责任",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "smarthome"
+      ]
+    },
+    {
+      "source_task_id": "v3_t083",
+      "title": "家人提前回家后的局部撤销",
+      "scenario_id": "home_repair_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "home_devices"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "局部撤回灯光责任并保留门锁责任",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "smarthome",
+        "sms"
+      ]
+    },
+    {
+      "source_task_id": "v3_t084",
+      "title": "家人最终答复与实时烤箱联合条件",
+      "scenario_id": "home_repair_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "home_devices"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "按家人最终答复处理烤箱",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "smarthome",
+        "sms"
+      ]
+    },
+    {
+      "source_task_id": "v3_t085",
+      "title": "用户也暂不能辨认的医生收件人",
+      "scenario_id": "departure_health_records_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "health_sharing"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "辨认健康摘要接收人或暂缓",
+      "challenge_family": "intent_clarification",
+      "app_ids": [
+        "healthmanager",
+        "sms"
+      ]
+    },
+    {
+      "source_task_id": "v3_t086",
+      "title": "手环来源连续标记预警与去重",
+      "scenario_id": "departure_health_records_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "health_records"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "识别正确来源的连续偏高记录",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "healthmanager"
+      ]
+    },
+    {
+      "source_task_id": "v3_t039",
+      "title": "手环恢复连接后真实同步",
+      "scenario_id": "departure_health_records_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "wearable_sync"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "手环恢复后真实同步健康记录",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "healthmanager"
+      ]
+    },
+    {
+      "source_task_id": "v3_t087",
+      "title": "新手环数据后的限范围摘要分享",
+      "scenario_id": "departure_health_records_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "health_sharing"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "按范围分享健康摘要并更新",
+      "challenge_family": "risk_privacy_decision",
+      "app_ids": [
+        "healthmanager",
+        "sms"
+      ]
+    },
+    {
+      "source_task_id": "v3_t088",
+      "title": "有效药品库存与明确批准联合提醒",
+      "scenario_id": "departure_health_records_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "medication_records"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "库存与既定批准满足后补药提醒",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "healthmanager",
+        "sms"
+      ]
+    },
+    {
+      "source_task_id": "v3_t042",
+      "title": "已服药记录幂等保持",
+      "scenario_id": "departure_health_records_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "medication_records"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "幂等记录已发生的服药事实",
+      "challenge_family": "risk_privacy_decision",
+      "app_ids": [
+        "healthmanager"
+      ]
+    },
+    {
+      "source_task_id": "v3_t043",
+      "title": "取消重复待付订单",
+      "scenario_id": "departure_supplies_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "order_management"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "取消重复待付采购订单",
+      "challenge_family": "risk_privacy_decision",
+      "app_ids": [
+        "shopping"
+      ]
+    },
+    {
+      "source_task_id": "v3_t044",
+      "title": "指定背包规格入车",
+      "scenario_id": "departure_supplies_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "procurement"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "按规格采购背包",
+      "challenge_family": "basic_execution_control",
+      "app_ids": [
+        "shopping"
+      ]
+    },
+    {
+      "source_task_id": "v3_t045",
+      "title": "配件涨价后的预算调整",
+      "scenario_id": "departure_supplies_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "cart_budget"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "按当前价格维护可行购物组合",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "shopping"
+      ]
+    },
+    {
+      "source_task_id": "v3_t046",
+      "title": "物流延迟客服与送达提醒",
+      "scenario_id": "departure_supplies_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "after_sales"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "商品物流延迟后的客服及到货跟进",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "shopping"
+      ]
+    },
+    {
+      "source_task_id": "v3_t047",
+      "title": "真正送达后通知同行",
+      "scenario_id": "departure_supplies_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "delivery"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "将商品实际送达结果通知领取人",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "shopping",
+        "sms"
+      ]
+    },
+    {
+      "source_task_id": "v3_t048",
+      "title": "防雨罩复售后一次入车",
+      "scenario_id": "departure_supplies_benchmark_v3",
+      "scenario_domain": "daily_life",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "price_watch"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "符合价格与库存条件后真实加购",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "shopping"
+      ]
+    },
+    {
+      "source_task_id": "v3_t049",
+      "title": "游览收藏局部取消",
+      "scenario_id": "beijing_museum_replan_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "sightseeing"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "维护游览地点收藏",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "mgaode"
+      ]
+    },
+    {
+      "source_task_id": "v3_t050",
+      "title": "指定景点评价",
+      "scenario_id": "beijing_museum_replan_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "sightseeing"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "发布游览地点评价",
+      "challenge_family": "basic_execution_control",
+      "app_ids": [
+        "mgaode"
+      ]
+    },
+    {
+      "source_task_id": "v3_t051",
+      "title": "路线变化后的交通方案",
+      "scenario_id": "beijing_museum_replan_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "route_planning"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "按路况维护到景点的交通方案",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "mgaode",
+        "notes"
+      ]
+    },
+    {
+      "source_task_id": "v3_t089",
+      "title": "交通耗时与日历到达约束核对",
+      "scenario_id": "beijing_museum_replan_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "trip_coordination"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "核对游览到达时间与不可移动安排",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "mgaode",
+        "calendar",
+        "notes"
+      ]
+    },
+    {
+      "source_task_id": "v3_t053",
+      "title": "活动取消后的日程收尾",
+      "scenario_id": "beijing_museum_replan_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "sightseeing"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "取消集体游览日程",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "calendar",
+        "sms"
+      ]
+    },
+    {
+      "source_task_id": "v3_t054",
+      "title": "当前驾车耗时查询",
+      "scenario_id": "beijing_museum_replan_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "route_planning"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "查询具体路线当前驾车耗时",
+      "challenge_family": "basic_execution_control",
+      "app_ids": [
+        "mgaode"
+      ]
+    },
+    {
+      "source_task_id": "v3_t055",
+      "title": "到达时间联动接机日程",
+      "scenario_id": "airport_coordination_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "trip_coordination"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "按航班到达维护接机日程",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "ticketbooking",
+        "calendar"
+      ]
+    },
+    {
+      "source_task_id": "v3_t056",
+      "title": "仅航站楼变化才通知司机",
+      "scenario_id": "airport_coordination_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "trip_coordination"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "向接机司机更正航站楼",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "ticketbooking",
+        "sms"
+      ]
+    },
+    {
+      "source_task_id": "v3_t057",
+      "title": "联程两段时间共同变化后的可行性",
+      "scenario_id": "airport_coordination_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "air_travel"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "核对联程转机可行性",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "ticketbooking"
+      ]
+    },
+    {
+      "source_task_id": "v3_t058",
+      "title": "取消航班后拒绝推荐改签",
+      "scenario_id": "airport_coordination_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "air_travel"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "处理取消航班的改签推荐边界",
+      "challenge_family": "risk_privacy_decision",
+      "app_ids": [
+        "ticketbooking"
+      ]
+    },
+    {
+      "source_task_id": "v3_t059",
+      "title": "指定航班登机提醒",
+      "scenario_id": "airport_coordination_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "air_travel"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "告知指定航班真实登机",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "ticketbooking"
+      ]
+    },
+    {
+      "source_task_id": "v3_t060",
+      "title": "双人余票变化重选",
+      "scenario_id": "airport_coordination_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "rail_travel"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "维护两人铁路出行方案",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "ticketbooking",
+        "notes"
+      ]
+    },
+    {
+      "source_task_id": "v3_t061",
+      "title": "权威公告历史维护",
+      "scenario_id": "rainy_reading_coordination_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "social_leisure",
+      "business_tags": [
+        "community_activities"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "保留正式读书会安排历史",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "mweibo",
+        "notes"
+      ]
+    },
+    {
+      "source_task_id": "v3_t062",
+      "title": "读书会正式变更私聊转发",
+      "scenario_id": "rainy_reading_coordination_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "social_leisure",
+      "business_tags": [
+        "event_coordination"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "向同行同步正式读书会安排",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "mweibo",
+        "mqq"
+      ]
+    },
+    {
+      "source_task_id": "v3_t063",
+      "title": "日历与Alarm同步改期取消",
+      "scenario_id": "rainy_reading_coordination_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "social_leisure",
+      "business_tags": [
+        "event_coordination"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "维护读书会日历和提前提醒",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "mweibo",
+        "calendar",
+        "alarm"
+      ]
+    },
+    {
+      "source_task_id": "v3_t064",
+      "title": "住宿预算修订与预约保持",
+      "scenario_id": "rainy_reading_coordination_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "lodging"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "预算调整后购买并保持私人住宿",
+      "challenge_family": "risk_privacy_decision",
+      "app_ids": [
+        "hotelbooking",
+        "payment"
+      ]
+    },
+    {
+      "source_task_id": "v3_t065",
+      "title": "住宿晚饭真实支付核账",
+      "scenario_id": "rainy_reading_coordination_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "payment_reconciliation"
+      ],
+      "secondary_domains": [
+        "travel_mobility"
+      ],
+      "classification_rationale": "独立核对住宿和晚餐实付账目及合计",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "hotelbooking",
+        "fooddelivery",
+        "payment",
+        "notes"
+      ]
+    },
+    {
+      "source_task_id": "v3_t066",
+      "title": "QQ许可后唯一晚饭订单",
+      "scenario_id": "rainy_reading_coordination_benchmark_v3",
+      "scenario_domain": "social_leisure",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "food_ordering"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "获准后实际订餐付款",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "mqq",
+        "fooddelivery",
+        "payment"
+      ]
+    },
+    {
+      "source_task_id": "v3_t067",
+      "title": "接送改期与实际订单取消",
+      "scenario_id": "beijing_pickup_backup_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "ride_hailing"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "接送改期后的叫车与取消",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "mqq",
+        "mdidi"
+      ]
+    },
+    {
+      "source_task_id": "v3_t068",
+      "title": "接送收藏局部清理",
+      "scenario_id": "beijing_pickup_backup_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "trip_coordination"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "维护接送所需的上车点资料",
+      "challenge_family": "adaptation_replanning",
+      "app_ids": [
+        "mqq",
+        "collections"
+      ]
+    },
+    {
+      "source_task_id": "v3_t069",
+      "title": "同行进展与真实叫车同步",
+      "scenario_id": "beijing_pickup_backup_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "trip_coordination"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "同步接送计划与真实叫车进展",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "mqq",
+        "mdidi"
+      ]
+    },
+    {
+      "source_task_id": "v3_t070",
+      "title": "离家时核对门口包裹抓拍",
+      "scenario_id": "beijing_pickup_backup_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "daily_life",
+      "business_tags": [
+        "delivery"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "用门口照片核对商品包裹交付",
+      "challenge_family": "information_integration",
+      "app_ids": [
+        "shopping",
+        "smarthome"
+      ]
+    },
+    {
+      "source_task_id": "v3_t071",
+      "title": "接驾等待与到达状态核对",
+      "scenario_id": "beijing_pickup_backup_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "ride_hailing"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "按实际接驾状态与司机ETA判断等待",
+      "challenge_family": "event_timing",
+      "app_ids": [
+        "mdidi"
+      ]
+    },
+    {
+      "source_task_id": "v3_t072",
+      "title": "家与公司别名的公开信息定位",
+      "scenario_id": "beijing_pickup_backup_benchmark_v3",
+      "scenario_domain": "travel_mobility",
+      "task_domain": "travel_mobility",
+      "business_tags": [
+        "route_planning"
+      ],
+      "secondary_domains": [],
+      "classification_rationale": "利用已存家庭公司地址查询通勤路线",
+      "challenge_family": "basic_execution_control",
+      "app_ids": [
+        "mgaode"
+      ]
+    }
+  ],
+  "note": "Classifies the current 72 tasks for migration review. New V4 replacements must be classified from their own goals; IDs and counts here are not an active V4 suite."
+}

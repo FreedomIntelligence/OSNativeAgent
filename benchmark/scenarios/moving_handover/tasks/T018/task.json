@@ -1,0 +1,43 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t018",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T018",
+    "task_id": "v4_t018",
+    "title": "晚餐配送阶段提醒",
+    "challenge_family": "event_timing",
+    "pattern_group": "有效进展的选择性同步",
+    "apps": [
+      "Food"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "food_ordering"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "跟进晚餐配送和送达",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "fooddelivery",
+        "label": "Food",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t018",
+    "establishment_node": "establish_c12",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

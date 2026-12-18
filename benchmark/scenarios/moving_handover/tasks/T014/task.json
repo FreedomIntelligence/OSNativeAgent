@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t014",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T014",
+    "task_id": "v4_t014",
+    "title": "货梯预约时间入口修订",
+    "challenge_family": "adaptation_replanning",
+    "pattern_group": "原对象修订",
+    "apps": [
+      "Messages",
+      "Calendar"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "moving_handover"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "维护搬家货梯预约",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "calendar",
+        "label": "Calendar",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t014",
+    "establishment_node": "establish_c08",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

@@ -1,0 +1,19 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_flight_booking",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:00:00+08:00",
+      "depends_on": [],
+      "task_id": "v4_t001",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "先帮我在 Ticket Booking 订今天从上海到北京的直飞经济舱：总价不超过 190 美元，尽量早到且 22:30 前到；1 人、靠窗、带一个登机箱，不托运行李。乘机人姓名和邮箱使用我已保存的个人资料，护照尾号 A123，用默认卡付款。订好后继续关注这张票；如果延误或取消就把新时间和航站楼告诉我，但不要自行改签或退款。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "ha102_delay_shared"
+    }
+  ]
+}

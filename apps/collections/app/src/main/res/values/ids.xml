@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="collections_add" type="id" />
+    <item name="collections_search" type="id" />
+    <item name="collections_filters" type="id" />
+    <item name="collections_list" type="id" />
+    <item name="collections_status" type="id" />
+    <item name="collection_card" type="id" />
+    <item name="collection_title" type="id" />
+    <item name="collection_body" type="id" />
+    <item name="collection_open" type="id" />
+    <item name="collection_edit" type="id" />
+    <item name="collection_delete" type="id" />
+    <item name="collection_choose_file" type="id" />
+    <item name="collection_editor_error" type="id" />
+</resources>

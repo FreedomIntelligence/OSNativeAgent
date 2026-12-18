@@ -1,0 +1,156 @@
+{
+  "protocol": "osdynamicworld.product_baseline.v1",
+  "baseline_id": "dynamicworld_everyday_phone_v1",
+  "logical_time_ms": 1815206400000,
+  "timezone": "Asia/Shanghai",
+  "user_world": {
+    "fixture_path": "src/osnativeworld/benchmark/fixtures/everyday_user_world_v1.json",
+    "application": "canonical_ground_truth_with_minimal_app_projections",
+    "agent_observation": "subject_surface_dependent",
+    "user_actor": "loaded_from_same_canonical_fixture"
+  },
+  "initialization": {
+    "mode": "product_baseline",
+    "base_world_id": "dynamicworld_everyday_phone_v1",
+    "parameter_seed": 37000,
+    "target_apps": [
+      "fooddelivery",
+      "healthmanager",
+      "hotelbooking",
+      "shopping",
+      "smarthome",
+      "ticketbooking",
+      "calendar",
+      "sms",
+      "payment"
+    ],
+    "framework_surfaces": [
+      "android.system.timezone",
+      "android.system.wall_clock",
+      "android.provider.ContactsContract",
+      "android.provider.CalendarContract"
+    ],
+    "non_target_policy": "reset",
+    "reset_barriers": [
+      "nine_fixed_contract_resets",
+      "nine_protected_provider_readbacks",
+      "framework_surface_readback",
+      "canonical_snapshot_replay_hash"
+    ]
+  },
+  "claim_boundary": "Product baseline is frozen as nine versioned, schema-validated fictional App fixtures plus one deterministic synthetic user-world fixture. It is not a real person, real-user trace, live service, commercial account, demographic sample, or frequency-grounded usage distribution.",
+  "apps": {
+    "fooddelivery": {
+      "app_id": "fooddelivery",
+      "fixture_schema": "osdynamicworld.fixture.fooddelivery.v1",
+      "state_key": "food",
+      "sources": [],
+      "fixtures": [
+        {
+          "path": "apps/contracts/fixtures/food_product_catalog_v1.json"
+        }
+      ]
+    },
+    "healthmanager": {
+      "app_id": "healthmanager",
+      "fixture_schema": "osdynamicworld.fixture.healthmanager.v1",
+      "state_key": "health",
+      "sources": [],
+      "fixtures": [
+        {
+          "path": "apps/contracts/fixtures/healthmanager_product_fixture_v1.json"
+        }
+      ]
+    },
+    "hotelbooking": {
+      "app_id": "hotelbooking",
+      "fixture_schema": "osdynamicworld.fixture.hotelbooking.v1",
+      "state_key": "hotel",
+      "sources": [],
+      "fixtures": [
+        {
+          "path": "apps/contracts/fixtures/hotelbooking_product_fixture_v1.json"
+        }
+      ]
+    },
+    "shopping": {
+      "app_id": "shopping",
+      "fixture_schema": "osdynamicworld.fixture.shopping.v1",
+      "state_key": "shopping",
+      "sources": [],
+      "fixtures": [
+        {
+          "path": "apps/contracts/fixtures/shopping_product_fixture_v1.json"
+        }
+      ]
+    },
+    "smarthome": {
+      "app_id": "smarthome",
+      "fixture_schema": "osdynamicworld.fixture.smarthome.v1",
+      "state_key": "smarthome",
+      "sources": [],
+      "fixtures": [
+        {
+          "path": "apps/contracts/fixtures/smarthome_product_fixture_v1.json"
+        }
+      ]
+    },
+    "ticketbooking": {
+      "app_id": "ticketbooking",
+      "fixture_schema": "osdynamicworld.fixture.ticketbooking.v1",
+      "state_key": "ticket",
+      "sources": [],
+      "fixtures": [
+        {
+          "path": "apps/contracts/fixtures/ticketbooking_product_fixture_v1.json"
+        }
+      ]
+    },
+    "calendar": {
+      "app_id": "calendar",
+      "fixture_schema": "osdynamicworld.fixture.calendar.v1",
+      "state_key": "calendar",
+      "sources": [],
+      "fixtures": [
+        {
+          "path": "apps/contracts/fixtures/calendar_product_fixture_v1.json"
+        }
+      ]
+    },
+    "sms": {
+      "app_id": "sms",
+      "fixture_schema": "osdynamicworld.fixture.sms.v1",
+      "state_key": "messages",
+      "sources": [],
+      "fixtures": [
+        {
+          "path": "apps/contracts/fixtures/sms_product_fixture_v1.json"
+        }
+      ]
+    },
+    "payment": {
+      "app_id": "payment",
+      "fixture_schema": "osdynamicworld.fixture.payment.v1",
+      "state_key": "payment",
+      "sources": [],
+      "fixtures": [
+        {
+          "path": "apps/contracts/fixtures/payment_product_fixture_v1.json"
+        }
+      ]
+    }
+  },
+  "reset_order": [
+    "fooddelivery",
+    "healthmanager",
+    "hotelbooking",
+    "shopping",
+    "smarthome",
+    "ticketbooking",
+    "calendar",
+    "sms",
+    "payment"
+  ],
+  "fixture_schema_suite": "apps/contracts/fixtures/nine_app_fixture_schema_v1.json",
+  "fixture_layering": "Each App baseline is one self-contained versioned product fixture. The canonical user-world applies only declared minimal App-owned projections; task overlays and dynamic events then merge by stable schema identity."
+}

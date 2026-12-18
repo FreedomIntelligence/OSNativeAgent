@@ -1,0 +1,24 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c21",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:06:00+08:00",
+      "depends_on": [
+        "establish_c20"
+      ],
+      "task_id": "v4_t027",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "读书会前帮我看看Health最近7天的手环睡眠：最近一晚比前面有记录的夜晚平均少睡或多睡了多久？没有记录的夜晚不要按零算，手工记的也先不算。如果手环稍后补传了更新一晚，再更新一次比较；只回顾记录，不用给我诊断或作息建议。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "sleep_uploaded"
+    },
+    {
+      "node_id": "sleep_upload_repeat"
+    }
+  ]
+}

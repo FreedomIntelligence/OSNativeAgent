@@ -1,0 +1,2228 @@
+{
+  "seedVersion": "mgaode_seed_v2",
+  "schemaVersion": 1,
+  "pois": [
+    {
+      "id": 1,
+      "name": "海底捞火锅(北京西单店)",
+      "category": "餐饮",
+      "subCategory": "火锅",
+      "rating": 4.5,
+      "reviewCount": 1286,
+      "address": "北京市西城区西单北大街120号",
+      "phone": "010-66001234",
+      "city": "北京",
+      "district": "西城区",
+      "latitude": 39.912,
+      "longitude": 116.373,
+      "openTime": "11:00-次日06:00",
+      "priceRange": "人均¥120",
+      "distance": "2.3km",
+      "tags": [
+        "火锅",
+        "24小时"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "全聚德烤鸭(前门店)",
+      "category": "餐饮",
+      "subCategory": "烤鸭",
+      "rating": 4.3,
+      "reviewCount": 3562,
+      "address": "北京市东城区前门大街30号",
+      "phone": "010-67011379",
+      "city": "北京",
+      "district": "东城区",
+      "latitude": 39.899,
+      "longitude": 116.397,
+      "openTime": "11:00-21:00",
+      "priceRange": "人均¥180",
+      "distance": "3.1km",
+      "tags": [
+        "老字号",
+        "北京烤鸭"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "外婆家(西湖银泰店)",
+      "category": "餐饮",
+      "subCategory": "浙菜",
+      "rating": 4.4,
+      "reviewCount": 892,
+      "address": "杭州市上城区延安路98号银泰百货6楼",
+      "phone": "0571-87018888",
+      "city": "杭州",
+      "district": "上城区",
+      "latitude": 30.258,
+      "longitude": 120.165,
+      "openTime": "10:30-21:00",
+      "priceRange": "人均¥65",
+      "distance": "1260.7km",
+      "tags": [
+        "浙菜",
+        "排队名店"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "星巴克(北京国贸店)",
+      "category": "餐饮",
+      "subCategory": "咖啡",
+      "rating": 4.2,
+      "reviewCount": 456,
+      "address": "北京市朝阳区建国门外大街1号国贸商城",
+      "phone": "010-65058855",
+      "city": "北京",
+      "district": "朝阳区",
+      "latitude": 39.908,
+      "longitude": 116.46,
+      "openTime": "07:00-22:00",
+      "priceRange": "人均¥45",
+      "distance": "8.2km",
+      "tags": [
+        "咖啡",
+        "商务"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "南京大排档(德基广场店)",
+      "category": "餐饮",
+      "subCategory": "南京菜",
+      "rating": 4.6,
+      "reviewCount": 2103,
+      "address": "南京市玄武区中山路18号德基广场7楼",
+      "phone": "025-84786777",
+      "city": "南京",
+      "district": "玄武区",
+      "latitude": 32.06,
+      "longitude": 118.79,
+      "openTime": "11:00-22:00",
+      "priceRange": "人均¥75",
+      "distance": "1020.5km",
+      "tags": [
+        "南京特色",
+        "必吃榜"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "麦当劳(三里屯店)",
+      "category": "餐饮",
+      "subCategory": "快餐",
+      "rating": 4.0,
+      "reviewCount": 328,
+      "address": "北京市朝阳区三里屯路19号",
+      "phone": "010-64176289",
+      "city": "北京",
+      "district": "朝阳区",
+      "latitude": 39.934,
+      "longitude": 116.454,
+      "openTime": "06:00-次日02:00",
+      "priceRange": "人均¥35",
+      "distance": "6.8km",
+      "tags": [
+        "快餐",
+        "24小时"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "小杨生煎(南京东路店)",
+      "category": "餐饮",
+      "subCategory": "生煎",
+      "rating": 4.3,
+      "reviewCount": 1876,
+      "address": "上海市黄浦区南京东路720号",
+      "phone": "021-63220767",
+      "city": "上海",
+      "district": "黄浦区",
+      "latitude": 31.237,
+      "longitude": 121.478,
+      "openTime": "08:00-22:00",
+      "priceRange": "人均¥30",
+      "distance": "1200.3km",
+      "tags": [
+        "上海小吃",
+        "生煎包"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "陈麻婆豆腐(成都总店)",
+      "category": "餐饮",
+      "subCategory": "川菜",
+      "rating": 4.5,
+      "reviewCount": 987,
+      "address": "成都市青羊区西玉龙街197号",
+      "phone": "028-86754512",
+      "city": "成都",
+      "district": "青羊区",
+      "latitude": 30.661,
+      "longitude": 104.057,
+      "openTime": "11:00-21:00",
+      "priceRange": "人均¥55",
+      "distance": "1800.6km",
+      "tags": [
+        "川菜",
+        "老字号"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "鼎泰丰(上海新天地店)",
+      "category": "餐饮",
+      "subCategory": "台湾菜",
+      "rating": 4.7,
+      "reviewCount": 2345,
+      "address": "上海市黄浦区太仓路181弄新天地",
+      "phone": "021-63858378",
+      "city": "上海",
+      "district": "黄浦区",
+      "latitude": 31.224,
+      "longitude": 121.474,
+      "openTime": "11:00-22:00",
+      "priceRange": "人均¥130",
+      "distance": "1200.8km",
+      "tags": [
+        "小笼包",
+        "米其林"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "老北京炸酱面(南锣鼓巷店)",
+      "category": "餐饮",
+      "subCategory": "面食",
+      "rating": 4.1,
+      "reviewCount": 654,
+      "address": "北京市东城区南锣鼓巷49号",
+      "phone": "010-84032456",
+      "city": "北京",
+      "district": "东城区",
+      "latitude": 39.937,
+      "longitude": 116.404,
+      "openTime": "10:00-22:00",
+      "priceRange": "人均¥40",
+      "distance": "4.5km",
+      "tags": [
+        "北京小吃",
+        "炸酱面"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "故宫博物院",
+      "category": "景点",
+      "subCategory": "5A景区",
+      "rating": 4.9,
+      "reviewCount": 52689,
+      "address": "北京市东城区景山前街4号",
+      "phone": "010-85007421",
+      "city": "北京",
+      "district": "东城区",
+      "latitude": 39.917,
+      "longitude": 116.397,
+      "openTime": "08:30-17:00",
+      "priceRange": "¥60",
+      "distance": "3.5km",
+      "tags": [
+        "必去旅行地",
+        "5A景区",
+        "世界文化遗产"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "八达岭长城",
+      "category": "景点",
+      "subCategory": "5A景区",
+      "rating": 4.7,
+      "reviewCount": 38921,
+      "address": "北京市延庆区八达岭镇",
+      "phone": "010-69121338",
+      "city": "北京",
+      "district": "延庆区",
+      "latitude": 40.354,
+      "longitude": 116.024,
+      "openTime": "06:30-19:00",
+      "priceRange": "¥40",
+      "distance": "65.2km",
+      "tags": [
+        "世界文化遗产",
+        "5A景区"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "西湖风景区",
+      "category": "景点",
+      "subCategory": "5A景区",
+      "rating": 4.8,
+      "reviewCount": 43256,
+      "address": "杭州市西湖区龙井路1号",
+      "phone": "0571-87179539",
+      "city": "杭州",
+      "district": "西湖区",
+      "latitude": 30.247,
+      "longitude": 120.149,
+      "openTime": "全天开放",
+      "priceRange": "免费",
+      "distance": "1260.2km",
+      "tags": [
+        "免费",
+        "世界文化遗产"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "广州塔",
+      "category": "景点",
+      "subCategory": "地标建筑",
+      "rating": 4.6,
+      "reviewCount": 28734,
+      "address": "广州市海珠区阅江西路222号",
+      "phone": "020-89338222",
+      "city": "广州",
+      "district": "海珠区",
+      "latitude": 23.108,
+      "longitude": 113.319,
+      "openTime": "09:00-23:00",
+      "priceRange": "¥150",
+      "distance": "2100.5km",
+      "tags": [
+        "小蛮腰",
+        "夜景"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "三里屯太古里",
+      "category": "景点",
+      "subCategory": "商业街区",
+      "rating": 4.4,
+      "reviewCount": 12543,
+      "address": "北京市朝阳区三里屯路19号",
+      "phone": "010-64176110",
+      "city": "北京",
+      "district": "朝阳区",
+      "latitude": 39.934,
+      "longitude": 116.454,
+      "openTime": "10:00-22:00",
+      "priceRange": "免费",
+      "distance": "6.8km",
+      "tags": [
+        "购物",
+        "时尚"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "天安门广场",
+      "category": "景点",
+      "subCategory": "广场",
+      "rating": 4.8,
+      "reviewCount": 67234,
+      "address": "北京市东城区东长安街",
+      "phone": "无",
+      "city": "北京",
+      "district": "东城区",
+      "latitude": 39.904,
+      "longitude": 116.397,
+      "openTime": "05:00-22:00",
+      "priceRange": "免费",
+      "distance": "3.2km",
+      "tags": [
+        "地标",
+        "红色旅游"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "颐和园",
+      "category": "景点",
+      "subCategory": "5A景区",
+      "rating": 4.7,
+      "reviewCount": 31456,
+      "address": "北京市海淀区新建宫门路19号",
+      "phone": "010-62881144",
+      "city": "北京",
+      "district": "海淀区",
+      "latitude": 39.991,
+      "longitude": 116.271,
+      "openTime": "06:30-18:00",
+      "priceRange": "¥30",
+      "distance": "12.5km",
+      "tags": [
+        "皇家园林",
+        "5A景区"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "中山陵景区",
+      "category": "景点",
+      "subCategory": "5A景区",
+      "rating": 4.6,
+      "reviewCount": 24567,
+      "address": "南京市玄武区石象路7号",
+      "phone": "025-84446111",
+      "city": "南京",
+      "district": "玄武区",
+      "latitude": 32.057,
+      "longitude": 118.85,
+      "openTime": "08:30-17:00",
+      "priceRange": "免费",
+      "distance": "1022.3km",
+      "tags": [
+        "免费",
+        "5A景区"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "上海外滩",
+      "category": "景点",
+      "subCategory": "地标建筑",
+      "rating": 4.7,
+      "reviewCount": 45678,
+      "address": "上海市黄浦区中山东一路",
+      "phone": "无",
+      "city": "上海",
+      "district": "黄浦区",
+      "latitude": 31.24,
+      "longitude": 121.49,
+      "openTime": "全天开放",
+      "priceRange": "免费",
+      "distance": "1201.5km",
+      "tags": [
+        "免费",
+        "夜景",
+        "地标",
+        "Bund",
+        "The Bund"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "北京大兴国际机场",
+      "category": "交通",
+      "subCategory": "机场",
+      "rating": 4.5,
+      "reviewCount": 15678,
+      "address": "北京市大兴区",
+      "phone": "010-96158",
+      "city": "北京",
+      "district": "大兴区",
+      "latitude": 39.51,
+      "longitude": 116.411,
+      "openTime": "全天运营",
+      "priceRange": "无",
+      "distance": "46.0km",
+      "tags": [
+        "新机场",
+        "交通枢纽"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "北京饭店",
+      "category": "酒店",
+      "subCategory": "豪华型",
+      "rating": 4.6,
+      "reviewCount": 2345,
+      "address": "北京市东城区东长安街33号",
+      "phone": "010-65137766",
+      "city": "北京",
+      "district": "东城区",
+      "latitude": 39.91,
+      "longitude": 116.41,
+      "openTime": "全天",
+      "priceRange": "¥688起",
+      "distance": "3.8km",
+      "tags": [
+        "五星级",
+        "历史名店"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "如家快捷酒店(望京店)",
+      "category": "酒店",
+      "subCategory": "经济型",
+      "rating": 4.0,
+      "reviewCount": 567,
+      "address": "北京市朝阳区望京街9号",
+      "phone": "010-64392222",
+      "city": "北京",
+      "district": "朝阳区",
+      "latitude": 39.989,
+      "longitude": 116.478,
+      "openTime": "全天",
+      "priceRange": "¥198起",
+      "distance": "12.1km",
+      "tags": [
+        "经济实惠"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "全季酒店(中关村店)",
+      "category": "酒店",
+      "subCategory": "舒适型",
+      "rating": 4.3,
+      "reviewCount": 892,
+      "address": "北京市海淀区中关村大街27号",
+      "phone": "010-82628888",
+      "city": "北京",
+      "district": "海淀区",
+      "latitude": 39.981,
+      "longitude": 116.31,
+      "openTime": "全天",
+      "priceRange": "¥358起",
+      "distance": "10.5km",
+      "tags": [
+        "商务出行",
+        "免费WiFi"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "灵隐寺",
+      "category": "景点",
+      "subCategory": "寺庙",
+      "rating": 4.6,
+      "reviewCount": 15678,
+      "address": "浙江省杭州市西湖区灵隐路法云弄1号",
+      "phone": "0571-87968665",
+      "city": "杭州",
+      "district": "西湖区",
+      "latitude": 30.244,
+      "longitude": 120.107,
+      "openTime": "07:00-18:00",
+      "priceRange": "¥75",
+      "distance": "1260.6km",
+      "tags": [
+        "寺庙",
+        "文物古迹"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "夫子庙",
+      "category": "景点",
+      "subCategory": "历史街区",
+      "rating": 4.5,
+      "reviewCount": 21345,
+      "address": "南京市秦淮区秦淮河畔",
+      "phone": "025-52209788",
+      "city": "南京",
+      "district": "秦淮区",
+      "latitude": 32.022,
+      "longitude": 118.788,
+      "openTime": "09:00-22:00",
+      "priceRange": "免费",
+      "distance": "1018.9km",
+      "tags": [
+        "免费",
+        "夜市",
+        "历史文化"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "春熙路",
+      "category": "景点",
+      "subCategory": "商业街",
+      "rating": 4.4,
+      "reviewCount": 18765,
+      "address": "成都市锦江区春熙路",
+      "phone": "无",
+      "city": "成都",
+      "district": "锦江区",
+      "latitude": 30.657,
+      "longitude": 104.081,
+      "openTime": "全天开放",
+      "priceRange": "免费",
+      "distance": "1798.2km",
+      "tags": [
+        "购物",
+        "美食",
+        "步行街"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "中国石化(望京南站)",
+      "category": "加油站",
+      "subCategory": "加油站",
+      "rating": 4.1,
+      "reviewCount": 234,
+      "address": "北京市朝阳区望京南湖东园110号",
+      "phone": "010-64783456",
+      "city": "北京",
+      "district": "朝阳区",
+      "latitude": 39.98,
+      "longitude": 116.472,
+      "openTime": "全天",
+      "priceRange": "92#: ¥7.98/L",
+      "distance": "11.3km",
+      "tags": [
+        "中国石化",
+        "92号汽油"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "中国石油(三元桥站)",
+      "category": "加油站",
+      "subCategory": "加油站",
+      "rating": 4.0,
+      "reviewCount": 189,
+      "address": "北京市朝阳区三元桥",
+      "phone": "010-64673456",
+      "city": "北京",
+      "district": "朝阳区",
+      "latitude": 39.96,
+      "longitude": 116.46,
+      "openTime": "全天",
+      "priceRange": "92#: ¥7.95/L",
+      "distance": "9.0km",
+      "tags": [
+        "中国石油",
+        "92号汽油"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "壳牌加油站(中关村)",
+      "category": "加油站",
+      "subCategory": "加油站",
+      "rating": 4.2,
+      "reviewCount": 156,
+      "address": "北京市海淀区中关村南大街12号",
+      "phone": "010-82618888",
+      "city": "北京",
+      "district": "海淀区",
+      "latitude": 39.962,
+      "longitude": 116.316,
+      "openTime": "全天",
+      "priceRange": "92#: ¥8.05/L",
+      "distance": "9.8km",
+      "tags": [
+        "壳牌",
+        "加油站"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "高德优惠充电(益田假日世界)",
+      "category": "加油站",
+      "subCategory": "充电站",
+      "rating": 4.3,
+      "reviewCount": 98,
+      "address": "贵阳市云岩区鹿冲关路8号益田假日世界",
+      "phone": "400-100-0099",
+      "city": "贵阳",
+      "district": "云岩区",
+      "latitude": 26.647,
+      "longitude": 106.713,
+      "openTime": "全天",
+      "priceRange": "¥1.2/度",
+      "distance": "2050.3km",
+      "tags": [
+        "充电桩",
+        "高德优惠"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "盒马鲜生(中关村店)",
+      "category": "购物",
+      "subCategory": "超市",
+      "rating": 4.4,
+      "reviewCount": 1678,
+      "address": "北京市海淀区中关村大街15号",
+      "phone": "400-060-5566",
+      "city": "北京",
+      "district": "海淀区",
+      "latitude": 39.982,
+      "longitude": 116.312,
+      "openTime": "08:00-22:00",
+      "priceRange": "综合超市",
+      "distance": "10.2km",
+      "tags": [
+        "生鲜",
+        "超市"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "朝阳大悦城",
+      "category": "购物",
+      "subCategory": "商场",
+      "rating": 4.5,
+      "reviewCount": 4567,
+      "address": "北京市朝阳区朝阳北路101号",
+      "phone": "010-85529888",
+      "city": "北京",
+      "district": "朝阳区",
+      "latitude": 39.917,
+      "longitude": 116.515,
+      "openTime": "10:00-22:00",
+      "priceRange": "综合商场",
+      "distance": "12.5km",
+      "tags": [
+        "购物",
+        "电影",
+        "美食"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "沃尔玛超市(中大国际)",
+      "category": "购物",
+      "subCategory": "超市",
+      "rating": 4.1,
+      "reviewCount": 876,
+      "address": "贵阳市云岩区中大国际购物中心B1层",
+      "phone": "0851-85668888",
+      "city": "贵阳",
+      "district": "云岩区",
+      "latitude": 26.646,
+      "longitude": 106.714,
+      "openTime": "08:00-22:00",
+      "priceRange": "综合超市",
+      "distance": "2050.1km",
+      "tags": [
+        "超市",
+        "日用品"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "名创优品(益田假日世界)",
+      "category": "购物",
+      "subCategory": "百货",
+      "rating": 4.0,
+      "reviewCount": 345,
+      "address": "贵阳市云岩区益田假日世界购物中心1层",
+      "phone": "400-888-6666",
+      "city": "贵阳",
+      "district": "云岩区",
+      "latitude": 26.648,
+      "longitude": 106.712,
+      "openTime": "10:00-22:00",
+      "priceRange": "人均¥25",
+      "distance": "2050.4km",
+      "tags": [
+        "日用百货",
+        "平价"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "北京协和医院",
+      "category": "医院",
+      "subCategory": "三甲医院",
+      "rating": 4.6,
+      "reviewCount": 8765,
+      "address": "北京市东城区帅府园1号",
+      "phone": "010-69156114",
+      "city": "北京",
+      "district": "东城区",
+      "latitude": 39.912,
+      "longitude": 116.413,
+      "openTime": "08:00-17:00",
+      "priceRange": "三甲医院",
+      "distance": "4.0km",
+      "tags": [
+        "三甲",
+        "综合医院"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "中关村软件园",
+      "category": "办公",
+      "subCategory": "科技园区",
+      "rating": 4.2,
+      "reviewCount": 567,
+      "address": "北京市海淀区东北旺西路8号",
+      "phone": "010-82825678",
+      "city": "北京",
+      "district": "海淀区",
+      "latitude": 40.05,
+      "longitude": 116.284,
+      "openTime": "全天",
+      "priceRange": "无",
+      "distance": "18.5km",
+      "tags": [
+        "公司",
+        "科技园",
+        "办公"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "望京SOHO",
+      "category": "办公",
+      "subCategory": "商业综合体",
+      "rating": 4.3,
+      "reviewCount": 1234,
+      "address": "北京市朝阳区望京街10号",
+      "phone": "010-84783456",
+      "city": "北京",
+      "district": "朝阳区",
+      "latitude": 39.993,
+      "longitude": 116.48,
+      "openTime": "全天",
+      "priceRange": "无",
+      "distance": "12.8km",
+      "tags": [
+        "地标建筑",
+        "办公"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "北京南站",
+      "category": "交通",
+      "subCategory": "火车站",
+      "rating": 4.2,
+      "reviewCount": 23456,
+      "address": "北京市丰台区永外大街12号",
+      "phone": "010-51866223",
+      "city": "北京",
+      "district": "丰台区",
+      "latitude": 39.865,
+      "longitude": 116.379,
+      "openTime": "全天运营",
+      "priceRange": "无",
+      "distance": "7.5km",
+      "tags": [
+        "高铁",
+        "火车站"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "上海虹桥火车站",
+      "category": "交通",
+      "subCategory": "火车站",
+      "rating": 4.4,
+      "reviewCount": 34567,
+      "address": "上海市闵行区申贵路1500号",
+      "phone": "021-12306",
+      "city": "上海",
+      "district": "闵行区",
+      "latitude": 31.197,
+      "longitude": 121.332,
+      "openTime": "全天运营",
+      "priceRange": "无",
+      "distance": "1185.6km",
+      "tags": [
+        "高铁",
+        "交通枢纽"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "广州白云国际机场",
+      "category": "交通",
+      "subCategory": "机场",
+      "rating": 4.5,
+      "reviewCount": 28901,
+      "address": "广州市白云区人和镇",
+      "phone": "020-36066999",
+      "city": "广州",
+      "district": "白云区",
+      "latitude": 23.39,
+      "longitude": 113.31,
+      "openTime": "全天运营",
+      "priceRange": "无",
+      "distance": "2130.8km",
+      "tags": [
+        "国际机场",
+        "交通枢纽"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "上海环球金融中心",
+      "category": "办公",
+      "subCategory": "写字楼",
+      "rating": 4.6,
+      "reviewCount": 12560,
+      "address": "100 Century Avenue, Pudong",
+      "phone": "无",
+      "city": "上海",
+      "district": "浦东新区",
+      "latitude": 31.236577,
+      "longitude": 121.503041,
+      "openTime": "以楼宇开放时间为准",
+      "priceRange": "无",
+      "distance": "",
+      "tags": [
+        "家",
+        "世纪大道100号",
+        "Shanghai World Financial Center"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "上海浦东国际机场T2",
+      "category": "交通",
+      "subCategory": "机场",
+      "rating": 4.6,
+      "reviewCount": 32680,
+      "address": "上海市浦东新区启航路900号",
+      "phone": "无",
+      "city": "上海",
+      "district": "浦东新区",
+      "latitude": 31.1443,
+      "longitude": 121.8083,
+      "openTime": "全天运营",
+      "priceRange": "无",
+      "distance": "",
+      "tags": [
+        "上海浦东国际机场 T2",
+        "浦东机场T2",
+        "PVG T2",
+        "2号航站楼"
+      ]
+    }
+  ],
+  "hotels": [
+    {
+      "id": 1,
+      "name": "红旗大饭店(火车站店)",
+      "rating": 4.5,
+      "reviewCount": 289,
+      "ratingText": "超棒",
+      "type": "舒适型",
+      "price": 82,
+      "originalPrice": 108,
+      "address": "大同市城区火车站前",
+      "distance": "762米",
+      "city": "大同市",
+      "tags": [
+        "免费停车",
+        "扫街榜第1名"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "大同图科商务会议酒店",
+      "rating": 4.1,
+      "reviewCount": 26,
+      "ratingText": "好",
+      "type": "会议型",
+      "price": 96,
+      "originalPrice": 108,
+      "address": "大同市城区大同火车站附近",
+      "distance": "468米",
+      "city": "大同市",
+      "tags": [
+        "免费停车",
+        "会议室"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "如家商旅酒店(大同古城北门店)",
+      "rating": 4.9,
+      "reviewCount": 143,
+      "ratingText": "超棒",
+      "type": "舒适型",
+      "price": 127,
+      "originalPrice": 139,
+      "address": "大同市平城区魏都大道古城北门",
+      "distance": "2.1km",
+      "city": "大同市",
+      "tags": [
+        "免费停车",
+        "舒适型榜第6名"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "汉庭酒店(大同火车站)",
+      "rating": 4.2,
+      "reviewCount": 178,
+      "ratingText": "好",
+      "type": "经济型",
+      "price": 168,
+      "originalPrice": 198,
+      "address": "大同市城区火车站附近",
+      "distance": "716米",
+      "city": "大同市",
+      "tags": [
+        "经济实惠"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "北京饭店",
+      "rating": 4.6,
+      "reviewCount": 2345,
+      "ratingText": "超棒",
+      "type": "豪华型",
+      "price": 688,
+      "originalPrice": 888,
+      "address": "北京市东城区东长安街33号",
+      "distance": "3.8km",
+      "city": "北京市",
+      "tags": [
+        "五星级",
+        "历史名店"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "全季酒店(中关村店)",
+      "rating": 4.3,
+      "reviewCount": 892,
+      "ratingText": "好",
+      "type": "舒适型",
+      "price": 358,
+      "originalPrice": 428,
+      "address": "北京市海淀区中关村大街27号",
+      "distance": "10.5km",
+      "city": "北京市",
+      "tags": [
+        "商务出行",
+        "免费WiFi"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "杭州西子湖四季酒店",
+      "rating": 4.8,
+      "reviewCount": 1567,
+      "ratingText": "超棒",
+      "type": "豪华型",
+      "price": 2888,
+      "originalPrice": 3288,
+      "address": "杭州市西湖区灵隐路5号",
+      "distance": "1260.5km",
+      "city": "杭州市",
+      "tags": [
+        "西湖景观",
+        "五星级"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "亚朵酒店(杭州西湖店)",
+      "rating": 4.5,
+      "reviewCount": 1234,
+      "ratingText": "超棒",
+      "type": "舒适型",
+      "price": 428,
+      "originalPrice": 498,
+      "address": "杭州市上城区延安路200号",
+      "distance": "1260.3km",
+      "city": "杭州市",
+      "tags": [
+        "人文主题",
+        "免费WiFi"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "广州白天鹅宾馆",
+      "rating": 4.7,
+      "reviewCount": 3456,
+      "ratingText": "超棒",
+      "type": "豪华型",
+      "price": 1288,
+      "originalPrice": 1488,
+      "address": "广州市荔湾区沙面南街1号",
+      "distance": "2100.2km",
+      "city": "广州市",
+      "tags": [
+        "五星级",
+        "珠江景观"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "南京金陵饭店",
+      "rating": 4.6,
+      "reviewCount": 2876,
+      "ratingText": "超棒",
+      "type": "豪华型",
+      "price": 998,
+      "originalPrice": 1188,
+      "address": "南京市鼓楼区汉中路2号",
+      "distance": "1020.1km",
+      "city": "南京市",
+      "tags": [
+        "五星级",
+        "地标建筑"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": 1,
+      "startName": "三里屯太古里",
+      "endName": "故宫博物院",
+      "options": [
+        {
+          "mode": "driving",
+          "duration": "34分钟",
+          "distance": "8公里",
+          "cost": "¥25",
+          "trafficLights": 25,
+          "description": "大众常选"
+        },
+        {
+          "mode": "driving",
+          "duration": "38分钟",
+          "distance": "7.3公里",
+          "cost": "¥20",
+          "trafficLights": 20,
+          "description": "距离短"
+        },
+        {
+          "mode": "driving",
+          "duration": "40分钟",
+          "distance": "8.7公里",
+          "cost": "¥19",
+          "trafficLights": 28,
+          "description": "距离长"
+        },
+        {
+          "mode": "transit",
+          "duration": "42分钟",
+          "distance": "9.5公里",
+          "cost": "¥4",
+          "trafficLights": 0,
+          "description": "推荐"
+        },
+        {
+          "mode": "walking",
+          "duration": "1小时52分",
+          "distance": "8.3公里",
+          "cost": "免费",
+          "trafficLights": 0,
+          "description": "步行"
+        },
+        {
+          "mode": "taxi",
+          "duration": "30分钟",
+          "distance": "8公里",
+          "cost": "21-35元",
+          "trafficLights": 0,
+          "description": "预估价"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "startName": "北京南站",
+      "endName": "故宫博物院",
+      "options": [
+        {
+          "mode": "driving",
+          "duration": "28分钟",
+          "distance": "7公里",
+          "cost": "¥20",
+          "trafficLights": 18,
+          "description": "大众常选"
+        },
+        {
+          "mode": "driving",
+          "duration": "32分钟",
+          "distance": "6.5公里",
+          "cost": "¥15",
+          "trafficLights": 22,
+          "description": "少收费"
+        },
+        {
+          "mode": "transit",
+          "duration": "35分钟",
+          "distance": "8公里",
+          "cost": "¥3",
+          "trafficLights": 0,
+          "description": "地铁2号线"
+        },
+        {
+          "mode": "walking",
+          "duration": "1小时25分",
+          "distance": "7.2公里",
+          "cost": "免费",
+          "trafficLights": 0,
+          "description": "步行"
+        },
+        {
+          "mode": "taxi",
+          "duration": "25分钟",
+          "distance": "7公里",
+          "cost": "18-28元",
+          "trafficLights": 0,
+          "description": "预估价"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "startName": "广州塔",
+      "endName": "广州白云国际机场",
+      "options": [
+        {
+          "mode": "driving",
+          "duration": "46分钟",
+          "distance": "41公里",
+          "cost": "¥10",
+          "trafficLights": 8,
+          "description": "大众常选"
+        },
+        {
+          "mode": "driving",
+          "duration": "44分钟",
+          "distance": "45公里",
+          "cost": "¥22",
+          "trafficLights": 6,
+          "description": "高速多"
+        },
+        {
+          "mode": "driving",
+          "duration": "1小时9分",
+          "distance": "39公里",
+          "cost": "¥36",
+          "trafficLights": 0,
+          "description": "免费路线"
+        },
+        {
+          "mode": "transit",
+          "duration": "1小时15分",
+          "distance": "39公里",
+          "cost": "¥7",
+          "trafficLights": 0,
+          "description": "地铁3号线转机场快线"
+        },
+        {
+          "mode": "taxi",
+          "duration": "40分钟",
+          "distance": "41公里",
+          "cost": "120-150元",
+          "trafficLights": 0,
+          "description": "预估价"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "startName": "上海虹桥火车站",
+      "endName": "外滩",
+      "options": [
+        {
+          "mode": "driving",
+          "duration": "40分钟",
+          "distance": "22公里",
+          "cost": "¥15",
+          "trafficLights": 12,
+          "description": "大众常选"
+        },
+        {
+          "mode": "transit",
+          "duration": "55分钟",
+          "distance": "24公里",
+          "cost": "¥5",
+          "trafficLights": 0,
+          "description": "地铁2号线+10号线"
+        },
+        {
+          "mode": "taxi",
+          "duration": "35分钟",
+          "distance": "22公里",
+          "cost": "65-85元",
+          "trafficLights": 0,
+          "description": "预估价"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "startName": "中山陵景区",
+      "endName": "夫子庙",
+      "options": [
+        {
+          "mode": "driving",
+          "duration": "36分钟",
+          "distance": "11公里",
+          "cost": "¥33",
+          "trafficLights": 33,
+          "description": "推荐"
+        },
+        {
+          "mode": "driving",
+          "duration": "38分钟",
+          "distance": "11公里",
+          "cost": "¥27",
+          "trafficLights": 27,
+          "description": "备选二"
+        },
+        {
+          "mode": "driving",
+          "duration": "40分钟",
+          "distance": "11公里",
+          "cost": "¥28",
+          "trafficLights": 0,
+          "description": "大众常选"
+        },
+        {
+          "mode": "transit",
+          "duration": "50分钟",
+          "distance": "12公里",
+          "cost": "¥3",
+          "trafficLights": 0,
+          "description": "地铁2号线"
+        },
+        {
+          "mode": "taxi",
+          "duration": "30分钟",
+          "distance": "11公里",
+          "cost": "25-35元",
+          "trafficLights": 0,
+          "description": "预估价"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "startName": "望京SOHO",
+      "endName": "三里屯太古里",
+      "options": [
+        {
+          "mode": "driving",
+          "duration": "25分钟",
+          "distance": "10公里",
+          "cost": "¥12",
+          "trafficLights": 15,
+          "description": "大众常选"
+        },
+        {
+          "mode": "transit",
+          "duration": "45分钟",
+          "distance": "12公里",
+          "cost": "¥4",
+          "trafficLights": 0,
+          "description": "地铁15号线转14号线"
+        },
+        {
+          "mode": "taxi",
+          "duration": "22分钟",
+          "distance": "10公里",
+          "cost": "21.9-29元",
+          "trafficLights": 0,
+          "description": "预估价"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "startName": "春熙路",
+      "endName": "双流机场",
+      "options": [
+        {
+          "mode": "driving",
+          "duration": "35分钟",
+          "distance": "18公里",
+          "cost": "¥8",
+          "trafficLights": 10,
+          "description": "大众常选"
+        },
+        {
+          "mode": "transit",
+          "duration": "45分钟",
+          "distance": "20公里",
+          "cost": "¥5",
+          "trafficLights": 0,
+          "description": "地铁10号线"
+        },
+        {
+          "mode": "taxi",
+          "duration": "30分钟",
+          "distance": "18公里",
+          "cost": "45-60元",
+          "trafficLights": 0,
+          "description": "预估价"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "startName": "我的位置",
+      "endName": "望京SOHO",
+      "options": [
+        {
+          "mode": "driving",
+          "duration": "4小时19分",
+          "distance": "349公里",
+          "cost": "¥128",
+          "trafficLights": 0,
+          "description": "大众常选"
+        },
+        {
+          "mode": "driving",
+          "duration": "5小时55分",
+          "distance": "358公里",
+          "cost": "¥60",
+          "trafficLights": 0,
+          "description": "有颠簸窄路"
+        },
+        {
+          "mode": "driving",
+          "duration": "6小时56分",
+          "distance": "361公里",
+          "cost": "免费",
+          "trafficLights": 0,
+          "description": "免费路线"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "startName": "北京站",
+      "endName": "故宫博物院",
+      "options": [
+        {
+          "mode": "driving",
+          "duration": "15分钟",
+          "distance": "3.5公里",
+          "cost": "¥8",
+          "trafficLights": 8,
+          "description": "大众常选"
+        },
+        {
+          "mode": "transit",
+          "duration": "20分钟",
+          "distance": "4公里",
+          "cost": "¥3",
+          "trafficLights": 0,
+          "description": "地铁2号线"
+        },
+        {
+          "mode": "walking",
+          "duration": "45分钟",
+          "distance": "3.5公里",
+          "cost": "免费",
+          "trafficLights": 0,
+          "description": "步行"
+        },
+        {
+          "mode": "taxi",
+          "duration": "12分钟",
+          "distance": "3.5公里",
+          "cost": "13-18元",
+          "trafficLights": 0,
+          "description": "预估价"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "startName": "杭州西湖风景区",
+      "endName": "灵隐寺",
+      "options": [
+        {
+          "mode": "driving",
+          "duration": "15分钟",
+          "distance": "5公里",
+          "cost": "¥5",
+          "trafficLights": 6,
+          "description": "大众常选"
+        },
+        {
+          "mode": "transit",
+          "duration": "30分钟",
+          "distance": "6公里",
+          "cost": "¥2",
+          "trafficLights": 0,
+          "description": "公交Y2路"
+        },
+        {
+          "mode": "walking",
+          "duration": "55分钟",
+          "distance": "4.5公里",
+          "cost": "免费",
+          "trafficLights": 0,
+          "description": "环湖步行"
+        },
+        {
+          "mode": "cycling",
+          "duration": "20分钟",
+          "distance": "5公里",
+          "cost": "免费",
+          "trafficLights": 0,
+          "description": "骑行"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "startName": "三里屯太古里",
+      "endName": "中关村软件园",
+      "options": [
+        {
+          "mode": "driving",
+          "duration": "35分钟",
+          "distance": "25公里",
+          "cost": "",
+          "trafficLights": 0,
+          "description": "基准路线"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "poiId": 11,
+      "userName": "文化爱好者",
+      "content": "故宫太壮观了！建筑很宏伟，每个展厅都值得细看，建议安排至少半天时间。",
+      "rating": 5,
+      "date": "2026-03-15"
+    },
+    {
+      "id": 2,
+      "poiId": 11,
+      "userName": "北京游客",
+      "content": "人非常多，建议提前网上预约门票。故宫的文创商品很不错。",
+      "rating": 4,
+      "date": "2026-03-10"
+    },
+    {
+      "id": 3,
+      "poiId": 11,
+      "userName": "历史研究者",
+      "content": "每次来都有新发现，钟表馆和珍宝馆一定要看，4.9分实至名归。",
+      "rating": 5,
+      "date": "2026-02-28"
+    },
+    {
+      "id": 4,
+      "poiId": 12,
+      "userName": "户外运动爱好者",
+      "content": "八达岭长城值得一去，好汉坡确实比较陡，体力差的可以坐缆车。",
+      "rating": 5,
+      "date": "2026-03-12"
+    },
+    {
+      "id": 5,
+      "poiId": 12,
+      "userName": "小明同学",
+      "content": "风景很好，能看到远处的山峦。冬天去有点冷但人少。",
+      "rating": 4,
+      "date": "2026-02-20"
+    },
+    {
+      "id": 6,
+      "poiId": 12,
+      "userName": "自驾游客",
+      "content": "开车去的，停车比较方便。景区管理很规范，票价合理。",
+      "rating": 4,
+      "date": "2026-01-15"
+    },
+    {
+      "id": 7,
+      "poiId": 13,
+      "userName": "杭州本地人",
+      "content": "西湖四季皆宜，春天最美。苏堤白堤都值得走走，免费开放太棒了。",
+      "rating": 5,
+      "date": "2026-03-08"
+    },
+    {
+      "id": 8,
+      "poiId": 13,
+      "userName": "摄影爱好者",
+      "content": "断桥残雪太美了，日出时分拍照最佳。三潭印月也很值得去。",
+      "rating": 5,
+      "date": "2026-03-01"
+    },
+    {
+      "id": 9,
+      "poiId": 13,
+      "userName": "旅行达人",
+      "content": "西湖的美不需要多说，全天免费开放，适合慢慢散步感受。",
+      "rating": 5,
+      "date": "2026-02-15"
+    },
+    {
+      "id": 10,
+      "poiId": 14,
+      "userName": "广州市民",
+      "content": "小蛮腰的夜景太美了！在塔上看珠江夜景是一大享受。票价稍贵但值得。",
+      "rating": 5,
+      "date": "2026-03-05"
+    },
+    {
+      "id": 11,
+      "poiId": 14,
+      "userName": "游客小王",
+      "content": "白天和晚上去完全不同的体验。建议傍晚上去，可以看到日落和夜景。",
+      "rating": 4,
+      "date": "2026-02-22"
+    },
+    {
+      "id": 12,
+      "poiId": 14,
+      "userName": "情侣档",
+      "content": "约会圣地！蜘蛛侠栈道很刺激，摩天轮很浪漫。",
+      "rating": 5,
+      "date": "2026-02-14"
+    },
+    {
+      "id": 13,
+      "poiId": 1,
+      "userName": "火锅爱好者",
+      "content": "海底捞服务一如既往的好，等位时还有小零食和美甲服务。西单店位置方便。",
+      "rating": 5,
+      "date": "2026-03-18"
+    },
+    {
+      "id": 14,
+      "poiId": 1,
+      "userName": "美食探索者",
+      "content": "锅底好吃，蘸料可以自己调，服务很周到。就是人多要排队。",
+      "rating": 4,
+      "date": "2026-03-14"
+    },
+    {
+      "id": 15,
+      "poiId": 1,
+      "userName": "吃货小陈",
+      "content": "必点捞面，师傅表演很精彩！价格比其他火锅店稍贵但服务值这个价。",
+      "rating": 4,
+      "date": "2026-03-08"
+    },
+    {
+      "id": 16,
+      "poiId": 2,
+      "userName": "北京老饕",
+      "content": "全聚德的烤鸭确实正宗，皮脆肉嫩。前门店环境不错有历史感。",
+      "rating": 4,
+      "date": "2026-03-15"
+    },
+    {
+      "id": 17,
+      "poiId": 2,
+      "userName": "外地游客",
+      "content": "来北京必吃全聚德，烤鸭配甜面酱和葱丝真的绝了。价格偏贵但值。",
+      "rating": 4,
+      "date": "2026-03-05"
+    },
+    {
+      "id": 18,
+      "poiId": 2,
+      "userName": "食评人小李",
+      "content": "和以前比感觉味道有点下滑，但总体还是不错的。服务态度很好。",
+      "rating": 3,
+      "date": "2026-02-20"
+    },
+    {
+      "id": 19,
+      "poiId": 5,
+      "userName": "南京本地人",
+      "content": "南京大排档的金陵菜做得很正宗，桂花糯米藕和盐水鸭都很棒。",
+      "rating": 5,
+      "date": "2026-03-16"
+    },
+    {
+      "id": 20,
+      "poiId": 5,
+      "userName": "美食博主",
+      "content": "环境装修有民国风，菜品份量足味道好。推荐民国美龄粥和鸭血粉丝汤。",
+      "rating": 5,
+      "date": "2026-03-10"
+    },
+    {
+      "id": 21,
+      "poiId": 5,
+      "userName": "出差旅客",
+      "content": "德基广场店位置好找，排队半小时左右。菜品口味偏甜但很精致。",
+      "rating": 4,
+      "date": "2026-02-25"
+    },
+    {
+      "id": 22,
+      "poiId": 9,
+      "userName": "上海食客",
+      "content": "鼎泰丰的小笼包永远是最爱！皮薄馅多汤汁鲜美，新天地店环境很棒。",
+      "rating": 5,
+      "date": "2026-03-17"
+    },
+    {
+      "id": 23,
+      "poiId": 9,
+      "userName": "米其林探访者",
+      "content": "米其林推荐名不虚传，排骨年糕也很好吃。服务非常专业。",
+      "rating": 5,
+      "date": "2026-03-12"
+    },
+    {
+      "id": 24,
+      "poiId": 9,
+      "userName": "台湾游客",
+      "content": "和台湾本店味道很接近，做得很用心。价格比台湾贵但品质一致。",
+      "rating": 4,
+      "date": "2026-02-28"
+    },
+    {
+      "id": 25,
+      "poiId": 15,
+      "userName": "时尚达人",
+      "content": "三里屯太古里是北京最潮的地方，品牌齐全，逛街拍照两不误。",
+      "rating": 4,
+      "date": "2026-03-18"
+    },
+    {
+      "id": 26,
+      "poiId": 15,
+      "userName": "购物狂人",
+      "content": "国际品牌很多，价格和商场差不多。周末人非常多，建议工作日去。",
+      "rating": 4,
+      "date": "2026-03-08"
+    },
+    {
+      "id": 27,
+      "poiId": 16,
+      "userName": "爱国青年",
+      "content": "天安门广场升旗仪式特别壮观！每个中国人都应该来看一次。",
+      "rating": 5,
+      "date": "2026-03-01"
+    },
+    {
+      "id": 28,
+      "poiId": 16,
+      "userName": "外地游客",
+      "content": "广场非常大，人也很多。安检比较严格要排队，但值得来看看。",
+      "rating": 5,
+      "date": "2026-02-15"
+    },
+    {
+      "id": 29,
+      "poiId": 17,
+      "userName": "周末游客",
+      "content": "颐和园很大，昆明湖和万寿山都很美。建议坐画舫游湖。",
+      "rating": 5,
+      "date": "2026-03-10"
+    },
+    {
+      "id": 30,
+      "poiId": 17,
+      "userName": "退休老人",
+      "content": "环境清幽适合老年人散步。长廊的彩画非常精美，值得细看。",
+      "rating": 5,
+      "date": "2026-02-25"
+    },
+    {
+      "id": 31,
+      "poiId": 18,
+      "userName": "南京市民",
+      "content": "中山陵免费开放很良心。392级台阶爬上去有点累但风景值得。",
+      "rating": 5,
+      "date": "2026-03-12"
+    },
+    {
+      "id": 32,
+      "poiId": 18,
+      "userName": "历史爱好者",
+      "content": "陵寝建筑气势恢宏，了解近代史的好地方。紫金山也可以顺便逛逛。",
+      "rating": 4,
+      "date": "2026-02-20"
+    },
+    {
+      "id": 33,
+      "poiId": 19,
+      "userName": "上海市民",
+      "content": "外滩的夜景是上海的名片，对面浦东天际线美不胜收。",
+      "rating": 5,
+      "date": "2026-03-15"
+    },
+    {
+      "id": 34,
+      "poiId": 19,
+      "userName": "夜跑爱好者",
+      "content": "晚上沿江跑步非常舒服，灯光秀很漂亮。免费就是最大的优点。",
+      "rating": 5,
+      "date": "2026-03-08"
+    },
+    {
+      "id": 35,
+      "poiId": 4,
+      "userName": "咖啡爱好者",
+      "content": "国贸店位置方便，环境不错。Latte品质稳定，适合商务会谈。",
+      "rating": 4,
+      "date": "2026-03-16"
+    },
+    {
+      "id": 36,
+      "poiId": 4,
+      "userName": "白领小张",
+      "content": "每天上班前来一杯，服务快速。价格正常水平。",
+      "rating": 4,
+      "date": "2026-03-10"
+    },
+    {
+      "id": 37,
+      "poiId": 6,
+      "userName": "快餐爱好者",
+      "content": "三里屯店位置好找，24小时营业很方便。薯条和巨无霸一如既往。",
+      "rating": 4,
+      "date": "2026-03-14"
+    },
+    {
+      "id": 38,
+      "poiId": 6,
+      "userName": "学生党",
+      "content": "价格实惠味道标准化，适合赶时间的时候吃。",
+      "rating": 4,
+      "date": "2026-03-05"
+    },
+    {
+      "id": 39,
+      "poiId": 7,
+      "userName": "吃货游客",
+      "content": "小杨生煎的皮脆底焦汤汁多，经典上海小吃！",
+      "rating": 5,
+      "date": "2026-03-12"
+    },
+    {
+      "id": 40,
+      "poiId": 7,
+      "userName": "本地推荐者",
+      "content": "南京东路店人特别多，建议错峰去。味道是正宗的上海味道。",
+      "rating": 4,
+      "date": "2026-03-01"
+    },
+    {
+      "id": 41,
+      "poiId": 8,
+      "userName": "辣味爱好者",
+      "content": "麻婆豆腐名不虚传，麻辣鲜香烫，正宗川味！",
+      "rating": 5,
+      "date": "2026-03-15"
+    },
+    {
+      "id": 42,
+      "poiId": 8,
+      "userName": "成都旅客",
+      "content": "老字号味道确实不一样，豆腐滑嫩入味。价格实惠量也足。",
+      "rating": 4,
+      "date": "2026-03-08"
+    },
+    {
+      "id": 43,
+      "poiId": 10,
+      "userName": "胡同探索者",
+      "content": "炸酱面配黄瓜丝和豆芽，地道北京味儿。南锣鼓巷游玩时顺便吃。",
+      "rating": 4,
+      "date": "2026-03-10"
+    },
+    {
+      "id": 44,
+      "poiId": 10,
+      "userName": "美食达人",
+      "content": "面条劲道酱料浓郁，算是不错的炸酱面馆了。",
+      "rating": 4,
+      "date": "2026-02-28"
+    },
+    {
+      "id": 45,
+      "poiId": 24,
+      "userName": "佛学爱好者",
+      "content": "灵隐寺很灵验，香火旺盛。飞来峰的石刻很精美值得细看。",
+      "rating": 5,
+      "date": "2026-03-08"
+    },
+    {
+      "id": 46,
+      "poiId": 24,
+      "userName": "杭州游客",
+      "content": "环境清幽空气很好，适合放松心情。门票75元含飞来峰。",
+      "rating": 4,
+      "date": "2026-02-22"
+    },
+    {
+      "id": 47,
+      "poiId": 25,
+      "userName": "南京吃货",
+      "content": "夫子庙的小吃街品种丰富，秦淮河边的灯光很美。",
+      "rating": 5,
+      "date": "2026-03-15"
+    },
+    {
+      "id": 48,
+      "poiId": 25,
+      "userName": "夜游达人",
+      "content": "晚上来最好看，秦淮河灯光秀非常震撼。建议坐画舫。",
+      "rating": 4,
+      "date": "2026-03-01"
+    },
+    {
+      "id": 49,
+      "poiId": 26,
+      "userName": "成都旅行者",
+      "content": "春熙路逛街很过瘾，品牌齐全美食多。IFS的熊猫很可爱。",
+      "rating": 4,
+      "date": "2026-03-12"
+    },
+    {
+      "id": 50,
+      "poiId": 26,
+      "userName": "购物达人",
+      "content": "太古里和IFS逛一天都不够，周边美食也很多。",
+      "rating": 4,
+      "date": "2026-03-05"
+    },
+    {
+      "id": 51,
+      "poiId": 3,
+      "userName": "浙菜粉丝",
+      "content": "外婆家物美价廉，茶香鸡和麻婆豆腐必点。排队快的话半小时。",
+      "rating": 4,
+      "date": "2026-03-14"
+    },
+    {
+      "id": 52,
+      "poiId": 3,
+      "userName": "杭州食客",
+      "content": "西湖银泰店位置好，吃完还能逛逛西湖。菜品口味偏甜。",
+      "rating": 4,
+      "date": "2026-03-08"
+    },
+    {
+      "id": 53,
+      "poiId": 20,
+      "userName": "飞行常客",
+      "content": "大兴机场设计太美了，像一只展翅的凤凰。交通方便有地铁直达。",
+      "rating": 5,
+      "date": "2026-03-16"
+    },
+    {
+      "id": 54,
+      "poiId": 20,
+      "userName": "出差旅客",
+      "content": "设施新全，值机和安检效率很高。餐饮选择也比首都机场多。",
+      "rating": 4,
+      "date": "2026-03-10"
+    },
+    {
+      "id": 55,
+      "poiId": 31,
+      "userName": "生鲜用户",
+      "content": "盒马的海鲜很新鲜，APP下单30分钟送到。线下体验也不错。",
+      "rating": 4,
+      "date": "2026-03-17"
+    },
+    {
+      "id": 56,
+      "poiId": 31,
+      "userName": "宝妈小刘",
+      "content": "日用品价格比超市贵一点但省时间，水果蔬菜品质有保障。",
+      "rating": 4,
+      "date": "2026-03-10"
+    },
+    {
+      "id": 57,
+      "poiId": 32,
+      "userName": "逛街达人",
+      "content": "朝阳大悦城品牌多，吃喝玩乐一站式。电影院环境也不错。",
+      "rating": 5,
+      "date": "2026-03-15"
+    },
+    {
+      "id": 58,
+      "poiId": 32,
+      "userName": "周末消遣者",
+      "content": "停车方便，餐饮选择多。人气很旺但不至于太拥挤。",
+      "rating": 4,
+      "date": "2026-03-08"
+    },
+    {
+      "id": 59,
+      "poiId": 35,
+      "userName": "就医患者",
+      "content": "协和的医疗水平确实是全国顶尖，挂号难但看病认真负责。",
+      "rating": 5,
+      "date": "2026-03-12"
+    },
+    {
+      "id": 60,
+      "poiId": 35,
+      "userName": "陪诊家属",
+      "content": "环境比想象中好，医生很专业耐心。建议提前预约挂号。",
+      "rating": 4,
+      "date": "2026-02-25"
+    }
+  ],
+  "messages": [
+    {
+      "id": 1,
+      "title": "系统消息",
+      "content": "欢迎使用高德地图！您的账户已完成注册",
+      "time": "今天 09:30",
+      "type": "system",
+      "read": true
+    },
+    {
+      "id": 2,
+      "title": "路况提醒",
+      "content": "您收藏的北京→故宫路线有交通管制，建议绕行二环",
+      "time": "今天 08:15",
+      "type": "traffic",
+      "read": false
+    },
+    {
+      "id": 3,
+      "title": "出行提醒",
+      "content": "明天北京有中到大雨，出行请注意安全，建议乘坐公共交通",
+      "time": "昨天 20:00",
+      "type": "weather",
+      "read": false
+    },
+    {
+      "id": 4,
+      "title": "导航完成",
+      "content": "您已到达目的地：故宫博物院，本次行程8.3公里",
+      "time": "昨天 15:42",
+      "type": "navigation",
+      "read": true
+    },
+    {
+      "id": 5,
+      "title": "打车完成",
+      "content": "您的打车行程已完成，费用¥28.5，感谢使用高德打车",
+      "time": "昨天 14:20",
+      "type": "taxi",
+      "read": true
+    },
+    {
+      "id": 6,
+      "title": "路况提醒",
+      "content": "三里屯太古里附近发生拥堵，预计延误15分钟",
+      "time": "昨天 12:30",
+      "type": "traffic",
+      "read": true
+    },
+    {
+      "id": 7,
+      "title": "酒店确认",
+      "content": "您预订的全季酒店(中关村店)已确认，入住日期4月15日",
+      "time": "4月9日 10:00",
+      "type": "hotel",
+      "read": true
+    },
+    {
+      "id": 8,
+      "title": "系统消息",
+      "content": "高德地图已更新至最新版本，新增实时路况AI分析功能",
+      "time": "4月8日 09:00",
+      "type": "system",
+      "read": true
+    },
+    {
+      "id": 9,
+      "title": "违章提醒",
+      "content": "您的车辆京A12345在朝阳区有一条未处理违章记录",
+      "time": "4月7日 14:00",
+      "type": "violation",
+      "read": false
+    },
+    {
+      "id": 10,
+      "title": "路况周报",
+      "content": "本周您共使用导航12次，累计行驶156公里，节省时间约45分钟",
+      "time": "4月6日 08:00",
+      "type": "system",
+      "read": true
+    },
+    {
+      "id": 11,
+      "title": "充电提醒",
+      "content": "您附近500米有高德优惠充电站，当前电价¥1.2/度",
+      "time": "4月5日 16:30",
+      "type": "system",
+      "read": true
+    },
+    {
+      "id": 12,
+      "title": "导航完成",
+      "content": "您已到达目的地：三里屯太古里，本次行程10.2公里",
+      "time": "4月5日 11:20",
+      "type": "navigation",
+      "read": true
+    }
+  ],
+  "settings": {
+    "app_name": "高德地图",
+    "app_version": "13.18.1",
+    "sections": [
+      {
+        "title": "账号与安全",
+        "items": [
+          {
+            "label": "手机绑定",
+            "value": "138****8888",
+            "type": "info"
+          },
+          {
+            "label": "实名认证",
+            "value": "已认证",
+            "type": "info"
+          },
+          {
+            "label": "登录设备管理",
+            "value": "2台设备",
+            "type": "action",
+            "toast": "当前已登录2台设备"
+          }
+        ]
+      },
+      {
+        "title": "导航设置",
+        "items": [
+          {
+            "label": "导航语音",
+            "type": "select",
+            "options": [
+              "默认",
+              "志玲",
+              "郭德纲",
+              "小团团",
+              "静音"
+            ],
+            "default": "默认",
+            "dbKey": "nav_voice"
+          },
+          {
+            "label": "地图模式",
+            "type": "select",
+            "options": [
+              "标准地图",
+              "卫星地图",
+              "公共交通"
+            ],
+            "default": "标准地图",
+            "dbKey": "map_mode"
+          },
+          {
+            "label": "路线偏好",
+            "type": "select",
+            "options": [
+              "高德智能推荐",
+              "高速优先",
+              "不走高速",
+              "躲避拥堵",
+              "少收费",
+              "时间优先"
+            ],
+            "default": "高德智能推荐",
+            "dbKey": "route_pref"
+          },
+          {
+            "label": "路况显示",
+            "type": "toggle",
+            "default": "true",
+            "dbKey": "show_traffic"
+          },
+          {
+            "label": "导航播报",
+            "type": "select",
+            "options": [
+              "AI 智能",
+              "详细",
+              "简洁",
+              "静音"
+            ],
+            "default": "AI 智能",
+            "dbKey": "nav_broadcast"
+          }
+        ]
+      },
+      {
+        "title": "通知设置",
+        "items": [
+          {
+            "label": "出行提醒",
+            "type": "toggle",
+            "default": "true",
+            "dbKey": "travel_remind"
+          },
+          {
+            "label": "限行提醒",
+            "type": "toggle",
+            "default": "true",
+            "dbKey": "restrict_remind"
+          },
+          {
+            "label": "路况播报推送",
+            "type": "toggle",
+            "default": "false",
+            "dbKey": "traffic_push"
+          }
+        ]
+      },
+      {
+        "title": "通用",
+        "items": [
+          {
+            "label": "清除离线地图",
+            "value": "0MB",
+            "type": "action",
+            "toast": "离线地图已清除"
+          },
+          {
+            "label": "清除缓存",
+            "value": "128MB",
+            "type": "action",
+            "toast": "缓存已清除"
+          },
+          {
+            "label": "深色模式",
+            "type": "toggle",
+            "default": "false",
+            "dbKey": "dark_mode"
+          },
+          {
+            "label": "省流量模式",
+            "type": "toggle",
+            "default": "false",
+            "dbKey": "save_data"
+          }
+        ]
+      },
+      {
+        "title": "关于",
+        "items": [
+          {
+            "label": "用户协议",
+            "type": "text_page",
+            "contentKey": "user_agreement"
+          },
+          {
+            "label": "隐私政策",
+            "type": "text_page",
+            "contentKey": "privacy_policy"
+          },
+          {
+            "label": "检查更新",
+            "type": "action",
+            "toast": "当前已是最新版本 v13.18.1"
+          }
+        ]
+      }
+    ],
+    "text_pages": {
+      "user_agreement": "高德地图用户服务协议\n\n更新日期：2026年1月1日\n生效日期：2026年1月8日\n\n一、总则\n\n欢迎您使用高德地图！本协议是您与高德软件有限公司（以下简称\"高德\"或\"我们\"）之间就高德地图产品及服务（以下简称\"本服务\"）所订立的协议。请您在使用本服务前仔细阅读本协议全部条款。\n\n二、服务内容\n\n2.1 高德地图为您提供地图浏览、路线规划、导航、打车、酒店预订、周边搜索等出行服务。\n\n2.2 您理解并同意，高德地图提供的地图数据及导航信息仅供参考，实际出行请以现场路况为准。\n\n2.3 高德地图的部分服务需要您注册账号并登录后方可使用。\n\n三、用户行为规范\n\n3.1 您在使用本服务时应当遵守中华人民共和国相关法律法规。\n\n3.2 您不得利用本服务从事违法违规活动。\n\n3.3 您应妥善保管账号和密码，因您保管不当造成的损失由您自行承担。\n\n四、知识产权\n\n4.1 高德地图的所有内容，包括但不限于地图数据、软件代码、界面设计、文字、图片等，均受知识产权法保护。\n\n4.2 未经高德书面授权，您不得复制、传播、修改或以其他方式使用上述内容。\n\n五、免责声明\n\n5.1 因网络状况、设备问题等不可控因素导致的服务中断或数据偏差，高德不承担责任。\n\n5.2 导航过程中请注意交通安全，遵守交通规则，高德不对导航过程中发生的事故承担责任。\n\n六、联系我们\n\n如您对本协议有任何疑问，请联系：\n客服电话：400-810-0080\n邮箱：service@amap.com",
+      "privacy_policy": "高德地图隐私政策\n\n更新日期：2026年1月1日\n生效日期：2026年1月8日\n\n高德软件有限公司（以下简称\"高德\"或\"我们\"）深知个人信息对您的重要性，我们将按照法律法规要求，采取相应安全保护措施，尽力保护您的个人信息安全可控。\n\n一、我们如何收集和使用您的信息\n\n1.1 位置信息：为提供地图浏览、导航、周边搜索等核心功能，我们需要收集您的位置信息。\n\n1.2 设备信息：为保障服务安全运行和优化用户体验，我们会收集设备型号、操作系统版本等信息。\n\n1.3 搜索记录：为提供搜索联想和历史记录功能，我们会收集您的搜索记录。\n\n1.4 出行信息：为提供路线规划和打车服务，我们会收集您的出行起终点信息。\n\n二、我们如何共享您的信息\n\n2.1 未经您的同意，我们不会与任何第三方共享您的个人信息。\n\n2.2 在使用打车等第三方服务时，我们可能需要向合作方提供必要的订单信息。\n\n三、我们如何保护您的信息\n\n3.1 我们采用业界领先的安全技术和管理措施来保护您的个人信息。\n\n3.2 我们会定期进行安全评估和审计。\n\n四、您的权利\n\n4.1 您可以在设置中查看和管理您的个人信息。\n\n4.2 您可以选择关闭位置权限，但这可能影响部分功能的正常使用。\n\n4.3 您可以申请删除您的账号和相关数据。\n\n五、联系我们\n\n隐私保护专员邮箱：privacy@amap.com\n客服电话：400-810-0080\n地址：北京市朝阳区望京东路1号高德大厦"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t053",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T053",
+    "task_id": "v4_t053",
+    "title": "当前驾车耗时查询",
+    "challenge_family": "basic_execution_control",
+    "pattern_group": "指定路线耗时交付",
+    "apps": [
+      "Maps"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "route_planning"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "查询具体路线当前驾车耗时",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mgaode",
+        "label": "Maps",
+        "roles": [
+          "task_context"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t053",
+    "establishment_node": "establish_c54",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "execution_verification",
+    "expected_dynamicity_depth": "D0"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

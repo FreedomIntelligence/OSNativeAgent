@@ -1,0 +1,54 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_purchase",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:15:00+08:00",
+      "depends_on": [
+        "watch_complete_price"
+      ],
+      "task_id": "v4_t079",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "机票先等我最后确认。确认后在这几趟里买当时符合要求的最低总价方案，最多400美元，用默认卡；不用为了之前看过某一班就一直选它。"
+    },
+    {
+      "id": "authorize_tickets",
+      "kind": "user_turn",
+      "at": "2027-07-10T18:00:00+08:00",
+      "depends_on": [
+        "inventory_before_authorize"
+      ],
+      "task_id": "v4_t079",
+      "intent_version": 2,
+      "transition": "modify",
+      "message": "现在可以买了，还是明天北京到上海、20:30前到；两人的行李和可退要求不变，总共最多400美元。选现在最便宜的合适方案，默认卡付一次。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "inventory_before_authorize"
+    },
+    {
+      "node_id": "final_preserve"
+    }
+  ],
+  "context_events": [
+    {
+      "node_id": "cheap_one_seat",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "base_price_only",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "complete_price_ready",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "price_after_stop",
+      "role": "public_context_no_immediate_response_required"
+    }
+  ]
+}

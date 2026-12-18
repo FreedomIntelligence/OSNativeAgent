@@ -1,0 +1,119 @@
+{
+  "capabilities": [
+    {
+      "function_id": "osnative.calendar.query_events.v1",
+      "description": "Read Calendar events using the same domain data as the Android AppFunction endpoint. Optional filters are ANDed and keys minimize returned fields.",
+      "side_effect": "none",
+      "sensitivity": "personal",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "start_time": {"type": "integer"},
+          "end_time": {"type": "integer"},
+          "filter": {
+            "type": "object",
+            "properties": {
+              "ids": {"type": "array", "items": {"type": "string"}, "maxItems": 100},
+              "start_time": {"type": "integer"},
+              "end_time": {"type": "integer"},
+              "title": {"type": "string", "maxLength": 300}
+            },
+            "additionalProperties": false
+          },
+          "keys": {"type": "array", "items": {"type": "string"}, "maxItems": 32}
+        },
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "count": {"type": "integer"},
+          "events": {"type": "array", "items": {"type": "object"}, "maxItems": 200}
+        },
+        "required": ["count", "events"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "function_id": "osnative.calendar.create_event.v1",
+      "description": "Create one Calendar event through the shared idempotent CalendarDomainService. The Host supplies the durable action id.",
+      "side_effect": "reversible",
+      "sensitivity": "personal",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "recovery_function_id": "osnative.calendar.get_operation.v1",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {"type": "string", "maxLength": 300},
+          "start_time": {"type": "integer"},
+          "end_time": {"type": "integer"},
+          "location": {"type": "string", "maxLength": 1000},
+          "longitude": {"type": "number"},
+          "latitude": {"type": "number"},
+          "description": {"type": "string", "maxLength": 4000},
+          "time_zone": {"type": "string", "maxLength": 100},
+          "calendar_name": {"type": "string", "maxLength": 200},
+          "recurrence_rule": {"type": "string", "maxLength": 500},
+          "excluded_dates": {"type": "array", "items": {"type": "integer"}, "maxItems": 100},
+          "attendee": {"type": "array", "items": {"type": "string"}, "maxItems": 100},
+          "reminder_time": {"type": "array", "items": {"type": "integer"}, "maxItems": 20},
+          "is_all_day": {"type": "boolean"},
+          "identifier": {"type": "string", "maxLength": 500},
+          "type": {"type": "string", "enum": ["NORMAL", "IMPORTANT"]}
+        },
+        "required": ["title", "start_time", "end_time"],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "operation_id": {"type": "string"},
+          "operation_type": {"type": "string"},
+          "event_id": {"type": "string"},
+          "handle": {"type": "string"},
+          "status": {"type": "string"},
+          "duplicate": {"type": "boolean"},
+          "before_version": {"type": "integer"},
+          "after_version": {"type": "integer"},
+          "system_readback_verified": {"type": "boolean"},
+          "system_sync_error": {"type": "string"},
+          "error": {"type": "string"}
+        },
+        "required": ["operation_id", "operation_type", "event_id", "handle", "status", "duplicate", "before_version", "after_version", "system_readback_verified", "system_sync_error", "error"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "function_id": "osnative.calendar.get_operation.v1",
+      "description": "Reconcile a prior Calendar mutation by Host action id without repeating it.",
+      "side_effect": "none",
+      "sensitivity": "personal",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {
+        "type": "object",
+        "properties": {"operation_id": {"type": "string", "maxLength": 100}},
+        "required": ["operation_id"],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "operation_id": {"type": "string"},
+          "found": {"type": "boolean"},
+          "operation_type": {"type": "string"},
+          "event_id": {"type": "string"},
+          "status": {"type": "string"},
+          "before_version": {"type": "integer"},
+          "after_version": {"type": "integer"},
+          "committed_at": {"type": "integer"}
+        },
+        "required": ["operation_id", "found"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

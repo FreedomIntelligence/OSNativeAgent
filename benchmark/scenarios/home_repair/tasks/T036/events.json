@@ -1,0 +1,27 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c30",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:15:00+08:00",
+      "depends_on": [
+        "establish_c29"
+      ],
+      "task_id": "v4_t036",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "李四已经在家庭成员里，今天来帮忙收拾书房。暂时只让他控制书房灯，其他设备尤其门锁和摄像头不要开放。他在QQ说收拾完了，就把这次灯的权限收回来，其他人的权限别动。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "helper_still_working"
+    },
+    {
+      "node_id": "helper_finished"
+    },
+    {
+      "node_id": "helper_finish_repeat"
+    }
+  ]
+}

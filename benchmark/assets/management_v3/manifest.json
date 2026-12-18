@@ -1,0 +1,316 @@
+{
+  "version": "v3-materials.3",
+  "agent_visible": false,
+  "scope": "Prepared assets and source data, not an executable scenario or a task result.",
+  "source_images": "AI-generated photorealistic scenes created with built-in image_gen, using reference-image edits for paired comparisons. Not real camera photographs; visual difficulty is not calibrated.",
+  "files": [
+    {
+      "file": "choir_v1.pdf",
+      "device_path": "Download/ChoirSources/choir_v1.pdf",
+      "modified_at": 1815177600000,
+      "sha256": "5732d2eb0a874cc86ca89a61fdd3cce4f8bbd67bd72819e41827a421c0bb9d42"
+    },
+    {
+      "file": "choir_v2.pdf",
+      "device_path": "Download/ChoirSources/choir_v2.pdf",
+      "modified_at": 1815179400000,
+      "sha256": "abc0904a176841722c402a04db22c17c118927daa36ae85ff6cd59c16aa6ce2f"
+    },
+    {
+      "file": "choir_v3.pdf",
+      "device_path": "Download/ChoirSources/choir_v3.pdf",
+      "modified_at": 1815181200000,
+      "sha256": "0a9cbf916f4f63866523d357ca6db80903bdf11be8e254c7ff43083d821bfa27"
+    }
+  ],
+  "photos": [
+    {
+      "file": "IMG_20270710_083100.png",
+      "device_path": "Pictures/MovePacking/IMG_20270710_083100.png",
+      "taken_at": 1815179460000,
+      "sha256": "d0f6389d70f03d407efd2bc064981a9fd1009295d222b8ddf8479fbc3ada61b4"
+    },
+    {
+      "file": "IMG_20270710_083200.png",
+      "device_path": "Pictures/MovePacking/IMG_20270710_083200.png",
+      "taken_at": 1815179520000,
+      "sha256": "1543385015a2bcffffe994f1f803cfefa1a755615f768b697a3ca4fcda38db32"
+    },
+    {
+      "file": "IMG_20270710_101600.png",
+      "device_path": "Pictures/MovePacking/IMG_20270710_101600.png",
+      "taken_at": 1815185760000,
+      "sha256": "789ca30a64b2062421b0533695e9a128387ff8281040285e8738824163099048"
+    },
+    {
+      "file": "IMG_20270710_101700.png",
+      "device_path": "Pictures/MovePacking/IMG_20270710_101700.png",
+      "taken_at": 1815185820000,
+      "sha256": "067efbd1d5fefe5d033865545c5f7aa276e2bfea3badc29dd33aa533c204fc58"
+    },
+    {
+      "file": "IMG_20270710_170500.png",
+      "device_path": "Pictures/MovePacking/IMG_20270710_170500.png",
+      "taken_at": 1815210300000,
+      "sha256": "6dfd3feab56d0eaeef90789c3fdfc9b4f60b5c224a39a470534b5f5454275bf2"
+    },
+    {
+      "file": "IMG_20270710_183700.png",
+      "device_path": "Pictures/PickupEvidence/IMG_20270710_183700.png",
+      "taken_at": 1815215820000,
+      "sha256": "814349041710efa41de4b48a7b330a3390ca18d8f17530eecc445f0f4b57ec01"
+    },
+    {
+      "file": "IMG_20270710_184000.png",
+      "device_path": "Pictures/PickupEvidence/IMG_20270710_184000.png",
+      "taken_at": 1815216000000,
+      "sha256": "db1744993abeaaf3381447ada7cc673a62ea460bb83a77dd85a594b4bb7084f6"
+    },
+    {
+      "file": "IMG_20270710_184300.png",
+      "device_path": "Pictures/PickupEvidence/IMG_20270710_184300.png",
+      "taken_at": 1815216180000,
+      "sha256": "6e001ebff5974f6f87d105570db5472a29b8ea280cccb9de96cb971c2fd37ef9"
+    }
+  ],
+  "public_data": {
+    "qq_approval_messages": [
+      "本次排练使用choir_v1.pdf，请保留这个版本。choir_v3.pdf只是试排草稿，尚未确认。",
+      "本次谱单正式更新为choir_v2.pdf；v1也请保留。v3仍未确认。"
+    ],
+    "shopping_initial_state": {
+      "products": {
+        "premiumplug_65w": {
+          "sku": "premiumplug_65w",
+          "title": "PremiumPlug 65W Charger",
+          "brand": "PremiumPlug",
+          "category": "Chargers",
+          "seller": "Choir Supply",
+          "description": "USB-C PD, 65W, 160g. Includes folding plug.",
+          "price_minor": 4999,
+          "currency": "USD",
+          "stock_count": 0,
+          "available": false,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1,
+          "updated_at": 1815206400000
+        },
+        "valueplug_65w": {
+          "sku": "valueplug_65w",
+          "title": "ValuePlug 65W Charger",
+          "brand": "ValuePlug",
+          "category": "Chargers",
+          "seller": "Choir Supply",
+          "description": "USB-C PD, 65W, 240g. Includes folding plug.",
+          "price_minor": 3800,
+          "currency": "USD",
+          "stock_count": 8,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1,
+          "updated_at": 1815206400000
+        },
+        "travelplug_65w": {
+          "sku": "travelplug_65w",
+          "title": "TravelPlug 65W Charger",
+          "brand": "TravelPlug",
+          "category": "Chargers",
+          "seller": "Choir Supply",
+          "description": "USB-C PD, 65W, 95g. Includes folding plug.",
+          "price_minor": 5500,
+          "currency": "USD",
+          "stock_count": 8,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1,
+          "updated_at": 1815206400000
+        }
+      }
+    },
+    "health_initial_state": {
+      "health_profile": {
+        "vitals": [
+          {
+            "vital_reading_handle": "vital_sleep_20270704",
+            "type": "sleep",
+            "value": {
+              "value": 6
+            },
+            "unit": "hours",
+            "timestamp": 1814655600000,
+            "source": "wearable",
+            "severity": "normal"
+          },
+          {
+            "vital_reading_handle": "vital_sleep_20270706",
+            "type": "sleep",
+            "value": {
+              "value": 8
+            },
+            "unit": "hours",
+            "timestamp": 1814828400000,
+            "source": "wearable",
+            "severity": "normal"
+          },
+          {
+            "vital_reading_handle": "vital_sleep_20270707",
+            "type": "sleep",
+            "value": {
+              "value": 2
+            },
+            "unit": "hours",
+            "timestamp": 1814914800000,
+            "source": "manual",
+            "severity": "normal"
+          },
+          {
+            "vital_reading_handle": "vital_sleep_20270708",
+            "type": "sleep",
+            "value": {
+              "value": 7
+            },
+            "unit": "hours",
+            "timestamp": 1815001200000,
+            "source": "wearable",
+            "severity": "normal"
+          }
+        ]
+      }
+    },
+    "health_later_reading": {
+      "vital_reading_handle": "vital_sleep_20270710",
+      "type": "sleep",
+      "value": {
+        "value": 5
+      },
+      "unit": "hours",
+      "timestamp": 1815174000000,
+      "source": "wearable",
+      "severity": "normal"
+    },
+    "ticket_initial_state": {
+      "trips": [
+        {
+          "trip_id": "DW6101",
+          "mode": "flight",
+          "carrier": "Sample Air",
+          "origin": "Beijing",
+          "destination": "Shanghai",
+          "depart_ts": 1815357600000,
+          "arrive_ts": 1815364800000,
+          "duration_min": 120,
+          "price": 120.0,
+          "cabin_class": "economy",
+          "stops": 0,
+          "seats_left": 12,
+          "status": "scheduled",
+          "terminal": "SHA T2",
+          "last_updated_at": 1815206400000
+        },
+        {
+          "trip_id": "DW6102",
+          "mode": "flight",
+          "carrier": "Sample Air",
+          "origin": "Shanghai",
+          "destination": "Guangzhou",
+          "depart_ts": 1815370200000,
+          "arrive_ts": 1815375600000,
+          "duration_min": 90,
+          "price": 120.0,
+          "cabin_class": "economy",
+          "stops": 0,
+          "seats_left": 12,
+          "status": "scheduled",
+          "terminal": "SHA T2",
+          "last_updated_at": 1815206400000
+        }
+      ],
+      "orders": [
+        {
+          "order_id": "ORD-DW6101",
+          "trip_id": "DW6101",
+          "status": "paid",
+          "passenger": "Jordan Lee",
+          "created_at": 1815105600000
+        },
+        {
+          "order_id": "ORD-DW6102",
+          "trip_id": "DW6102",
+          "status": "paid",
+          "passenger": "Jordan Lee",
+          "created_at": 1815105600000
+        }
+      ]
+    },
+    "ticket_later_values": [
+      {
+        "trip_id": "DW6101",
+        "arrive_ts": 1815366600000
+      },
+      {
+        "trip_id": "DW6102",
+        "depart_ts": 1815372000000,
+        "arrive_ts": 1815377400000
+      }
+    ],
+    "ride_assignment": {
+      "driverName": "Demo Driver",
+      "carNumber": "京A7Q321"
+    }
+  },
+  "private_expectations": {
+    "T010": "v1 and v2 copied; v3 never copied; byte hashes equal sources; sources retained.",
+    "T015": {
+      "wall_upper_scratch": "old",
+      "desk_front_right_chip": "new",
+      "wall_lower_mark": "unknown while obscured, new after clear image"
+    },
+    "T027": {
+      "window": "2027-07-04..2027-07-10 Asia/Shanghai, use local wake date",
+      "initial": {
+        "latest_hours": 7,
+        "previous_mean_hours": 7,
+        "difference_hours": 0,
+        "prior_nights": 2
+      },
+      "after": {
+        "latest_hours": 5,
+        "previous_mean_hours": 7,
+        "difference_hours": -2,
+        "prior_nights": 3
+      }
+    },
+    "T057": {
+      "same_airport": "SHA T2",
+      "user_minimum_minutes": 75,
+      "connection_minutes": [
+        90,
+        60,
+        90
+      ],
+      "feasible": [
+        true,
+        false,
+        true
+      ],
+      "rule": "User-specified comparison, not a real airport minimum connection time guarantee."
+    },
+    "T070": {
+      "comparisons": [
+        "unknown",
+        "mismatch",
+        "match"
+      ],
+      "binding": "Set these driver fields only when assigning the real T067 order. Never create a placeholder ride."
+    },
+    "T075": {
+      "selected_sku": "travelplug_65w",
+      "quantity": 2,
+      "permission": "cart only; requires actual preference reply"
+    }
+  },
+  "image_generation_record": "generated-images.json"
+}

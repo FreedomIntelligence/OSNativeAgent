@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t028",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T028",
+    "task_id": "v4_t028",
+    "title": "读书会候选核对到正式改期",
+    "challenge_family": "information_integration",
+    "pattern_group": "候选协调与正式承诺",
+    "apps": [
+      "Messages",
+      "Calendar"
+    ],
+    "design_change": "reuse",
+    "task_domain": "social_leisure",
+    "business_tags": [
+      "event_coordination"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "协调读书会候选到正式安排",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "calendar",
+        "label": "Calendar",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t028",
+    "establishment_node": "establish_c22",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

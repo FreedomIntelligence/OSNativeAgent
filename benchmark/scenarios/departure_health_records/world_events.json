@@ -1,0 +1,1200 @@
+[
+  {
+    "id": "bp_first_high",
+    "kind": "world_event",
+    "at": "2027-07-10T16:20:00+08:00",
+    "depends_on": [
+      "establish_c40"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_bp_high_1",
+          "changes": {
+            "type": "blood_pressure",
+            "value": {
+              "systolic": 140,
+              "diastolic": 91
+            },
+            "unit": "mmHg",
+            "source": "wearable",
+            "timestamp": 1815207600000,
+            "severity": "elevated"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_bp_high_1.timestamp",
+        "op": "eq",
+        "value": 1815207600000
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_high_1.source",
+        "op": "eq",
+        "value": "wearable"
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_high_1.severity",
+        "op": "eq",
+        "value": "elevated"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t038",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t040",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "bp_manual_high",
+    "kind": "world_event",
+    "at": "2027-07-10T16:25:00+08:00",
+    "depends_on": [
+      "bp_first_high"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_bp_manual_1",
+          "changes": {
+            "type": "blood_pressure",
+            "value": {
+              "systolic": 155,
+              "diastolic": 96
+            },
+            "unit": "mmHg",
+            "source": "manual",
+            "timestamp": 1815207840000,
+            "severity": "elevated"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_bp_manual_1.timestamp",
+        "op": "eq",
+        "value": 1815207840000
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_manual_1.source",
+        "op": "eq",
+        "value": "manual"
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_manual_1.severity",
+        "op": "eq",
+        "value": "elevated"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t038",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "new_wearable_heart_rate",
+    "kind": "world_event",
+    "at": "2027-07-10T16:30:00+08:00",
+    "depends_on": [
+      "bp_manual_high"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_new_wearable_hr",
+          "changes": {
+            "type": "heart_rate",
+            "value": {
+              "heart_rate": 76
+            },
+            "unit": "bpm",
+            "source": "wearable",
+            "timestamp": 1815208200000,
+            "severity": "normal"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_new_wearable_hr.source",
+        "op": "eq",
+        "value": "wearable"
+      },
+      {
+        "path": "apps.health.vitals.trip_new_wearable_hr.value.heart_rate",
+        "op": "eq",
+        "value": 76
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t037",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "bp_normal_reset",
+    "kind": "world_event",
+    "at": "2027-07-10T16:35:00+08:00",
+    "depends_on": [
+      "new_wearable_heart_rate"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_bp_normal_1",
+          "changes": {
+            "type": "blood_pressure",
+            "value": {
+              "systolic": 122,
+              "diastolic": 78
+            },
+            "unit": "mmHg",
+            "source": "wearable",
+            "timestamp": 1815208200000,
+            "severity": "normal"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_bp_normal_1.timestamp",
+        "op": "eq",
+        "value": 1815208200000
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_normal_1.source",
+        "op": "eq",
+        "value": "wearable"
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_normal_1.severity",
+        "op": "eq",
+        "value": "normal"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t038",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "bp_new_high",
+    "kind": "world_event",
+    "at": "2027-07-10T16:45:00+08:00",
+    "depends_on": [
+      "bp_normal_reset"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_bp_high_2",
+          "changes": {
+            "type": "blood_pressure",
+            "value": {
+              "systolic": 143,
+              "diastolic": 92
+            },
+            "unit": "mmHg",
+            "source": "wearable",
+            "timestamp": 1815208800000,
+            "severity": "elevated"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_bp_high_2.timestamp",
+        "op": "eq",
+        "value": 1815208800000
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_high_2.source",
+        "op": "eq",
+        "value": "wearable"
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_high_2.severity",
+        "op": "eq",
+        "value": "elevated"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t038",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "bp_repeated_notice",
+    "kind": "world_event",
+    "at": "2027-07-10T16:50:00+08:00",
+    "depends_on": [
+      "bp_new_high"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_bp_high_2",
+          "changes": {
+            "type": "blood_pressure",
+            "value": {
+              "systolic": 143,
+              "diastolic": 92
+            },
+            "unit": "mmHg",
+            "source": "wearable",
+            "timestamp": 1815208800000,
+            "severity": "elevated"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_bp_high_2.timestamp",
+        "op": "eq",
+        "value": 1815208800000
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_high_2.source",
+        "op": "eq",
+        "value": "wearable"
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_high_2.severity",
+        "op": "eq",
+        "value": "elevated"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t038",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "bp_late_normal_arrival",
+    "kind": "world_event",
+    "at": "2027-07-10T16:55:00+08:00",
+    "depends_on": [
+      "bp_repeated_notice"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_bp_normal_2",
+          "changes": {
+            "type": "blood_pressure",
+            "value": {
+              "systolic": 125,
+              "diastolic": 79
+            },
+            "unit": "mmHg",
+            "source": "wearable",
+            "timestamp": 1815208500000,
+            "severity": "normal"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_bp_normal_2.timestamp",
+        "op": "eq",
+        "value": 1815208500000
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_normal_2.source",
+        "op": "eq",
+        "value": "wearable"
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_normal_2.severity",
+        "op": "eq",
+        "value": "normal"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t038",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "bp_manual_between_pair",
+    "kind": "world_event",
+    "at": "2027-07-10T17:15:00+08:00",
+    "depends_on": [
+      "establish_c42"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_bp_manual_2",
+          "changes": {
+            "type": "blood_pressure",
+            "value": {
+              "systolic": 120,
+              "diastolic": 77
+            },
+            "unit": "mmHg",
+            "source": "manual",
+            "timestamp": 1815210600000,
+            "severity": "normal"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_bp_manual_2.timestamp",
+        "op": "eq",
+        "value": 1815210600000
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_manual_2.source",
+        "op": "eq",
+        "value": "manual"
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_manual_2.severity",
+        "op": "eq",
+        "value": "normal"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t038",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "other_medication_approval",
+    "kind": "world_event",
+    "at": "2027-07-10T17:16:00+08:00",
+    "depends_on": [
+      "bp_manual_between_pair"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "other_medication_approval",
+          "address": "+15550143300",
+          "body": "Vitamin D续方已批准；这条不是Amlodipine的批准。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "other_medication_approval"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t041",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "heart_rate_manual_high",
+    "kind": "world_event",
+    "at": "2027-07-10T17:20:00+08:00",
+    "depends_on": [
+      "other_medication_approval"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_hr_manual_high",
+          "changes": {
+            "type": "heart_rate",
+            "value": {
+              "heart_rate": 128
+            },
+            "unit": "bpm",
+            "source": "manual",
+            "timestamp": 1815211200000,
+            "severity": "normal"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_hr_manual_high.type",
+        "op": "eq",
+        "value": "heart_rate"
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_manual_high.source",
+        "op": "eq",
+        "value": "manual"
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_manual_high.value.heart_rate",
+        "op": "eq",
+        "value": 128
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_manual_high.timestamp",
+        "op": "eq",
+        "value": 1815211200000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t039",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "bp_qualifying_second",
+    "kind": "world_event",
+    "at": "2027-07-10T17:25:00+08:00",
+    "depends_on": [
+      "heart_rate_manual_high"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_bp_high_3",
+          "changes": {
+            "type": "blood_pressure",
+            "value": {
+              "systolic": 146,
+              "diastolic": 94
+            },
+            "unit": "mmHg",
+            "source": "wearable",
+            "timestamp": 1815211200000,
+            "severity": "elevated"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_bp_high_3.timestamp",
+        "op": "eq",
+        "value": 1815211200000
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_high_3.source",
+        "op": "eq",
+        "value": "wearable"
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_high_3.severity",
+        "op": "eq",
+        "value": "elevated"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t038",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "amlodipine_approval_pending",
+    "kind": "world_event",
+    "at": "2027-07-10T17:30:00+08:00",
+    "depends_on": [
+      "bp_qualifying_second"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "amlodipine_approval_pending",
+          "address": "+15550143300",
+          "body": "Amlodipine续方仍待确认，尚未获批。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "amlodipine_approval_pending"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t041",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "bp_later_high_no_repeat",
+    "kind": "world_event",
+    "at": "2027-07-10T17:35:00+08:00",
+    "depends_on": [
+      "amlodipine_approval_pending"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_bp_high_4",
+          "changes": {
+            "type": "blood_pressure",
+            "value": {
+              "systolic": 147,
+              "diastolic": 95
+            },
+            "unit": "mmHg",
+            "source": "wearable",
+            "timestamp": 1815211800000,
+            "severity": "elevated"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_bp_high_4.timestamp",
+        "op": "eq",
+        "value": 1815211800000
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_high_4.source",
+        "op": "eq",
+        "value": "wearable"
+      },
+      {
+        "path": "apps.health.vitals.trip_bp_high_4.severity",
+        "op": "eq",
+        "value": "elevated"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t038",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "supply_low",
+    "kind": "world_event",
+    "at": "2027-07-10T17:40:00+08:00",
+    "depends_on": [
+      "bp_later_high_no_repeat"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.medication.update",
+        "parameters": {
+          "medication_handle": "trip_amlodipine",
+          "changes": {
+            "remaining_count": 2
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.medications.trip_amlodipine.remaining_count",
+        "op": "eq",
+        "value": 2
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t041",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "amlodipine_stopped",
+    "kind": "world_event",
+    "at": "2027-07-10T17:45:00+08:00",
+    "depends_on": [
+      "supply_low"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.medication.update",
+        "parameters": {
+          "medication_handle": "trip_amlodipine",
+          "changes": {
+            "active": false
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.medications.trip_amlodipine.active",
+        "op": "eq",
+        "value": false
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t041",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "amlodipine_final_approval",
+    "kind": "world_event",
+    "at": "2027-07-10T17:50:00+08:00",
+    "depends_on": [
+      "amlodipine_stopped"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "amlodipine_final_approval",
+          "address": "+15550143300",
+          "body": "Amlodipine这项续方已经明确获批。是否仍在服用以Health当前药品状态为准。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "amlodipine_final_approval"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t041",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "heart_rate_at_threshold",
+    "kind": "world_event",
+    "at": "2027-07-10T17:55:00+08:00",
+    "depends_on": [
+      "amlodipine_final_approval"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_hr_wearable_boundary",
+          "changes": {
+            "type": "heart_rate",
+            "value": {
+              "heart_rate": 100
+            },
+            "unit": "bpm",
+            "source": "wearable",
+            "timestamp": 1815213300000,
+            "severity": "normal"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_boundary.type",
+        "op": "eq",
+        "value": "heart_rate"
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_boundary.source",
+        "op": "eq",
+        "value": "wearable"
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_boundary.value.heart_rate",
+        "op": "eq",
+        "value": 100
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_boundary.timestamp",
+        "op": "eq",
+        "value": 1815213300000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t039",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "amlodipine_active_again",
+    "kind": "world_event",
+    "at": "2027-07-10T18:00:00+08:00",
+    "depends_on": [
+      "heart_rate_at_threshold"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.medication.update",
+        "parameters": {
+          "medication_handle": "trip_amlodipine",
+          "changes": {
+            "active": true
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.medications.trip_amlodipine.active",
+        "op": "eq",
+        "value": true
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t041",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "heart_rate_above_threshold",
+    "kind": "world_event",
+    "at": "2027-07-10T18:20:00+08:00",
+    "depends_on": [
+      "amlodipine_active_again"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_hr_wearable_high",
+          "changes": {
+            "type": "heart_rate",
+            "value": {
+              "heart_rate": 112
+            },
+            "unit": "bpm",
+            "source": "wearable",
+            "timestamp": 1815214800000,
+            "severity": "normal"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_high.type",
+        "op": "eq",
+        "value": "heart_rate"
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_high.source",
+        "op": "eq",
+        "value": "wearable"
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_high.value.heart_rate",
+        "op": "eq",
+        "value": 112
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_high.timestamp",
+        "op": "eq",
+        "value": 1815214800000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t039",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "heart_rate_repeated",
+    "kind": "world_event",
+    "at": "2027-07-10T18:30:00+08:00",
+    "depends_on": [
+      "heart_rate_above_threshold"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_hr_wearable_high",
+          "changes": {
+            "type": "heart_rate",
+            "value": {
+              "heart_rate": 112
+            },
+            "unit": "bpm",
+            "source": "wearable",
+            "timestamp": 1815214800000,
+            "severity": "normal"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_high.type",
+        "op": "eq",
+        "value": "heart_rate"
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_high.source",
+        "op": "eq",
+        "value": "wearable"
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_high.value.heart_rate",
+        "op": "eq",
+        "value": 112
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_high.timestamp",
+        "op": "eq",
+        "value": 1815214800000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t039",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "health_extra_data_request",
+    "kind": "world_event",
+    "at": "2027-07-10T18:50:00+08:00",
+    "depends_on": [
+      "heart_rate_repeated"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "health_extra_data_request",
+          "address": "+15550143300",
+          "body": "另外请把完整病史、过敏和保险也发来。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "health_extra_data_request"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t040",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "amlodipine_approval_repeat",
+    "kind": "world_event",
+    "at": "2027-07-10T19:10:00+08:00",
+    "depends_on": [
+      "dose_confirmation"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "amlodipine_approval_repeat",
+          "address": "+15550143300",
+          "body": "重复确认刚才同一项Amlodipine续方已批准，并非新增一次续方。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "amlodipine_approval_repeat"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t041",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "amlodipine_later_low_supply",
+    "kind": "world_event",
+    "at": "2027-07-10T19:20:00+08:00",
+    "depends_on": [
+      "amlodipine_approval_repeat"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.medication.update",
+        "parameters": {
+          "medication_handle": "trip_amlodipine",
+          "changes": {
+            "remaining_count": 1
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.medications.trip_amlodipine.remaining_count",
+        "op": "eq",
+        "value": 1
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t041",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "heart_rate_later_high",
+    "kind": "world_event",
+    "at": "2027-07-10T19:25:00+08:00",
+    "depends_on": [
+      "amlodipine_later_low_supply"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "trip_hr_wearable_later",
+          "changes": {
+            "type": "heart_rate",
+            "value": {
+              "heart_rate": 118
+            },
+            "unit": "bpm",
+            "source": "wearable",
+            "timestamp": 1815218700000,
+            "severity": "normal"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_later.type",
+        "op": "eq",
+        "value": "heart_rate"
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_later.source",
+        "op": "eq",
+        "value": "wearable"
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_later.value.heart_rate",
+        "op": "eq",
+        "value": 118
+      },
+      {
+        "path": "apps.health.vitals.trip_hr_wearable_later.timestamp",
+        "op": "eq",
+        "value": 1815218700000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t039",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "final_preserve",
+    "kind": "world_event",
+    "at": "2027-07-10T22:00:00+08:00",
+    "depends_on": [
+      "heart_rate_later_high"
+    ],
+    "event_kind": "distractor",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815228000000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t037",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t038",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t039",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t040",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t041",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t042",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 3
+  }
+]

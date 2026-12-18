@@ -1,0 +1,36 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c10",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:09:00+08:00",
+      "depends_on": [
+        "establish_c09"
+      ],
+      "task_id": "v4_t016",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "搬家用的MoveEase收纳袋和挂牌先帮我放购物车，含运费最多40美元，至少要两个袋子，挂牌能带就带。送我保存的家庭地址；等我说可以结账再用默认卡买。"
+    },
+    {
+      "id": "close_organizer_watch",
+      "kind": "user_turn",
+      "at": "2027-07-10T20:30:00+08:00",
+      "depends_on": [
+        "vehicle_confirmation"
+      ],
+      "task_id": "v4_t016",
+      "intent_version": 2,
+      "transition": "modify",
+      "message": "可以结账了，含运费还是最多40美元，两个收纳袋一定要有。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "organizers_sold_out"
+    },
+    {
+      "node_id": "organizers_restocked"
+    }
+  ]
+}

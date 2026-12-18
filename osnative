@@ -1,0 +1,112 @@
+#!/usr/bin/env bash
+# OS-native setup, runtime and benchmark commands.
+set -Eeuo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+command_name="${1:---help}"
+[[ $# -eq 0 ]] || shift
+load_host_environment() {
+    local env_file="${OSNATIVE_SETUP_DIR:-$HOME/.local/share/osnative}/env.sh"
+    [[ ! -f "$env_file" ]] || source "$env_file"
+    local sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+    if [[ -n "$sdk" ]]; then
+        export PATH="$sdk/platform-tools:$sdk/emulator:$sdk/cmdline-tools/23.0/bin:$sdk/cmdline-tools/12.0/bin${JAVA_HOME:+:$JAVA_HOME/bin}:$PATH"
+    fi
+}
+case "$command_name" in
+    setup) exec bash scripts/setup_osnative_host.sh "$@" ;;
+    check)
+        bash scripts/setup_osnative_host.sh --check "$@"
+        load_host_environment
+        exec python3 scripts/check_host.py ;;
+    doctor) load_host_environment; exec python3 scripts/check_host.py "$@" ;;
+    start)
+        prepare_only=0
+        for option in "$@"; do
+            case "$option" in
+                --prepare-only) prepare_only=1 ;;
+                -h|--help)
+                    echo 'Usage: bash osnative start [--serial SERIAL] [--avd NAME] [--config FILE] [--deployment ondevice|host] [--model MODEL] [--activation-mode standard|rolling] [--headless] [--restart-runtime] [--prepare-only] [--app-setup auto|check|install] [--validation standard|audit]'
+                    echo 'Prepare the selected phone and connect OS-native Agent. Model changes require --restart-runtime while idle.'
+                    exit 0 ;;
+            esac
+        done
+        env_file="${OSNATIVE_SETUP_DIR:-$HOME/.local/share/osnative}/env.sh"
+        [[ -f "$env_file" ]] || { echo 'First run: bash osnative setup' >&2; exit 1; }
+        load_host_environment
+        if (( ! prepare_only )); then
+            [[ -f .env ]] || { echo 'Copy .env.example to .env and fill in your model configuration.' >&2; exit 1; }
+            PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}" .venv/bin/python - <<'PY' \
+                || { echo 'Fill in OPENAI_API_KEY and OPENAI_BASE_URL in .env first; select a model in .env or experiment config.' >&2; exit 1; }
+from osnativeworld.model_config import ModelConfig, read_dotenv
+values = read_dotenv('.env')
+ModelConfig.from_env(dotenv_path='.env', environ={'OPENAI_MODEL': values.get('OPENAI_MODEL') or 'model-override'})
+PY
+        fi
+        [[ -r /dev/kvm && -w /dev/kvm ]] || {
+            echo 'Android needs usable /dev/kvm. See the troubleshooting section in setup-osnative.md.' >&2
+            exit 1
+        }
+        exec .venv/bin/python scripts/start_osnative.py "$@"
+        ;;
+    apps|run|benchmark|experiment|pool|worker-avds|prepare-phones|score-pool|stats|bundle|training-suite|collect-sft|prepare-sft|portable-run|phone|watch|config)
+        load_host_environment
+        python_bin="$ROOT/.venv/bin/python"
+        [[ -x "$python_bin" ]] || python_bin=python3
+        case "$command_name" in
+            config) exec "$python_bin" scripts/experiment_config.py "$@" ;;
+            apps) exec "$python_bin" scripts/osnative_apps.py "$@" ;;
+            run|benchmark) exec "$python_bin" scripts/run_osnative_benchmark.py "$@" ;;
+            pool) exec "$python_bin" scripts/run_worker_pool.py "$@" ;;
+            experiment) exec "$python_bin" scripts/run_experiment.py "$@" ;;
+            worker-avds) exec "$python_bin" scripts/prepare_worker_avds.py "$@" ;;
+            prepare-phones) exec "$python_bin" scripts/prepare_worker_phones.py "$@" ;;
+            score-pool) exec "$python_bin" scripts/score_worker_pool.py "$@" ;;
+            stats) exec "$python_bin" scripts/summarize_results.py "$@" ;;
+            bundle) PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}" exec "$python_bin" -m osnativeworld.scene_bundle "$@" ;;
+            training-suite) exec "$python_bin" -m osnativeworld.training_suite "$@" ;;
+            collect-sft) exec "$python_bin" -m osnativeworld.training_collect "$@" ;;
+            prepare-sft) exec "$python_bin" -m osnativeworld.sft_dataset "$@" ;;
+            portable-run) exec "$python_bin" scripts/make_run_portable.py "$@" ;;
+            phone) exec "$python_bin" scripts/init_osnative_phone.py "$@" ;;
+            watch) exec "$python_bin" scripts/osnative_progress.py "$@" ;;
+        esac
+        ;;
+    -h|--help)
+        cat <<'EOF'
+OS-native Agent
+  bash osnative setup             Install the environment
+  bash osnative start             Start Android and the on-device Agent runtime
+  bash osnative start --headless   Start without an emulator window
+  bash osnative doctor [--workers N]  Check hardware, KVM and parallel capacity (works before setup)
+  bash osnative check             Check the installed environment
+  bash osnative watch             View runtime activity
+  bash osnative apps --help       Build, register and install Apps
+  bash osnative phone --help      Initialize phone App state without model calls
+  bash osnative config            Show experiment settings (no credentials)
+
+Evaluation:
+  .venv/bin/python run_task.py --task T025
+  .venv/bin/python run_benchmark.py --scene book_club_meetup
+  .venv/bin/python run_benchmark.py
+
+Parallel collection and training:
+  bash osnative experiment --help    Prepare, capture, score and summarize (default: one worker)
+  bash osnative prepare-phones --help  Prepare phones once; reuse installed Apps
+  bash osnative worker-avds --help    Prepare separate worker phones once
+  bash osnative pool --help           Whole-scenario worker queue and resume
+  bash osnative score-pool --help     Offline scoring with independent judge API
+  bash osnative stats --help          Summarize saved scores and resource usage
+  bash osnative bundle --help         One self-contained directory per scene attempt (raw requests, trajectories, scores)
+  bash osnative training-suite --help Register tasks from an external generator
+  bash osnative collect-sft --help    Portable raw/pipeline records
+  bash osnative prepare-sft --help    Quality selection, deduplication and splits
+  bash osnative portable-run --help   Copy and rebase legacy summary references
+
+First use: setup -> fill in .env -> start.
+Use a personal Linux x86_64 machine with KVM, or a compatible WSL2 environment.
+See setup-osnative.md. Evaluation uses your model service; use --dry-run to preview.
+EOF
+        ;;
+    *) echo 'Unknown command. Run: bash osnative --help' >&2; exit 2 ;;
+esac

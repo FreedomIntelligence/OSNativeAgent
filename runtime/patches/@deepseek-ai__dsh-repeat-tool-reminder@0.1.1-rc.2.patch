@@ -1,0 +1,39 @@
+diff --git a/lib/index.js b/lib/index.js
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -190,11 +190,11 @@
+ * The gentle first-threshold reminder. Keyed to `thresholds[0]`, not a literal
+ * count, so a custom first threshold keeps the gentle-then-detailed escalation.
+ */
+-const GENTLE_REMINDER = "You are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call.";
++const GENTLE_REMINDER = "Within this turn you are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call. This reminder applies only to this turn; a new event or user update may require reading the same state again with the same arguments.";
+ /** The detailed later-threshold reminder naming the tool, the run length, and the canonical arguments. */
+ function detailedReminder(toolName, count, canonicalArguments) {
+ 	return `Repeated tool call detected:
+-- tool: ${toolName}\n- consecutive_calls: ${count}\n- arguments: ${canonicalArguments}\nThe repeated calls are not making progress. Do not call this tool with these exact arguments again. Inspect the latest result and choose a different action, different arguments, or finish the task if enough evidence has been gathered.`;
++- tool: ${toolName}\n- consecutive_calls: ${count}\n- arguments: ${canonicalArguments}\nWithin this turn, inspect the latest result before repeating this call and choose a different action or arguments if it is not making progress. This reminder applies only to this turn; a new event or user update may require reading the same state again with the same arguments.`;
+ }
+ /**
+ * Deep key-sort of a parsed-JSON value so two argument objects that differ
+@@ -263,6 +263,7 @@
+ 	const argumentsPreviewChars = config.argumentsPreviewChars;
+ 	if (!Number.isInteger(argumentsPreviewChars) || argumentsPreviewChars < 1) throw new Error(`repeat-tool-reminder: invalid argumentsPreviewChars ${argumentsPreviewChars} — must be an integer >= 1`);
+ 	const chains = /* @__PURE__ */ new WeakMap();
++	const turns = /* @__PURE__ */ new WeakMap();
+ 	/** Whether a tool participates in the chain (untracked calls are transparent: they neither count nor reset). */
+ 	function tracked(toolName) {
+ 		if (includePatterns.length > 0 && !includePatterns.some((pattern) => pattern.test(toolName))) return false;
+@@ -314,8 +315,11 @@
+ 			additionalContexts: prependContext(reminder, downstream.additionalContexts)
+ 		};
+ 	});
+-	ctx.on("agent/pre-step", ({ agent, messages }, next) => {
+-		if (messages.some((message) => message.source.kind === "user")) chains.delete(agent);
++	ctx.on("agent/pre-step", ({ agent, messages, turn }, next) => {
++		// Event wakeups and Android queries retain their own source provenance.
++		// A new turn or fresh external input starts a new repeat chain.
++		if (turns.get(agent) !== turn || messages.some((message) => ["user", "android_query", "android_user_reply", "android_event"].includes(message.source.kind))) chains.delete(agent);
++		turns.set(agent, turn);
+ 		return next();
+ 	});
+ }

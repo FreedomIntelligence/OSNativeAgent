@@ -1,0 +1,58 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t051",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T051",
+    "task_id": "v4_t051",
+    "title": "交通耗时与日历到达约束核对",
+    "challenge_family": "information_integration",
+    "pattern_group": "多源时空可行性",
+    "apps": [
+      "Maps",
+      "Calendar",
+      "Notes"
+    ],
+    "design_change": "clarify_observation_window",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "trip_coordination"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "核对游览到达时间与不可移动安排",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mgaode",
+        "label": "Maps",
+        "roles": [
+          "task_context"
+        ]
+      },
+      {
+        "app_id": "calendar",
+        "label": "Calendar",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "notes",
+        "label": "Notes",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t051",
+    "establishment_node": "establish_c52",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

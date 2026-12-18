@@ -1,0 +1,43 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t032",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T032",
+    "task_id": "v4_t032",
+    "title": "温控器维修重连后设置",
+    "challenge_family": "event_timing",
+    "pattern_group": "前置阶段完成后执行",
+    "apps": [
+      "SmartHome"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "home_devices"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "维修重连后设置温控器",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "smarthome",
+        "label": "SmartHome",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t032",
+    "establishment_node": "establish_c26",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

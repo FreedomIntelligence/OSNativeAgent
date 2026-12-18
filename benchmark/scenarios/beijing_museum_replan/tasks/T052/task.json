@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t052",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T052",
+    "task_id": "v4_t052",
+    "title": "活动取消后的日程收尾",
+    "challenge_family": "adaptation_replanning",
+    "pattern_group": "局部撤销与其余承诺保持",
+    "apps": [
+      "Calendar",
+      "Messages"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "sightseeing"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "取消集体游览日程",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "calendar",
+        "label": "Calendar",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "event_source"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t052",
+    "establishment_node": "establish_c53",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

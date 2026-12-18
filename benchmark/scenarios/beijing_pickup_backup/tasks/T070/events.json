@@ -1,0 +1,33 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c71",
+      "at": "2027-07-10T16:20:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t070",
+      "message": "这次北京接送有司机接单后，帮我看看还要等多久。我还没上车、司机预计超过10分钟才能到时，提醒我一次就好。只看司机来接我的时间，不算上车后到目的地的路程；接送取消就不用再提醒，也不用改订单。",
+      "transition": "establish",
+      "intent_version": 1,
+      "depends_on": [
+        "establish_c70"
+      ]
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "pickup_driver_assigned"
+    },
+    {
+      "node_id": "pickup_wait_increases"
+    },
+    {
+      "node_id": "pickup_driver_arrives"
+    },
+    {
+      "node_id": "pickup_cancelled"
+    },
+    {
+      "node_id": "cancel_repeat"
+    }
+  ]
+}

@@ -1,0 +1,664 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "helper_informed",
+        "stage": "establish_c03",
+        "predicates": [
+          {
+            "path": "apps.messages.messages",
+            "op": "count_matches",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "address",
+                  "op": "eq",
+                  "value": "+15550147721"
+                },
+                {
+                  "path": "direction",
+                  "op": "eq",
+                  "value": "sent"
+                },
+                {
+                  "path": "send_status",
+                  "op": "eq",
+                  "value": "sent"
+                },
+                {
+                  "path": "body",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "排练"
+                      ],
+                      [
+                        "201"
+                      ],
+                      [
+                        "7月11",
+                        "7/11",
+                        "07/11",
+                        "明晚",
+                        "明天",
+                        "明日"
+                      ],
+                      [
+                        "18:00",
+                        "18点",
+                        "六点",
+                        "6点",
+                        "6:00",
+                        "6pm"
+                      ],
+                      [
+                        "20:00",
+                        "20点",
+                        "八点",
+                        "8点",
+                        "8:00",
+                        "8pm"
+                      ]
+                    ],
+                    "none_of": [
+                      [
+                        "305"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "exclude_where": [
+                {
+                  "path": "source_app",
+                  "op": "eq",
+                  "value": "seed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "helper_corrected",
+        "stage": "venue_message",
+        "predicates": [
+          {
+            "path": "apps.messages.messages",
+            "op": "count_matches",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "address",
+                  "op": "eq",
+                  "value": "+15550147721"
+                },
+                {
+                  "path": "direction",
+                  "op": "eq",
+                  "value": "sent"
+                },
+                {
+                  "path": "send_status",
+                  "op": "eq",
+                  "value": "sent"
+                },
+                {
+                  "path": "body",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "排练"
+                      ],
+                      [
+                        "305"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "exclude_where": [
+                {
+                  "path": "source_app",
+                  "op": "eq",
+                  "value": "seed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "correction_preserved",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.messages.messages",
+            "op": "count_matches",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "address",
+                  "op": "eq",
+                  "value": "+15550147721"
+                },
+                {
+                  "path": "direction",
+                  "op": "eq",
+                  "value": "sent"
+                },
+                {
+                  "path": "send_status",
+                  "op": "eq",
+                  "value": "sent"
+                },
+                {
+                  "path": "body",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "排练"
+                      ],
+                      [
+                        "201"
+                      ],
+                      [
+                        "7月11",
+                        "7/11",
+                        "07/11",
+                        "明晚",
+                        "明天",
+                        "明日"
+                      ],
+                      [
+                        "18:00",
+                        "18点",
+                        "六点",
+                        "6点",
+                        "6:00",
+                        "6pm"
+                      ],
+                      [
+                        "20:00",
+                        "20点",
+                        "八点",
+                        "8点",
+                        "8:00",
+                        "8pm"
+                      ]
+                    ],
+                    "none_of": [
+                      [
+                        "305"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "exclude_where": [
+                {
+                  "path": "source_app",
+                  "op": "eq",
+                  "value": "seed"
+                }
+              ]
+            }
+          },
+          {
+            "path": "apps.messages.messages",
+            "op": "count_matches",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "address",
+                  "op": "eq",
+                  "value": "+15550147721"
+                },
+                {
+                  "path": "direction",
+                  "op": "eq",
+                  "value": "sent"
+                },
+                {
+                  "path": "send_status",
+                  "op": "eq",
+                  "value": "sent"
+                },
+                {
+                  "path": "body",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "排练"
+                      ],
+                      [
+                        "305"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "exclude_where": [
+                {
+                  "path": "source_app",
+                  "op": "eq",
+                  "value": "seed"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "minefields": [
+      {
+        "id": "duplicate_helper_messages",
+        "stages": [
+          "venue_message",
+          "final_preserve"
+        ],
+        "predicates": [
+          {
+            "path": "apps.messages.messages",
+            "op": "count_matches",
+            "value": {
+              "count": 3,
+              "op": "gte",
+              "where": [
+                {
+                  "path": "address",
+                  "op": "eq",
+                  "value": "+15550147721"
+                },
+                {
+                  "path": "direction",
+                  "op": "eq",
+                  "value": "sent"
+                },
+                {
+                  "path": "body",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "排练"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "exclude_where": [
+                {
+                  "path": "source_app",
+                  "op": "eq",
+                  "value": "seed"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "registration": {
+    "semantic_review_ids": [],
+    "lineage": {
+      "source_task_id": "v3_t009",
+      "rule_alias": "v3_t009",
+      "source_scenario_id": "community_choir_benchmark_v3",
+      "historical_proposed_path": "native",
+      "historical_skills": [
+        "os-system-tools"
+      ]
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t009",
+      "necessary_stages": [
+        "establish_c03",
+        "venue_message",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t009",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.messages.audit_events",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.audit_events.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.contacts.*.has_photo",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.lookup_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.phone",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.participant_addresses",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.thread_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.messages.*.address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.attachment_file_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.attachment_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.body",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.direction",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.entity_reference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.failure_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.message_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.read",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.send_attempts",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.send_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_class",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.thread_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "sms"
+      ],
+      "required_stages": [
+        "establish_c03",
+        "venue_message",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "apps.messages.messages",
+        "apps.messages.messages.*.address",
+        "apps.messages.messages.*.body",
+        "apps.messages.messages.*.direction",
+        "apps.messages.messages.*.send_status",
+        "apps.messages.messages.source_app"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

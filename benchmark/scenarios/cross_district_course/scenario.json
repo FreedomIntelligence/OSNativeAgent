@@ -1,0 +1,42 @@
+{
+  "scenario_id": "cross_district_course_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_cross_district_course_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "cross_district_course_benchmark_v4",
+    "registration_id": "V4-S016",
+    "scenario_domain": "work_learning"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T085/task.json",
+    "tasks/T086/task.json",
+    "tasks/T087/task.json",
+    "tasks/T088/task.json"
+  ],
+  "timeline": [
+    "teacher_options",
+    "companion_options",
+    "compare_course_options",
+    "establish_course_calendar",
+    "establish_course_relay",
+    "establish_course_note",
+    "teacher_confirms_a",
+    "transit_slower",
+    "teacher_revises_b",
+    "companion_stale_a",
+    "joint_b_confirmation",
+    "unofficial_cancellation",
+    "companion_requests_calendar",
+    "official_course_cancelled",
+    "late_b_confirmation",
+    "stop_course_followup",
+    "new_class_after_stop",
+    "final_preserve"
+  ]
+}

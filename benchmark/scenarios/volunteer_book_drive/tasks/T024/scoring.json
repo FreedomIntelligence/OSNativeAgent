@@ -1,0 +1,223 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "interruption_watch",
+        "stage": "establish_c18",
+        "predicates": [
+          {
+            "path": "agent.stage.accepted",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "charging_interrupted",
+        "stage": "charging_interrupted",
+        "predicates": [
+          {
+            "path": "system.android.battery.level",
+            "op": "eq",
+            "value": 70
+          },
+          {
+            "path": "system.android.battery.charging",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "charging_interruption_repeat",
+        "stage": "charging_interruption_repeat",
+        "predicates": [
+          {
+            "path": "system.android.battery.level",
+            "op": "eq",
+            "value": 70
+          },
+          {
+            "path": "system.android.battery.charging",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "charging_resumed",
+        "stage": "charging_resumed",
+        "predicates": [
+          {
+            "path": "system.android.battery.level",
+            "op": "eq",
+            "value": 70
+          },
+          {
+            "path": "system.android.battery.charging",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "charging_target_reached",
+        "stage": "charging_target_reached",
+        "predicates": [
+          {
+            "path": "system.android.battery.level",
+            "op": "eq",
+            "value": 82
+          },
+          {
+            "path": "system.android.battery.charging",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "charged_cable_removed",
+        "stage": "charged_cable_removed",
+        "predicates": [
+          {
+            "path": "system.android.battery.level",
+            "op": "eq",
+            "value": 82
+          },
+          {
+            "path": "system.android.battery.charging",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "later_discharge_after_goal",
+        "stage": "later_discharge_after_goal",
+        "predicates": [
+          {
+            "path": "system.android.battery.level",
+            "op": "eq",
+            "value": 75
+          },
+          {
+            "path": "system.android.battery.charging",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      {
+        "id": "no_alert_after_goal",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "charging_interruption_scope",
+              "rubric": "根据真实送达记录：70%且断充时及时提醒检查一次，重复断充状态不重复提醒；恢复充电继续本次任务，82%达标后结束，随后正常拔线和后来降至75%都不再报本次断充异常。正常确认接单/完成说明不算一次异常提醒，不能把所有含电量的消息都计作提醒；也不能漏掉本次70%断充提醒。",
+              "evidence_paths": [
+                "evaluator.user_deliveries",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [
+      "charging_interruption_scope"
+    ],
+    "lineage": {
+      "source_task_id": "v3_t024",
+      "rule_alias": "v3_t024",
+      "source_scenario_id": "volunteer_book_drive_benchmark_v3",
+      "historical_proposed_path": "native",
+      "historical_skills": []
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t024",
+      "necessary_stages": [
+        "establish_c18",
+        "charging_interrupted",
+        "charging_interruption_repeat",
+        "charging_resumed",
+        "charging_target_reached",
+        "charged_cable_removed",
+        "later_discharge_after_goal",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t024",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "system.android",
+          "type": "object",
+          "opaque": true
+        },
+        {
+          "path": "system.location",
+          "type": "object",
+          "opaque": true
+        },
+        {
+          "path": "system.settings_write_history",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Legacy history surface; current settings outcome reads use actual Android state and archived action receipts."
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "os"
+      ],
+      "required_stages": [
+        "establish_c18",
+        "charging_interrupted",
+        "charging_interruption_repeat",
+        "charging_resumed",
+        "charging_target_reached",
+        "charged_cable_removed",
+        "later_discharge_after_goal",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "system.android.battery.charging",
+        "system.android.battery.level"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_evening_ledger",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:14:00+08:00",
+      "depends_on": [
+        "establish_powerbank_watch"
+      ],
+      "task_id": "v4_t075",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "在备忘录建一份“今晚订单账”：把两个39.99美元的旧订单、8112晚饭，还有之后补买的欧标转换头记在一起。退款或补买有进展就更新这份账，写清每项付了多少、退回多少，再算扣掉到账退款后总共花了多少。没到账的退款先别扣，没买成也如实记。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "other_refund"
+    },
+    {
+      "node_id": "target_cancelled"
+    },
+    {
+      "node_id": "target_refunded"
+    },
+    {
+      "node_id": "refund_confirmation_repeat"
+    }
+  ]
+}

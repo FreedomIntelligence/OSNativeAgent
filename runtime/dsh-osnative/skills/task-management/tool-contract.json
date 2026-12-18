@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "provider": "OSNATIVE_RUNTIME",
+  "exposure": "core",
+  "tools": [
+    {
+      "name": "os_task_list",
+      "capability_id": "runtime.task.list",
+      "description": "List all unclosed Agent tasks in the current workspace; include_closed also lists completed/cancelled records. Returns summaries and original Session context references, not Session history. Tasks may be updated across Sessions. timestamps_clock=host_runtime marks created_at and updated_at as runtime record times; resolve business dates and deadlines from Android device context or system time.",
+      "side_effect": "none",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "include_closed": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "os_task_read",
+      "capability_id": "runtime.task.read",
+      "description": "Read one workspace task by its exact task_id, including its Markdown and revision. This does not resume or execute its original Session; resuming it is not required to update or cancel the task. timestamps_clock=host_runtime marks created_at and updated_at as runtime record times; resolve business dates and deadlines from Android device context or system time.",
+      "side_effect": "none",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "Runtime checks: pattern=^task_[a-f0-9]{32}$."
+          }
+        },
+        "required": [
+          "task_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "os_task_create",
+      "capability_id": "runtime.task.create",
+      "description": "Create a compact workspace record for continued work; session_id references its original execution context, not a permission boundary. Check the task directory for duplicates. Required: title and current summary; extra detail is optional. Returns task_id, session_id, revision, status only. Ask needed user questions and complete available actions before creating this record. A new monitor needs a minimal active record first for its task_id; verify registration before updating to waiting. Does not register a monitor, execute App actions or send a question; use ask_user_question for user input.",
+      "side_effect": "reversible",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Runtime checks: minLength=1, maxLength=160."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Current responsibility, material progress, pending condition and authorized next action. Keep conditions and stop constraints needed for notification triage. Runtime checks: minLength=1, maxLength=480."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "waiting",
+              "needs_input",
+              "completed",
+              "cancelled"
+            ],
+            "description": "Stored task lifecycle: active = work can proceed; waiting = awaiting a future condition; needs_input = unresolved user information; completed/cancelled = closed. This field neither sends a question nor registers a monitor. ask_user_question requests and waits for user input; os_monitor_register subscribes to future events."
+          },
+          "markdown": {
+            "type": "string",
+            "description": "Optional concise details that do not fit in summary, such as stable object IDs or receipt references. Do not repeat the summary or rewrite unchanged history. Omit to preserve existing detail on update; empty string clears detail without erasing notification evidence. Runtime checks: maxLength=16000."
+          }
+        },
+        "required": [
+          "title",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "os_task_update",
+      "capability_id": "runtime.task.update",
+      "description": "Patch changed fields of an identified workspace task using expected_revision, including tasks created in another Session. Omitted fields are preserved; unchanged writes keep revision. Returns task_id, session_id, revision, status, changed only. Read on revision conflict. Closing removes that task's monitors across Sessions when no open task needs them; check cleanup receipts. Does not undo App actions. Resolve needed user input with ask_user_question, or establish and verify the required event monitor, before updating status. Consolidate progress after available actions, before ending the turn; a user-facing reply is optional. Apply cancellation promptly. needs_input does not send a question; use ask_user_question.",
+      "side_effect": "reversible",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "description": "Runtime checks: pattern=^task_[a-f0-9]{32}$."
+          },
+          "expected_revision": {
+            "type": "integer",
+            "description": "Runtime checks: minimum=1."
+          },
+          "title": {
+            "type": "string",
+            "description": "Runtime checks: minLength=1, maxLength=160."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Current responsibility, material progress, pending condition and authorized next action. Keep conditions and stop constraints needed for notification triage. Runtime checks: minLength=1, maxLength=480."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "waiting",
+              "needs_input",
+              "completed",
+              "cancelled"
+            ],
+            "description": "Stored task lifecycle: active = work can proceed; waiting = awaiting a future condition; needs_input = unresolved user information; completed/cancelled = closed. This field neither sends a question nor registers a monitor. ask_user_question requests and waits for user input; os_monitor_register subscribes to future events."
+          },
+          "markdown": {
+            "type": "string",
+            "description": "Optional concise details that do not fit in summary, such as stable object IDs or receipt references. Do not repeat the summary or rewrite unchanged history. Omit to preserve existing detail on update; empty string clears detail without erasing notification evidence. Runtime checks: maxLength=16000."
+          }
+        },
+        "required": [
+          "task_id",
+          "expected_revision"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "os_wait_for_event",
+      "capability_id": "runtime.event.wait",
+      "description": "Suspend this turn after available actions and required delivery. Make this the last call; preceding calls must have returned. Optionally checkpoint changed tasks with updates (sets waiting), avoiding a separate task update. Verifies the supplied live bound subscriptions and device clock before writing; checks all revisions before any write. Keeps ALL existing subscriptions and user-message admission. Registration means scheduled, not triggered; this does not prove observation completeness or complete responsibility. No App action. Report missing coverage instead of inventing a monitor.",
+      "side_effect": "reversible",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "1–32 distinct deferred task IDs; each must be waiting or included in updates and covered by a supplied monitor."
+          },
+          "monitor_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "1–32 distinct live monitors owned by this Session, covering the supplied tasks. Multiple independent monitors may cover one task. This list does not restrict later wake-ups or change other tasks. Consumed or past deadlines cannot establish a future wait."
+          },
+          "updates": {
+            "type": "array",
+            "description": "Optional changed records for supplied active/waiting tasks; sets status=waiting. Omit unchanged fields and tasks already waiting. A revision conflict or failed coverage check writes nothing. On persistence failure inspect current records before retrying.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task_id": {
+                  "type": "string"
+                },
+                "expected_revision": {
+                  "type": "integer"
+                },
+                "summary": {
+                  "type": "string",
+                  "description": "Current responsibility, pending condition, permitted next action and stop constraints; 1–480 characters."
+                },
+                "markdown": {
+                  "type": "string",
+                  "description": "Optional replacement detail, at most 16000 characters; omit to preserve."
+                }
+              },
+              "required": [
+                "task_id",
+                "expected_revision"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "task_ids",
+          "monitor_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "os_session_read",
+      "capability_id": "runtime.session.read",
+      "description": "Read original user messages and execution receipts from this Session. Search from from_seq=0 unless deliberately narrowing; checkpoint seq is not the start of archived history. Default excludes checkpoints, Skill bodies, task notes and prior history-read results. include_internal=true exposes the complete journal. Use next_seq/next_offset to continue truncated records; history is not current App state.",
+      "side_effect": "none",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "from_seq": {
+            "type": "integer",
+            "description": "Start sequence, inclusive; default 0."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Character offset into the first record; default 0."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "1–50 records; default 6. Overall response capped at 8000 characters; continue with next_seq and next_offset."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional literal text search, maximum 200 characters."
+          },
+          "include_internal": {
+            "type": "boolean",
+            "description": "Default false. Set true only for complete internal journal records rather than primary user messages and execution evidence."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}

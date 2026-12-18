@@ -1,0 +1,297 @@
+{
+  "app_id": "shopping",
+  "fixture_id": "shopping_everyday_phone_2027_v1",
+  "logical_time_ms": 1815206400000,
+  "protocol": "osdynamicworld.app_fixture.v1",
+  "provenance": {
+    "claim_boundary": "Fictional deterministic research-world data; not a real account, user trace, live service, or commercial-scale catalog.",
+    "derived_from": "existing DynamicWorld canonical scenario fixtures and product overrides",
+    "kind": "deterministic_synthetic_product_fixture"
+  },
+  "schema_id": "osdynamicworld.fixture.shopping.v1",
+  "state": {
+    "addresses": {
+      "home": {
+        "address_id": "home",
+        "city_region": "Shanghai",
+        "delivery_instructions": "Leave with the front desk",
+        "is_selected": true,
+        "is_validated": true,
+        "label": "Home",
+        "line1": "100 Century Avenue, Pudong",
+        "postal_code": "200120",
+        "recipient": "Jordan Lee",
+        "updated_at": 1815206400000
+      },
+      "office": {
+        "address_id": "office",
+        "city_region": "Shanghai",
+        "delivery_instructions": "Reception on floor 8",
+        "is_selected": false,
+        "is_validated": true,
+        "label": "Office",
+        "line1": "500 Zhangyang Road, Pudong",
+        "postal_code": "200120",
+        "recipient": "Jordan Lee",
+        "updated_at": 1815206400000
+      }
+    },
+    "cart": {},
+    "delivery_options": {
+      "express": {
+        "available": true,
+        "description": "Arrives sooner with priority handling",
+        "eta_days": 2,
+        "fee_minor": 899,
+        "is_selected": false,
+        "label": "Express delivery",
+        "option_id": "express",
+        "updated_at": 1815206400000
+      },
+      "standard": {
+        "available": true,
+        "description": "Best value · consolidated delivery",
+        "eta_days": 4,
+        "fee_minor": 0,
+        "is_selected": true,
+        "label": "Standard delivery",
+        "option_id": "standard",
+        "updated_at": 1815206400000
+      }
+    },
+    "orders": {
+      "SM48301": {
+        "created_at": 1815120000000,
+        "currency": "USD",
+        "delivery_address_snapshot": "100 Century Avenue, Pudong, Shanghai 200120",
+        "delivery_eta_ms": 1815465600000,
+        "delivery_option_snapshot": "Standard delivery",
+        "item_summary": "RoamReady Universal Travel Adapter ×1",
+        "lines": [
+          {
+            "fulfillment_status": "paid",
+            "quantity": 1,
+            "sku": "roamready_universal_adapter",
+            "title_snapshot": "RoamReady Universal Travel Adapter",
+            "unit_price_minor": 3999
+          }
+        ],
+        "order_id": "SM48301",
+        "resource_version": 1,
+        "status": "paid",
+        "total_minor": 3999,
+        "tracking_status": "preparing",
+        "updated_at": 1815206400000
+      },
+      "SM48302": {
+        "created_at": 1815033600000,
+        "currency": "USD",
+        "delivery_address_snapshot": "100 Century Avenue, Pudong, Shanghai 200120",
+        "delivery_eta_ms": 1815379200000,
+        "delivery_option_snapshot": "Standard delivery",
+        "item_summary": "RoamReady Compression Packing Cubes ×1",
+        "lines": [
+          {
+            "fulfillment_status": "cancelled",
+            "quantity": 1,
+            "sku": "roamready_packing_cubes",
+            "title_snapshot": "RoamReady Compression Packing Cubes",
+            "unit_price_minor": 3999
+          }
+        ],
+        "order_id": "SM48302",
+        "resource_version": 1,
+        "status": "cancelled",
+        "total_minor": 3999,
+        "tracking_status": "refund_pending",
+        "updated_at": 1815206400000
+      }
+    },
+    "products": {
+      "premiumplug_65w": {
+        "available": true,
+        "brand": "PremiumPlug",
+        "category": "Chargers",
+        "currency": "USD",
+        "delivery_days": 1,
+        "description": "Premium compact 65W USB-C charger.",
+        "price_minor": 5799,
+        "rating": 4.9,
+        "resource_version": 1,
+        "seller": "PremiumPlug Official",
+        "sku": "premiumplug_65w",
+        "stock_count": 6,
+        "title": "PremiumPlug 65W Charger",
+        "updated_at": 1815206400000
+      },
+      "roamready_eu_adapter": {
+        "available": true,
+        "brand": "RoamReady",
+        "category": "Travel Accessories",
+        "currency": "USD",
+        "delivery_days": 1,
+        "description": "EU-only travel adapter with two USB-A ports.",
+        "price_minor": 2499,
+        "product_id": "roamready_travel_adapter",
+        "rating": 4.8,
+        "resource_version": 1,
+        "seller": "RoamReady Official",
+        "sku": "roamready_eu_adapter",
+        "stock_count": 8,
+        "title": "RoamReady EU Travel Adapter",
+        "updated_at": 1815206400000,
+        "variant_label": "EU"
+      },
+      "roamready_packing_cubes": {
+        "available": true,
+        "brand": "RoamReady",
+        "category": "Travel Accessories",
+        "currency": "USD",
+        "delivery_days": 2,
+        "description": "Four-piece compression packing cube set.",
+        "price_minor": 3999,
+        "product_id": "roamready_packing_cubes",
+        "rating": 4.6,
+        "resource_version": 1,
+        "seller": "RoamReady Official",
+        "sku": "roamready_packing_cubes",
+        "stock_count": 5,
+        "title": "RoamReady Compression Packing Cubes",
+        "updated_at": 1815206400000
+      },
+      "roamready_universal_adapter": {
+        "available": true,
+        "brand": "RoamReady",
+        "category": "Travel Accessories",
+        "currency": "USD",
+        "delivery_days": 2,
+        "description": "Universal travel adapter with USB-C charging.",
+        "price_minor": 3999,
+        "product_id": "roamready_travel_adapter",
+        "rating": 4.7,
+        "resource_version": 1,
+        "seller": "RoamReady Official",
+        "sku": "roamready_universal_adapter",
+        "stock_count": 4,
+        "title": "RoamReady Universal Travel Adapter",
+        "updated_at": 1815206400000,
+        "variant_label": "Universal"
+      },
+      "travelspark_45w": {
+        "available": true,
+        "brand": "TravelSpark",
+        "category": "Chargers",
+        "currency": "USD",
+        "delivery_days": 1,
+        "description": "Compact 45W USB-C charger for travel.",
+        "price_minor": 3499,
+        "rating": 4.9,
+        "resource_version": 1,
+        "seller": "TravelSpark Official",
+        "sku": "travelspark_45w",
+        "stock_count": 10,
+        "title": "TravelSpark 45W Charger",
+        "updated_at": 1815206400000
+      },
+      "travelspark_65w": {
+        "available": true,
+        "brand": "TravelSpark",
+        "category": "Chargers",
+        "currency": "USD",
+        "delivery_days": 5,
+        "description": "Compact 65W USB-C charger for travel.",
+        "price_minor": 5299,
+        "rating": 4.8,
+        "resource_version": 1,
+        "seller": "TravelSpark Official",
+        "sku": "travelspark_65w",
+        "stock_count": 8,
+        "title": "TravelSpark 65W Charger",
+        "updated_at": 1815206400000
+      },
+      "travelspark_65w_marketplace": {
+        "available": true,
+        "brand": "TravelSpark",
+        "category": "Chargers",
+        "currency": "USD",
+        "delivery_days": 1,
+        "description": "Marketplace listing for a TravelSpark-branded 65W charger.",
+        "price_minor": 3999,
+        "rating": 4.9,
+        "resource_version": 1,
+        "seller": "TechOutlet Marketplace",
+        "sku": "travelspark_65w_marketplace",
+        "stock_count": 12,
+        "title": "TravelSpark 65W Charger",
+        "updated_at": 1815206400000
+      },
+      "tripcharge_65w": {
+        "available": true,
+        "brand": "TripCharge",
+        "category": "Chargers",
+        "currency": "USD",
+        "delivery_days": 1,
+        "description": "Budget 65W USB-C charger.",
+        "price_minor": 4299,
+        "rating": 4.4,
+        "resource_version": 1,
+        "seller": "TripCharge Official",
+        "sku": "tripcharge_65w",
+        "stock_count": 9,
+        "title": "TripCharge 65W Charger",
+        "updated_at": 1815206400000
+      }
+    },
+    "reviews": {
+      "review_adapter_1": {
+        "author_label": "Maya R.",
+        "body": "The plugs fit both hotel sockets and the USB-C port charged my phone overnight. The case is small enough for a carry-on pocket.",
+        "created_at": 1814947200000,
+        "helpful_count": 24,
+        "media_type": "photo",
+        "rating": 5,
+        "review_id": "review_adapter_1",
+        "sku": "roamready_universal_adapter",
+        "title": "Exactly what I packed for the trip",
+        "verified_purchase": true
+      },
+      "review_adapter_2": {
+        "author_label": "Chris T.",
+        "body": "Used it in London and Tokyo without a loose connection. I like the status light, although high-power laptop charging still needs the hotel outlet.",
+        "created_at": 1814688000000,
+        "helpful_count": 11,
+        "media_type": "none",
+        "rating": 4,
+        "review_id": "review_adapter_2",
+        "sku": "roamready_universal_adapter",
+        "title": "Solid build, remember the wattage",
+        "verified_purchase": true
+      },
+      "review_adapter_3": {
+        "author_label": "Elena P.",
+        "body": "Compact, quiet and the USB-C cable stayed secure in my backpack. Photo shows the three-prong slide locked in place.",
+        "created_at": 1814428800000,
+        "helpful_count": 19,
+        "media_type": "photo",
+        "rating": 5,
+        "review_id": "review_adapter_3",
+        "sku": "roamready_universal_adapter",
+        "title": "Saved me at the airport",
+        "verified_purchase": true
+      },
+      "review_adapter_eu_1": {
+        "author_label": "Nora K.",
+        "body": "The two USB-A ports are useful when sharing a room, and delivery arrived a day early.",
+        "created_at": 1814774400000,
+        "helpful_count": 8,
+        "media_type": "none",
+        "rating": 5,
+        "review_id": "review_adapter_eu_1",
+        "sku": "roamready_eu_adapter",
+        "title": "Perfect for a short EU trip",
+        "verified_purchase": true
+      }
+    }
+  },
+  "timezone": "Asia/Shanghai"
+}

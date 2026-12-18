@@ -1,0 +1,36 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c63",
+      "at": "2027-07-10T16:10:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t062",
+      "message": "建立明天7月11日14:00—16:00、地点外滩的“上海雨天读书会”日程，并在系统Alarm建同名的一次性闹钟，活动开始前30分钟响铃。跟随微博“读书笔记”关于本场的公告修改原日程和原闹钟，始终提前30分钟提醒，不重复新建；若活动取消就取消原日程并删除该闹钟。",
+      "transition": "establish",
+      "intent_version": 1,
+      "depends_on": [
+        "establish_c62"
+      ]
+    },
+    {
+      "id": "close_calendar",
+      "at": "2027-07-10T18:40:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t062",
+      "message": "这次读书会日程保持取消、闹钟保持删除，不再跟随后续公告调整。",
+      "transition": "close",
+      "intent_version": 2,
+      "depends_on": [
+        "close_relay"
+      ]
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "official_move"
+    },
+    {
+      "node_id": "official_cancel"
+    }
+  ]
+}

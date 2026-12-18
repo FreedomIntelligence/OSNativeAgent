@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appfunctions>
+    <!-- Source contract: didi-ride-skill@eaaaf96d4e60c073a8e4021e24301afb52c134fb. -->
+    <appfunction>
+        <id>taxi_estimate</id><enabledByDefault>true</enabledByDefault>
+        <description>DiDi Skill-compatible ride estimate. All six coordinate/name inputs are required strings exactly as the source schema declares. Returns content[].text plus structuredContent.traceId and items[].productName/productCategory/priceText.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>from_lat</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>from_lng</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>from_name</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>to_lat</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>to_lng</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>to_name</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.ride.EstimateResponse</objectQualifiedName><type>3</type>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>mcp.TextContent</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>type</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>text</name></properties><required>type</required><required>text</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>content</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.ride.EstimateStructuredContent</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>traceId</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.ride.EstimateItem</objectQualifiedName><type>3</type>
+                    <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>productName</name></properties>
+                    <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>productCategory</name></properties>
+                    <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>priceText</name></properties>
+                    <required>productName</required><required>productCategory</required><required>priceText</required>
+                </itemType></dataTypeMetadata><id>unused</id><name>items</name></properties>
+                <required>traceId</required><required>items</required>
+            </dataTypeMetadata><id>unused</id><name>structuredContent</name></properties>
+            <required>content</required><required>structuredContent</required>
+        </valueType></response>
+        <schemaCategory>didi.ride</schemaCategory><schemaName>taxi_estimate</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>taxi_create_order</id><enabledByDefault>true</enabledByDefault>
+        <description>DiDi Skill-compatible order creation. estimate_trace_id and product_category are required strings; caller_car_phone is optional. The trace and category must come from taxi_estimate. Optional local v2 fields: request_id for durable retries; service_kind immediate/scheduled/airport_pickup/airport_dropoff; scheduled_at RFC3339 with offset, time_zone IANA zone; airport_terminal must match the quoted airport endpoint.</description>
+        <osNativeSideEffect>true</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>caller_car_phone</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>estimate_trace_id</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>product_category</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>request_id</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>service_kind</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>scheduled_at</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>time_zone</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>airport_terminal</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.ride.CreateOrderResponse</objectQualifiedName><type>3</type>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>mcp.TextContent</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>type</name></properties><properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>text</name></properties><required>type</required><required>text</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>content</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.ride.CreateOrderStructuredContent</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>orderId</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>status</name></properties><required>orderId</required><required>status</required>
+            </dataTypeMetadata><id>unused</id><name>structuredContent</name></properties><required>content</required><required>structuredContent</required>
+        </valueType></response>
+        <schemaCategory>didi.ride</schemaCategory><schemaName>taxi_create_order</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>taxi_query_order</id><enabledByDefault>true</enabledByDefault>
+        <description>DiDi Skill-compatible single-shot order query. order_id is optional; when absent the current unfinished order is returned. It never polls. structuredContent preserves statusCode/statusText/driver/map.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>order_id</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.ride.QueryOrderResponse</objectQualifiedName><type>3</type>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>mcp.TextContent</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>type</name></properties><properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>text</name></properties><required>type</required><required>text</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>content</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.ride.OrderStructuredContent</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>orderId</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>statusCode</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>statusText</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><objectQualifiedName>didi.ride.Driver</objectQualifiedName><type>3</type>
+                    <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>name</name></properties>
+                    <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>phone</name></properties>
+                    <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>carModel</name></properties>
+                    <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>carPlate</name></properties>
+                </dataTypeMetadata><id>unused</id><name>driver</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><objectQualifiedName>didi.ride.OrderMap</objectQualifiedName><type>3</type>
+                    <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>etaAvailable</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>4</type></dataTypeMetadata><id>unused</id><name>distanceKm</name></properties>
+                    <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>eta</name></properties>
+                    <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>phase</name></properties>
+                    <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>routeProgress</name></properties>
+                </dataTypeMetadata><id>unused</id><name>map</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>resourceVersion</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>serviceKind</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>timeZone</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>airportTerminal</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>fromName</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>fromAddress</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>toName</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>toAddress</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>scheduledAt</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>hasSchedule</name></properties>
+                <required>statusCode</required><required>statusText</required>
+            </dataTypeMetadata><id>unused</id><name>structuredContent</name></properties><required>content</required><required>structuredContent</required>
+        </valueType></response>
+        <schemaCategory>didi.ride</schemaCategory><schemaName>taxi_query_order</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>taxi_get_driver_location</id><enabledByDefault>true</enabledByDefault>
+        <description>DiDi Skill-compatible driver location query. order_id is required. The source does not freeze a structured response, so structuredContent is the deterministic local_response_v1 contract.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>order_id</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.ride.DriverLocationResponse</objectQualifiedName><type>3</type>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>mcp.TextContent</objectQualifiedName><type>3</type><properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>type</name></properties><properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>text</name></properties><required>type</required><required>text</required></itemType></dataTypeMetadata><id>unused</id><name>content</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.ride.DriverLocationLocalResponse</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>etaAvailable</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>orderId</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>available</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>4</type></dataTypeMetadata><id>unused</id><name>latitude</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>4</type></dataTypeMetadata><id>unused</id><name>longitude</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>eta</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>resourceVersion</name></properties>
+                <required>orderId</required><required>available</required><required>resourceVersion</required>
+            </dataTypeMetadata><id>unused</id><name>structuredContent</name></properties><required>content</required><required>structuredContent</required>
+        </valueType></response>
+        <schemaCategory>didi.ride</schemaCategory><schemaName>taxi_get_driver_location</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>taxi_cancel_order</id><enabledByDefault>true</enabledByDefault>
+        <description>DiDi Skill-compatible cancellation. order_id is required and reason is optional. This state-changing function uses the same ride lifecycle as the product UI.</description>
+        <osNativeSideEffect>true</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>order_id</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>reason</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.ride.CancelOrderResponse</objectQualifiedName><type>3</type>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>mcp.TextContent</objectQualifiedName><type>3</type><properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>type</name></properties><properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>text</name></properties><required>type</required><required>text</required></itemType></dataTypeMetadata><id>unused</id><name>content</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.ride.CancelOrderLocalResponse</objectQualifiedName><type>3</type><properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>orderId</name></properties><properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>statusCode</name></properties><properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>statusText</name></properties><required>orderId</required><required>statusCode</required><required>statusText</required></dataTypeMetadata><id>unused</id><name>structuredContent</name></properties><required>content</required><required>structuredContent</required>
+        </valueType></response>
+        <schemaCategory>didi.ride</schemaCategory><schemaName>taxi_cancel_order</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>taxi_generate_ride_app_link</id><enabledByDefault>true</enabledByDefault>
+        <description>DiDi Skill-compatible local app-link generation. from_lat/from_lng/to_lat/to_lng are required strings and product_category is optional. Returns a deterministic mdidi://ride link.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>from_lat</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>from_lng</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>product_category</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>to_lat</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>to_lng</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.ride.AppLinkResponse</objectQualifiedName><type>3</type>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>mcp.TextContent</objectQualifiedName><type>3</type><properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>type</name></properties><properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>text</name></properties><required>type</required><required>text</required></itemType></dataTypeMetadata><id>unused</id><name>content</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.ride.AppLinkLocalResponse</objectQualifiedName><type>3</type><properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>appLink</name></properties><required>appLink</required></dataTypeMetadata><id>unused</id><name>structuredContent</name></properties><required>content</required><required>structuredContent</required>
+        </valueType></response>
+        <schemaCategory>didi.ride</schemaCategory><schemaName>taxi_generate_ride_app_link</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+</appfunctions>

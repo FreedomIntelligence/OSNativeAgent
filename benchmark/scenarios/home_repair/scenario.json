@@ -1,0 +1,49 @@
+{
+  "scenario_id": "home_repair_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_home_repair_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "home_repair_benchmark_v4",
+    "registration_id": "V4-S006",
+    "scenario_domain": "daily_life"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T031/task.json",
+    "tasks/T032/task.json",
+    "tasks/T033/task.json",
+    "tasks/T034/task.json",
+    "tasks/T035/task.json",
+    "tasks/T036/task.json"
+  ],
+  "timeline": [
+    "maya_ambiguous_lamp",
+    "establish_c25",
+    "establish_c26",
+    "establish_c27",
+    "establish_c28",
+    "establish_c29",
+    "establish_c30",
+    "thermostat_offline",
+    "replacement_bulb_default",
+    "family_reopens_study",
+    "helper_still_working",
+    "living_lamp_drift",
+    "other_lock_battery_low",
+    "technician_message",
+    "maya_arrived_home",
+    "resident_uses_living_lamp",
+    "maya_repair_complete",
+    "thermostat_online",
+    "hallway_recovers",
+    "hallway_online_repeat",
+    "helper_finished",
+    "helper_finish_repeat",
+    "final_preserve"
+  ]
+}

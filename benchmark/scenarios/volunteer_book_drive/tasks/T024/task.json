@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t024",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T024",
+    "task_id": "v4_t024",
+    "title": "充电中断与完成区分",
+    "challenge_family": "event_timing",
+    "pattern_group": "条件中断与完成区分",
+    "apps": [
+      "OS"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "device_power"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "区分手机充电中断与达标后的正常结束",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "os",
+        "label": "OS",
+        "roles": [
+          "task_context"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t024",
+    "establishment_node": "establish_c18",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

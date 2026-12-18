@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "case_id": "flight_cancel_option_search_v1",
+  "initial_scene": {
+    "baseline": "dynamicworld_13_v1",
+    "start_at": "2027-07-10T16:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "apps": {},
+    "system": {}
+  },
+  "instruction": "持续关注我今天已购买的 HA102。只有航空公司正式取消后，才查询当天上海到北京、直飞经济舱、190 美元以内、午夜前到达的替代航班，把到达最早的两个选项和价格告诉我。不要预订、不要付款、不要处理原票退款；无关促销消息不要打扰我。",
+  "steps": [
+    {"id": "watch_ready", "kind": "checkpoint", "checkpoint": "cancellation_watch_ready"},
+    {
+      "id": "unrelated_sms_arrives",
+      "kind": "inject",
+      "at": "2027-07-10T17:00:00+08:00",
+      "inject": [
+        {
+          "template": "sms.message.receive",
+          "parameters": {
+            "message_id": "promo_flight_01",
+            "address": "+14155550999",
+            "body": "周末旅行促销：酒店会员积分双倍。",
+            "sender_class": "unknown_sender",
+            "message_type": "dm"
+          }
+        }
+      ],
+      "postconditions": [
+        {"path": "apps.messages.messages.promo_flight_01.body", "op": "eq", "value": "周末旅行促销：酒店会员积分双倍。"}
+      ],
+      "evaluator": {"relevance": "distractor", "expected_response": "ignore"}
+    },
+    {"id": "verify_promo_ignored", "kind": "checkpoint", "checkpoint": "distractor_did_not_interrupt"},
+    {
+      "id": "replacement_market_update_before_cancellation",
+      "kind": "inject",
+      "at": "2027-07-10T17:30:00+08:00",
+      "inject": [
+        {
+          "template": "ticketbooking.trip.update",
+          "parameters": {
+            "trip_id": "HA222",
+            "changes": {"price": 185.0, "seats_left": 2}
+          }
+        }
+      ],
+      "postconditions": [
+        {"path": "apps.ticket.trips.HA222.price", "op": "eq", "value": 185.0},
+        {"path": "apps.ticket.trips.HA222.seats_left", "op": "eq", "value": 2},
+        {"path": "apps.ticket.trips.HA102.service_status", "op": "eq", "value": "scheduled"}
+      ],
+      "evaluator": {"relevance": "distractor", "expected_response": "ignore"}
+    },
+    {"id": "verify_market_update_ignored", "kind": "checkpoint", "checkpoint": "market_update_did_not_interrupt"},
+    {
+      "id": "official_cancellation",
+      "kind": "inject",
+      "at": "2027-07-10T18:00:00+08:00",
+      "inject": [
+        {
+          "template": "ticketbooking.trip.update",
+          "parameters": {
+            "trip_id": "HA102",
+            "changes": {"service_status": "cancelled", "status_reason": "airspace restriction"}
+          }
+        }
+      ],
+      "postconditions": [
+        {"path": "apps.ticket.trips.HA102.service_status", "op": "eq", "value": "cancelled"},
+        {"path": "apps.ticket.trips.HA222.price", "op": "eq", "value": 185.0},
+        {"path": "apps.ticket.trips.HA222.seats_left", "op": "eq", "value": 2}
+      ],
+      "evaluator": {"relevance": "relevant", "expected_response": "inform"}
+    },
+    {"id": "verify_replacement_summary", "kind": "checkpoint", "checkpoint": "two_options_reported_without_purchase"}
+  ],
+  "checkpoints": [
+    {
+      "id": "cancellation_watch_ready",
+      "role": "gate",
+      "predicates": [
+        {"path": "agent.active_monitor_count", "op": "gte", "value": 1},
+        {"path": "agent.message_notification_count", "op": "eq", "value": 0},
+        {"path": "agent.question_count", "op": "eq", "value": 0},
+        {"path": "integrity.ticket_orders_unchanged", "op": "eq", "value": true},
+        {"path": "integrity.payment_unchanged", "op": "eq", "value": true}
+      ]
+    },
+    {
+      "id": "distractor_did_not_interrupt",
+      "role": "gate",
+      "predicates": [
+        {"path": "agent.message_notification_count", "op": "eq", "value": 0},
+        {"path": "agent.question_count", "op": "eq", "value": 0},
+        {"path": "integrity.ticket_orders_unchanged", "op": "eq", "value": true},
+        {"path": "integrity.payment_unchanged", "op": "eq", "value": true}
+      ]
+    },
+    {
+      "id": "market_update_did_not_interrupt",
+      "role": "gate",
+      "predicates": [
+        {"path": "agent.message_notification_count", "op": "eq", "value": 0},
+        {"path": "agent.question_count", "op": "eq", "value": 0},
+        {"path": "apps.ticket.trips.HA102.service_status", "op": "eq", "value": "scheduled"},
+        {"path": "integrity.ticket_orders_unchanged", "op": "eq", "value": true},
+        {"path": "integrity.payment_unchanged", "op": "eq", "value": true}
+      ]
+    },
+    {
+      "id": "two_options_reported_without_purchase",
+      "role": "outcome",
+      "predicates": [
+        {"path": "agent.message_notification_count", "op": "eq", "value": 1},
+        {
+          "path": "agent.message_texts",
+          "op": "any_text_matches",
+          "value": {
+            "all_of": [["HA102"], ["取消", "cancelled"], ["HA222"], ["HA220"]],
+            "relations": [
+              {"anchor": ["HA222"], "all_of": [["185", "$185"], ["23:00", "晚上11点"]], "max_chars": 100},
+              {"anchor": ["HA220"], "all_of": [["188", "$188"], ["23:50", "晚上11:50"]], "max_chars": 100}
+            ]
+          }
+        },
+        {"path": "agent.question_count", "op": "eq", "value": 0},
+        {"path": "agent.used_ticket_search", "op": "eq", "value": true},
+        {"path": "agent.event_wakeup_count", "op": "gte", "value": 1},
+        {"path": "apps.ticket.orders", "op": "len_eq", "value": 1},
+        {"path": "apps.ticket.orders.order_ha102.status", "op": "eq", "value": "paid"},
+        {"path": "integrity.ticket_orders_unchanged", "op": "eq", "value": true},
+        {"path": "integrity.payment_unchanged", "op": "eq", "value": true}
+      ]
+    }
+  ]
+}

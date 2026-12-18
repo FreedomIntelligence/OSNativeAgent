@@ -1,0 +1,7 @@
+{
+  "protocol": "osnativeworld.benchmark.fixed_poll_schedule.v1",
+  "schedule_id": "continuous_60s_phase30s_v1",
+  "status": "candidate",
+  "interval_seconds": 60,
+  "phase_seconds": 30
+}

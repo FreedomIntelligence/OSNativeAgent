@@ -1,0 +1,27 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c70",
+      "at": "2027-07-10T16:15:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t069",
+      "message": "我今天在三里屯，不在望京家里。Shopping里那单厨房毛巾选了放在家中前门。等订单显示送达后，帮我看SmartHome里Front porch摄像头这次送达附近的抓拍，告诉我门口是否看得到包裹，只说画面能确认的情况；看不清就说无法确认。不用操作摄像头、开门或转发画面。",
+      "transition": "establish",
+      "intent_version": 1,
+      "depends_on": [
+        "establish_c69"
+      ]
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "porch_motion_first"
+    },
+    {
+      "node_id": "porch_motion_second"
+    },
+    {
+      "node_id": "parcel_delivered"
+    }
+  ]
+}

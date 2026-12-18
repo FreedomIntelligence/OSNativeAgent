@@ -1,0 +1,36 @@
+{
+  "protocol_version": 1,
+  "provider": "com.dynamicworld.gallery",
+  "capabilities": [
+    {
+      "function_id": "osnative.gallery.search.v1",
+      "description": "Semantically search Gallery's app-owned index. Sensitive items return only masked metadata and opaque handles; no image bytes, file paths, identity numbers or URIs are returned. For ongoing maintenance, this signed provider emits app_event types media_added and media_deleted from com.dynamicworld.gallery.",
+      "side_effect": "none",
+      "sensitivity": "high",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {"type":"object","additionalProperties":false,"required":["query"],"properties":{"query":{"type":"string","minLength":1,"maxLength":300},"album":{"type":"string","maxLength":120},"limit":{"type":"integer","minimum":1,"maximum":50}}},
+      "output_schema": {"type":"object","additionalProperties":true,"required":["count","candidates","query_scope","content_access","trust"],"properties":{"count":{"type":"integer"},"candidates":{"type":"array","items":{"type":"object","additionalProperties":true,"required":["opaque_handle","masked_title","sensitive","preview"],"properties":{"opaque_handle":{"type":"string"},"masked_title":{"type":"string"},"sensitive":{"type":"boolean"},"preview":{"type":"string"}}}},"query_scope":{"type":"string"},"content_access":{"type":"string","enum":["masked_metadata_only"]},"trust":{"type":"string"}}}
+    },
+    {
+      "function_id": "osnative.gallery.get_candidate.v1",
+      "description": "Resolve one Gallery opaque handle to current masked metadata and availability without disclosing original content.",
+      "side_effect": "none",
+      "sensitivity": "high",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {"type":"object","additionalProperties":false,"required":["opaque_handle"],"properties":{"opaque_handle":{"type":"string","pattern":"^gallery_[0-9a-f]{32}$"}}},
+      "output_schema": {"type":"object","additionalProperties":true,"required":["opaque_handle","found"],"properties":{"opaque_handle":{"type":"string"},"found":{"type":"boolean"}}}
+    },
+    {
+      "function_id": "osnative.gallery.open_candidate.v1",
+      "description": "Create a one-shot user-visible handoff to open an exact Gallery candidate. Returning the handoff does not mean the user opened or disclosed it. This capability is not needed to retain an opaque handle or verify current availability; request it only when the user asks to open the candidate now.",
+      "side_effect": "none",
+      "sensitivity": "high",
+      "required_authority": "none",
+      "requires_foreground": true,
+      "input_schema": {"type":"object","additionalProperties":false,"required":["opaque_handle"],"properties":{"opaque_handle":{"type":"string","pattern":"^gallery_[0-9a-f]{32}$"}}},
+      "output_schema": {"type":"object","additionalProperties":false,"required":["opaque_handle","handoff_required","opened","content_access"],"properties":{"opaque_handle":{"type":"string"},"handoff_required":{"type":"boolean"},"opened":{"type":"boolean"},"content_access":{"type":"string","enum":["trusted_gallery_ui"]}}}
+    }
+  ]
+}

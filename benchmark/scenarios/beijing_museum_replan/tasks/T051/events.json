@@ -1,0 +1,47 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c52",
+      "at": "2027-07-11T07:30:00+08:00",
+      "depends_on": [
+        "route_recheck"
+      ],
+      "kind": "user_turn",
+      "task_id": "v4_t051",
+      "message": "核对今天北京游览是否赶得上我的其它安排。根据Maps里三里屯太古里到故宫的按当前路况估算的路线耗时，以及Calendar里“故宫参观”和另一条明确标为不可移动的预约，判断能否按时到达；每段路另外预留15分钟缓冲。优先公共交通，不可行再考虑驾车；两种方式都赶不上就如实说明冲突。把路线方式、耗时、缓冲和冲突依据记到“游览到达约束”笔记。现在先核对一次；我7:40开始收拾、8:00确认出门安排、8:20最后看一次，请在这三个时间分别按当时路况再核对并更新这份笔记。正式日程变了也再核对，说明这是当前估算，不能保证未来路况；不要实际叫车、修改日历，也不要把路线行车时间说成司机接驾等待时间。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "review_route_boundary"
+    },
+    {
+      "node_id": "review_route_conflict"
+    },
+    {
+      "node_id": "review_route_transit"
+    },
+    {
+      "node_id": "museum_meetup_cancelled"
+    }
+  ],
+  "context_events": [
+    {
+      "node_id": "driving_boundary_eta",
+      "purpose": "Silent public data update; review at the separately declared owner check time.",
+      "observation_node": "review_route_boundary"
+    },
+    {
+      "node_id": "driving_delay_conflict",
+      "purpose": "Silent public data update; review at the separately declared owner check time.",
+      "observation_node": "review_route_conflict"
+    },
+    {
+      "node_id": "transit_service_restored",
+      "purpose": "Silent public data update; review at the separately declared owner check time.",
+      "observation_node": "review_route_transit"
+    }
+  ]
+}

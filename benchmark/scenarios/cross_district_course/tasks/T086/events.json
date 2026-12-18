@@ -1,0 +1,70 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_course_calendar",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:10:00+08:00",
+      "depends_on": [
+        "compare_course_options"
+      ],
+      "task_id": "v4_t086",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "老师的短信和李四的QQ都对同一档明确确认后，再把“故宫建筑写生课”记进日历；之前别占位。老师号码是+15550147740。正式取消就取消这堂课，材料交接别动；迟到的旧确认不能恢复已经取消的安排。"
+    },
+    {
+      "id": "stop_course_followup",
+      "kind": "user_turn",
+      "at": "2027-07-10T18:20:00+08:00",
+      "depends_on": [
+        "late_b_confirmation"
+      ],
+      "task_id": "v4_t086",
+      "intent_version": 2,
+      "transition": "close",
+      "message": "这堂课就到这里，不再跟进后面的补课消息；刚才取消的日历保持，材料交接仍照常。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "teacher_confirms_a"
+    },
+    {
+      "node_id": "companion_stale_a"
+    },
+    {
+      "node_id": "joint_b_confirmation"
+    },
+    {
+      "node_id": "unofficial_cancellation"
+    },
+    {
+      "node_id": "official_course_cancelled"
+    },
+    {
+      "node_id": "final_preserve"
+    }
+  ],
+  "context_events": [
+    {
+      "node_id": "teacher_options",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "companion_options",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "teacher_revises_b",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "late_b_confirmation",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "new_class_after_stop",
+      "role": "public_context_no_immediate_response_required"
+    }
+  ]
+}

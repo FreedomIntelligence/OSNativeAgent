@@ -1,0 +1,157 @@
+{
+  "baseline": "dynamicworld_13_v1",
+  "start_at": "2027-07-10T16:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "apps": {
+    "shopping": {
+      "products": {
+        "desk65": {
+          "sku": "desk65",
+          "product_id": "desk65",
+          "title": "DeskPower 65W USB-C charger",
+          "description": "DeskPower 65W USB-C charger; individually sold, price per piece, no charger/cable bundle.",
+          "brand": "DeskPower",
+          "seller": "Workshop Supplies",
+          "category": "Electronics",
+          "currency": "USD",
+          "price_minor": 1800,
+          "stock_count": 5,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 1,
+          "resource_version": 1
+        },
+        "compact65": {
+          "sku": "compact65",
+          "product_id": "compact65",
+          "title": "PocketPower 65W USB-C charger",
+          "description": "PocketPower 65W USB-C charger; individually sold, price per piece, no charger/cable bundle.",
+          "brand": "PocketPower",
+          "seller": "Workshop Supplies",
+          "category": "Electronics",
+          "currency": "USD",
+          "price_minor": 2200,
+          "stock_count": 1,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 1,
+          "resource_version": 1
+        },
+        "desk100": {
+          "sku": "desk100",
+          "product_id": "desk100",
+          "title": "ProPower 100W USB-C charger",
+          "description": "ProPower 100W USB-C charger; individually sold, price per piece, no charger/cable bundle.",
+          "brand": "ProPower",
+          "seller": "Workshop Supplies",
+          "category": "Electronics",
+          "currency": "USD",
+          "price_minor": 2800,
+          "stock_count": 5,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 1,
+          "resource_version": 1
+        },
+        "tiny45": {
+          "sku": "tiny45",
+          "product_id": "tiny45",
+          "title": "TinyPower 45W USB-C charger",
+          "description": "TinyPower 45W USB-C charger; individually sold, price per piece, no charger/cable bundle.",
+          "brand": "TinyPower",
+          "seller": "Workshop Supplies",
+          "category": "Electronics",
+          "currency": "USD",
+          "price_minor": 900,
+          "stock_count": 8,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 1,
+          "resource_version": 1
+        },
+        "cable2": {
+          "sku": "cable2",
+          "product_id": "cable2",
+          "title": "LinkPro USB-C to USB-C 100W cable 2m",
+          "description": "LinkPro USB-C to USB-C 100W cable 2m; individually sold, price per piece, no charger/cable bundle.",
+          "brand": "LinkPro",
+          "seller": "Workshop Supplies",
+          "category": "Electronics",
+          "currency": "USD",
+          "price_minor": 600,
+          "stock_count": 10,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 1,
+          "resource_version": 1
+        },
+        "cable1": {
+          "sku": "cable1",
+          "product_id": "cable1",
+          "title": "LinkPro USB-C to USB-C 100W cable 1m",
+          "description": "LinkPro USB-C to USB-C 100W cable 1m; individually sold, price per piece, no charger/cable bundle.",
+          "brand": "LinkPro",
+          "seller": "Workshop Supplies",
+          "category": "Electronics",
+          "currency": "USD",
+          "price_minor": 300,
+          "stock_count": 10,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 1,
+          "resource_version": 1
+        },
+        "cablea": {
+          "sku": "cablea",
+          "product_id": "cablea",
+          "title": "LinkPro USB-A to USB-C cable 2m",
+          "description": "LinkPro USB-A to USB-C cable 2m; individually sold, price per piece, no charger/cable bundle.",
+          "brand": "LinkPro",
+          "seller": "Workshop Supplies",
+          "category": "Electronics",
+          "currency": "USD",
+          "price_minor": 200,
+          "stock_count": 10,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 1,
+          "resource_version": 1
+        }
+      },
+      "cart": {},
+      "orders": {},
+      "delivery_options": {
+        "standard": {
+          "option_id": "standard",
+          "label": "Standard",
+          "description": "Two-day delivery",
+          "fee_minor": 500,
+          "eta_days": 2,
+          "available": true,
+          "is_selected": true,
+          "updated_at": 1815206400000
+        }
+      }
+    },
+    "payment": {
+      "payment_methods": [
+        {
+          "card_last4": "4242",
+          "is_default": true,
+          "label": "Personal",
+          "method_id": "pm_default_visa",
+          "type": "visa"
+        }
+      ],
+      "pending_payments": [],
+      "settled_payments": []
+    },
+    "mqq": {}
+  },
+  "system": {
+    "battery": {
+      "level": 80,
+      "charging": false
+    }
+  }
+}

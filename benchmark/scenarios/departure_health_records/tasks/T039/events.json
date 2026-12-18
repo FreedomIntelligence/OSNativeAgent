@@ -1,0 +1,35 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c39",
+      "kind": "user_turn",
+      "at": "2027-07-10T17:00:00+08:00",
+      "depends_on": [
+        "bp_late_normal_arrival"
+      ],
+      "task_id": "v4_t039",
+      "message": "帮我留意今天 Health 里的手环心率记录，仅在第一次超过 100 次/分钟时，把那条记录的心率和时间通过 QQ 私聊发给张三。手动录入的不算。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "heart_rate_above_threshold"
+    }
+  ],
+  "context_events": [
+    {
+      "node_id": "heart_rate_manual_high"
+    },
+    {
+      "node_id": "heart_rate_at_threshold"
+    },
+    {
+      "node_id": "heart_rate_repeated"
+    },
+    {
+      "node_id": "heart_rate_later_high"
+    }
+  ]
+}

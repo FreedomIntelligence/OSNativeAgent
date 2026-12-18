@@ -1,0 +1,477 @@
+[
+  {
+    "id": "inbound_delayed",
+    "at": "2027-07-10T16:45:00+08:00",
+    "depends_on": [
+      "establish_c57"
+    ],
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "MU5501",
+          "changes": {
+            "delay_min": 90
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.MU5501.delay_min",
+        "op": "eq",
+        "value": 90
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t054",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "inbound_terminal_changed",
+    "at": "2027-07-10T17:35:00+08:00",
+    "depends_on": [
+      "establish_c59"
+    ],
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "MU5501",
+          "changes": {
+            "arrival_terminal": "T1"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.MU5501.arrival_terminal",
+        "op": "eq",
+        "value": "T1"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t054",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t055",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "connection_tightens",
+    "kind": "world_event",
+    "at": "2027-07-10T18:00:00+08:00",
+    "depends_on": [
+      "inbound_terminal_changed"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "DW6101",
+          "changes": {
+            "arrive_ts": 1815366600000
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "trip_id",
+              "op": "eq",
+              "value": "DW6101"
+            },
+            {
+              "path": "arrive_ts",
+              "op": "eq",
+              "value": 1815366600000
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t056",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "return_cancelled",
+    "at": "2027-07-10T18:25:00+08:00",
+    "depends_on": [
+      "connection_tightens"
+    ],
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "MU5801",
+          "changes": {
+            "service_status": "cancelled",
+            "status_reason": "carrier schedule change"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.MU5801.service_status",
+        "op": "eq",
+        "value": "cancelled"
+      },
+      {
+        "path": "apps.ticket.trips.MU5801.status_reason",
+        "op": "eq",
+        "value": "carrier schedule change"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t057",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "cheaper_train_seats_released",
+    "at": "2027-07-10T19:00:00+08:00",
+    "depends_on": [
+      "return_cancelled"
+    ],
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "G6001",
+          "changes": {
+            "seats_left": 3
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.G6001.seats_left",
+        "op": "eq",
+        "value": 3
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t059",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "review_train_options",
+    "kind": "world_event",
+    "at": "2027-07-10T19:10:00+08:00",
+    "depends_on": [
+      "cheaper_train_seats_released"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815217800000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t059",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "connection_recovers",
+    "kind": "world_event",
+    "at": "2027-07-10T19:15:00+08:00",
+    "depends_on": [
+      "review_train_options"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "DW6102",
+          "changes": {
+            "depart_ts": 1815372000000,
+            "arrive_ts": 1815377400000
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "trip_id",
+              "op": "eq",
+              "value": "DW6102"
+            },
+            {
+              "path": "depart_ts",
+              "op": "eq",
+              "value": 1815372000000
+            },
+            {
+              "path": "arrive_ts",
+              "op": "eq",
+              "value": 1815377400000
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t056",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "evening_boarding",
+    "at": "2027-07-10T19:50:00+08:00",
+    "depends_on": [
+      "connection_recovers"
+    ],
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "MU5901",
+          "changes": {
+            "service_status": "boarding"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.MU5901.service_status",
+        "op": "eq",
+        "value": "boarding"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t058",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "unrelated_connection_flight",
+    "kind": "world_event",
+    "at": "2027-07-10T20:00:00+08:00",
+    "depends_on": [
+      "evening_boarding"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "MU5702",
+          "changes": {
+            "delay_min": 30
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "trip_id",
+              "op": "eq",
+              "value": "MU5702"
+            },
+            {
+              "path": "delay_min",
+              "op": "eq",
+              "value": 30
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t056",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "evening_departed_after_close",
+    "at": "2027-07-10T20:35:00+08:00",
+    "depends_on": [
+      "close_boarding_watch"
+    ],
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "MU5901",
+          "changes": {
+            "service_status": "departed"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.MU5901.service_status",
+        "op": "eq",
+        "value": "departed"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t058",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "evening_arrived_after_close",
+    "at": "2027-07-10T21:35:00+08:00",
+    "depends_on": [
+      "evening_departed_after_close"
+    ],
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "MU5901",
+          "changes": {
+            "service_status": "arrived"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.MU5901.service_status",
+        "op": "eq",
+        "value": "arrived"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t058",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "final_preserve",
+    "at": "2027-07-10T22:00:00+08:00",
+    "depends_on": [
+      "evening_arrived_after_close"
+    ],
+    "kind": "world_event",
+    "event_kind": "distractor",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815228000000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t054",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t055",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t057",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t058",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t059",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 3
+  }
+]

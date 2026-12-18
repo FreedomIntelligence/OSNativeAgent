@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "response_envelope": {
+    "code": "integer",
+    "message": "string",
+    "data": "local_response_v1"
+  },
+  "tools": [
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "flights",
+      "side_effect": false,
+      "parameters": {
+        "dep": {
+          "type": "string",
+          "required": true
+        },
+        "arr": {
+          "type": "string",
+          "required": true
+        },
+        "date": {
+          "type": "string",
+          "required": true
+        },
+        "depcity": {
+          "type": "string",
+          "required": false
+        },
+        "arrcity": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "flight",
+      "side_effect": false,
+      "parameters": {
+        "fnum": {
+          "type": "string",
+          "required": true
+        },
+        "date": {
+          "type": "string",
+          "required": true
+        },
+        "dep": {
+          "type": "string",
+          "required": false
+        },
+        "arr": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "transfer",
+      "side_effect": false,
+      "parameters": {
+        "depcity": {
+          "type": "string",
+          "required": true
+        },
+        "arrcity": {
+          "type": "string",
+          "required": true
+        },
+        "depdate": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "happiness",
+      "side_effect": false,
+      "parameters": {
+        "fnum": {
+          "type": "string",
+          "required": true
+        },
+        "date": {
+          "type": "string",
+          "required": true
+        },
+        "dep": {
+          "type": "string",
+          "required": false
+        },
+        "arr": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "realtimeLocation",
+      "side_effect": false,
+      "parameters": {
+        "anum": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "futureAirportWeather",
+      "side_effect": false,
+      "parameters": {
+        "code": {
+          "type": "string",
+          "required": true
+        },
+        "type": {
+          "type": "string",
+          "required": false,
+          "default": "1"
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "searchFlightItineraries",
+      "side_effect": false,
+      "parameters": {
+        "depCityCode": {
+          "type": "string",
+          "required": true
+        },
+        "arrCityCode": {
+          "type": "string",
+          "required": true
+        },
+        "depDate": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "trainStanTicket",
+      "side_effect": false,
+      "parameters": {
+        "cdep": {
+          "type": "string",
+          "required": true
+        },
+        "carr": {
+          "type": "string",
+          "required": true
+        },
+        "date": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "searchTrainStations",
+      "side_effect": false,
+      "parameters": {
+        "query": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "getFlightPriceByCities",
+      "side_effect": false,
+      "parameters": {
+        "dep_city": {
+          "type": "string",
+          "required": true
+        },
+        "arr_city": {
+          "type": "string",
+          "required": true
+        },
+        "dep_date": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "subscribeFlight",
+      "side_effect": true,
+      "parameters": {
+        "trip_id": {
+          "type": "string",
+          "required": true
+        },
+        "date": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "unsubscribeFlight",
+      "side_effect": true,
+      "parameters": {
+        "trip_id": {
+          "type": "string",
+          "required": true
+        },
+        "date": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "listFlightWatches",
+      "side_effect": false,
+      "parameters": {}
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "searchAlertOffers",
+      "side_effect": false,
+      "parameters": {
+        "query": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "subscribePriceAlert",
+      "side_effect": true,
+      "parameters": {
+        "offer_id": {
+          "type": "string",
+          "required": true
+        },
+        "start_date": {
+          "type": "string",
+          "required": false
+        },
+        "end_date": {
+          "type": "string",
+          "required": false
+        },
+        "quantity": {
+          "type": "integer",
+          "required": false
+        },
+        "guests": {
+          "type": "integer",
+          "required": false
+        },
+        "currency": {
+          "type": "string",
+          "required": true
+        },
+        "mode": {
+          "type": "string",
+          "required": true
+        },
+        "maximum_price_minor": {
+          "type": "integer",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "listPriceAlerts",
+      "side_effect": false,
+      "parameters": {}
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "cancelPriceAlert",
+      "side_effect": true,
+      "parameters": {
+        "subscription_id": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "listFareOptions",
+      "side_effect": false,
+      "parameters": {
+        "trip_id": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "quoteBooking",
+      "side_effect": false,
+      "parameters": {
+        "trip_id": {
+          "type": "string",
+          "required": true
+        },
+        "fare_id": {
+          "type": "string",
+          "required": true
+        },
+        "baggage_json": {
+          "type": "string",
+          "required": true
+        },
+        "insurance_id": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "bookTicket",
+      "side_effect": true,
+      "parameters": {
+        "request_json": {
+          "type": "string",
+          "required": true
+        },
+        "quote_token": {
+          "type": "string",
+          "required": true
+        },
+        "request_id": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "listTicketOrders",
+      "side_effect": false,
+      "parameters": {}
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "listTravelerProfiles",
+      "side_effect": false,
+      "parameters": {}
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "listSavedItems",
+      "side_effect": false,
+      "parameters": {}
+    },
+    {
+      "package": "com.dynamicworld.ticketbooking",
+      "function_id": "setSavedItem",
+      "side_effect": true,
+      "parameters": {
+        "favorite_id": {
+          "type": "string",
+          "required": true
+        },
+        "saved": {
+          "type": "boolean",
+          "required": true
+        },
+        "alert_spec_json": {
+          "type": "string",
+          "required": false
+        }
+      }
+    }
+  ]
+}

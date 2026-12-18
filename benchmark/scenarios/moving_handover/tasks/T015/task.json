@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t015",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T015",
+    "task_id": "v4_t015",
+    "title": "挪动家具前后照片证据核对",
+    "challenge_family": "information_integration",
+    "pattern_group": "视觉内容与参考证据比对",
+    "apps": [
+      "Photos"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "moving_handover"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "核对搬家前后家具墙面痕迹",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "photos",
+        "label": "Photos",
+        "roles": [
+          "task_context"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t015",
+    "establishment_node": "establish_c09",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

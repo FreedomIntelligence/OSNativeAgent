@@ -1,0 +1,29 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c42",
+      "kind": "user_turn",
+      "at": "2027-07-10T17:10:00+08:00",
+      "depends_on": [
+        "establish_c41"
+      ],
+      "task_id": "v4_t042",
+      "message": "我刚才已经服用了今天那份Vitamin D，只是没在Health里记。帮我记录一次已服用，不是提醒我再吃，也不要动Amlodipine的服用记录。",
+      "intent_version": 1,
+      "transition": "establish"
+    },
+    {
+      "id": "dose_confirmation",
+      "kind": "user_turn",
+      "at": "2027-07-10T19:00:00+08:00",
+      "depends_on": [
+        "health_extra_data_request"
+      ],
+      "task_id": "v4_t042",
+      "message": "确认一下：刚才Vitamin D那次只记一次就好，这句话不是又服了一次。",
+      "intent_version": 2,
+      "transition": "modify"
+    }
+  ],
+  "dynamic_events": []
+}

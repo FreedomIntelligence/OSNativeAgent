@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application android:allowBackup="false" android:icon="@drawable/ic_email" android:label="Email" android:supportsRtl="true" android:theme="@style/Theme.Email">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+        <activity android:name=".AttachmentPreviewActivity" android:exported="false" />
+        <provider android:name=".world.EmailWorldProvider" android:authorities="com.dynamicworld.email.world" android:exported="true"
+            android:grantUriPermissions="false"
+            android:permission="android.permission.DUMP" />
+        <provider android:name=".attachments.PublicAttachmentProvider" android:authorities="com.dynamicworld.email.attachments" android:exported="false" android:grantUriPermissions="true" />
+        <receiver android:name=".world.WorldCommandReceiver" android:exported="true" android:permission="android.permission.DUMP">
+            <intent-filter><action android:name="com.dynamicworld.email.WORLD_EVENT" /></intent-filter>
+        </receiver>
+        <service android:name=".appfunctions.EmailAppFunctionService" android:exported="true" android:permission="android.permission.BIND_APP_FUNCTION_SERVICE">
+            <property android:name="android.app.appfunctions" android:value="email_app_functions.xml" />
+            <property android:name="android.app.appfunctions.schema" android:value="app_functions_schema.xml" />
+            <intent-filter><action android:name="android.app.appfunctions.AppFunctionService" /></intent-filter>
+        </service>
+    </application>
+</manifest>

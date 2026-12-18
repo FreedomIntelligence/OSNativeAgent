@@ -6,7 +6,7 @@
 </p>
 <p align="center">
   <a href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/">Project page</a> ·
-  <a href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase">Try a task</a> ·
+  <a href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase">Task timeline</a> ·
   <a href="https://qiming-zhu.github.io/OSNativeAgent-trajectories/demo/">Trajectory viewer</a> ·
   <a href="#main-results">Results</a> ·
   <a href="#framework">Framework</a> ·
@@ -18,6 +18,10 @@
 **OS-native agents manage mobile tasks from delegation through completion or cancellation.** Once you’ve booked a flight, you still have to watch for delays, decide whether you’ll miss your meeting and keep people informed. We give that work to the agent so you can reserve your attention for decisions like approving a payment.
 
 **Why does the agent need the OS?** A screen-based agent checking on a schedule can miss a delay between checks. Even with a booking API, it still needs to know *when to act* and *which task to resume*. Android delivers the delay as it happens. The agent matches it to your booking and 3 pm deadline, then uses app functions to update your secretary or rebook. Android checks permissions outside the model and asks you to approve payment.
+
+[![Six tasks share one Android phone. At 18:50, the thermostat reconnects and two tasks need attention.](docs/assets/task-timeline.png)](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase)
+
+[Explore the interactive timeline](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase) · At 18:50, the thermostat reconnects. One request authorizes setting it to 22°C. A separate request asks the agent to verify what the technician reported. Both depend on the same event.
 
 [Explore the flight example](https://qiming-zhu.github.io/OSNativeAgent-trajectories/) · [Compare recorded decisions](#demo) · [Run an evaluation](#evaluation) · [Browse the documentation](#documentation)
 

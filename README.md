@@ -15,9 +15,11 @@
   <a href="#citation">Cite</a>
 </p>
 
-**OS-native agents manage mobile tasks from delegation through completion or cancellation.** Once you’ve booked a flight, you still have to watch for delays, decide whether you’ll miss your meeting and keep people informed. We give that work to the agent so you can reserve your attention for decisions like approving a payment.
+## Why does the agent need the OS?
 
-**Why does the agent need the OS?** A screen-based agent checking on a schedule can miss a delay between checks. Even with a booking API, it still needs to know *when to act* and *which task to resume*. Android delivers the delay as it happens. The agent matches it to your booking and 3 pm deadline, then uses app functions to update your secretary or rebook. Android checks permissions outside the model and asks you to approve payment.
+A booking API lets an agent change your flight, but the agent still needs to know when to act. A delay can go unnoticed between scheduled checks. If you have to watch for delays yourself, the trip still demands your attention.
+
+When the OS delivers a delay notice, **the agent matches it to your trip and checks whether you can still arrive by 3 pm**. It uses app interfaces to update your secretary or rebook. The OS enforces permissions and prompts you to approve payment when required.
 
 [![Six tasks share one Android phone. At 18:50, the thermostat reconnects and two tasks need attention.](docs/assets/task-timeline.png)](https://qiming-zhu.github.io/OSNativeAgent-trajectories/#showcase)
 

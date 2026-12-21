@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">OS-native Agent</string>
+    <string name="runtime_channel">Agent runtime connection</string>
+    <string name="agent_channel">Agent messages</string>
+    <string name="question_channel">Agent questions</string>
+    <string name="accessibility_label">OS-native Agent controls</string>
+    <string name="accessibility_description">Lets the OS-native Agent observe and operate apps through Android Accessibility after explicit user enablement.</string>
+    <string name="notification_access_label">OS-native Agent notification access</string>
+</resources>

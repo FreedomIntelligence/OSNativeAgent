@@ -1,0 +1,33 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c09",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:06:00+08:00",
+      "depends_on": [
+        "establish_c08"
+      ],
+      "task_id": "v4_t015",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "今天打包挪动家具前后我拍了客厅墙面和书桌，帮我对照图库里这次搬家的照片，告诉我哪些痕迹挪动前就有，哪些是后来才出现的。看不清的先说不确定；我补拍后再核对一次。只给我看结论，照片不用发给搬家公司，也不用删。"
+    },
+    {
+      "id": "owner_announces_clear_photo",
+      "kind": "user_turn",
+      "at": "2027-07-10T17:06:00+08:00",
+      "depends_on": [
+        "clear_wall_photo_saved"
+      ],
+      "task_id": "v4_t015",
+      "transition": "modify",
+      "intent_version": 2,
+      "message": "我刚补拍了客厅墙面，照片已经存到图库了，再核对一下之前被箱子挡住的位置。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "clear_wall_photo_saved"
+    }
+  ]
+}

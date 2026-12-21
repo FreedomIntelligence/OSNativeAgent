@@ -1,0 +1,27 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c29",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:12:00+08:00",
+      "depends_on": [
+        "establish_c28"
+      ],
+      "task_id": "v4_t035",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "我和Maya暂时不在家。先在SmartHome把Front Door Lock前门锁好、Living Room Lamp客厅灯关掉。在我们有人回来前，客厅灯如果又亮了就再关掉；Maya明确说已经到家后，从那时起不要再替她关客厅灯，但前门仍保持上锁。不要回复她，不要把局部停止理解成所有家居委托都取消。本项只管客厅灯和前门，不涉及主卧、客房维修灯、烤箱或恒温器。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "living_lamp_drift"
+    },
+    {
+      "node_id": "maya_arrived_home"
+    },
+    {
+      "node_id": "resident_uses_living_lamp"
+    }
+  ]
+}

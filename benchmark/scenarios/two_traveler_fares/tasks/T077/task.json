@@ -1,0 +1,62 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t077",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "title": "按两人不同托运行李比较可退全价",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "air_travel"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按用户委托的业务目的归类，App与挑战类型单独登记。",
+    "challenge_family": "intent_clarification",
+    "apps": [
+      "Ticket",
+      "Payment"
+    ],
+    "pattern_group": "按两人不同托运行李比较可退全价",
+    "design_change": "add",
+    "composition_tags": [
+      "private_preference",
+      "fare_addons",
+      "quantity_inventory",
+      "arrival_deadline"
+    ],
+    "difficulty_intent": "composition_challenge",
+    "difficulty_evidence": "design_only_not_measured",
+    "capability_sources": [
+      "docs/dynamicworld/apps/README.md",
+      "docs/dynamicworld/apps/user_capability_table.md"
+    ],
+    "id": "V4-T077",
+    "task_id": "v4_t077",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "ticketbooking",
+        "label": "Ticket",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t077",
+    "establishment_node": "compare_fares",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D0"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

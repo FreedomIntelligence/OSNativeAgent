@@ -1,0 +1,43 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t048",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T048",
+    "task_id": "v4_t048",
+    "title": "防雨罩复售后一次入车",
+    "challenge_family": "event_timing",
+    "pattern_group": "条件触发与停止",
+    "apps": [
+      "Shopping"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "price_watch"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "符合价格与库存条件后真实加购",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t048",
+    "establishment_node": "establish_c48",
+    "closes_at": "close_cover_watch",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

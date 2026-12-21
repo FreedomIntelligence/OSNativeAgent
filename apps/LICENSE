@@ -1,0 +1,70 @@
+DynamicWorld App Research License
+
+Copyright (c) 2026 OS-native Agent contributors
+
+Scope: This license applies to original DynamicWorld research environment
+applications and their original synthetic data and content. It does not
+apply to OS-native Agent, Agent adapters, runtimes, the evaluation framework,
+shared Android infrastructure, or integration schemas, which remain under
+the repository's MIT License. Modules with an upstream or third-party
+license retain that license; in particular, the PhoneWorld-derived apps
+remain subject to the PhoneWorld Research License. The module inventory
+and licensing boundaries are documented in apps/README.md.
+
+Permission is granted, free of charge, to use, copy, view, modify, extend,
+and locally compile the covered software and associated original research
+content (the "Software") solely for NON-COMMERCIAL ACADEMIC RESEARCH,
+subject to the following conditions:
+
+1. ATTRIBUTION: Retain this license and all copyright and attribution
+   notices. Publications and technical reports using these applications
+   or their research environments must cite the OS-native Agent /
+   DynamicWorld work using the citation provided in the repository README.
+
+2. SOURCE REDISTRIBUTION: Source-form redistribution and public forks are
+   permitted solely for non-commercial academic research. Include this
+   license and all applicable attribution and third-party notices, and
+   clearly identify modified files as modified. Do not relicense the
+   covered Software under terms that grant commercial use.
+
+3. COMPILED ARTIFACTS: Local compilation and use of custom research APKs
+   are permitted for non-commercial academic research. Redistribution
+   of compiled APKs or other application binaries, including modified
+   or rebuilt versions, requires prior written permission from the
+   relevant copyright holders. Public hosting, release attachments,
+   mirrors, and sharing binaries with third parties are redistribution.
+   Compiled research applications must not be published to consumer
+   app stores.
+
+4. NO COMMERCIAL USE: Commercial use is not permitted without a separate
+   written license from the relevant copyright holders. This includes
+   commercial model evaluation services, paid application testing
+   services, and generating training data or training models for
+   commercial purposes.
+
+5. RESEARCH IDENTITY: These applications are controlled research
+   simulations. Retain existing research/mock identification and do not
+   present the applications as production services, official versions of
+   real products, or substitutes for real commercial applications. Do
+   not connect research mock applications to real commercial accounts,
+   payment systems, or production services.
+
+6. THIRD-PARTY MATERIAL: Dependencies, build tools, and independently
+   licensed assets retain their respective licenses and notices. This
+   license does not restrict rights granted directly under those
+   separate licenses and does not grant rights to third-party trademarks,
+   logos, photographs, or other intellectual property. No affiliation
+   with or endorsement by any third-party product owner is implied.
+
+For commercial licensing or compiled-artifact redistribution rights,
+contact the relevant copyright holders through the project's GitHub
+issue tracker. Such permission does not replace authorization required
+under any applicable upstream or third-party license.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

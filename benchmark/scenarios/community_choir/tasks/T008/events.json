@@ -1,0 +1,21 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c02",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:03:00+08:00",
+      "depends_on": [
+        "establish_c01"
+      ],
+      "task_id": "v4_t008",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "把每周日18:00到20:00的社区合唱排练记进日历，从明天7月11日开始，地点社区中心201室。场地负责人会从+15550147720发短信；临时换教室只改他说的那一次，后面的排练照旧。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "venue_message"
+    }
+  ]
+}

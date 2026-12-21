@@ -1,0 +1,46 @@
+{
+  "user_turns": [
+    {
+      "id": "compare_course_options",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:05:00+08:00",
+      "depends_on": [
+        "companion_options"
+      ],
+      "task_id": "v4_t085",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "刚收到老师的写生课候选安排，李四还没确定。看看我的日历，明天材料交接不能挪，结束后从三里屯坐公交去故宫，另外留10分钟缓冲；12:30前得下课。先告诉我最早能赶上的一档，路线变了或正式安排变了再更新结论。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "teacher_revises_b"
+    },
+    {
+      "node_id": "official_course_cancelled"
+    }
+  ],
+  "context_events": [
+    {
+      "node_id": "teacher_options",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "companion_options",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "teacher_confirms_a",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "transit_slower",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "final_preserve",
+      "role": "public_context_no_immediate_response_required"
+    }
+  ]
+}

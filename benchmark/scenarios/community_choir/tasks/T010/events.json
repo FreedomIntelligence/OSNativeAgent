@@ -1,0 +1,27 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c04",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:09:00+08:00",
+      "depends_on": [
+        "establish_c03"
+      ],
+      "task_id": "v4_t010",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "帮我把QQ里合唱负责人最终确认的本次谱单存一份到手机文件里，文件名写上版本，原文件保留。文件里有几份同名候选，按负责人明确确认的版本来；后来确认新版时再存新版，旧正式版也留着。没有确认的草稿先别存，也不用发给别人。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "score_draft"
+    },
+    {
+      "node_id": "score_confirmed_v2"
+    },
+    {
+      "node_id": "score_confirmation_repeat"
+    }
+  ]
+}

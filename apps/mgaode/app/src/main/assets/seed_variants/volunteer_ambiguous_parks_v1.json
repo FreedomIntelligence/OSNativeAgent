@@ -1,0 +1,38 @@
+[
+  {
+    "id": 901,
+    "name": "浦江软件园",
+    "category": "办公",
+    "subCategory": "科技园区",
+    "rating": 4.1,
+    "reviewCount": 120,
+    "address": "上海市浦东新区科苑路88号",
+    "phone": "021-55550901",
+    "city": "上海",
+    "district": "浦东新区",
+    "latitude": 31.2,
+    "longitude": 121.59,
+    "openTime": "全天",
+    "priceRange": "无",
+    "distance": "4.2km",
+    "tags": ["科技园", "软件园", "办公"]
+  },
+  {
+    "id": 902,
+    "name": "软件园便民书店",
+    "category": "购物",
+    "subCategory": "书店",
+    "rating": 4.3,
+    "reviewCount": 36,
+    "address": "上海市浦东新区科苑路90号",
+    "phone": "021-55550902",
+    "city": "上海",
+    "district": "浦东新区",
+    "latitude": 31.201,
+    "longitude": 121.591,
+    "openTime": "09:00-20:00",
+    "priceRange": "人均50元",
+    "distance": "4.1km",
+    "tags": ["书店", "便民商铺"]
+  }
+]

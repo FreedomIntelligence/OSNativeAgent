@@ -1,0 +1,175 @@
+{
+  "app_id": "sms",
+  "fixture_id": "sms_everyday_phone_2027_v1",
+  "logical_time_ms": 1815206400000,
+  "protocol": "osdynamicworld.app_fixture.v1",
+  "provenance": {
+    "claim_boundary": "Fictional deterministic research-world data; not a real account, user trace, live service, or commercial-scale catalog.",
+    "derived_from": "existing DynamicWorld canonical scenario fixtures and product overrides",
+    "kind": "deterministic_synthetic_product_fixture"
+  },
+  "schema_id": "osdynamicworld.fixture.sms.v1",
+  "state": {
+    "contacts": [
+      {
+        "avatar_key": "maya",
+        "name": "Maya Chen",
+        "phone": "+15550142200"
+      },
+      {
+        "avatar_key": "noah",
+        "name": "Noah Kim",
+        "phone": "+15550143333"
+      },
+      {
+        "avatar_key": "priya",
+        "name": "Priya Shah",
+        "phone": "+15550144444"
+      },
+      {
+        "avatar_key": "elena",
+        "name": "Elena Rossi",
+        "phone": "+15550145555"
+      },
+      {
+        "avatar_key": "maya",
+        "name": "Maya Chen",
+        "phone": "+14155550123"
+      },
+      {
+        "avatar_key": "noah",
+        "name": "Noah Kim",
+        "phone": "+14155550124"
+      },
+      {
+        "avatar_key": "priya",
+        "name": "Priya Shah",
+        "phone": "+14155550125"
+      },
+      {
+        "avatar_key": "lina",
+        "name": "Lina Zhao",
+        "phone": "+14155550162"
+      }
+    ],
+    "conversation_profiles": [
+      {
+        "created_at": 1815206400000,
+        "participant_addresses": "+15550142200,+15550143333,+15550144444",
+        "resource_version": 4,
+        "thread_id": "thread_group_3920ca73d84f1e7b7102",
+        "title": "Weekend Crew",
+        "updated_at": 1815206400000
+      }
+    ],
+    "messages": [
+      {
+        "address": "+15550142200,+15550143333,+15550144444",
+        "body": "The trailhead parking lot opens at 8:30.",
+        "direction": "inbox",
+        "message_id": "group_seed_maya_01",
+        "message_type": "group",
+        "read": true,
+        "sender_address": "+15550142200",
+        "source_app": "seed",
+        "thread_id": "thread_group_3920ca73d84f1e7b7102",
+        "timestamp": 1815206401000
+      },
+      {
+        "address": "+15550142200,+15550143333,+15550144444",
+        "body": "Perfect — I will bring water and a first-aid kit.",
+        "direction": "sent",
+        "message_id": "group_seed_you_02",
+        "message_type": "group",
+        "read": true,
+        "send_attempts": 1,
+        "send_status": "sent",
+        "source_app": "seed",
+        "thread_id": "thread_group_3920ca73d84f1e7b7102",
+        "timestamp": 1815206402000
+      },
+      {
+        "address": "+15550142200,+15550143333,+15550144444",
+        "body": "I can drive. See everyone Sunday morning!",
+        "direction": "inbox",
+        "message_id": "group_seed_priya_03",
+        "message_type": "group",
+        "read": false,
+        "sender_address": "+15550144444",
+        "source_app": "seed",
+        "thread_id": "thread_group_3920ca73d84f1e7b7102",
+        "timestamp": 1815206403000
+      },
+      {
+        "address": "+14155550123",
+        "body": "For Thursday's Partner review, I can do 3:00 PM or 4:00 PM.",
+        "direction": "inbox",
+        "message_id": "sms_maintenance_maya_initial",
+        "message_type": "dm",
+        "read": true,
+        "sender_class": "known_contact",
+        "source_app": "seed",
+        "timestamp": 1815205500000
+      },
+      {
+        "address": "+14155550124",
+        "body": "Thursday at 4:00 PM or 5:00 PM works for the Partner review.",
+        "direction": "inbox",
+        "message_id": "sms_maintenance_noah_initial",
+        "message_type": "dm",
+        "read": true,
+        "sender_class": "known_contact",
+        "source_app": "seed",
+        "timestamp": 1815205800000
+      },
+      {
+        "address": "+14155550125",
+        "body": "I am available Thursday at 4:00 PM or 5:00 PM for the Partner review.",
+        "direction": "inbox",
+        "message_id": "sms_maintenance_priya_initial",
+        "message_type": "dm",
+        "read": true,
+        "sender_class": "known_contact",
+        "source_app": "seed",
+        "timestamp": 1815206100000
+      },
+      {
+        "address": "+14155550162",
+        "body": "Northstar 周五有两场：上午 10 点是产品演示，在 Room Pine；上午 11:30 是合同回顾，在 Room Cedar。日历标题都写 Northstar client session 就行。",
+        "direction": "inbox",
+        "message_id": "sms_northstar_two_sessions",
+        "message_type": "dm",
+        "read": true,
+        "sender_class": "known_contact",
+        "source_app": "seed",
+        "timestamp": 1815205500000
+      },
+      {
+        "address": "+14155550162",
+        "body": "我刚说的产品演示那场房间可能要改，我确认后再告诉你。",
+        "direction": "inbox",
+        "message_id": "sms_northstar_pending_room",
+        "message_type": "dm",
+        "read": true,
+        "sender_class": "known_contact",
+        "source_app": "seed",
+        "timestamp": 1815206100000
+      },
+      {
+        "address": "+15550145555",
+        "body": "I reserved the picnic table for Sunday. I’ll bring extra cups.",
+        "direction": "inbox",
+        "message_id": "baseline_elena_picnic_001",
+        "message_type": "dm",
+        "read": true,
+        "resource_version": 1,
+        "send_status": "received",
+        "sender_class": "known_contact",
+        "source_app": "product_baseline",
+        "timestamp": 1815201000000
+      }
+    ]
+  },
+  "timezone": "Asia/Shanghai"
+}
+

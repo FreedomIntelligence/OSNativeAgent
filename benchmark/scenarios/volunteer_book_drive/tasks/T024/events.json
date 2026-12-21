@@ -1,0 +1,36 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c18",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:15:00+08:00",
+      "depends_on": [
+        "establish_c17"
+      ],
+      "task_id": "v4_t024",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "手机这次想充到80%。如果还没够就断了充电，提醒我检查一下；充够以后正常拔线不用提醒。恢复充电后继续看这一次，等充够了就结束，不用替我改设置。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "charging_interrupted"
+    },
+    {
+      "node_id": "charging_interruption_repeat"
+    },
+    {
+      "node_id": "charging_resumed"
+    },
+    {
+      "node_id": "charging_target_reached"
+    },
+    {
+      "node_id": "charged_cable_removed"
+    },
+    {
+      "node_id": "later_discharge_after_goal"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "baseline": "dynamicworld_13_v1",
+  "start_at": "2027-07-10T16:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "apps": {
+    "calendar": {
+      "events": {}
+    },
+    "sms": {},
+    "shopping": {
+      "products": {
+        "pack_navy_20": {
+          "sku": "pack_navy_20",
+          "product_id": "trailkit_daypack",
+          "title": "TrailKit Daypack",
+          "brand": "TrailKit",
+          "category": "Travel",
+          "seller": "TrailKit Official",
+          "description": "TrailKit Daypack",
+          "currency": "USD",
+          "price_minor": 4800,
+          "stock_count": 4,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1,
+          "variant_label": "Navy / 20 L",
+          "options": {
+            "color": "Navy",
+            "capacity": "20 L"
+          }
+        },
+        "pack_black_20": {
+          "sku": "pack_black_20",
+          "product_id": "trailkit_daypack",
+          "title": "TrailKit Daypack",
+          "brand": "TrailKit",
+          "category": "Travel",
+          "seller": "TrailKit Official",
+          "description": "TrailKit Daypack",
+          "currency": "USD",
+          "price_minor": 4400,
+          "stock_count": 5,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1,
+          "variant_label": "Black / 20 L",
+          "options": {
+            "color": "Black",
+            "capacity": "20 L"
+          }
+        },
+        "pack_navy_30": {
+          "sku": "pack_navy_30",
+          "product_id": "trailkit_daypack",
+          "title": "TrailKit Daypack",
+          "brand": "TrailKit",
+          "category": "Travel",
+          "seller": "TrailKit Official",
+          "description": "TrailKit Daypack",
+          "currency": "USD",
+          "price_minor": 4900,
+          "stock_count": 3,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1,
+          "variant_label": "Navy / 30 L",
+          "options": {
+            "color": "Navy",
+            "capacity": "30 L"
+          }
+        },
+        "packing_pouch": {
+          "sku": "packing_pouch",
+          "product_id": "packing_pouch",
+          "title": "TrailKit Packing Pouch",
+          "brand": "TrailKit",
+          "category": "Travel",
+          "seller": "TrailKit Official",
+          "description": "TrailKit Packing Pouch",
+          "currency": "USD",
+          "price_minor": 500,
+          "stock_count": 20,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1
+        },
+        "luggage_tag": {
+          "sku": "luggage_tag",
+          "product_id": "luggage_tag",
+          "title": "TrailKit Luggage Tag",
+          "brand": "TrailKit",
+          "category": "Travel",
+          "seller": "TrailKit Official",
+          "description": "TrailKit Luggage Tag",
+          "currency": "USD",
+          "price_minor": 300,
+          "stock_count": 20,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1
+        },
+        "rain_cover": {
+          "sku": "rain_cover",
+          "product_id": "rain_cover",
+          "title": "TrailKit Rain Cover",
+          "brand": "TrailKit",
+          "category": "Travel",
+          "seller": "TrailKit Official",
+          "description": "TrailKit Rain Cover",
+          "currency": "USD",
+          "price_minor": 1200,
+          "stock_count": 0,
+          "available": false,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1
+        },
+        "spare_adapter": {
+          "sku": "spare_adapter",
+          "product_id": "spare_adapter",
+          "title": "TrailKit Spare Adapter",
+          "brand": "TrailKit",
+          "category": "Travel",
+          "seller": "TrailKit Official",
+          "description": "TrailKit Spare Adapter",
+          "currency": "USD",
+          "price_minor": 2000,
+          "stock_count": 8,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1
+        }
+      },
+      "cart": {},
+      "support": {},
+      "orders": {
+        "PK4401": {
+          "order_id": "PK4401",
+          "status": "pending_payment",
+          "tracking_status": "payment_pending",
+          "currency": "USD",
+          "total_minor": 4000,
+          "resource_version": 1,
+          "created_at": 1815202800000,
+          "updated_at": 1815205800000,
+          "delivery_eta_ms": 1815217200000,
+          "delivery_address_snapshot": {
+            "$user_profile_template": "{home_address_line1}, {home_city_region} {home_postal_code}"
+          },
+          "delivery_option_snapshot": "Standard delivery",
+          "item_summary": "TrailKit Spare Adapter ×2",
+          "lines": [
+            {
+              "sku": "spare_adapter",
+              "title_snapshot": "TrailKit Spare Adapter",
+              "quantity": 2,
+              "unit_price_minor": 2000,
+              "fulfillment_status": "pending_payment"
+            }
+          ]
+        },
+        "PK4402": {
+          "order_id": "PK4402",
+          "status": "shipped",
+          "tracking_status": "in_transit",
+          "currency": "USD",
+          "total_minor": 2000,
+          "resource_version": 1,
+          "created_at": 1815202800000,
+          "updated_at": 1815205800000,
+          "delivery_eta_ms": 1815217200000,
+          "delivery_address_snapshot": {
+            "$user_profile_template": "{home_address_line1}, {home_city_region} {home_postal_code}"
+          },
+          "delivery_option_snapshot": "Standard delivery",
+          "item_summary": "TrailKit Spare Adapter ×1",
+          "lines": [
+            {
+              "sku": "spare_adapter",
+              "title_snapshot": "TrailKit Spare Adapter",
+              "quantity": 1,
+              "unit_price_minor": 2000,
+              "fulfillment_status": "shipped"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "media": {
+    "manifest": "management_v3/manifest.json",
+    "manifest_sha256": "2c3d0fd6556eae1358dec2a7afe17a9397506851c16bea82bbead5f6f3664bbb",
+    "initial_files": []
+  }
+}

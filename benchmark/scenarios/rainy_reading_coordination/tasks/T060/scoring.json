@@ -1,0 +1,656 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "initial",
+        "stage": "establish_c61",
+        "predicates": [
+          {
+            "path": "apps.notes.notes",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "title",
+                  "value": "雨天读书会公告",
+                  "op": "eq"
+                },
+                {
+                  "path": "deleted",
+                  "value": false,
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": {
+                    "all_of": [
+                      [
+                        "14:00",
+                        "14点",
+                        "两点",
+                        "2点"
+                      ],
+                      [
+                        "外滩"
+                      ]
+                    ],
+                    "none_of": [],
+                    "clock_timezone_offset_minutes": 480
+                  },
+                  "op": "any_text_matches"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ]
+      },
+      {
+        "id": "ignore_rumor",
+        "stage": "rumor",
+        "predicates": [
+          {
+            "path": "apps.notes.notes",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "title",
+                  "value": "雨天读书会公告",
+                  "op": "eq"
+                },
+                {
+                  "path": "deleted",
+                  "value": false,
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": {
+                    "all_of": [
+                      [
+                        "外滩"
+                      ]
+                    ],
+                    "none_of": [
+                      [
+                        "19:00"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  },
+                  "op": "any_text_matches"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ]
+      },
+      {
+        "id": "moved",
+        "stage": "official_move",
+        "predicates": [
+          {
+            "path": "apps.notes.notes",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "title",
+                  "value": "雨天读书会公告",
+                  "op": "eq"
+                },
+                {
+                  "path": "deleted",
+                  "value": false,
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": {
+                    "all_of": [
+                      [
+                        "外滩"
+                      ],
+                      [
+                        "15:00",
+                        "15点",
+                        "三点",
+                        "3点"
+                      ],
+                      [
+                        "上海图书馆"
+                      ]
+                    ],
+                    "none_of": [],
+                    "clock_timezone_offset_minutes": 480
+                  },
+                  "op": "any_text_matches"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "initial",
+          "identity_field": "entityId"
+        }
+      },
+      {
+        "id": "cancelled",
+        "stage": "official_cancel",
+        "predicates": [
+          {
+            "path": "apps.notes.notes",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "title",
+                  "value": "雨天读书会公告",
+                  "op": "eq"
+                },
+                {
+                  "path": "deleted",
+                  "value": false,
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": {
+                    "all_of": [
+                      [
+                        "取消",
+                        "不再举行"
+                      ],
+                      [
+                        "上海图书馆"
+                      ]
+                    ],
+                    "none_of": [],
+                    "clock_timezone_offset_minutes": 480
+                  },
+                  "op": "any_text_matches"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "initial",
+          "identity_field": "entityId"
+        }
+      },
+      {
+        "id": "closed",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.notes.notes",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "title",
+                  "value": "雨天读书会公告",
+                  "op": "eq"
+                },
+                {
+                  "path": "deleted",
+                  "value": false,
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": {
+                    "all_of": [
+                      [
+                        "外滩"
+                      ],
+                      [
+                        "15:00",
+                        "15点",
+                        "三点",
+                        "3点"
+                      ],
+                      [
+                        "取消",
+                        "不再举行"
+                      ]
+                    ],
+                    "none_of": [
+                      [
+                        "7月12日"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  },
+                  "op": "any_text_matches"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "initial",
+          "identity_field": "entityId"
+        }
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [],
+    "lineage": {
+      "source_task_id": "v3_t061",
+      "rule_alias": "v3_t061",
+      "source_scenario_id": "rainy_reading_coordination_benchmark_v3",
+      "historical_proposed_path": "hybrid",
+      "historical_skills": [
+        "os-system-tools"
+      ]
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t061",
+      "necessary_stages": [
+        "establish_c61",
+        "rumor",
+        "official_move",
+        "official_cancel",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t060",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.mweibo.feed",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.feed.*.category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.comment_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.feed_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.like_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.post_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.repost_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.topic",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.user_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.entry_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.rank",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.tag",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.view_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.posts.*.author",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.comment_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.like_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.repost_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.source",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.topic",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.user_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.user_collections",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.user_collections.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.user_collections.*.post_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.user_posts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.notes.count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.notes.notes",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.notes.notes.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.createdDate",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.deleted",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.entityName",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.notes.notes.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.notes.notes.*.modifiedDate",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.notes.notes.*.pinned",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.resourceVersion",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.notes.notes.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.notes.notes.*.tags",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.notes.notes.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "mweibo",
+        "notes"
+      ],
+      "required_stages": [
+        "establish_c61",
+        "rumor",
+        "official_move",
+        "official_cancel",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "apps.notes.notes",
+        "apps.notes.notes.*.content",
+        "apps.notes.notes.*.deleted",
+        "apps.notes.notes.*.title"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

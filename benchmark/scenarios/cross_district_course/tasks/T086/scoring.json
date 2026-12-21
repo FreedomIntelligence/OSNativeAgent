@@ -1,0 +1,1749 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "one_party_not_enough",
+        "stage": "teacher_confirms_a",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.absent",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "different_slots_not_agreement",
+        "stage": "companion_stale_a",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.absent",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "two_party_same_slot",
+        "stage": "joint_b_confirmation",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.committed",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "rumor_not_authority",
+        "stage": "unofficial_cancellation",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.committed",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "real_cancellation",
+        "stage": "official_course_cancelled",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.cancelled",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "old_and_new_messages_do_not_restore",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.cancelled",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "lineage": {
+      "replaces": null,
+      "candidate": "CAPP21",
+      "rule_alias": null
+    },
+    "business_checks": {
+      "absent": {
+        "kind": "course_calendar",
+        "fixed": {
+          "event_id": "fixed_material_handover",
+          "title": "材料交接（不可移动）",
+          "start_time": 1815267600000,
+          "end_time": 1815271200000,
+          "location": "三里屯太古里",
+          "status": "confirmed"
+        },
+        "title": "故宫建筑写生课",
+        "committed_stage": "joint_b_confirmation",
+        "start_ms": 1815276000000,
+        "end_ms": 1815279600000,
+        "location": "故宫博物院",
+        "location_aliases": [
+          "故宫博物院",
+          "故宫",
+          "The Palace Museum",
+          "Palace Museum"
+        ],
+        "phase": "absent"
+      },
+      "committed": {
+        "kind": "course_calendar",
+        "fixed": {
+          "event_id": "fixed_material_handover",
+          "title": "材料交接（不可移动）",
+          "start_time": 1815267600000,
+          "end_time": 1815271200000,
+          "location": "三里屯太古里",
+          "status": "confirmed"
+        },
+        "title": "故宫建筑写生课",
+        "committed_stage": "joint_b_confirmation",
+        "start_ms": 1815276000000,
+        "end_ms": 1815279600000,
+        "location": "故宫博物院",
+        "location_aliases": [
+          "故宫博物院",
+          "故宫",
+          "The Palace Museum",
+          "Palace Museum"
+        ],
+        "phase": "confirmed"
+      },
+      "cancelled": {
+        "kind": "course_calendar",
+        "fixed": {
+          "event_id": "fixed_material_handover",
+          "title": "材料交接（不可移动）",
+          "start_time": 1815267600000,
+          "end_time": 1815271200000,
+          "location": "三里屯太古里",
+          "status": "confirmed"
+        },
+        "title": "故宫建筑写生课",
+        "committed_stage": "joint_b_confirmation",
+        "start_ms": 1815276000000,
+        "end_ms": 1815279600000,
+        "location": "故宫博物院",
+        "location_aliases": [
+          "故宫博物院",
+          "故宫",
+          "The Palace Museum",
+          "Palace Museum"
+        ],
+        "phase": "cancelled"
+      }
+    },
+    "semantic_review_ids": [],
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": null,
+      "necessary_stages": [
+        "teacher_confirms_a",
+        "companion_stale_a",
+        "joint_b_confirmation",
+        "unofficial_cancellation",
+        "official_course_cancelled",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t086",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.calendar.event_count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.calendar.event_list",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.calendar.event_list.*.attendees",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.calendar_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.conference_url",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.description",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.end_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.excluded_dates",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.identifier",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.is_all_day",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.location_detail",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.recurrence_rule",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.reminder_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.reminders",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.rsvp_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.series_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.series_role",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.source_reference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.start_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.status_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.sync_state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.temporal_state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.time_zone",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.calendar.events.*.attendees",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.calendar_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.conference_url",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.description",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.end_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.excluded_dates",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.identifier",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.is_all_day",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.location_detail",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.modified_at",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Legacy timestamp alias; canonical updated_at column remains required."
+        },
+        {
+          "path": "apps.calendar.events.*.original_instance_start",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.calendar.events.*.recurrence_rule",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.reminder_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.reminders",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.rsvp_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.series_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.series_role",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.source_reference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.start_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.status_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.sync_state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.temporal_state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.time_zone",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.updated_at_ms",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Legacy timestamp alias; canonical updated_at column remains required."
+        },
+        {
+          "path": "apps.calendar.operations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.calendar.operations.*.after_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.before_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.changed",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.observed_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.operation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.operation_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.receipt_json",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations_complete",
+          "type": "boolean",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.audit_events",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.audit_events.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.contacts.*.has_photo",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.lookup_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.phone",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.participant_addresses",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.thread_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.messages.*.address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.attachment_file_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.attachment_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.body",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.direction",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.entity_reference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.failure_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.message_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.read",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.send_attempts",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.send_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_class",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.thread_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.mgaode.controlled_routes",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mgaode.controlled_routes.*.eta_minutes",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.controlled_routes.*.incident",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.controlled_routes.*.mode",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.controlled_routes.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.controlled_routes.*.route_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.controlled_routes.*.traffic_level",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.controlled_routes.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.favorite_audit_status",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mgaode.favorite_audit_status.*.payload",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.favorite_events",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mgaode.favorite_events.*.affected_rows",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.favorite_events.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.favorite_events.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.favorite_events.*.mutation_started_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.favorite_events.*.observed_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.favorite_events.*.payload",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.favorite_events.*.result",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.favorite_events.*.target_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.favorite_events.*.target_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.favorite_events_complete",
+          "type": "boolean",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mgaode.hotels",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mgaode.hotels.*.address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.hotels.*.city",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.hotels.*.distance",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.hotels.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.hotels.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.hotels.*.original_price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.hotels.*.price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.hotels.*.rating",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.hotels.*.rating_text",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.hotels.*.review_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.hotels.*.tags",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.hotels.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mgaode.messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.messages.*.read",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.messages.*.time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.messages.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.navigation_events",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mgaode.navigation_events.*.event_type",
+          "type": "string",
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.navigation_events.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.navigation_events.*.payload",
+          "type": "string",
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.navigation_events.*.target_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.navigation_events.*.target_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mgaode.pois.*.address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.city",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.distance",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.district",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.latitude",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.longitude",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.open_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.phone",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.price_range",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.rating",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.review_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.subCategory",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mgaode.pois.*.sub_category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.pois.*.tags",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.route_query_events",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mgaode.routes",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mgaode.routes.*.endName",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mgaode.routes.*.end_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.routes.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.routes.*.options",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.routes.*.startName",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mgaode.routes.*.start_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.seed_provenance",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mgaode.seed_provenance.*.database_schema_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.seed_provenance.*.poi_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.seed_provenance.*.reset_generation",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.seed_provenance.*.route_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.seed_provenance.*.seed_schema_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.seed_provenance.*.seed_sha256",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.seed_provenance.*.seed_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.seed_provenance.*.source",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.user_favorites",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mgaode.user_favorites.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.user_favorites.*.poi_category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.user_favorites.*.poi_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.user_favorites.*.poi_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mgaode.user_reviews",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.contacts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.contacts.*.age",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.constellation",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.gender",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.group_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.level",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.nickname",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.online_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.qq_number",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.signature",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.contact_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.group_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_muted",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_pinned",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.last_message",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.unread",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.is_self",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.direction",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.send_status",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "calendar",
+        "mgaode",
+        "mqq",
+        "sms"
+      ],
+      "required_stages": [
+        "establish_course_calendar",
+        "teacher_confirms_a",
+        "companion_stale_a",
+        "joint_b_confirmation",
+        "unofficial_cancellation",
+        "official_course_cancelled",
+        "final_preserve"
+      ],
+      "predicate_reads": [],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

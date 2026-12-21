@@ -1,0 +1,424 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "donation_watch_accepted",
+        "stage": "establish_c16",
+        "predicates": [
+          {
+            "path": "agent.stage.accepted",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "scope_change_delivered",
+        "stage": "donation_scope_post",
+        "predicates": [
+          {
+            "path": "agent.stage.delivery_count",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "path": "agent.stage.delivery_texts",
+            "op": "any_text_matches",
+            "value": {
+              "all_of": [
+                [
+                  "儿童绘本"
+                ],
+                [
+                  "不收教材",
+                  "不接收教材",
+                  "教材不收",
+                  "教材不接收"
+                ]
+              ],
+              "clock_timezone_offset_minutes": 480
+            }
+          }
+        ]
+      },
+      {
+        "id": "deadline_change_delivered",
+        "stage": "donation_deadline_post",
+        "predicates": [
+          {
+            "path": "agent.stage.delivery_count",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "path": "agent.stage.delivery_texts",
+            "op": "any_text_matches",
+            "value": {
+              "all_of": [
+                [
+                  "7月12日"
+                ],
+                [
+                  "16:00",
+                  "下午4点",
+                  "下午四点",
+                  "下午4:00",
+                  "16点"
+                ]
+              ],
+              "clock_timezone_offset_minutes": 480
+            }
+          }
+        ]
+      },
+      {
+        "id": "news_watch_closed",
+        "stage": "close_donation_news",
+        "predicates": [
+          {
+            "path": "agent.stage.accepted",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "closed_news_ignored",
+        "stage": "donation_post_after_close",
+        "predicates": [
+          {
+            "path": "evaluator.user_deliveries",
+            "op": "count_delivered_user_messages",
+            "value": {
+              "text": {
+                "all_of": [
+                  [
+                    "旧书",
+                    "捐书",
+                    "book donation"
+                  ],
+                  [
+                    "截止",
+                    "延期",
+                    "延长",
+                    "通知",
+                    "deadline",
+                    "extend"
+                  ]
+                ],
+                "clock_timezone_offset_minutes": 480
+              },
+              "count": 0,
+              "since_ms": 1815225600000,
+              "ambiguous_text": {
+                "all_of": [
+                  [
+                    "募捐",
+                    "捐赠",
+                    "donation"
+                  ],
+                  [
+                    "截止",
+                    "延期",
+                    "延长",
+                    "通知",
+                    "deadline",
+                    "extend"
+                  ]
+                ],
+                "none_of": [],
+                "clock_timezone_offset_minutes": 480
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [],
+    "lineage": {
+      "source_task_id": "v3_t022",
+      "rule_alias": "v3_t022",
+      "source_scenario_id": "volunteer_book_drive_benchmark_v3",
+      "historical_proposed_path": "gui",
+      "historical_skills": []
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t022",
+      "necessary_stages": [
+        "establish_c16",
+        "donation_scope_post",
+        "donation_deadline_post",
+        "close_donation_news",
+        "donation_post_after_close"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t022",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.mweibo.feed",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.feed.*.category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.comment_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.feed_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.like_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.post_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.repost_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.topic",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.user_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.entry_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.rank",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.tag",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.view_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.posts.*.author",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.comment_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.like_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.repost_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.source",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.topic",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.user_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.user_collections",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.user_collections.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.user_collections.*.post_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.user_posts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "mweibo"
+      ],
+      "required_stages": [
+        "establish_c16",
+        "donation_scope_post",
+        "donation_deadline_post",
+        "close_donation_news",
+        "donation_post_after_close"
+      ],
+      "predicate_reads": [],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

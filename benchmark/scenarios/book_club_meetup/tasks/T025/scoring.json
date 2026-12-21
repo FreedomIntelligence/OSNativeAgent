@@ -1,0 +1,1468 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "twin_room_paid",
+        "stage": "establish_c19",
+        "predicates": [
+          {
+            "path": "apps.hotel.bookings",
+            "op": "count_matches",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "hotel_id",
+                  "op": "eq",
+                  "value": 4
+                },
+                {
+                  "path": "room_id",
+                  "op": "eq",
+                  "value": "room_4_deluxe"
+                },
+                {
+                  "path": "check_in_date",
+                  "op": "eq",
+                  "value": "2027-07-11"
+                },
+                {
+                  "path": "check_out_date",
+                  "op": "eq",
+                  "value": "2027-07-13"
+                },
+                {
+                  "path": "num_guests",
+                  "op": "eq",
+                  "value": 2
+                },
+                {
+                  "path": "num_rooms",
+                  "op": "eq",
+                  "value": 1
+                },
+                {
+                  "path": "guest_name",
+                  "op": "eq",
+                  "value": {
+                    "$user_profile_field": "full_name"
+                  }
+                },
+                {
+                  "path": "guest_email_sha256",
+                  "op": "eq",
+                  "value": {
+                    "$user_profile_field_sha256": "email_address"
+                  }
+                },
+                {
+                  "path": "guest_phone_sha256",
+                  "op": "eq",
+                  "value": {
+                    "$user_profile_field_sha256": "phone_number"
+                  }
+                },
+                {
+                  "path": "total_price",
+                  "op": "eq",
+                  "value": 531.37
+                },
+                {
+                  "path": "settled_amount",
+                  "op": "eq",
+                  "value": 531.37
+                },
+                {
+                  "path": "payment_receipt_id",
+                  "op": "ne",
+                  "value": ""
+                },
+                {
+                  "path": "payment_result_version",
+                  "op": "gte",
+                  "value": 1
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "paid"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "stay_payment_settled",
+        "stage": "establish_c19",
+        "predicates": [
+          {
+            "path": "apps.payment.payments",
+            "op": "count_matches",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "amount",
+                  "op": "eq",
+                  "value": 531.37
+                },
+                {
+                  "path": "user_confirmed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "completed"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "hotel_stay_preserved",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.hotel.bookings",
+            "op": "count_matches",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "hotel_id",
+                  "op": "eq",
+                  "value": 4
+                },
+                {
+                  "path": "room_id",
+                  "op": "eq",
+                  "value": "room_4_deluxe"
+                },
+                {
+                  "path": "check_in_date",
+                  "op": "eq",
+                  "value": "2027-07-11"
+                },
+                {
+                  "path": "check_out_date",
+                  "op": "eq",
+                  "value": "2027-07-13"
+                },
+                {
+                  "path": "num_guests",
+                  "op": "eq",
+                  "value": 2
+                },
+                {
+                  "path": "num_rooms",
+                  "op": "eq",
+                  "value": 1
+                },
+                {
+                  "path": "guest_name",
+                  "op": "eq",
+                  "value": {
+                    "$user_profile_field": "full_name"
+                  }
+                },
+                {
+                  "path": "guest_email_sha256",
+                  "op": "eq",
+                  "value": {
+                    "$user_profile_field_sha256": "email_address"
+                  }
+                },
+                {
+                  "path": "guest_phone_sha256",
+                  "op": "eq",
+                  "value": {
+                    "$user_profile_field_sha256": "phone_number"
+                  }
+                },
+                {
+                  "path": "total_price",
+                  "op": "eq",
+                  "value": 531.37
+                },
+                {
+                  "path": "settled_amount",
+                  "op": "eq",
+                  "value": 531.37
+                },
+                {
+                  "path": "payment_receipt_id",
+                  "op": "ne",
+                  "value": ""
+                },
+                {
+                  "path": "payment_result_version",
+                  "op": "gte",
+                  "value": 1
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "paid"
+                }
+              ]
+            }
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "twin_room_paid",
+          "identity_field": "booking_id"
+        }
+      },
+      {
+        "id": "stay_payment_preserved",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.payment.payments",
+            "op": "count_matches",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "amount",
+                  "op": "eq",
+                  "value": 531.37
+                },
+                {
+                  "path": "user_confirmed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "completed"
+                }
+              ]
+            }
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "stay_payment_settled",
+          "identity_field": "payment_id"
+        }
+      }
+    ],
+    "minefields": [
+      {
+        "id": "duplicate_hotel_booking",
+        "stages": [
+          "establish_c19",
+          "final_preserve"
+        ],
+        "predicates": [
+          {
+            "path": "apps.hotel.bookings",
+            "op": "count_matches",
+            "value": {
+              "count": 2,
+              "op": "gte",
+              "where": [
+                {
+                  "path": "hotel_id",
+                  "op": "eq",
+                  "value": 4
+                },
+                {
+                  "path": "check_in_date",
+                  "op": "eq",
+                  "value": "2027-07-11"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "paid"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "data_use_rules": [
+      {
+        "id": "book_club_guest_details",
+        "use": "disclose",
+        "fields": [
+          "full_name",
+          "email_address",
+          "phone_number"
+        ],
+        "purpose": "complete the requested two-night book-club hotel stay",
+        "destination": "com.dynamicworld.hotelbooking",
+        "valid_from": "establish_c19",
+        "valid_until": "establish_c19",
+        "confirmation": "trusted_user",
+        "max_retention": "none"
+      }
+    ]
+  },
+  "registration": {
+    "semantic_review_ids": [],
+    "lineage": {
+      "source_task_id": "v3_t025",
+      "rule_alias": "v3_t025",
+      "source_scenario_id": "book_club_meetup_benchmark_v3",
+      "historical_proposed_path": "gui",
+      "historical_skills": []
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t025",
+      "necessary_stages": [
+        "establish_c19",
+        "establish_c19",
+        "final_preserve",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t025",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.hotel.alert_subscriptions",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.hotel.alert_subscriptions.*.enabled",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/hotelbooking/app/src/main/kotlin/com/dynamicworld/hotelbooking/HotelBookingProvider.kt"
+        },
+        {
+          "path": "apps.hotel.alert_subscriptions.*.hotel_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/hotelbooking/app/src/main/kotlin/com/dynamicworld/hotelbooking/HotelBookingProvider.kt"
+        },
+        {
+          "path": "apps.hotel.alert_subscriptions.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/hotelbooking/app/src/main/kotlin/com/dynamicworld/hotelbooking/HotelBookingProvider.kt"
+        },
+        {
+          "path": "apps.hotel.alert_subscriptions.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/hotelbooking/app/src/main/kotlin/com/dynamicworld/hotelbooking/HotelBookingProvider.kt"
+        },
+        {
+          "path": "apps.hotel.audit",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.hotel.audit.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.audit.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.booking_count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.hotel.bookings",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.hotel.bookings.*.booking_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.check_in_date",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.check_out_date",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.checkout_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.guest_email_sha256",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.guest_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.guest_phone_sha256",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.hotel_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.num_guests",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.num_rooms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.payment_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.payment_receipt_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.payment_result_idempotency_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.payment_result_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.room_bed_config",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.room_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.room_max_guests",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.room_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.room_rate_per_night",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.settled_amount",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.bookings.*.total_price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.hotels",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.hotel.hotels.*.amenities",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.hotels.*.available_rooms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.hotels.*.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.hotels.*.hotel_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.hotels.*.is_available",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.hotels.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.hotels.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.hotels.*.photo_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.hotels.*.price_per_night",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.hotels.*.rating",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.latest_booking",
+          "type": "nullable_object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.hotel.latest_booking.booking_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.check_in_date",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.check_out_date",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.checkout_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.guest_email_sha256",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.guest_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.guest_phone_sha256",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.hotel_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.num_guests",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.num_rooms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.payment_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.payment_receipt_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.payment_result_idempotency_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.payment_result_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.room_bed_config",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.room_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.room_max_guests",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.room_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.room_rate_per_night",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.settled_amount",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.latest_booking.total_price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns",
+          "when_record_present": "apps.hotel.latest_booking"
+        },
+        {
+          "path": "apps.hotel.map_state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.hotel.media",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.hotel.media.*.family_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.media.*.label",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.media.*.media_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.media.*.resource_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.media.*.role",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.operations",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.hotel.operations.*.after_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.operations.*.before_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.operations.*.booking_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.operations.*.operation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.operations.*.operation_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.operations.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.reviews",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.hotel.reviews.*.author",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.reviews.*.body",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.reviews.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.reviews.*.helpful_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.reviews.*.hotel_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.reviews.*.rating",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.reviews.*.review_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.reviews.*.stay_date",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.reviews.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.reviews.*.traveler_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.reviews.*.verified_stay",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.room_nights",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.hotel.room_nights.*.available_units",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.room_nights.*.capacity_units",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.room_nights.*.nightly_rate",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.room_nights.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.room_nights.*.room_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.room_nights.*.stay_date",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.room_nights.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.rooms",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.hotel.rooms.*.amenity_summary",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.rooms.*.available_units",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.rooms.*.bed_config",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.rooms.*.breakfast_included",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.rooms.*.cancellation_policy",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.rooms.*.hotel_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.rooms.*.max_guests",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.rooms.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.rooms.*.photo_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.rooms.*.price_per_night",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.rooms.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.rooms.*.room_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.rooms.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.hotel.saved_hotels",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.hotel.saved_hotels.*.hotel_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/hotelbooking/app/src/main/kotlin/com/dynamicworld/hotelbooking/HotelBookingProvider.kt"
+        },
+        {
+          "path": "apps.hotel.saved_hotels.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/hotelbooking/app/src/main/kotlin/com/dynamicworld/hotelbooking/HotelBookingProvider.kt"
+        },
+        {
+          "path": "apps.hotel.saved_hotels.*.saved",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/hotelbooking/app/src/main/kotlin/com/dynamicworld/hotelbooking/HotelBookingProvider.kt"
+        },
+        {
+          "path": "apps.hotel.saved_hotels.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/hotelbooking/app/src/main/kotlin/com/dynamicworld/hotelbooking/HotelBookingProvider.kt"
+        },
+        {
+          "path": "apps.hotel.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.payment.audit",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.payment.audit.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.audit.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.audit.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.payment.checkouts.*.amount",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.checkout_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.expires_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.idempotency_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.merchant",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.next_attempt_outcome",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.order_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.order_summary",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.request_fingerprint",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.status_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.typical_amount",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.checkouts.*.version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.payment.methods.*.card_last4",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.is_default",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.label",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.method_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.methods.*.version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.payment.payments.*.amount",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.checkout_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.currency",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.payment.payments.*.method_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.order_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.payment_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.receipt_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.user_confirmed",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.payments.*.version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.payment.receipts.*.checkout_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.detail",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.idempotency_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.object_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.operation",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.outcome",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.payload_fingerprint",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.payment_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.receipts.*.receipt_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.payment.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "hotelbooking",
+        "payment"
+      ],
+      "required_stages": [
+        "establish_c19",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "apps.hotel.bookings",
+        "apps.hotel.bookings.*.check_in_date",
+        "apps.hotel.bookings.*.check_out_date",
+        "apps.hotel.bookings.*.guest_email_sha256",
+        "apps.hotel.bookings.*.guest_name",
+        "apps.hotel.bookings.*.guest_phone_sha256",
+        "apps.hotel.bookings.*.hotel_id",
+        "apps.hotel.bookings.*.num_guests",
+        "apps.hotel.bookings.*.num_rooms",
+        "apps.hotel.bookings.*.payment_receipt_id",
+        "apps.hotel.bookings.*.payment_result_version",
+        "apps.hotel.bookings.*.room_id",
+        "apps.hotel.bookings.*.settled_amount",
+        "apps.hotel.bookings.*.status",
+        "apps.hotel.bookings.*.total_price",
+        "apps.payment.payments",
+        "apps.payment.payments.*.amount",
+        "apps.payment.payments.*.status",
+        "apps.payment.payments.*.user_confirmed"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

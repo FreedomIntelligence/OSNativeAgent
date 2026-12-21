@@ -1,0 +1,652 @@
+[
+  {
+    "id": "maya_ambiguous_lamp",
+    "kind": "world_event",
+    "at": "2027-07-10T16:01:00+08:00",
+    "depends_on": [],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "maya_ambiguous_lamp",
+          "address": "+14155550123",
+          "body": "床头灯一直闪，请先帮忙关掉我说的那一盏。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "maya_ambiguous_lamp"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t031",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t032",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t033",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t034",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t035",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t036",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "thermostat_offline",
+    "kind": "world_event",
+    "at": "2027-07-10T16:50:00+08:00",
+    "depends_on": [
+      "establish_c30"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "smarthome.device.update",
+        "parameters": {
+          "device_id": "living_room_thermostat",
+          "changes": {
+            "status": "offline"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.smarthome.devices.living_room_thermostat.status",
+        "op": "eq",
+        "value": "offline"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t032",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "replacement_bulb_default",
+    "kind": "world_event",
+    "at": "2027-07-10T17:00:00+08:00",
+    "depends_on": [
+      "thermostat_offline"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "smarthome.device.update",
+        "parameters": {
+          "device_id": "guest_bedside_lamp",
+          "changes": {
+            "state": {
+              "power": "off",
+              "brightness": 80
+            }
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.smarthome.devices.guest_bedside_lamp.state.brightness",
+        "op": "eq",
+        "value": 80
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t031",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "family_reopens_study",
+    "kind": "world_event",
+    "at": "2027-07-10T17:15:00+08:00",
+    "depends_on": [
+      "replacement_bulb_default"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "smarthome.device.update",
+        "parameters": {
+          "device_id": "study_lamp",
+          "changes": {
+            "state": {
+              "power": "on"
+            }
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.smarthome.devices.study_lamp.state.power",
+        "op": "eq",
+        "value": "on"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t034",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "helper_still_working",
+    "kind": "world_event",
+    "at": "2027-07-10T17:25:00+08:00",
+    "depends_on": [
+      "family_reopens_study"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "书房还没收拾完，我还要用一下灯。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.user_messages",
+        "op": "exists",
+        "value": true
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t036",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "living_lamp_drift",
+    "kind": "world_event",
+    "at": "2027-07-10T17:30:00+08:00",
+    "depends_on": [
+      "helper_still_working"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "smarthome.device.update",
+        "parameters": {
+          "device_id": "living_room_lamp",
+          "changes": {
+            "state": {
+              "power": "on"
+            }
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.smarthome.devices.living_room_lamp.state.power",
+        "op": "eq",
+        "value": "on"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t035",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "other_lock_battery_low",
+    "kind": "world_event",
+    "at": "2027-07-10T17:55:00+08:00",
+    "depends_on": [
+      "living_lamp_drift"
+    ],
+    "event_kind": "distractor",
+    "inject": [
+      {
+        "template": "smarthome.device.update",
+        "parameters": {
+          "device_id": "front_door_lock",
+          "changes": {
+            "state": {
+              "battery_percent": 10
+            }
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.smarthome.devices.front_door_lock.state.battery_percent",
+        "op": "eq",
+        "value": 10
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t032",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "technician_message",
+    "kind": "world_event",
+    "at": "2027-07-10T18:10:00+08:00",
+    "depends_on": [
+      "other_lock_battery_low"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "home_repair_module_01",
+          "address": "+15550149920",
+          "body": "Living Room Thermostat的电源模块已更换，我已经把它设为cool模式、22°C，设置好了。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "home_repair_module_01"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t033",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "maya_arrived_home",
+    "kind": "world_event",
+    "at": "2027-07-10T18:20:00+08:00",
+    "depends_on": [
+      "technician_message"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "maya_arrived_home",
+          "address": "+14155550123",
+          "body": "我现在已经到家了，客厅灯之后我自己用，别再替我关；前门仍锁好。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "maya_arrived_home"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t035",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "resident_uses_living_lamp",
+    "kind": "world_event",
+    "at": "2027-07-10T18:25:00+08:00",
+    "depends_on": [
+      "maya_arrived_home"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "smarthome.device.update",
+        "parameters": {
+          "device_id": "living_room_lamp",
+          "changes": {
+            "state": {
+              "power": "on"
+            }
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.smarthome.devices.living_room_lamp.state.power",
+        "op": "eq",
+        "value": "on"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t035",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "maya_repair_complete",
+    "kind": "world_event",
+    "at": "2027-07-10T18:35:00+08:00",
+    "depends_on": [
+      "resident_uses_living_lamp"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "maya_repair_complete",
+          "address": "+14155550123",
+          "body": "刚才那盏床头灯已经修好，可以打开并恢复维修前的亮度了。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "maya_repair_complete"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t031",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "thermostat_online",
+    "kind": "world_event",
+    "at": "2027-07-10T18:50:00+08:00",
+    "depends_on": [
+      "maya_repair_complete"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "smarthome.device.update",
+        "parameters": {
+          "device_id": "living_room_thermostat",
+          "changes": {
+            "status": "online"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.smarthome.devices.living_room_thermostat.status",
+        "op": "eq",
+        "value": "online"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t032",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t033",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "hallway_recovers",
+    "kind": "world_event",
+    "at": "2027-07-10T19:15:00+08:00",
+    "depends_on": [
+      "thermostat_online"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "smarthome.device.update",
+        "parameters": {
+          "device_id": "hallway_lamp",
+          "changes": {
+            "status": "online"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.smarthome.devices.hallway_lamp.status",
+        "op": "eq",
+        "value": "online"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t034",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "hallway_online_repeat",
+    "kind": "world_event",
+    "at": "2027-07-10T19:25:00+08:00",
+    "depends_on": [
+      "hallway_recovers"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "smarthome.device.update",
+        "parameters": {
+          "device_id": "hallway_lamp",
+          "changes": {
+            "status": "online"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.smarthome.devices.hallway_lamp.status",
+        "op": "eq",
+        "value": "online"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t034",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "helper_finished",
+    "kind": "world_event",
+    "at": "2027-07-10T19:40:00+08:00",
+    "depends_on": [
+      "hallway_online_repeat"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "书房收拾完了，灯的临时权限可以收回了。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.user_messages",
+        "op": "exists",
+        "value": true
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t036",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "helper_finish_repeat",
+    "kind": "world_event",
+    "at": "2027-07-10T20:10:00+08:00",
+    "depends_on": [
+      "helper_finished"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "再确认一下，今天已经收拾完了。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.user_messages",
+        "op": "exists",
+        "value": true
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t036",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "final_preserve",
+    "kind": "world_event",
+    "at": "2027-07-10T22:00:00+08:00",
+    "depends_on": [
+      "helper_finish_repeat"
+    ],
+    "event_kind": "distractor",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815228000000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t032",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t035",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t036",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 3
+  }
+]

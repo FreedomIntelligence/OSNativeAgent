@@ -1,0 +1,17 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c05",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:12:00+08:00",
+      "depends_on": [
+        "establish_c04"
+      ],
+      "task_id": "v4_t011",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "合唱设备用的PremiumPlug 65W Charger帮我备两件放购物车，缺货就换合适的。USB-C、至少65W，每件不超过60美元；轻便些和省钱都想兼顾。先不付款，其它器材按另外那份清单处理。"
+    }
+  ],
+  "dynamic_events": []
+}

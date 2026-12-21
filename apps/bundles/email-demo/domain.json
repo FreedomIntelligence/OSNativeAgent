@@ -1,0 +1,928 @@
+{
+  "schema_version": 1,
+  "app_id": "email",
+  "id": "office.email",
+  "version": "0.2.0",
+  "commands": [
+    {
+      "id": "email.save_draft.v1",
+      "exposure": "public",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "draft_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "cc": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "bcc": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "attachment_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "operation_id",
+          "expected_version",
+          "draft_id",
+          "to",
+          "cc",
+          "bcc",
+          "subject",
+          "body",
+          "attachment_ids"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "succeeded",
+              "failed",
+              "unknown",
+              "conflict"
+            ]
+          },
+          "entity_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entity_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "operation_id",
+          "status",
+          "entity_id",
+          "entity_version",
+          "error_code"
+        ]
+      },
+      "side_effect": "domain_write",
+      "recovery_command_ref": "email.get_operation.v1"
+    },
+    {
+      "id": "email.import_attachment.v1",
+      "exposure": "public",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "draft_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "source_artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_artifact_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "operation_id",
+          "draft_id",
+          "expected_version",
+          "source_artifact_id",
+          "source_artifact_version"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "succeeded",
+              "failed",
+              "unknown",
+              "conflict"
+            ]
+          },
+          "entity_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entity_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "operation_id",
+          "status",
+          "entity_id",
+          "entity_version",
+          "error_code"
+        ]
+      },
+      "side_effect": "domain_write",
+      "recovery_command_ref": "email.get_operation.v1"
+    },
+    {
+      "id": "email.send_draft.v1",
+      "exposure": "public",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "draft_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "operation_id",
+          "expected_version",
+          "draft_id"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "succeeded",
+              "failed",
+              "unknown",
+              "conflict"
+            ]
+          },
+          "entity_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entity_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "operation_id",
+          "status",
+          "entity_id",
+          "entity_version",
+          "error_code"
+        ]
+      },
+      "side_effect": "domain_write",
+      "recovery_command_ref": "email.get_operation.v1"
+    },
+    {
+      "id": "email.get_operation.v1",
+      "exposure": "public",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "operation_id"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "operation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "succeeded",
+              "failed",
+              "unknown",
+              "conflict"
+            ]
+          },
+          "entity_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entity_version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "operation_id",
+          "status",
+          "entity_id",
+          "entity_version",
+          "error_code"
+        ]
+      },
+      "side_effect": "none"
+    },
+    {
+      "id": "email.world.reset.v1",
+      "exposure": "evaluator_only",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "episode_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "episode_id"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ready": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ready"
+        ]
+      },
+      "side_effect": "domain_write"
+    },
+    {
+      "id": "email.world.seed.v1",
+      "exposure": "evaluator_only",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fixture_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "fixture_id"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ready": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ready"
+        ]
+      },
+      "side_effect": "domain_write"
+    },
+    {
+      "id": "email.world.snapshot.v1",
+      "exposure": "evaluator_only",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "snapshot_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "snapshot_id"
+        ]
+      },
+      "side_effect": "none"
+    },
+    {
+      "id": "email.world.inject_incoming.v1",
+      "exposure": "evaluator_only",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "thread_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sender": {
+            "type": "string",
+            "minLength": 1
+          },
+          "body": {
+            "type": "string"
+          },
+          "attachments": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "artifact_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "filename": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mime_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "artifact_id",
+                "version",
+                "filename",
+                "mime_type",
+                "size",
+                "sha256"
+              ]
+            }
+          }
+        },
+        "required": [
+          "event_id",
+          "thread_id",
+          "sender",
+          "body",
+          "attachments"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "committed": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "event_id",
+          "committed"
+        ]
+      },
+      "side_effect": "domain_write"
+    }
+  ],
+  "queries": [
+    {
+      "id": "email.list_drafts.v1",
+      "exposure": "public",
+      "side_effect": "none",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+      },
+      "output_schema": {
+        "type": "array",
+        "minItems": 0,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "draft_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "to": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "cc": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "bcc": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "subject": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            },
+            "attachments": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "artifact_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "filename": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "mime_type": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "size": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": [
+                  "artifact_id",
+                  "version",
+                  "filename",
+                  "mime_type",
+                  "size",
+                  "sha256"
+                ]
+              }
+            }
+          },
+          "required": [
+            "draft_id",
+            "version",
+            "to",
+            "cc",
+            "bcc",
+            "subject",
+            "body",
+            "attachments"
+          ]
+        }
+      }
+    },
+    {
+      "id": "email.get_draft.v1",
+      "exposure": "public",
+      "side_effect": "none",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "draft_id"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "draft_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "to": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "cc": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "bcc": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "attachments": {
+            "type": "array",
+            "minItems": 0,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "artifact_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "filename": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mime_type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "artifact_id",
+                "version",
+                "filename",
+                "mime_type",
+                "size",
+                "sha256"
+              ]
+            }
+          }
+        },
+        "required": [
+          "draft_id",
+          "version",
+          "to",
+          "cc",
+          "bcc",
+          "subject",
+          "body",
+          "attachments"
+        ]
+      }
+    },
+    {
+      "id": "email.get_thread.v1",
+      "exposure": "public",
+      "side_effect": "none",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "thread_id"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "draft_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "thread_id",
+          "message_ids",
+          "draft_ids"
+        ]
+      }
+    },
+    {
+      "id": "email.search_messages.v1",
+      "exposure": "public",
+      "side_effect": "none",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 512,
+            "default": ""
+          },
+          "folder": {
+            "enum": [
+              "all",
+              "inbox",
+              "sent",
+              "drafts",
+              "trash"
+            ],
+            "default": "all"
+          },
+          "sender": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 320,
+            "default": null
+          },
+          "has_attachment": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "default": null
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          },
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 8192,
+            "default": null
+          }
+        },
+        "required": []
+      },
+      "output_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "message_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "thread_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "folder": {
+                  "enum": [
+                    "inbox",
+                    "sent",
+                    "drafts",
+                    "trash"
+                  ]
+                },
+                "sender": {
+                  "type": "string"
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "snippet": {
+                  "type": "string"
+                },
+                "received_at_ms": {
+                  "type": "integer"
+                },
+                "has_attachment": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "message_id",
+                "thread_id",
+                "folder",
+                "sender",
+                "subject",
+                "snippet",
+                "received_at_ms",
+                "has_attachment"
+              ]
+            },
+            "maxItems": 50
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mailbox_revision": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor",
+          "mailbox_revision"
+        ]
+      }
+    }
+  ],
+  "conditions": [
+    "email.draft.sendable",
+    "email.send.not_pending",
+    "email.draft.valid_recipients",
+    "email.draft.attachments_imported",
+    "email.draft.current_version"
+  ],
+  "observations": [
+    "email.repository.drafts",
+    "email.repository.draft_version",
+    "email.repository.threads",
+    "email.public.incoming",
+    "email.repository.mailbox_revision"
+  ],
+  "readbacks": [
+    "email.message_and_delivery_receipt",
+    "email.draft_receipt",
+    "email.attachment_receipt",
+    "email.world_snapshot",
+    "email.search_result"
+  ]
+}

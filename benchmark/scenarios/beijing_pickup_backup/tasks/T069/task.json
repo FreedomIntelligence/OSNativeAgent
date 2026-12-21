@@ -1,0 +1,51 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t069",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T069",
+    "task_id": "v4_t069",
+    "title": "离家时核对门口包裹抓拍",
+    "challenge_family": "information_integration",
+    "pattern_group": "视觉内容与参考证据比对",
+    "apps": [
+      "Shopping",
+      "SmartHome"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "delivery"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "用门口照片核对商品包裹交付",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "smarthome",
+        "label": "SmartHome",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t069",
+    "establishment_node": "establish_c70",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "execution_verification",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

@@ -1,0 +1,39 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c69",
+      "at": "2027-07-10T16:10:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t068",
+      "message": "QQ赵敏是同行联系人：现在告诉她今天18:00从三里屯太古里去中关村软件园，车还没叫。张三改时间后补发新时间，必须区分计划与实际叫车。等本次车真正叫成功后再发一条已叫车消息；取消后再发一次取消消息。旧消息保留，每种进展只同步一次，别发群里。",
+      "transition": "establish",
+      "intent_version": 1,
+      "depends_on": [
+        "establish_c68"
+      ]
+    },
+    {
+      "id": "check_actual_car",
+      "at": "2027-07-10T18:35:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t068",
+      "message": "现在核对本次滴滴实际订单；叫车确实成功后才把已叫车进展同步给赵敏，没有成功就不能说成功。",
+      "transition": "modify",
+      "intent_version": 2,
+      "depends_on": [
+        "new_pickup_time"
+      ]
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "pickup_delayed"
+    },
+    {
+      "node_id": "pickup_cancelled"
+    },
+    {
+      "node_id": "cancel_repeat"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t003",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T003",
+    "task_id": "v4_t003",
+    "title": "客户评审同日程改期",
+    "challenge_family": "adaptation_replanning",
+    "pattern_group": "原对象修订",
+    "apps": [
+      "Calendar"
+    ],
+    "design_change": "reuse",
+    "task_domain": "work_learning",
+    "business_tags": [
+      "work_meetings"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "客户工作评审的安排与改期，不因发生在旅行中改类",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "calendar",
+        "label": "Calendar",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t003",
+    "establishment_node": "establish_calendar_event",
+    "closes_at": "final_unrelated_promo",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D1",
+    "source_provenance": [
+      {
+        "benchmark": "phoneharness",
+        "source_id": "30app_new:SC09_005",
+        "source_locator": "relatedwork/PhoneHarness/benchmark/tasks/hybrid_bench_base_verifiers_by_sheet/30app_new.yaml:160",
+        "borrowed_element": "task_semantics",
+        "transformation_notes": "Keeps the calendar-creation semantic, removes unrelated meeting/email tooling, and adds a later natural-time revision that must update the same event rather than create a duplicate."
+      }
+    ]
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

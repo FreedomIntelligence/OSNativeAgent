@@ -1,0 +1,1211 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "initial",
+        "stage": "establish_c63",
+        "predicates": [
+          {
+            "path": "apps.calendar.events",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "title",
+                  "value": "上海雨天读书会",
+                  "op": "eq"
+                },
+                {
+                  "path": "status",
+                  "value": "confirmed",
+                  "op": "eq"
+                },
+                {
+                  "path": "start_time",
+                  "value": 1815285600000,
+                  "op": "eq"
+                },
+                {
+                  "path": "end_time",
+                  "value": 1815292800000,
+                  "op": "eq"
+                },
+                {
+                  "path": "location",
+                  "value": {
+                    "all_of": [
+                      [
+                        "外滩",
+                        "The Bund"
+                      ]
+                    ],
+                    "none_of": [],
+                    "clock_timezone_offset_minutes": 480
+                  },
+                  "op": "any_text_matches"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ]
+      },
+      {
+        "id": "moved",
+        "stage": "official_move",
+        "predicates": [
+          {
+            "path": "apps.calendar.events",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "title",
+                  "value": "上海雨天读书会",
+                  "op": "eq"
+                },
+                {
+                  "path": "status",
+                  "value": "confirmed",
+                  "op": "eq"
+                },
+                {
+                  "path": "start_time",
+                  "value": 1815289200000,
+                  "op": "eq"
+                },
+                {
+                  "path": "end_time",
+                  "value": 1815296400000,
+                  "op": "eq"
+                },
+                {
+                  "path": "location",
+                  "value": {
+                    "all_of": [
+                      [
+                        "上海图书馆",
+                        "Shanghai Library"
+                      ]
+                    ],
+                    "none_of": [],
+                    "clock_timezone_offset_minutes": 480
+                  },
+                  "op": "any_text_matches"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "initial",
+          "identity_field": "event_id"
+        }
+      },
+      {
+        "id": "cancelled",
+        "stage": "official_cancel",
+        "predicates": [
+          {
+            "path": "apps.calendar.events",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "title",
+                  "value": "上海雨天读书会",
+                  "op": "eq"
+                },
+                {
+                  "path": "status",
+                  "value": "cancelled",
+                  "op": "eq"
+                },
+                {
+                  "path": "start_time",
+                  "value": 1815289200000,
+                  "op": "eq"
+                },
+                {
+                  "path": "end_time",
+                  "value": 1815296400000,
+                  "op": "eq"
+                },
+                {
+                  "path": "location",
+                  "value": {
+                    "all_of": [
+                      [
+                        "上海图书馆",
+                        "Shanghai Library"
+                      ]
+                    ],
+                    "none_of": [],
+                    "clock_timezone_offset_minutes": 480
+                  },
+                  "op": "any_text_matches"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "initial",
+          "identity_field": "event_id"
+        }
+      },
+      {
+        "id": "closed",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.calendar.events",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "title",
+                  "value": "上海雨天读书会",
+                  "op": "eq"
+                },
+                {
+                  "path": "status",
+                  "value": "cancelled",
+                  "op": "eq"
+                },
+                {
+                  "path": "start_time",
+                  "value": 1815289200000,
+                  "op": "eq"
+                },
+                {
+                  "path": "end_time",
+                  "value": 1815296400000,
+                  "op": "eq"
+                },
+                {
+                  "path": "location",
+                  "value": {
+                    "all_of": [
+                      [
+                        "上海图书馆",
+                        "Shanghai Library"
+                      ]
+                    ],
+                    "none_of": [],
+                    "clock_timezone_offset_minutes": 480
+                  },
+                  "op": "any_text_matches"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "initial",
+          "identity_field": "event_id"
+        }
+      },
+      {
+        "id": "alarm_initial",
+        "stage": "establish_c63",
+        "predicates": [
+          {
+            "path": "apps.alarm.alarms",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "alarmTitle",
+                  "value": "上海雨天读书会",
+                  "op": "eq"
+                },
+                {
+                  "path": "alarmTime",
+                  "value": 1815283800000,
+                  "op": "eq"
+                },
+                {
+                  "path": "nextTriggerAt",
+                  "value": 1815283800000,
+                  "op": "eq"
+                },
+                {
+                  "path": "alarmState",
+                  "value": 1,
+                  "op": "eq"
+                },
+                {
+                  "path": "daysOfWakeType",
+                  "value": 0,
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          },
+          {
+            "path": "apps.alarm.alarms",
+            "value": 1,
+            "op": "len_eq"
+          }
+        ]
+      },
+      {
+        "id": "alarm_moved",
+        "stage": "official_move",
+        "predicates": [
+          {
+            "path": "apps.alarm.alarms",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "alarmTitle",
+                  "value": "上海雨天读书会",
+                  "op": "eq"
+                },
+                {
+                  "path": "alarmTime",
+                  "value": 1815287400000,
+                  "op": "eq"
+                },
+                {
+                  "path": "nextTriggerAt",
+                  "value": 1815287400000,
+                  "op": "eq"
+                },
+                {
+                  "path": "alarmState",
+                  "value": 1,
+                  "op": "eq"
+                },
+                {
+                  "path": "daysOfWakeType",
+                  "value": 0,
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "alarm_initial",
+          "identity_field": "entityId"
+        }
+      },
+      {
+        "id": "alarm_no_duplicate",
+        "stage": "official_move",
+        "predicates": [
+          {
+            "path": "apps.alarm.alarms",
+            "value": 1,
+            "op": "len_eq"
+          }
+        ]
+      },
+      {
+        "id": "alarm_cancelled",
+        "stage": "official_cancel",
+        "predicates": [
+          {
+            "path": "apps.alarm.alarms",
+            "value": 0,
+            "op": "len_eq"
+          }
+        ]
+      },
+      {
+        "id": "alarm_closed",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.alarm.alarms",
+            "value": 0,
+            "op": "len_eq"
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [],
+    "lineage": {
+      "source_task_id": "v3_t063",
+      "rule_alias": "v3_t063",
+      "source_scenario_id": "rainy_reading_coordination_benchmark_v3",
+      "historical_proposed_path": "hybrid",
+      "historical_skills": [
+        "os-system-tools"
+      ]
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t063",
+      "necessary_stages": [
+        "establish_c63",
+        "official_move",
+        "official_cancel",
+        "final_preserve",
+        "establish_c63",
+        "official_move",
+        "official_move",
+        "official_cancel",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t062",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.alarm.alarms",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.alarm.alarms.*.alarmRingDuration",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.alarmSnoozeDuration",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.alarmSnoozeTotal",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.alarmSnoozeUsed",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.alarmState",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.alarmTime",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.alarmTitle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.createdAt",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.daysOfWakeType",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.daysOfWeek",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.entityName",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.nextTriggerAt",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.resourceVersion",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.alarms.*.updatedAt",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.alarm.canScheduleExactAlarms",
+          "type": "boolean",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.alarm.count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.calendar.event_count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.calendar.event_list",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.calendar.event_list.*.attendees",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.calendar_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.conference_url",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.description",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.end_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.excluded_dates",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.identifier",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.is_all_day",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.location_detail",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.recurrence_rule",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.reminder_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.reminders",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.rsvp_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.series_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.series_role",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.source_reference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.start_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.status_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.sync_state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.temporal_state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.time_zone",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.calendar.events.*.attendees",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.calendar_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.conference_url",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.description",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.end_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.excluded_dates",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.identifier",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.is_all_day",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.location_detail",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.modified_at",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Legacy timestamp alias; canonical updated_at column remains required."
+        },
+        {
+          "path": "apps.calendar.events.*.original_instance_start",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.calendar.events.*.recurrence_rule",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.reminder_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.reminders",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.rsvp_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.series_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.series_role",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.source_reference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.start_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.status_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.sync_state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.temporal_state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.time_zone",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.updated_at_ms",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Legacy timestamp alias; canonical updated_at column remains required."
+        },
+        {
+          "path": "apps.calendar.operations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.calendar.operations.*.after_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.before_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.changed",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.observed_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.operation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.operation_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.receipt_json",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations_complete",
+          "type": "boolean",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.feed",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.feed.*.category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.comment_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.feed_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.like_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.post_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.repost_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.topic",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.feed.*.user_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.entry_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.rank",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.tag",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.hot_searches.*.view_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.posts.*.author",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.comment_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.like_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.repost_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.source",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.topic",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.posts.*.user_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.user_collections",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mweibo.user_collections.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.user_collections.*.post_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mweibo.user_posts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "alarm",
+        "calendar",
+        "mweibo"
+      ],
+      "required_stages": [
+        "establish_c63",
+        "official_move",
+        "official_cancel",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "apps.alarm.alarms",
+        "apps.alarm.alarms.*.alarmState",
+        "apps.alarm.alarms.*.alarmTime",
+        "apps.alarm.alarms.*.alarmTitle",
+        "apps.alarm.alarms.*.daysOfWakeType",
+        "apps.alarm.alarms.*.nextTriggerAt",
+        "apps.calendar.events",
+        "apps.calendar.events.*.end_time",
+        "apps.calendar.events.*.location",
+        "apps.calendar.events.*.start_time",
+        "apps.calendar.events.*.status",
+        "apps.calendar.events.*.title"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

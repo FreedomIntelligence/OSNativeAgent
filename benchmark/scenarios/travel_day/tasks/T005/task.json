@@ -1,0 +1,60 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t005",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T005",
+    "task_id": "v4_t005",
+    "title": "航班联动接送顺延",
+    "challenge_family": "adaptation_replanning",
+    "pattern_group": "相对时间与位置联合触发",
+    "apps": [
+      "Ticket",
+      "DiDi"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "ride_hailing"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按航班变化安排实际接送",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "ticketbooking",
+        "label": "Ticket",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "mdidi",
+        "label": "DiDi",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t005",
+    "establishment_node": "establish_airport_ride",
+    "closes_at": "adjusted_ride_deadline",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D3",
+    "source_provenance": [
+      {
+        "benchmark": "gaia2",
+        "source_id": "gaia2-cli:CabApp.order_ride",
+        "source_locator": "relatedwork/meta-agents-research-environments/gaia2-cli/cli/tests/test_cab.py::test_order_ride_happy",
+        "borrowed_element": "verifier_pattern",
+        "transformation_notes": "Calibration-only mechanism reference: preserves quote-before-order and canonical ride-state verification, then adds a flight-linked delayed execution deadline in the shared mobile world. Formal tasks must replace this with an exact public GAIA2 scenario_id."
+      }
+    ]
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

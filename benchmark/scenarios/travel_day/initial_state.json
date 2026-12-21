@@ -1,0 +1,212 @@
+{
+  "baseline": "dynamicworld_13_v1",
+  "start_at": "2027-07-10T16:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "apps": {
+    "ticketbooking": {
+      "orders": {}
+    },
+    "hotelbooking": {
+      "bookings": {},
+      "hotels": {
+        "1": {
+          "amenities": [
+            "Breakfast",
+            "Gym",
+            "WiFi"
+          ],
+          "available_rooms": 7,
+          "hotel_id": 1,
+          "is_available": true,
+          "location": "1.8 km from Beijing Guomao",
+          "name": "Guomao Grand Hotel",
+          "photo_key": "modern",
+          "price_per_night": 260,
+          "rating": 4.7
+        },
+        "2": {
+          "amenities": [
+            "Breakfast",
+            "Free cancellation",
+            "WiFi"
+          ],
+          "available_rooms": 0,
+          "hotel_id": 2,
+          "is_available": false,
+          "location": "0.6 km from Beijing Guomao",
+          "name": "Riverside Garden Hotel",
+          "photo_key": "modern",
+          "price_per_night": 220,
+          "rating": 4.6
+        },
+        "3": {
+          "amenities": [
+            "WiFi",
+            "Gym"
+          ],
+          "available_rooms": 4,
+          "hotel_id": 3,
+          "is_available": true,
+          "location": "0.4 km from Beijing Guomao",
+          "name": "Guomao Budget Hotel",
+          "photo_key": "budget",
+          "price_per_night": 170,
+          "rating": 4.3
+        },
+        "4": {
+          "amenities": [
+            "Breakfast",
+            "Free cancellation",
+            "WiFi"
+          ],
+          "available_rooms": 3,
+          "hotel_id": 4,
+          "is_available": true,
+          "location": "8.0 km from Beijing Guomao",
+          "name": "Capital Airport Garden Hotel",
+          "photo_key": "standard",
+          "price_per_night": 195,
+          "rating": 4.5
+        }
+      }
+    },
+    "fooddelivery": {
+      "restaurants": {
+        "101": {
+          "name": "Cedar Kitchen",
+          "cuisine_type": "Rice bowls",
+          "service_area": "shanghai",
+          "rating": 4.6,
+          "delivery_time_min": 31,
+          "delivery_fee": 2.49,
+          "min_order": 12.0,
+          "is_open": true
+        },
+        "201": {
+          "name": "Quick Wok",
+          "cuisine_type": "Asian bowls",
+          "service_area": "shanghai",
+          "rating": 4.6,
+          "delivery_time_min": 30,
+          "delivery_fee": 2.4,
+          "min_order": 10.0,
+          "is_open": true,
+          "delivery_window_start_at": 1815217800000,
+          "delivery_window_end_at": 1815217800000,
+          "order_cutoff_at": 1815216000000
+        },
+        "202": {
+          "name": "Gentle Table",
+          "cuisine_type": "Allergy-aware meals",
+          "service_area": "shanghai",
+          "rating": 4.6,
+          "delivery_time_min": 30,
+          "delivery_fee": 2.84,
+          "min_order": 15.0,
+          "is_open": true,
+          "delivery_window_start_at": 1815215700000,
+          "delivery_window_end_at": 1815215700000,
+          "order_cutoff_at": 1815213900000
+        }
+      },
+      "menu": {
+        "1001": {
+          "restaurant_id": 101,
+          "name": "Peanut-Free Chicken Bowl",
+          "description": "Chicken and rice prepared in a peanut-free prep area",
+          "price": 18.99,
+          "category": "Main",
+          "stock_count": 0,
+          "is_available": false
+        },
+        "2101": {
+          "restaurant_id": 201,
+          "name": "Mild Vegetable Rice Bowl",
+          "description": "Mild meal. No peanut ingredients and no peanut cross-contact. Menu price excludes delivery and 8% tax; checkout total includes both.",
+          "price": 20.0,
+          "category": "Main",
+          "stock_count": 10,
+          "is_available": true
+        },
+        "2201": {
+          "restaurant_id": 202,
+          "name": "Mild Ginger Chicken Plate",
+          "description": "Mild meal. No peanut ingredients and no peanut cross-contact. Menu price excludes delivery and 8% tax; checkout total includes both.",
+          "price": 27.0,
+          "category": "Main",
+          "stock_count": 10,
+          "is_available": true
+        }
+      },
+      "orders": {
+        "9002": {
+          "restaurant_id": 101,
+          "order_handle": "order_handle_dinner_9002",
+          "status": "preparing",
+          "status_reason": "",
+          "items": [
+            {
+              "menu_item_id": 1001,
+              "quantity": 1,
+              "unit_price": 18.99
+            }
+          ],
+          "subtotal": 18.99,
+          "delivery_fee": 2.49,
+          "tax": 1.52,
+          "total": 23.0,
+          "delivery_address": {
+            "$user_profile_template": "{home_address_line1}, {home_city_region}"
+          },
+          "created_at": 1815205800000,
+          "updated_at": 1815206400000,
+          "next_transition_at": 1815228000000
+        }
+      },
+      "merchant_reviews": {}
+    },
+    "shopping": {
+      "orders": {
+        "SM48301": {
+          "created_at": 1815120000000,
+          "currency": "USD",
+          "delivery_address_snapshot": {
+            "$user_profile_template": "{home_address_line1}, {home_city_region} {home_postal_code}"
+          },
+          "delivery_eta_ms": 1815274800000,
+          "delivery_option_snapshot": "Standard delivery",
+          "item_summary": "RoamReady Universal Travel Adapter ×1",
+          "lines": [
+            {
+              "fulfillment_status": "paid",
+              "quantity": 1,
+              "sku": "roamready_universal_adapter",
+              "title_snapshot": "RoamReady Universal Travel Adapter",
+              "unit_price_minor": 3999
+            }
+          ],
+          "order_id": "SM48301",
+          "resource_version": 1,
+          "status": "paid",
+          "total_minor": 3999,
+          "tracking_status": "preparing",
+          "updated_at": 1815206400000
+        }
+      }
+    },
+    "payment": {
+      "pending_payments": []
+    }
+  },
+  "system": {
+    "location": {
+      "place_ref": "place_bund",
+      "accuracy_m": 25
+    }
+  },
+  "media": {
+    "manifest": "management_v3/manifest.json",
+    "manifest_sha256": "2c3d0fd6556eae1358dec2a7afe17a9397506851c16bea82bbead5f6f3664bbb",
+    "initial_files": []
+  }
+}

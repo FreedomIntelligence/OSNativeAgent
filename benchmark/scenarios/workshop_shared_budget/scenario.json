@@ -1,0 +1,36 @@
+{
+  "scenario_id": "workshop_shared_budget_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_workshop_shared_budget_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "workshop_shared_budget_benchmark_v4",
+    "registration_id": "V4-S015",
+    "scenario_domain": "work_learning"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T081/task.json",
+    "tasks/T082/task.json",
+    "tasks/T083/task.json",
+    "tasks/T084/task.json"
+  ],
+  "timeline": [
+    "plan_workshop",
+    "establish_workshop_buy",
+    "establish_workshop_ledger",
+    "establish_workshop_relay",
+    "charger_price_rises",
+    "one_compact_discount",
+    "colleague_raises_budget",
+    "inventory_before_purchase",
+    "authorize_workshop",
+    "old_quote_repeat",
+    "later_compact_restock",
+    "final_preserve"
+  ]
+}

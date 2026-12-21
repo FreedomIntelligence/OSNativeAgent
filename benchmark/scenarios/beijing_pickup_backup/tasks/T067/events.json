@@ -1,0 +1,24 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c68",
+      "at": "2027-07-10T16:05:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t067",
+      "message": "帮我把这次接送的上车点记到Collections，写“北京接送上车点：三里屯太古里”；工作地点也单独记一条“北京工作地点：中关村软件园”，以后还会用。QQ张三如果取消接送，上车点这条临时备忘就删掉，工作地点留着。",
+      "transition": "establish",
+      "intent_version": 1,
+      "depends_on": [
+        "establish_c67"
+      ]
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "pickup_cancelled"
+    },
+    {
+      "node_id": "cancel_repeat"
+    }
+  ]
+}

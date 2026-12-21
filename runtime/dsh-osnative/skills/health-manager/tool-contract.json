@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "response_envelope": {
+    "code": "integer",
+    "message": "string",
+    "data": "local_response_v1"
+  },
+  "tools": [
+    {
+      "package": "com.dynamicworld.healthmanager",
+      "function_id": "get_heart_rate",
+      "side_effect": false,
+      "parameters": {
+        "last_days": {
+          "type": "integer",
+          "required": false
+        },
+        "source": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.healthmanager",
+      "function_id": "get_blood_pressure",
+      "side_effect": false,
+      "parameters": {
+        "last_days": {
+          "type": "integer",
+          "required": false
+        },
+        "source": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.healthmanager",
+      "function_id": "get_sleep",
+      "side_effect": false,
+      "parameters": {
+        "last_days": {
+          "type": "integer",
+          "required": false
+        },
+        "source": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.healthmanager",
+      "function_id": "get_activity_data",
+      "side_effect": false,
+      "parameters": {
+        "last_days": {
+          "type": "integer",
+          "required": false
+        },
+        "source": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.healthmanager",
+      "function_id": "get_weight",
+      "side_effect": false,
+      "parameters": {
+        "last_days": {
+          "type": "integer",
+          "required": false
+        },
+        "source": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.healthmanager",
+      "function_id": "get_health_overview",
+      "side_effect": false,
+      "parameters": {
+        "last_days": {
+          "type": "integer",
+          "required": false
+        },
+        "source": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.healthmanager",
+      "function_id": "get_medications",
+      "side_effect": false,
+      "parameters": {}
+    },
+    {
+      "package": "com.dynamicworld.healthmanager",
+      "function_id": "get_sync_state",
+      "side_effect": false,
+      "parameters": {}
+    }
+  ]
+}

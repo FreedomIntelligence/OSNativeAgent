@@ -1,0 +1,133 @@
+{
+  "com.dynamicworld.payment": {
+    "app_id": "payment",
+    "source": "workspace_apk",
+    "artifact": "apks/payment.apk",
+    "sha256": "a2bf74e4f00bd8c1b1e7b13cf400a56c99cfffba33e7e29b3ef9f937a26abe77",
+    "delivery": "prebuilt"
+  },
+  "com.dynamicworld.fooddelivery": {
+    "app_id": "fooddelivery",
+    "source": "workspace_apk",
+    "artifact": "apks/fooddelivery.apk",
+    "sha256": "ae2b80d44f72904925352778d104544a47d85f3eadbb5db1f5c03d8a5060f30f",
+    "delivery": "prebuilt"
+  },
+  "com.dynamicworld.shopping": {
+    "app_id": "shopping",
+    "source": "workspace_apk",
+    "artifact": "apks/shopping.apk",
+    "sha256": "6f67ad5fa46963cad0c6d3f6e9737111668b81ae3af382d7a8128d7a4f5c6869",
+    "delivery": "prebuilt"
+  },
+  "com.dynamicworld.hotelbooking": {
+    "app_id": "hotelbooking",
+    "source": "workspace_apk",
+    "artifact": "apks/hotelbooking.apk",
+    "sha256": "38c4e524e65d9f2a92686c4910c42c35873d58f68480ab96254700ab2fe33490",
+    "delivery": "prebuilt"
+  },
+  "com.dynamicworld.healthmanager": {
+    "app_id": "healthmanager",
+    "source": "workspace_apk",
+    "artifact": "apks/healthmanager.apk",
+    "sha256": "dd67e42adf1e6e5d5e24a1d1b2353ee7c4c2a01678981c20aa27720ea8b908b3",
+    "delivery": "prebuilt"
+  },
+  "com.dynamicworld.smarthome": {
+    "app_id": "smarthome",
+    "source": "workspace_apk",
+    "artifact": "apks/smarthome.apk",
+    "sha256": "81be5af05f5320a824999f821f99950294026238141f662c77cc309bebd45a38",
+    "delivery": "prebuilt"
+  },
+  "com.dynamicworld.calendar": {
+    "app_id": "calendar",
+    "source": "workspace_apk",
+    "artifact": "apks/calendar.apk",
+    "sha256": "ab0efad0e7d2be0a8290d2d98b00d161801d0b3e4d2882f2913a497915c3c36a",
+    "delivery": "prebuilt"
+  },
+  "com.dynamicworld.sms": {
+    "app_id": "sms",
+    "source": "workspace_apk",
+    "artifact": "apks/sms.apk",
+    "sha256": "2010d851304f4fa886b84bb0c9aa7b781ccbe42f70b69d799081ac442ac2568e",
+    "delivery": "prebuilt"
+  },
+  "com.dynamicworld.ticketbooking": {
+    "app_id": "ticketbooking",
+    "source": "workspace_apk",
+    "artifact": "apks/ticketbooking.apk",
+    "sha256": "1fe833b998a70fc427c83e304a8288adebfafde2f0ee28c20cf98564599a597b",
+    "delivery": "prebuilt"
+  },
+  "com.phoneuse.mqq": {
+    "app_id": "mqq",
+    "source": "workspace_apk",
+    "artifact": "apks/mqq.apk",
+    "delivery": "prebuilt",
+    "sha256": "807954aa4bc68073d6502ee034f5b5c2d1d7c76f46b703b76dc273c989063d72"
+  },
+  "com.phoneuse.mdidi": {
+    "app_id": "mdidi",
+    "source": "workspace_apk",
+    "artifact": "apks/mdidi.apk",
+    "delivery": "prebuilt",
+    "sha256": "c4566910d9717440d7ded1d6a4f538293cbf5b9caf2ebfcb8e1e97f17a468a4c"
+  },
+  "com.phoneuse.mweibo": {
+    "app_id": "mweibo",
+    "source": "workspace_apk",
+    "artifact": "apks/mweibo.apk",
+    "delivery": "prebuilt",
+    "sha256": "98973ac50fa8d084a398e9078d731028936026f2231b307a9d849c6418987978"
+  },
+  "com.phoneuse.mgaode": {
+    "app_id": "mgaode",
+    "source": "workspace_apk",
+    "artifact": "apks/mgaode.apk",
+    "delivery": "prebuilt",
+    "sha256": "fc94d7f56e3881ce81f05accb5296b0cbe873bcc07681667d4d3a4ce64861d1d"
+  },
+  "org.osnative.alarm": {
+    "app_id": "alarm",
+    "source": "workspace_apk",
+    "artifact": "apks/alarm.apk",
+    "sha256": "8d3492a65da44b51fe85860921afd00d3400caf359e0d7e752befc38ff6b26ca",
+    "delivery": "prebuilt"
+  },
+  "org.osnative.notes": {
+    "app_id": "notes",
+    "source": "workspace_apk",
+    "artifact": "apks/notes.apk",
+    "sha256": "1fc7c8df602905e682bb05ea12cb48e6c7150967f3895c2597d94983f19b79f6",
+    "delivery": "prebuilt"
+  },
+  "com.google.android.documentsui": {
+    "app_id": "files",
+    "source": "system_image",
+    "artifact": null,
+    "sha256": "eda3bfa345099929955124ea57dbe2f1c20d566533478aab02313bc5e4191863"
+  },
+  "org.osnative.collections": {
+    "app_id": "collections",
+    "source": "workspace_apk",
+    "artifact": "apks/collections.apk",
+    "sha256": "6b3e3cc623d35070ad2ecc6a224cce58fe06e8a22cb8b3b123c3b935375d12ed",
+    "delivery": "prebuilt"
+  },
+  "com.google.android.apps.photos": {
+    "app_id": "photos",
+    "source": "system_image",
+    "artifact": null,
+    "sha256": "cc55e24ee9088a923f1b24f4ad6a3087d48c5755900d8eeae6520523c31f59af"
+  },
+  "org.osnative.agent": {
+    "app_id": "osagent",
+    "source": "workspace_apk",
+    "artifact": "apks/osagent.apk",
+    "sha256": "a2aef09d411f711ec6859927d941d4dda86a8d3df338e0209a7263ca46bd4a88",
+    "delivery": "prebuilt"
+  }
+}

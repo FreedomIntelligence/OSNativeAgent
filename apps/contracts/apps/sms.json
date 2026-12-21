@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "app_id": "sms",
+  "package_name": "com.dynamicworld.sms",
+  "domain": "communication.messaging",
+  "admission_level": "task_ready",
+  "provenance": {
+    "mode": "first_party_synthetic",
+    "source_available": true,
+    "license_status": "declared"
+  },
+  "ui": {
+    "design_kind": "communication",
+    "primary_surfaces": ["messaging_home", "thread_list", "contacts_screen", "new_conversation_recipient_picker", "recipient_selection", "group_conversation", "conversation", "conversation_info", "add_contact", "public_compose_handoff"],
+    "required_states": ["loading", "empty", "content", "changed", "error_or_offline", "in_progress", "terminal"],
+    "stable_test_tags": ["messaging_home", "tab_messages", "tab_contacts", "tab_messaging_settings", "thread_list", "thread_<thread_id>", "group_tag_<thread_id>", "contacts_screen", "contact_<contact_id>", "home_contact_<contact_id>", "btn_contacts_new_group", "btn_add_contact", "input_contact_search", "input_contact_name", "input_contact_phone", "btn_save_contact", "btn_new_conversation", "new_conversation_screen", "input_new_conversation_address", "recent_recipient_<contact_id>", "recipient_<contact_id>", "btn_add_recipient", "recipient_chip_<address>", "btn_start_conversation", "sender_badge_<class>_<address>", "conversation_sender_identity", "btn_view_contact", "btn_add_sender_to_contacts", "input_new_contact_name", "btn_save_new_contact", "message_list", "input_sms_body", "btn_send_sms", "message_<message_id>", "message_status_<id>", "btn_retry_message_<id>", "message_sender_<id>", "screen_conversation_info", "group_participant_<canonical_phone>", "btn_group_rename", "input_group_name", "btn_group_name_save", "btn_group_add_people", "btn_group_add_<canonical_phone>", "group_participant_<canonical_phone>_remove", "btn_group_remove_confirm", "btn_info_shared_content", "screen_shared_content", "btn_shared_content_back", "shared_content_filter_media", "shared_content_filter_links", "shared_content_filter_files", "shared_media_grid", "shared_links_list", "shared_files_list", "shared_content_empty", "overlay_no_network", "screen_messaging_profile_settings", "setting_link_previews", "setting_read_receipts", "blocked_senders_card", "btn_clear_blocked_senders", "messaging_storage_card", "messaging_notifications_boundary", "btn_profile_notifications"]
+  },
+  "world": {
+    "reset": true,
+    "logical_time": true,
+    "idempotent_events": true,
+    "versioned_entities": true,
+    "android_evidence": ["ui", "notification", "contacts_provider", "sendto_handoff", "signed_result_callback"],
+    "visibility_sla_ms": 2000
+  },
+  "verification": {
+    "canonical_readback": true,
+    "shared_domain_model": true,
+    "agent_has_evaluator_authority": false
+  },
+  "release_evidence": {
+    "scenario_ids": [
+      "android_messages_group_lifecycle_product",
+      "android_message_deadline_change",
+      "android_message_calendar_deadline_adaptation",
+      "android_message_calendar_multi_revision",
+      "android_message_calendar_quorum_scheduling",
+      "android_message_calendar_confirmed_visit_ack_execution"
+    ],
+    "task_ids": [
+      "android_message_calendar_deadline_adaptation",
+      "android_message_calendar_multi_revision",
+      "android_message_calendar_quorum_scheduling",
+      "android_message_calendar_confirmed_visit_ack_execution"
+    ],
+    "screenshot_states": ["empty", "content", "changed", "group_world_message", "group_membership_changed", "group_restart"],
+    "workers_tested": []
+  }
+}

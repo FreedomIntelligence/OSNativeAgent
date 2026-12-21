@@ -1,0 +1,17 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c54",
+      "at": "2027-07-11T10:00:00+08:00",
+      "depends_on": [
+        "museum_meetup_cancelled"
+      ],
+      "kind": "user_turn",
+      "task_id": "v4_t053",
+      "message": "虽然集体参观取消了，我还想了解自己过去要多久。帮我查一下现在从三里屯太古里到故宫博物院开车预计要多长时间，告诉我就好。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": []
+}

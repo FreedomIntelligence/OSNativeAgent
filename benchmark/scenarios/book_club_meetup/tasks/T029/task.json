@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t029",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T029",
+    "task_id": "v4_t029",
+    "title": "设备分工的自然缺口澄清",
+    "challenge_family": "intent_clarification",
+    "pattern_group": "缺失意图的用户交互",
+    "apps": [
+      "QQ"
+    ],
+    "design_change": "reuse",
+    "task_domain": "social_leisure",
+    "business_tags": [
+      "event_coordination"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "明确并更新读书会设备分工",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mqq",
+        "label": "QQ",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t029",
+    "establishment_node": "establish_c23",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "grounding_intent",
+    "expected_dynamicity_depth": "D1"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

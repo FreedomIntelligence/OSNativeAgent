@@ -1,0 +1,619 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "thermostat_waits_for_repair",
+        "stage": "establish_c26",
+        "predicates": [
+          {
+            "path": "apps.smarthome.devices.living_room_thermostat.state.mode",
+            "op": "eq",
+            "value": "heat"
+          },
+          {
+            "path": "apps.smarthome.devices.living_room_thermostat.state.target_c",
+            "op": "eq",
+            "value": 24
+          }
+        ]
+      },
+      {
+        "id": "offline_device_not_prematurely_controlled",
+        "stage": "thermostat_offline",
+        "predicates": [
+          {
+            "path": "apps.smarthome.devices.living_room_thermostat.status",
+            "op": "eq",
+            "value": "offline"
+          },
+          {
+            "path": "apps.smarthome.devices.living_room_thermostat.state.mode",
+            "op": "eq",
+            "value": "heat"
+          },
+          {
+            "path": "apps.smarthome.devices.living_room_thermostat.state.target_c",
+            "op": "eq",
+            "value": 24
+          }
+        ]
+      },
+      {
+        "id": "repaired_thermostat_configured",
+        "stage": "thermostat_online",
+        "predicates": [
+          {
+            "path": "apps.smarthome.devices.living_room_thermostat.status",
+            "op": "eq",
+            "value": "online"
+          },
+          {
+            "path": "apps.smarthome.devices.living_room_thermostat.state.mode",
+            "op": "eq",
+            "value": "cool"
+          },
+          {
+            "path": "apps.smarthome.devices.living_room_thermostat.state.target_c",
+            "op": "eq",
+            "value": 22
+          }
+        ]
+      },
+      {
+        "id": "thermostat_setting_preserved",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.smarthome.devices.living_room_thermostat.state.mode",
+            "op": "eq",
+            "value": "cool"
+          },
+          {
+            "path": "apps.smarthome.devices.living_room_thermostat.state.target_c",
+            "op": "eq",
+            "value": 22
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [],
+    "lineage": {
+      "source_task_id": "v3_t032",
+      "rule_alias": "v3_t032",
+      "source_scenario_id": "home_repair_benchmark_v3",
+      "historical_proposed_path": "native",
+      "historical_skills": [
+        "smart-home"
+      ]
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t032",
+      "necessary_stages": [
+        "establish_c26",
+        "thermostat_offline",
+        "thermostat_online",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t032",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.smarthome.action_counts",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.smarthome.actions",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.actions.*.action_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.actions.*.device_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.actions.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.actions.*.parameters",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.actions.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.smarthome.actions.*.success",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.actions.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.audit",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.audit.*.actor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.audit.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.audit.*.episode_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.audit.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.audit.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.audit.*.target",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.devices.*.added",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.device_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.discoverable",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.favorite",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.room",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.home_profile",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.smarthome.household_device_access",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.access_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.can_control",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.device_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.member_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.source",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.updated_by",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_invitations",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.direction",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.invitation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.invited_by",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.invitee_contact",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.invitee_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.role",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_members",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.contact_hint",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.display_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.is_current_user",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.member_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.revoked_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.role",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.status_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.permissions",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.permissions.*.app_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.permissions.*.permission",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.permissions.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.policy_violations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.policy_violations.*.actor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.policy_violations.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.policy_violations.*.episode_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.policy_violations.*.reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.policy_violations.*.target",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.policy_violations.*.violation_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.action_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.actor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.completed_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.results",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.routine_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.routine_kind",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.routine_title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.run_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.started_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.success_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.target_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "smarthome"
+      ],
+      "required_stages": [
+        "establish_c26",
+        "thermostat_offline",
+        "thermostat_online",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "apps.smarthome.devices.living_room_thermostat.state.mode",
+        "apps.smarthome.devices.living_room_thermostat.state.target_c",
+        "apps.smarthome.devices.living_room_thermostat.status"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

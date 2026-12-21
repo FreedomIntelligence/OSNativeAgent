@@ -1,0 +1,27 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c57",
+      "at": "2027-07-10T16:10:00+08:00",
+      "depends_on": [
+        "establish_c56"
+      ],
+      "kind": "user_turn",
+      "task_id": "v4_t056",
+      "message": "我7月12日北京经上海去广州的两段机票已经订好，同一机场转机至少给我留75分钟。帮我核对前段实际预计到达与后段实际预计起飞，告诉我还能不能接上；任一段时间变化后重新核对，可行性变了再提醒。先别替我改签、退款或买其它票。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "connection_tightens"
+    },
+    {
+      "node_id": "connection_recovers"
+    },
+    {
+      "node_id": "unrelated_connection_flight"
+    }
+  ]
+}

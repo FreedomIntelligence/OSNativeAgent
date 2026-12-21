@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t022",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T022",
+    "task_id": "v4_t022",
+    "title": "募捐公告筛选与提醒",
+    "challenge_family": "event_timing",
+    "pattern_group": "条件触发与停止",
+    "apps": [
+      "Weibo"
+    ],
+    "design_change": "reuse",
+    "task_domain": "social_leisure",
+    "business_tags": [
+      "community_activities"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "筛选并告知志愿活动公告变化",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mweibo",
+        "label": "Weibo",
+        "roles": [
+          "event_source"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t022",
+    "establishment_node": "establish_c16",
+    "closes_at": "close_donation_news",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

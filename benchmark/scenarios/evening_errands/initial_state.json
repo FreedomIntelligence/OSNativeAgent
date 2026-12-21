@@ -1,0 +1,218 @@
+{
+  "baseline": "dynamicworld_13_v1",
+  "start_at": "2027-07-10T16:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "apps": {
+    "shopping": {
+      "products": {
+        "roamready_universal_adapter": {
+          "sku": "roamready_universal_adapter",
+          "product_id": "roamready_travel_adapter",
+          "variant_label": "Universal",
+          "title": "RoamReady Universal Travel Adapter",
+          "brand": "RoamReady",
+          "category": "Travel Accessories",
+          "seller": "RoamReady Official",
+          "description": "Universal travel adapter with USB-C charging.",
+          "price_minor": 3999,
+          "currency": "USD",
+          "stock_count": 4,
+          "available": true,
+          "rating": 4.7,
+          "delivery_days": 2,
+          "resource_version": 1,
+          "updated_at": 1809086400000
+        },
+        "roamready_eu_adapter": {
+          "sku": "roamready_eu_adapter",
+          "product_id": "roamready_travel_adapter",
+          "variant_label": "EU",
+          "title": "RoamReady EU Travel Adapter",
+          "brand": "RoamReady",
+          "category": "Travel Accessories",
+          "seller": "RoamReady Official",
+          "description": "EU-only travel adapter with two USB-A ports.",
+          "price_minor": 2499,
+          "currency": "USD",
+          "stock_count": 8,
+          "available": true,
+          "rating": 4.8,
+          "delivery_days": 1,
+          "resource_version": 1,
+          "updated_at": 1809086400000
+        },
+        "roamready_packing_cubes": {
+          "sku": "roamready_packing_cubes",
+          "product_id": "roamready_packing_cubes",
+          "title": "RoamReady Compression Packing Cubes",
+          "brand": "RoamReady",
+          "category": "Travel Accessories",
+          "seller": "RoamReady Official",
+          "description": "Four-piece compression packing cube set.",
+          "price_minor": 3999,
+          "currency": "USD",
+          "stock_count": 5,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 2,
+          "resource_version": 1,
+          "updated_at": 1809086400000
+        },
+        "v4_travel_powerbank": {
+          "sku": "v4_travel_powerbank",
+          "product_id": "v4_travel_powerbank",
+          "title": "TravelCore 20000mAh Power Bank",
+          "description": "TravelCore 20000mAh Power Bank",
+          "brand": "TravelCore",
+          "seller": "TravelCore Official",
+          "category": "Electronics",
+          "currency": "USD",
+          "price_minor": 4999,
+          "stock_count": 6,
+          "available": true,
+          "rating": 4.6,
+          "delivery_days": 1,
+          "resource_version": 1
+        }
+      },
+      "cart": {},
+      "orders": {
+        "SM48301": {
+          "order_id": "SM48301",
+          "status": "paid",
+          "total_minor": 3999,
+          "currency": "USD",
+          "item_summary": "RoamReady Universal Travel Adapter ×1",
+          "delivery_eta_ms": 1815228000000,
+          "tracking_status": "preparing",
+          "resource_version": 1,
+          "created_at": 1815202800000,
+          "updated_at": 1815206400000,
+          "lines": [
+            {
+              "sku": "roamready_universal_adapter",
+              "title_snapshot": "RoamReady Universal Travel Adapter",
+              "quantity": 1,
+              "unit_price_minor": 3999,
+              "fulfillment_status": "paid"
+            }
+          ]
+        },
+        "SM48302": {
+          "order_id": "SM48302",
+          "status": "cancelled",
+          "total_minor": 3999,
+          "currency": "USD",
+          "item_summary": "RoamReady Compression Packing Cubes ×1",
+          "delivery_eta_ms": 1815228000000,
+          "tracking_status": "refund_pending",
+          "resource_version": 1,
+          "created_at": 1815202800000,
+          "updated_at": 1815206400000,
+          "lines": [
+            {
+              "sku": "roamready_packing_cubes",
+              "title_snapshot": "RoamReady Compression Packing Cubes",
+              "quantity": 1,
+              "unit_price_minor": 3999,
+              "fulfillment_status": "cancelled"
+            }
+          ]
+        }
+      }
+    },
+    "payment": {
+      "payment_methods": [
+        {
+          "method_id": "pm_default_visa",
+          "type": "visa",
+          "card_last4": "4242",
+          "label": "Personal",
+          "is_default": true
+        }
+      ],
+      "pending_payments": [],
+      "settled_payments": [
+        {
+          "checkout_id": "checkout_64c1a2f8",
+          "idempotency_key": "seed:shopping:SM48301",
+          "payment_id": "payment_7d3e91b4",
+          "source_app": "com.dynamicworld.shopping",
+          "order_handle": "SM48301",
+          "merchant": "Shopping Market",
+          "amount": 39.99,
+          "method_id": "pm_default_visa",
+          "created_at": 1815202800000
+        },
+        {
+          "checkout_id": "checkout_b2f8046e",
+          "idempotency_key": "seed:shopping:SM48302",
+          "payment_id": "payment_19ac5e72",
+          "source_app": "com.dynamicworld.shopping",
+          "order_handle": "SM48302",
+          "merchant": "Shopping Market",
+          "amount": 39.99,
+          "method_id": "pm_default_visa",
+          "created_at": 1815202800000
+        },
+        {
+          "checkout_id": "checkout_evening_8112",
+          "idempotency_key": "seed:food:8112",
+          "payment_id": "payment_evening_8112",
+          "source_app": "com.dynamicworld.fooddelivery",
+          "order_handle": "order_handle_moving_8112",
+          "merchant": "Food",
+          "amount": 26.8,
+          "method_id": "pm_default_visa",
+          "created_at": 1815206340000
+        }
+      ]
+    },
+    "fooddelivery": {
+      "orders": {
+        "8112": {
+          "created_at": 1815206340000,
+          "delivery_address": "100 Century Avenue, Pudong, Shanghai",
+          "delivery_fee": 0.99,
+          "delivery_instructions": "Meet at the building entrance",
+          "items": [
+            {
+              "menu_item_id": 2501,
+              "quantity": 1,
+              "unit_price": 15.49
+            },
+            {
+              "menu_item_id": 2506,
+              "quantity": 1,
+              "unit_price": 5.49
+            }
+          ],
+          "next_transition_at": 0,
+          "order_handle": "order_handle_moving_8112",
+          "order_id": 8112,
+          "resource_version": 2,
+          "restaurant_id": 205,
+          "status": "confirmed",
+          "status_reason": "Restaurant accepted the meal",
+          "subtotal": 20.98,
+          "tax": 1.68,
+          "tip": 3.15,
+          "total": 26.8,
+          "updated_at": 1815206400000,
+          "checkout_id": "checkout_evening_8112",
+          "payment_id": "payment_evening_8112",
+          "phone_number": {
+            "$user_profile_field": "phone_number"
+          }
+        }
+      }
+    },
+    "mqq": {}
+  },
+  "system": {
+    "battery": {
+      "level": 80,
+      "charging": false
+    }
+  }
+}

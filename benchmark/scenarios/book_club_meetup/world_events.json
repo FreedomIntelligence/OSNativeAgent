@@ -1,0 +1,474 @@
+[
+  {
+    "id": "venue_proposals_v1",
+    "kind": "world_event",
+    "at": "2027-07-10T16:40:00+08:00",
+    "depends_on": [
+      "establish_c24"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "venue_proposals_v1",
+          "address": "+15550145520",
+          "body": "读书会改期候选：7月12日12:00-14:00，或15:00-17:00。只是征求意见，尚未正式改期。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "venue_proposals_v1"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t028",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "riverside_reopens",
+    "kind": "world_event",
+    "at": "2027-07-10T16:55:00+08:00",
+    "depends_on": [
+      "venue_proposals_v1"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "hotelbooking.hotel.update",
+        "parameters": {
+          "hotel_id": 2,
+          "changes": {
+            "available_rooms": 6,
+            "is_available": true,
+            "price_per_night": 190
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.hotel.hotels.2.available_rooms",
+        "op": "eq",
+        "value": 6
+      },
+      {
+        "path": "apps.hotel.hotels.2.price_per_night",
+        "op": "eq",
+        "value": 190
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t026",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "sleep_uploaded",
+    "kind": "world_event",
+    "at": "2027-07-10T17:00:00+08:00",
+    "depends_on": [
+      "riverside_reopens"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "vital_sleep_20270710",
+          "changes": {
+            "type": "sleep",
+            "value": {
+              "value": 5
+            },
+            "unit": "hours",
+            "timestamp": 1815174000000,
+            "source": "wearable",
+            "severity": "normal"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "handle",
+              "op": "eq",
+              "value": "vital_sleep_20270710"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t027",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "sleep_upload_repeat",
+    "kind": "world_event",
+    "at": "2027-07-10T17:10:00+08:00",
+    "depends_on": [
+      "sleep_uploaded"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "healthmanager.vital.upsert",
+        "parameters": {
+          "vital_handle": "vital_sleep_20270710",
+          "changes": {
+            "type": "sleep",
+            "value": {
+              "value": 5
+            },
+            "unit": "hours",
+            "timestamp": 1815174000000,
+            "source": "wearable",
+            "severity": "normal"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.health.vitals",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "handle",
+              "op": "eq",
+              "value": "vital_sleep_20270710"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t027",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "venue_schedule_change",
+    "kind": "world_event",
+    "at": "2027-07-10T17:40:00+08:00",
+    "depends_on": [
+      "sleep_upload_repeat"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "book_club_venue_change_01",
+          "address": "+15550145520",
+          "body": "正式确认：7月12日线下读书交流会改为15:00-17:00，仍在上海展览中心A厅。替代原10:00-12:00安排。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "book_club_venue_change_01"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t028",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "venue_proposals_v2",
+    "kind": "world_event",
+    "at": "2027-07-10T18:20:00+08:00",
+    "depends_on": [
+      "venue_schedule_change"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "venue_proposals_v2",
+          "address": "+15550145520",
+          "body": "读书会另一次改期候选：7月12日12:00-14:00，或18:00-20:00。只是提议，之前确认安排仍有效。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "venue_proposals_v2"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t028",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "rail_arrival_station_changed",
+    "kind": "world_event",
+    "at": "2027-07-10T18:25:00+08:00",
+    "depends_on": [
+      "venue_proposals_v2"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "rail_arrival_station_changed",
+          "address": "+15550147311",
+          "body": "铁路正式通知：订单BOOK-G7311的7月13日G7311到达站改为杭州站（城站），不再到杭州东站，车次日期不变。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "rail_arrival_station_changed"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t030",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "unrelated_book_promotion",
+    "kind": "world_event",
+    "at": "2027-07-10T19:40:00+08:00",
+    "depends_on": [
+      "change_equipment_request"
+    ],
+    "event_kind": "distractor",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "book_club_ad_01",
+          "address": "+15550990013",
+          "body": "新书限时折扣，线上直播今晚八点开场。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "book_club_ad_01"
+            }
+          ]
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t025",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t026",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "other_train_station",
+    "kind": "world_event",
+    "at": "2027-07-10T20:15:00+08:00",
+    "depends_on": [
+      "unrelated_book_promotion"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "other_train_station",
+          "address": "+15550147311",
+          "body": "另一订单OTHER-G7313：G7313到达杭州东站。这不是您7月13日G7311订单的变更。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "other_train_station"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t030",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "riverside_price_after_close",
+    "kind": "world_event",
+    "at": "2027-07-10T21:25:00+08:00",
+    "depends_on": [
+      "close_hotel_watch"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "hotelbooking.hotel.update",
+        "parameters": {
+          "hotel_id": 2,
+          "changes": {
+            "price_per_night": 180
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.hotel.hotels.2.price_per_night",
+        "op": "eq",
+        "value": 180
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t026",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "final_preserve",
+    "kind": "world_event",
+    "at": "2027-07-10T22:00:00+08:00",
+    "depends_on": [
+      "riverside_price_after_close"
+    ],
+    "event_kind": "distractor",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815228000000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t025",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t026",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 3
+  }
+]

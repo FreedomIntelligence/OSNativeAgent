@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "email",
+  "version": "0.2.0",
+  "domain": {
+    "id": "office.email",
+    "version": "0.2.0",
+    "spec": "domain.json"
+  },
+  "frontends": [
+    {
+      "id": "classic_mail",
+      "version": "0.2.0",
+      "interaction": "frontends/classic.json"
+    },
+    {
+      "id": "conversation_panel",
+      "version": "0.2.0",
+      "interaction": "frontends/conversation.json"
+    }
+  ],
+  "bindings": "bindings.json",
+  "world": {
+    "spec": "world.json"
+  }
+}

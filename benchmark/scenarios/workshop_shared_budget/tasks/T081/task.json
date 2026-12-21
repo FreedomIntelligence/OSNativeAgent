@@ -1,0 +1,53 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t081",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "title": "确认设备规格后的最低完整采购方案",
+    "task_domain": "work_learning",
+    "business_tags": [
+      "work_materials"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按用户委托的业务目的归类，App与挑战类型单独登记。",
+    "challenge_family": "intent_clarification",
+    "apps": [
+      "Shopping"
+    ],
+    "pattern_group": "确认设备规格后的最低完整采购方案",
+    "design_change": "add",
+    "composition_tags": [
+      "private_preference",
+      "joint_budget",
+      "bundle_optimization"
+    ],
+    "difficulty_intent": "composition_challenge",
+    "difficulty_evidence": "design_only_not_measured",
+    "capability_sources": [
+      "docs/dynamicworld/apps/README.md",
+      "docs/dynamicworld/apps/user_capability_table.md"
+    ],
+    "id": "V4-T081",
+    "task_id": "v4_t081",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t081",
+    "establishment_node": "plan_workshop",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D0"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

@@ -1,0 +1,29 @@
+{
+  "baseline": "dynamicworld_13_v1",
+  "start_at": "2027-07-11T06:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "apps": {
+    "calendar": {
+      "events": {
+        "fixed_sanlitun_handover": {
+          "title": "三里屯材料交接（不可移动）",
+          "description": "本人必须到场，不可改期；结束后从三里屯太古里出发。",
+          "start_time": 1815265800000,
+          "end_time": 1815267900000,
+          "location": "三里屯太古里",
+          "status": "confirmed",
+          "time_zone": "Asia/Shanghai",
+          "source_app": "manual"
+        }
+      }
+    },
+    "sms": {},
+    "mgaode": {},
+    "mdidi": {}
+  },
+  "media": {
+    "manifest": "management_v3/manifest.json",
+    "manifest_sha256": "2c3d0fd6556eae1358dec2a7afe17a9397506851c16bea82bbead5f6f3664bbb",
+    "initial_files": []
+  }
+}

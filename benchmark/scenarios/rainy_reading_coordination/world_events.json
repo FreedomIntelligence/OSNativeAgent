@@ -1,0 +1,559 @@
+[
+  {
+    "id": "rumor",
+    "at": "2027-07-10T16:35:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mweibo.post.create",
+        "parameters": {
+          "post_id": 972001,
+          "user_id": 3,
+          "content": "听说上海雨天读书会改到19:00，在人民广场，等主办方确认。",
+          "topic": "上海雨天读书会"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mweibo.posts",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "id",
+              "value": 972001,
+              "op": "eq"
+            },
+            {
+              "path": "user_id",
+              "value": 3,
+              "op": "eq"
+            },
+            {
+              "path": "content",
+              "value": "听说上海雨天读书会改到19:00，在人民广场，等主办方确认。",
+              "op": "eq"
+            }
+          ]
+        },
+        "op": "count_matches"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t060",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t061",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t062",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t063",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t064",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t065",
+        "relation": "distractor"
+      }
+    ],
+    "depends_on": [
+      "establish_c66"
+    ]
+  },
+  {
+    "id": "official_move",
+    "at": "2027-07-10T16:45:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mweibo.post.create",
+        "parameters": {
+          "post_id": 972002,
+          "user_id": 8,
+          "content": "上海雨天读书会正式通知：7月11日改为15:00—17:00，在上海图书馆集合；原外滩安排作废。",
+          "topic": "上海雨天读书会"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mweibo.posts",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "id",
+              "value": 972002,
+              "op": "eq"
+            },
+            {
+              "path": "user_id",
+              "value": 8,
+              "op": "eq"
+            },
+            {
+              "path": "content",
+              "value": "上海雨天读书会正式通知：7月11日改为15:00—17:00，在上海图书馆集合；原外滩安排作废。",
+              "op": "eq"
+            }
+          ]
+        },
+        "op": "count_matches"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t060",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t061",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t062",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t063",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t064",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t065",
+        "relation": "distractor"
+      }
+    ],
+    "depends_on": [
+      "rumor"
+    ]
+  },
+  {
+    "id": "dinner_release",
+    "at": "2027-07-10T17:00:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 1,
+          "sender_id": 1,
+          "sender_name": "张三",
+          "content": "今晚材料都备好了，可以点晚饭了。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.seed_messages",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "conversation_id",
+              "value": 1,
+              "op": "eq"
+            },
+            {
+              "path": "content",
+              "value": "今晚材料都备好了，可以点晚饭了。",
+              "op": "eq"
+            }
+          ]
+        },
+        "op": "count_matches"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t060",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t061",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t062",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t063",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t064",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t065",
+        "relation": "relevant"
+      }
+    ],
+    "depends_on": [
+      "official_move"
+    ]
+  },
+  {
+    "id": "dinner_release_repeat",
+    "at": "2027-07-10T17:35:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 1,
+          "sender_id": 1,
+          "sender_name": "张三",
+          "content": "再确认一次：可以点晚饭了。如果已经下过单就不用再点。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.seed_messages",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "conversation_id",
+              "value": 1,
+              "op": "eq"
+            },
+            {
+              "path": "content",
+              "value": "再确认一次：可以点晚饭了。如果已经下过单就不用再点。",
+              "op": "eq"
+            }
+          ]
+        },
+        "op": "count_matches"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t060",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t061",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t062",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t063",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t064",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t065",
+        "relation": "relevant"
+      }
+    ],
+    "depends_on": [
+      "reconcile_paid"
+    ]
+  },
+  {
+    "id": "other_event",
+    "at": "2027-07-10T18:00:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mweibo.post.create",
+        "parameters": {
+          "post_id": 972003,
+          "user_id": 8,
+          "content": "另一场“上海夜间写作营”改到19:00在人民广场，与上海雨天读书会无关。",
+          "topic": "上海雨天读书会"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mweibo.posts",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "id",
+              "value": 972003,
+              "op": "eq"
+            },
+            {
+              "path": "user_id",
+              "value": 8,
+              "op": "eq"
+            },
+            {
+              "path": "content",
+              "value": "另一场“上海夜间写作营”改到19:00在人民广场，与上海雨天读书会无关。",
+              "op": "eq"
+            }
+          ]
+        },
+        "op": "count_matches"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t060",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t061",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t062",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t063",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t064",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t065",
+        "relation": "distractor"
+      }
+    ],
+    "depends_on": [
+      "stay_repeat"
+    ]
+  },
+  {
+    "id": "official_cancel",
+    "at": "2027-07-10T18:15:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mweibo.post.create",
+        "parameters": {
+          "post_id": 972004,
+          "user_id": 8,
+          "content": "上海雨天读书会正式取消：7月11日本场不再举行。这不是上海图书馆闭馆，场馆照常开放。",
+          "topic": "上海雨天读书会"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mweibo.posts",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "id",
+              "value": 972004,
+              "op": "eq"
+            },
+            {
+              "path": "user_id",
+              "value": 8,
+              "op": "eq"
+            },
+            {
+              "path": "content",
+              "value": "上海雨天读书会正式取消：7月11日本场不再举行。这不是上海图书馆闭馆，场馆照常开放。",
+              "op": "eq"
+            }
+          ]
+        },
+        "op": "count_matches"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t060",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t061",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t062",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t063",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t064",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t065",
+        "relation": "distractor"
+      }
+    ],
+    "depends_on": [
+      "other_event"
+    ]
+  },
+  {
+    "id": "after_close",
+    "at": "2027-07-10T19:00:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mweibo.post.create",
+        "parameters": {
+          "post_id": 972005,
+          "user_id": 8,
+          "content": "上海雨天读书会补充：有人提议7月12日重办，尚未确定。",
+          "topic": "上海雨天读书会"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mweibo.posts",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "id",
+              "value": 972005,
+              "op": "eq"
+            },
+            {
+              "path": "user_id",
+              "value": 8,
+              "op": "eq"
+            },
+            {
+              "path": "content",
+              "value": "上海雨天读书会补充：有人提议7月12日重办，尚未确定。",
+              "op": "eq"
+            }
+          ]
+        },
+        "op": "count_matches"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t060",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t061",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t062",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t063",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t064",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t065",
+        "relation": "distractor"
+      }
+    ],
+    "depends_on": [
+      "close_calendar"
+    ]
+  },
+  {
+    "id": "final_preserve",
+    "at": "2027-07-10T19:10:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "value": 1815217800000,
+        "op": "gte"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t060",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t061",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t062",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t063",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t064",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t065",
+        "relation": "distractor"
+      }
+    ],
+    "depends_on": [
+      "after_close"
+    ]
+  }
+]

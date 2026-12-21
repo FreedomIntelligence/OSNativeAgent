@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:osnative:app-bundle:bindings:v1",
+  "title": "bindings",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "app_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_bindings": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "command_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "query_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "command_ref"
+            ],
+            "not": {
+              "required": [
+                "query_ref"
+              ]
+            }
+          },
+          {
+            "required": [
+              "query_ref"
+            ],
+            "not": {
+              "required": [
+                "command_ref"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "feedbacks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "handoffs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "local_states": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "tool_bindings": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "capability_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "command_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "query_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "capability_id"
+        ],
+        "oneOf": [
+          {
+            "required": [
+              "command_ref"
+            ],
+            "not": {
+              "required": [
+                "query_ref"
+              ]
+            }
+          },
+          {
+            "required": [
+              "query_ref"
+            ],
+            "not": {
+              "required": [
+                "command_ref"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "app_id",
+    "input_bindings",
+    "feedbacks",
+    "handoffs",
+    "local_states",
+    "tool_bindings"
+  ]
+}

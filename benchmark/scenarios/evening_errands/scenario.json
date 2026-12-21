@@ -1,0 +1,44 @@
+{
+  "scenario_id": "evening_errands_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_evening_errands_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "evening_errands_benchmark_v4",
+    "registration_id": "V4-S013",
+    "scenario_domain": "daily_life"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T072/task.json",
+    "tasks/T073/task.json",
+    "tasks/T074/task.json",
+    "tasks/T075/task.json",
+    "tasks/T076/task.json"
+  ],
+  "timeline": [
+    "establish_refund",
+    "establish_address",
+    "meal_preparing",
+    "address_revised_too_late",
+    "establish_powerbank_watch",
+    "establish_evening_ledger",
+    "establish_purchase_relay",
+    "other_refund",
+    "powerbank_cheap_unavailable",
+    "target_cancelled",
+    "powerbank_stocked_at_limit",
+    "powerbank_ready",
+    "stop_powerbank_watch",
+    "powerbank_discount_after_stop",
+    "friend_requests_receipt",
+    "target_refunded",
+    "purchase_summary_due",
+    "refund_confirmation_repeat",
+    "final_preserve"
+  ]
+}

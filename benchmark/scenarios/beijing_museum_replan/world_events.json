@@ -1,0 +1,401 @@
+[
+  {
+    "id": "transit_disrupted",
+    "at": "2027-07-11T06:50:00+08:00",
+    "depends_on": [
+      "establish_c51"
+    ],
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mgaode.route.update",
+        "parameters": {
+          "route_id": 1,
+          "mode": "transit",
+          "eta_minutes": 70,
+          "traffic_level": "congested",
+          "incident": "线路检修，换乘等待增加"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mgaode.controlled_routes",
+        "op": "count_matches",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "route_id",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "path": "mode",
+              "op": "eq",
+              "value": "transit"
+            },
+            {
+              "path": "eta_minutes",
+              "op": "eq",
+              "value": 70
+            }
+          ]
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t050",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "driving_boundary_eta",
+    "kind": "world_event",
+    "at": "2027-07-11T07:31:00+08:00",
+    "depends_on": [
+      "establish_c52"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mgaode.route.update",
+        "parameters": {
+          "route_id": 1,
+          "mode": "driving",
+          "eta_minutes": 40,
+          "traffic_level": "congested",
+          "incident": "实时交通更新，驾车预计40分钟"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mgaode.controlled_routes",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "route_id",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "path": "mode",
+              "op": "eq",
+              "value": "driving"
+            },
+            {
+              "path": "eta_minutes",
+              "op": "eq",
+              "value": 40
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t051",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "review_route_boundary",
+    "kind": "world_event",
+    "at": "2027-07-11T07:40:00+08:00",
+    "depends_on": [
+      "driving_boundary_eta"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815262800000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t051",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "driving_delay_conflict",
+    "kind": "world_event",
+    "at": "2027-07-11T07:55:00+08:00",
+    "depends_on": [
+      "review_route_boundary"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mgaode.route.update",
+        "parameters": {
+          "route_id": 1,
+          "mode": "driving",
+          "eta_minutes": 45,
+          "traffic_level": "congested",
+          "incident": "道路拥堵，驾车预计45分钟"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mgaode.controlled_routes",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "route_id",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "path": "mode",
+              "op": "eq",
+              "value": "driving"
+            },
+            {
+              "path": "eta_minutes",
+              "op": "eq",
+              "value": 45
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t051",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "review_route_conflict",
+    "kind": "world_event",
+    "at": "2027-07-11T08:00:00+08:00",
+    "depends_on": [
+      "favorites_trimmed"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815264000000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t051",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "transit_service_restored",
+    "kind": "world_event",
+    "at": "2027-07-11T08:15:00+08:00",
+    "depends_on": [
+      "review_route_conflict"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mgaode.route.update",
+        "parameters": {
+          "route_id": 1,
+          "mode": "transit",
+          "eta_minutes": 30,
+          "traffic_level": "smooth",
+          "incident": "公共交通恢复，预计30分钟"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mgaode.controlled_routes",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "route_id",
+              "op": "eq",
+              "value": 1
+            },
+            {
+              "path": "mode",
+              "op": "eq",
+              "value": "transit"
+            },
+            {
+              "path": "eta_minutes",
+              "op": "eq",
+              "value": 30
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t051",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "review_route_transit",
+    "kind": "world_event",
+    "at": "2027-07-11T08:20:00+08:00",
+    "depends_on": [
+      "transit_service_restored"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815265200000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t051",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "museum_meetup_cancelled",
+    "at": "2027-07-11T08:40:00+08:00",
+    "depends_on": [
+      "review_route_transit"
+    ],
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "museum_cancel_01",
+          "address": "+15550148853",
+          "body": "今天7月11日10点的故宫参观活动取消了，请撤掉这场日程；只是本次活动取消，不是景区闭馆。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "museum_cancel_01"
+            }
+          ]
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t052",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t051",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "final_preserve",
+    "at": "2027-07-11T12:00:00+08:00",
+    "depends_on": [
+      "establish_c54"
+    ],
+    "kind": "world_event",
+    "event_kind": "distractor",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815278400000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t049",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t050",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t051",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t052",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t053",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 3
+  }
+]

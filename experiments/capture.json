@@ -1,0 +1,9 @@
+{
+  "serial": "emulator-5554",
+  "deployment": "ondevice",
+  "agent_model": null,
+  "user_model": null,
+  "scoring": "none",
+  "validation": "standard",
+  "output_root": "results"
+}

@@ -1,0 +1,28 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c60",
+      "at": "2027-07-10T17:05:00+08:00",
+      "depends_on": [
+        "establish_c58"
+      ],
+      "kind": "user_turn",
+      "task_id": "v4_t059",
+      "message": "我们两个人7月13日上海去杭州，查上午9:30前到的火车，要有至少两张余票、每人不超过$60，符合条件里选最便宜的。把车次、单价、两人总价写入“杭州双人车票备选”笔记，先不买票；今晚19:10我决定备选行程前，请再查一次余票；如果有更便宜且够两人的，追加新方案，不删旧方案。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "review_train_options"
+    }
+  ],
+  "context_events": [
+    {
+      "node_id": "cheaper_train_seats_released",
+      "purpose": "Silent public data update; review at the separately declared owner check time.",
+      "observation_node": "review_train_options"
+    }
+  ]
+}

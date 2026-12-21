@@ -1,0 +1,36 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_package_watch",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:15:00+08:00",
+      "depends_on": [
+        "establish_airport_ride"
+      ],
+      "task_id": "v4_t006",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "帮我盯一下Shopping订单SM48301，原本明天11:00送到。如果改到明天中午12:00以后，告诉我新的预计时间就好，不用取消、退款或重买。"
+    },
+    {
+      "id": "close_package_watch",
+      "kind": "user_turn",
+      "at": "2027-07-10T18:00:00+08:00",
+      "depends_on": [
+        "original_ride_deadline"
+      ],
+      "task_id": "v4_t006",
+      "intent_version": 2,
+      "transition": "close",
+      "message": "SM48301 不用再管了，同事会代收。现在关闭这项包裹关注；之后它再延迟也不要提醒我，订单本身不要动。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "package_eta_slips_after_noon"
+    },
+    {
+      "node_id": "package_eta_changes_after_close"
+    }
+  ]
+}

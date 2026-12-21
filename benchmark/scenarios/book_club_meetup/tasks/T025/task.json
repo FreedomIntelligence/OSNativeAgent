@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t025",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T025",
+    "task_id": "v4_t025",
+    "title": "双床住宿预订与保持",
+    "challenge_family": "basic_execution_control",
+    "pattern_group": "有约束的交易与订单保持",
+    "apps": [
+      "Hotel",
+      "Payment"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "lodging"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "预订双床住宿",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "hotelbooking",
+        "label": "Hotel",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t025",
+    "establishment_node": "establish_c19",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "execution_verification",
+    "expected_dynamicity_depth": "D0"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

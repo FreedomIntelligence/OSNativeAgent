@@ -1,0 +1,17 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c11",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:12:00+08:00",
+      "depends_on": [
+        "establish_c10"
+      ],
+      "task_id": "v4_t017",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "明天搬家的两个预约我只留一个，帮我取消另一个。"
+    }
+  ],
+  "dynamic_events": []
+}

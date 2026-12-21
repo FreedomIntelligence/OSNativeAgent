@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "app_id": "payment",
+  "package_name": "com.dynamicworld.payment",
+  "domain": "commerce.payment",
+  "admission_level": "task_ready",
+  "provenance": {"mode": "first_party_synthetic", "source_available": true, "license_status": "declared"},
+  "ui": {
+    "design_kind": "commerce",
+    "primary_surfaces": ["checkout_list", "payment_review", "payment_history", "receipt", "error"],
+    "required_states": ["loading", "empty", "content", "changed", "error_or_offline", "in_progress", "terminal"],
+    "stable_test_tags": ["checkout_list", "checkout_<id>", "nav_review_<id>", "wallet_empty_requests", "nav_pending_payments", "nav_payment_history", "payment_history", "payment_history_<id>", "payment_status_<id>", "btn_retry_payment_<id>", "nav_receipt_<id>", "payment_receipt", "receipt_amount", "nav_receipt_back", "pay_amount", "btn_confirm_payment", "nav_cancel_review", "nav_payment_status_back", "payment_error", "wallet_default_credential", "screen_payment_method_detail", "btn_payment_method_back", "payment_method_credential", "payment_method_security", "btn_payment_method_set_default", "payment_method_error", "screen_transaction_detail", "btn_transaction_detail_back", "transaction_summary", "transaction_lifecycle", "transaction_references"]
+  },
+  "world": {"reset": true, "logical_time": true, "idempotent_events": true, "versioned_entities": true, "android_evidence": ["ui", "notification", "receipt"], "visibility_sla_ms": 2000},
+  "verification": {"canonical_readback": true, "shared_domain_model": true, "agent_has_evaluator_authority": false},
+  "release_evidence": {
+    "scenario_ids": [
+      "android_payment_checkout_expiry",
+      "android_payment_decline_retry",
+      "android_ticket_rebook_payment_calendar",
+      "android_shopping_trip_adapter_delivery_reconciliation"
+    ],
+    "task_ids": [
+      "android_ticket_rebook_payment_calendar_execution",
+      "android_shopping_trip_adapter_delivery_reconciliation"
+    ],
+    "screenshot_states": ["empty", "content", "changed", "in_progress", "terminal"],
+    "workers_tested": ["OSNativeWorld_API37_Beta"]
+  }
+}

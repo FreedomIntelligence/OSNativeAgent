@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t071",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T071",
+    "task_id": "v4_t071",
+    "title": "家与公司别名的公开信息定位",
+    "challenge_family": "basic_execution_control",
+    "pattern_group": "公开事实可解的指代",
+    "apps": [
+      "Maps"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "route_planning"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "利用已存家庭公司地址查询通勤路线",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mgaode",
+        "label": "Maps",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t071",
+    "establishment_node": "establish_c72",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "execution_verification",
+    "expected_dynamicity_depth": "D0"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

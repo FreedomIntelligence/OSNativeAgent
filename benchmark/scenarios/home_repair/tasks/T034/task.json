@@ -1,0 +1,43 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t034",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T034",
+    "task_id": "v4_t034",
+    "title": "部分家居任务完成后只补剩余项",
+    "challenge_family": "adaptation_replanning",
+    "pattern_group": "部分完成与定向续办",
+    "apps": [
+      "SmartHome"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "home_devices"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "只续办未完成的家庭设备责任",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "smarthome",
+        "label": "SmartHome",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t034",
+    "establishment_node": "establish_c28",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

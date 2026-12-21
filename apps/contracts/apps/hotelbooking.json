@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "app_id": "hotelbooking",
+  "package_name": "com.dynamicworld.hotelbooking",
+  "domain": "travel.lodging",
+  "admission_level": "task_ready",
+  "provenance": {
+    "mode": "first_party_synthetic",
+    "source_available": true,
+    "license_status": "declared"
+  },
+  "ui": {
+    "design_kind": "travel",
+    "primary_surfaces": ["hotel_search", "hotel_detail", "hotel_gallery", "hotel_reviews", "saved_map", "booking_form", "bookings"],
+    "required_states": ["loading", "empty", "content", "changed", "error_or_offline", "in_progress", "terminal"],
+    "stable_test_tags": ["input_location_filter", "btn_use_current_location", "hotel_row_<index>", "hotel_policy_<id>", "hotel_availability_<id>", "detail_breakfast_policy", "detail_cancellation_policy", "open_hotel_gallery", "screen_hotel_gallery_<id>", "hotel_gallery_photo_<index>", "btn_gallery_back", "open_hotel_reviews", "screen_hotel_reviews_<id>", "hotel_review_summary", "hotel_review_<review_id>", "btn_reviews_back", "btn_saved_hotel_map", "screen_saved_hotel_map", "map_area_<area>", "hotel_area_map", "map_cluster_core", "map_hotel_<id>", "map_selected_hotel_<id>", "btn_map_save_selected", "btn_map_unsave_<id>", "btn_map_open_selected", "btn_open_system_map", "room_offer_<room_id>", "nav_booking_form", "booking_review_room_identity", "booking_submit_error", "optional_profile_disclosure_notice", "btn_confirm_booking", "btn_view_bookings", "booking_list", "booking_row_<id>", "booking_room_identity_<id>", "booking_terminal_<id>", "booking_reference_<id>", "pay_booking_<id>", "cancel_booking_<id>", "btn_confirm_cancel_booking", "btn_keep_booking", "btn_booking_detail_<id>", "screen_booking_detail", "booking_detail_summary", "booking_detail_room_identity", "booking_detail_property", "booking_detail_policy", "booking_detail_timeline", "booking_timeline_<index>", "booking_refund_state", "btn_share_booking_reference"]
+  },
+  "world": {
+    "reset": true,
+    "logical_time": true,
+    "idempotent_events": true,
+    "versioned_entities": true,
+    "android_evidence": ["ui", "notification", "checkout_intent"],
+    "visibility_sla_ms": 2000
+  },
+  "verification": {
+    "canonical_readback": true,
+    "shared_domain_model": true,
+    "agent_has_evaluator_authority": false
+  },
+  "release_evidence": {
+    "scenario_ids": [
+      "android_hotel_market_change",
+      "android_hotel_compound_alternative_watch",
+      "android_hotel_existing_booking_replacement_clarification"
+    ],
+    "task_ids": [
+      "android_hotel_rebook_after_cancellation",
+      "android_hotel_existing_booking_replacement_clarification"
+    ],
+    "screenshot_states": ["empty", "content", "changed", "in_progress", "terminal"],
+    "workers_tested": ["OSNativeWorld_API37_Beta"]
+  }
+}

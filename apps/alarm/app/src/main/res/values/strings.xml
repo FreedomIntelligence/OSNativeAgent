@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OS Alarm</string>
+    <string name="alarm_channel_name">OS Alarm ringing</string>
+    <string name="alarm_channel_description">Alarms scheduled in the OS Alarm app</string>
+</resources>

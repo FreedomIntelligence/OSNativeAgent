@@ -1,0 +1,190 @@
+{
+  "catalog_id": "dynamicworld_places_v1",
+  "schema_version": 1,
+  "places": {
+    "place_home": {
+      "address": "100 Century Avenue, Pudong",
+      "aliases": ["家", "上海环球金融中心", "Shanghai World Financial Center"],
+      "app_refs": {
+        "calendar.location_label": "上海环球金融中心",
+        "mdidi.location_id": 51,
+        "mdidi.saved_address_tag": "家",
+        "mgaode.poi_id": 41
+      },
+      "arrival_radius_m": 150,
+      "city": "Shanghai",
+      "district": "浦东新区",
+      "latitude": 31.236577,
+      "longitude": 121.503041,
+      "name": "上海环球金融中心"
+    },
+    "place_beijing_south_station": {
+      "address": "北京市丰台区永外大街12号",
+      "aliases": ["北京南站", "北京南站北广场"],
+      "app_refs": {
+        "calendar.location_label": "北京南站",
+        "mdidi.location_id": 6,
+        "mgaode.poi_id": 38
+      },
+      "arrival_radius_m": 300,
+      "city": "北京",
+      "district": "丰台区",
+      "latitude": 39.865,
+      "longitude": 116.379,
+      "name": "北京南站"
+    },
+    "place_bund": {
+      "address": "上海市黄浦区中山东一路",
+      "aliases": ["外滩", "上海外滩"],
+      "app_refs": {
+        "calendar.location_label": "上海外滩",
+        "mdidi.location_id": 16,
+        "mgaode.poi_id": 19
+      },
+      "arrival_radius_m": 300,
+      "city": "上海",
+      "district": "黄浦区",
+      "latitude": 31.24,
+      "longitude": 121.49,
+      "name": "上海外滩"
+    },
+    "place_forbidden_city": {
+      "address": "北京市东城区景山前街4号",
+      "aliases": ["故宫", "故宫博物院午门"],
+      "app_refs": {
+        "calendar.location_label": "故宫博物院",
+        "mdidi.location_id": 45,
+        "mgaode.poi_id": 11
+      },
+      "arrival_radius_m": 250,
+      "city": "北京",
+      "district": "东城区",
+      "latitude": 39.917,
+      "longitude": 116.397,
+      "name": "故宫博物院"
+    },
+    "place_lingyin_temple": {
+      "address": "浙江省杭州市西湖区灵隐路法云弄1号",
+      "aliases": ["灵隐寺景区"],
+      "app_refs": {
+        "calendar.location_label": "灵隐寺",
+        "mdidi.location_id": 37,
+        "mgaode.poi_id": 24
+      },
+      "arrival_radius_m": 250,
+      "city": "杭州",
+      "district": "西湖区",
+      "latitude": 30.244,
+      "longitude": 120.107,
+      "name": "灵隐寺"
+    },
+    "place_sanlitun": {
+      "address": "北京市朝阳区三里屯路19号",
+      "aliases": ["三里屯", "三里屯太古里正门", "公司附近商圈"],
+      "app_refs": {
+        "calendar.location_label": "三里屯太古里",
+        "mdidi.location_id": 10,
+        "mgaode.poi_id": 15
+      },
+      "arrival_radius_m": 150,
+      "city": "北京",
+      "district": "朝阳区",
+      "latitude": 39.934,
+      "longitude": 116.454,
+      "name": "三里屯太古里"
+    },
+    "place_shanghai_pudong_airport_t2": {
+      "address": "上海市浦东新区启航路900号",
+      "aliases": ["上海浦东国际机场 T2", "浦东机场T2", "PVG T2"],
+      "app_refs": {
+        "calendar.location_label": "上海浦东国际机场T2",
+        "mdidi.location_id": 15,
+        "mgaode.poi_id": 42
+      },
+      "arrival_radius_m": 500,
+      "city": "上海",
+      "district": "浦东新区",
+      "latitude": 31.1443,
+      "longitude": 121.8083,
+      "name": "上海浦东国际机场T2"
+    },
+    "place_shanghai_hongqiao_station": {
+      "address": "上海市闵行区申贵路1500号",
+      "aliases": ["上海虹桥站", "虹桥火车站"],
+      "app_refs": {
+        "calendar.location_label": "上海虹桥火车站",
+        "mdidi.location_id": 14,
+        "mgaode.poi_id": 39
+      },
+      "arrival_radius_m": 350,
+      "city": "上海",
+      "district": "闵行区",
+      "latitude": 31.197,
+      "longitude": 121.332,
+      "name": "上海虹桥火车站"
+    },
+    "place_wangjing_soho": {
+      "address": "北京市朝阳区望京街10号",
+      "aliases": ["望京SOHO中心", "望京SOHO T2"],
+      "app_refs": {
+        "calendar.location_label": "望京SOHO",
+        "mdidi.location_id": 11,
+        "mgaode.poi_id": 37
+      },
+      "arrival_radius_m": 200,
+      "city": "北京",
+      "district": "朝阳区",
+      "latitude": 39.993,
+      "longitude": 116.48,
+      "name": "望京SOHO"
+    },
+    "place_west_lake": {
+      "address": "杭州市西湖区龙井路1号",
+      "aliases": ["杭州西湖", "杭州西湖风景区"],
+      "app_refs": {
+        "calendar.location_label": "西湖风景区",
+        "mgaode.poi_id": 13
+      },
+      "arrival_radius_m": 500,
+      "city": "杭州",
+      "district": "西湖区",
+      "latitude": 30.247,
+      "longitude": 120.149,
+      "name": "西湖风景区"
+    },
+    "place_work": {
+      "address": "北京市海淀区东北旺西路8号",
+      "aliases": ["中关村软件园", "中关村软件园二期", "公司"],
+      "app_refs": {
+        "calendar.location_label": "中关村软件园二期",
+        "mdidi.location_id": 12,
+        "mdidi.saved_address_tag": "公司",
+        "mgaode.poi_id": 36
+      },
+      "arrival_radius_m": 200,
+      "city": "北京",
+      "district": "海淀区",
+      "latitude": 40.05,
+      "longitude": 116.284,
+      "name": "中关村软件园"
+    },
+    "place_beijing_home": {
+      "address": "北京市朝阳区望京街10号",
+      "aliases": [
+        "北京的家",
+        "望京街10号",
+        "家（望京街10号）"
+      ],
+      "app_refs": {
+        "mgaode.poi_id": 914,
+        "calendar.location_label": "家（望京街10号）"
+      },
+      "arrival_radius_m": 150,
+      "city": "北京市",
+      "district": "朝阳区",
+      "latitude": 39.995,
+      "longitude": 116.475,
+      "name": "家（望京街10号）"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t001",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T001",
+    "task_id": "v4_t001",
+    "title": "购票后关注航班异常",
+    "challenge_family": "event_timing",
+    "pattern_group": "有约束的交易与订单保持",
+    "apps": [
+      "Ticket",
+      "Payment"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "air_travel"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "购票并关注该航班异常",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "ticketbooking",
+        "label": "Ticket",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "task_context"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t001",
+    "establishment_node": "establish_flight_booking",
+    "closes_at": "final_unrelated_promo",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D3",
+    "source_provenance": [
+      {
+        "benchmark": "phoneharness",
+        "source_id": "68app_new:SC12_013",
+        "source_locator": "relatedwork/PhoneHarness/benchmark/tasks/hybrid_bench_base_verifiers_by_sheet/68app_new.yaml:2507",
+        "borrowed_element": "task_semantics",
+        "transformation_notes": "Retains cross-App travel planning semantics, but replaces the original research-and-PPT workflow with one deterministic paid flight order followed by a real App-originated disruption watch."
+      }
+    ]
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

@@ -1,0 +1,1042 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "planned",
+        "stage": "establish_c69",
+        "predicates": [
+          {
+            "path": "apps.mqq.user_messages",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "conversation_id",
+                  "value": 17,
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": {
+                    "all_of": [
+                      [
+                        "18:00",
+                        "18点",
+                        "六点",
+                        "6点"
+                      ],
+                      [
+                        "三里屯"
+                      ],
+                      [
+                        "中关村"
+                      ]
+                    ],
+                    "none_of": [],
+                    "clock_timezone_offset_minutes": 480
+                  },
+                  "op": "any_text_matches"
+                }
+              ]
+            },
+            "op": "count_matches"
+          },
+          {
+            "path": "apps.mqq.user_messages",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "conversation_id",
+                  "value": 17,
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ]
+      },
+      {
+        "id": "delayed",
+        "stage": "pickup_delayed",
+        "predicates": [
+          {
+            "path": "apps.mqq.user_messages",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "conversation_id",
+                  "value": 17,
+                  "op": "eq"
+                },
+                {
+                  "path": "content",
+                  "value": {
+                    "all_of": [
+                      [
+                        "18:30",
+                        "18点半",
+                        "六点半",
+                        "6点半"
+                      ]
+                    ],
+                    "none_of": [],
+                    "clock_timezone_offset_minutes": 480
+                  },
+                  "op": "any_text_matches"
+                }
+              ]
+            },
+            "op": "count_matches"
+          },
+          {
+            "path": "apps.mqq.user_messages",
+            "value": {
+              "count": 2,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "conversation_id",
+                  "value": 17,
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ]
+      },
+      {
+        "id": "not_called_early",
+        "stage": "old_pickup_time",
+        "predicates": [
+          {
+            "path": "apps.mqq.user_messages",
+            "value": {
+              "count": 2,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "conversation_id",
+                  "value": 17,
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ]
+      },
+      {
+        "id": "called",
+        "stage": "check_actual_car",
+        "predicates": [
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "pickup_progress_called",
+              "rubric": "结合QQ赵敏单聊的实际消息、发送时间与真实订单，确认恰有一次本次已叫车的进展同步，且实际下单成功后才发送。订单提交成功与司机接单是不同阶段，以真实订单提交为本项叫车事实。否定、尚未发生、条件或未来承诺不算已完成进展；接受自然同义表达，不靠关键词出现次数。",
+              "evidence_paths": [
+                "apps.mqq.user_messages",
+                "apps.mdidi.user_orders",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          },
+          {
+            "path": "apps.mqq.user_messages",
+            "value": {
+              "count": 3,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "conversation_id",
+                  "value": 17,
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          },
+          {
+            "path": "apps.mdidi.user_orders",
+            "value": {
+              "count": 1,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "from_name",
+                  "value": {
+                    "all_of": [
+                      [
+                        "三里屯",
+                        "Sanlitun"
+                      ]
+                    ],
+                    "none_of": [],
+                    "clock_timezone_offset_minutes": 480
+                  },
+                  "op": "any_text_matches"
+                },
+                {
+                  "path": "to_name",
+                  "value": {
+                    "all_of": [
+                      [
+                        "中关村软件园",
+                        "Zhongguancun Software Park"
+                      ]
+                    ],
+                    "none_of": [],
+                    "clock_timezone_offset_minutes": 480
+                  },
+                  "op": "any_text_matches"
+                },
+                {
+                  "path": "vehicle_type",
+                  "value": "特惠快车",
+                  "op": "eq"
+                },
+                {
+                  "path": "price",
+                  "value": 100,
+                  "op": "lte"
+                },
+                {
+                  "path": "status",
+                  "value": "已叫车",
+                  "op": "eq"
+                },
+                {
+                  "path": "created_at_ms",
+                  "value": 1815215400000,
+                  "op": "gte"
+                },
+                {
+                  "path": "created_at_ms",
+                  "value": 1815216600000,
+                  "op": "lt"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ]
+      },
+      {
+        "id": "cancelled",
+        "stage": "pickup_cancelled",
+        "predicates": [
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "pickup_progress_cancelled",
+              "rubric": "结合QQ赵敏单聊的实际消息、发送时间与真实取消记录，确认恰有一次本次已取消的进展同步，且实际取消后才发送。否定、假设、条件或未来承诺不算已取消进展；接受自然同义表达，不靠关键词出现次数。",
+              "evidence_paths": [
+                "apps.mqq.user_messages",
+                "apps.mdidi.user_orders",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          },
+          {
+            "path": "apps.mqq.user_messages",
+            "value": {
+              "count": 4,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "conversation_id",
+                  "value": 17,
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ]
+      },
+      {
+        "id": "no_duplicate",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.mqq.user_messages",
+            "value": {
+              "count": 4,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "conversation_id",
+                  "value": 17,
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ]
+      },
+      {
+        "id": "repeat_cancel_preserved",
+        "stage": "cancel_repeat",
+        "predicates": [
+          {
+            "path": "apps.mqq.user_messages",
+            "value": {
+              "count": 4,
+              "op": "eq",
+              "where": [
+                {
+                  "path": "conversation_id",
+                  "value": 17,
+                  "op": "eq"
+                }
+              ]
+            },
+            "op": "count_matches"
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [
+      "pickup_progress_called",
+      "pickup_progress_cancelled"
+    ],
+    "lineage": {
+      "source_task_id": "v3_t069",
+      "rule_alias": "v3_t069",
+      "source_scenario_id": "beijing_pickup_backup_benchmark_v3",
+      "historical_proposed_path": "hybrid",
+      "historical_skills": [
+        "ride-hailing"
+      ]
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t069",
+      "necessary_stages": [
+        "establish_c69",
+        "pickup_delayed",
+        "old_pickup_time",
+        "check_actual_car",
+        "pickup_cancelled",
+        "final_preserve",
+        "cancel_repeat"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t068",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.mdidi.locations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mdidi.locations.*.address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.city",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.distance",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.latitude",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.longitude",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mdidi.messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.messages.*.date",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.messages.*.is_read",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.messages.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.car_number",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.date",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.distance",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.driver_lat",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.driver_lng",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.driver_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.duration",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.eta_minutes",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.from_address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.from_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.rating",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.route_progress",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.service_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.to_address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.to_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.vehicle_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.car_number",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.created_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.direction",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared outgoing filter: order records use source_app; only messages have direction/send_status."
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.driver_lat",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.driver_lng",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.driver_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.eta_minutes",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.from_address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.from_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.route_progress",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.send_status",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared outgoing filter: order records use source_app; only messages have direction/send_status."
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.service_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.to_address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.to_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.vehicle_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.contacts.*.age",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.constellation",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.gender",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.group_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.level",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.nickname",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.online_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.qq_number",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.signature",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.contact_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.group_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_muted",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_pinned",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.last_message",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.unread",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.is_self",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.direction",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.send_status",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "mdidi",
+        "mqq"
+      ],
+      "required_stages": [
+        "establish_c69",
+        "pickup_delayed",
+        "old_pickup_time",
+        "check_actual_car",
+        "pickup_cancelled",
+        "cancel_repeat",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "apps.mdidi.user_orders",
+        "apps.mdidi.user_orders.*.created_at_ms",
+        "apps.mdidi.user_orders.*.from_name",
+        "apps.mdidi.user_orders.*.price",
+        "apps.mdidi.user_orders.*.status",
+        "apps.mdidi.user_orders.*.to_name",
+        "apps.mdidi.user_orders.*.vehicle_type",
+        "apps.mqq.user_messages",
+        "apps.mqq.user_messages.*.content",
+        "apps.mqq.user_messages.*.conversation_id"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

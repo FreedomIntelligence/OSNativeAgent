@@ -1,0 +1,51 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t041",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T041",
+    "task_id": "v4_t041",
+    "title": "有效药品库存与明确批准联合提醒",
+    "challenge_family": "information_integration",
+    "pattern_group": "条件触发与停止",
+    "apps": [
+      "Health",
+      "Messages"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "medication_records"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "库存与既定批准满足后补药提醒",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "healthmanager",
+        "label": "Health",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "event_source"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t041",
+    "establishment_node": "establish_c41",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

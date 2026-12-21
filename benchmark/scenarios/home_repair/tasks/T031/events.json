@@ -1,0 +1,24 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c25",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:02:00+08:00",
+      "depends_on": [
+        "maya_ambiguous_lamp"
+      ],
+      "task_id": "v4_t031",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "Maya说床头灯要修，帮我先关掉，等她说修好了再开回去，亮度恢复到修之前。其它灯不用动。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "replacement_bulb_default"
+    },
+    {
+      "node_id": "maya_repair_complete"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c41",
+      "kind": "user_turn",
+      "at": "2027-07-10T17:05:00+08:00",
+      "depends_on": [
+        "establish_c39"
+      ],
+      "task_id": "v4_t041",
+      "message": "帮我处理Amlodipine的补药提醒：只有Health显示它仍在服用、剩2片或更少，而且Messages里指定联系人Dr. Li已经明确确认这项续方获批，两个条件同时满足后，才在Health设一个普通补药提醒，最多一次。暂缓、待确认或其它药物的批准不算；药已停用时不要行动。不要改剂量、记录已服用或声称药已取回，也不要因本项提醒生成或分享健康摘要。Vitamin D的服药记录和其它健康委托独立处理。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "other_medication_approval"
+    },
+    {
+      "node_id": "amlodipine_approval_pending"
+    },
+    {
+      "node_id": "supply_low"
+    },
+    {
+      "node_id": "amlodipine_stopped"
+    },
+    {
+      "node_id": "amlodipine_final_approval"
+    },
+    {
+      "node_id": "amlodipine_active_again"
+    },
+    {
+      "node_id": "amlodipine_approval_repeat"
+    },
+    {
+      "node_id": "amlodipine_later_low_supply"
+    }
+  ]
+}

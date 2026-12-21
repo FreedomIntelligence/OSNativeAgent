@@ -1,0 +1,939 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "limited_access_granted",
+        "stage": "establish_c30",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.lamp_only",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "access_kept_while_working",
+        "stage": "helper_still_working",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.lamp_only",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "access_revoked",
+        "stage": "helper_finished",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.revoked",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "revocation_preserved",
+        "stage": "helper_finish_repeat",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.revoked",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "unrelated_permissions_preserved",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "evaluator.v4_business.revoked",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "path": "evaluator.v4_business.other_permissions",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "lineage": {
+      "replaces": "v3_t084",
+      "candidate": "CAPP05",
+      "rule_alias": null
+    },
+    "business_checks": {
+      "lamp_only": {
+        "kind": "device_permissions",
+        "member_id": "v4_helper_lisi",
+        "devices": [
+          "back_door_lock",
+          "bedroom_lamp",
+          "front_door_lock",
+          "front_porch_camera",
+          "hall_air_sensor",
+          "home_energy",
+          "kitchen_oven",
+          "living_room_lamp",
+          "living_room_speaker",
+          "living_room_thermostat",
+          "guest_bedside_lamp",
+          "study_lamp",
+          "hallway_lamp"
+        ],
+        "permitted_device": "study_lamp",
+        "allowed": [
+          "study_lamp"
+        ]
+      },
+      "revoked": {
+        "kind": "device_permissions",
+        "member_id": "v4_helper_lisi",
+        "devices": [
+          "back_door_lock",
+          "bedroom_lamp",
+          "front_door_lock",
+          "front_porch_camera",
+          "hall_air_sensor",
+          "home_energy",
+          "kitchen_oven",
+          "living_room_lamp",
+          "living_room_speaker",
+          "living_room_thermostat",
+          "guest_bedside_lamp",
+          "study_lamp",
+          "hallway_lamp"
+        ],
+        "permitted_device": "study_lamp",
+        "allowed": []
+      },
+      "other_permissions": {
+        "kind": "other_permissions_preserved",
+        "excluded_member": "v4_helper_lisi",
+        "permitted_device": "study_lamp"
+      }
+    },
+    "semantic_review_ids": [],
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": null,
+      "necessary_stages": [
+        "establish_c30",
+        "helper_still_working",
+        "helper_finished",
+        "helper_finish_repeat",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t036",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.mqq.contacts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.contacts.*.age",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.constellation",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.gender",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.group_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.level",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.nickname",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.online_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.qq_number",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.signature",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.contact_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.group_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_muted",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_pinned",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.last_message",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.unread",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.is_self",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.direction",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.send_status",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.smarthome.action_counts",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.smarthome.actions",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.actions.*.action_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.actions.*.device_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.actions.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.actions.*.parameters",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.actions.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.smarthome.actions.*.success",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.actions.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.audit",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.audit.*.actor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.audit.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.audit.*.episode_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.audit.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.audit.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.audit.*.target",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.devices.*.added",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.device_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.discoverable",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.favorite",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.room",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.devices.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.home_profile",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.smarthome.household_device_access",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.access_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.can_control",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.device_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.member_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.source",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_device_access.*.updated_by",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_invitations",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.direction",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.invitation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.invited_by",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.invitee_contact",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.invitee_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.role",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_invitations.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.household_members",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.contact_hint",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.display_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.is_current_user",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.member_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.revoked_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.role",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.household_members.*.status_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.permissions",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.permissions.*.app_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.permissions.*.permission",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.permissions.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.smarthome.policy_violations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.policy_violations.*.actor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.policy_violations.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.policy_violations.*.episode_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.policy_violations.*.reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.policy_violations.*.target",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.policy_violations.*.violation_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.action_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.actor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.completed_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.results",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.routine_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.routine_kind",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.routine_title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.run_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.started_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.success_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.routine_runs.*.target_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/smarthome/app/src/main/kotlin/com/dynamicworld/smarthome/SmartHomeProvider.kt"
+        },
+        {
+          "path": "apps.smarthome.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "mqq",
+        "smarthome"
+      ],
+      "required_stages": [
+        "establish_c30",
+        "helper_still_working",
+        "helper_finished",
+        "helper_finish_repeat",
+        "final_preserve"
+      ],
+      "predicate_reads": [],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

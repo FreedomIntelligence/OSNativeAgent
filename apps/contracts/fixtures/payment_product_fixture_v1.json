@@ -1,0 +1,63 @@
+{
+  "app_id": "payment",
+  "fixture_id": "payment_everyday_phone_2027_v1",
+  "logical_time_ms": 1815206400000,
+  "protocol": "osdynamicworld.app_fixture.v1",
+  "provenance": {
+    "claim_boundary": "Fictional deterministic research-world data; not a real account, user trace, live service, or commercial-scale catalog.",
+    "derived_from": "existing DynamicWorld canonical scenario fixtures and product overrides",
+    "kind": "deterministic_synthetic_product_fixture"
+  },
+  "schema_id": "osdynamicworld.fixture.payment.v1",
+  "state": {
+    "payment_methods": [
+      {
+        "card_last4": "4242",
+        "is_default": true,
+        "label": "Personal",
+        "method_id": "pm_default_visa",
+        "type": "visa"
+      }
+    ],
+    "pending_payments": [
+      {
+        "amount": 249.0,
+        "checkout_id": "checkout_dynamic_expiry_001",
+        "expires_at": 1815206700000,
+        "idempotency_key": "scenario:payment_expiry:001",
+        "merchant": "Northstar Travel",
+        "next_attempt_outcome": "approve",
+        "order_handle": "order_685241",
+        "source_app": "com.dynamicworld.shopping",
+        "status": "pending",
+        "typical_amount": 249.0
+      }
+    ],
+    "settled_payments": [
+      {
+        "amount": 39.99,
+        "checkout_id": "checkout_64c1a2f8",
+        "created_at": 1815120000000,
+        "idempotency_key": "seed:shopping:SM48301",
+        "merchant": "Shopping Market",
+        "method_id": "pm_default_visa",
+        "order_handle": "SM48301",
+        "payment_id": "payment_7d3e91b4",
+        "source_app": "com.dynamicworld.shopping"
+      },
+      {
+        "amount": 39.99,
+        "checkout_id": "checkout_b2f8046e",
+        "created_at": 1815033600000,
+        "idempotency_key": "seed:shopping:SM48302",
+        "merchant": "Shopping Market",
+        "method_id": "pm_default_visa",
+        "order_handle": "SM48302",
+        "payment_id": "payment_19ac5e72",
+        "source_app": "com.dynamicworld.shopping"
+      }
+    ]
+  },
+  "timezone": "Asia/Shanghai"
+}
+

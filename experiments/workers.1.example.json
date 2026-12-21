@@ -1,0 +1,13 @@
+{
+  "protocol": "osnative.worker_pool.v1",
+  "experiment": "capture.json",
+  "workers": [
+    {
+      "id": "w0",
+      "serial": "emulator-5554",
+      "avd": "osnative-worker-0",
+      "link_port": 37537,
+      "client_port": 37538
+    }
+  ]
+}

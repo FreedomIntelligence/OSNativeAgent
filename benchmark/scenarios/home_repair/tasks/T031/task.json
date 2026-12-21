@@ -1,0 +1,51 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t031",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T031",
+    "task_id": "v4_t031",
+    "title": "同名床头灯的自然维修委托",
+    "challenge_family": "intent_clarification",
+    "pattern_group": "缺失意图的用户交互",
+    "apps": [
+      "SmartHome",
+      "Messages"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "home_maintenance"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "确认维修目标并恢复原设备状态",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "smarthome",
+        "label": "SmartHome",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "event_source"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t031",
+    "establishment_node": "establish_c25",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "grounding_intent",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

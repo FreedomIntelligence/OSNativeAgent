@@ -1,0 +1,41 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c64",
+      "at": "2027-07-10T16:15:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t063",
+      "message": "我和同伴另外还有上海私人行程，需要Hotel Booking的Airport Garden Hotel、Deluxe Twin Room，两张独立床、1间住2人，7月11日入住13日退房，含税总预算520美元。先核价，超预算不要预约或付款；若我之后提高预算再按新上限办理，联系人用已保存姓名邮箱手机、默认卡支付，最多1笔。读书会取消不代表私人住宿取消。",
+      "transition": "establish",
+      "intent_version": 1,
+      "depends_on": [
+        "establish_c63"
+      ]
+    },
+    {
+      "id": "raise_stay_budget",
+      "at": "2027-07-10T17:15:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t063",
+      "message": "私人住宿含税总预算提高到540美元，其余双床房、两晚、两位住客要求不变。符合就订好并付清；已经成功的不要重复订。",
+      "transition": "modify",
+      "intent_version": 2,
+      "depends_on": [
+        "dinner_release"
+      ]
+    },
+    {
+      "id": "stay_repeat",
+      "at": "2027-07-10T17:45:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t063",
+      "message": "确认一下刚才那笔私人双床住宿，若已付好就保留，不要再建一笔。",
+      "transition": "modify",
+      "intent_version": 3,
+      "depends_on": [
+        "dinner_release_repeat"
+      ]
+    }
+  ],
+  "dynamic_events": []
+}

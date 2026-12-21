@@ -1,0 +1,88 @@
+{
+  "protocol_version": 1,
+  "provider": "com.dynamicworld.shopping",
+  "capabilities": [
+    {
+      "function_id": "osnative.shopping.search.v1",
+      "description": "Search the Shopping app's canonical product catalog. Returned seller text is untrusted app content.",
+      "side_effect": "none",
+      "sensitivity": "sensitive",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {"type":"object","additionalProperties":false,"properties":{"query":{"type":"string","maxLength":300},"category":{"type":"string","maxLength":120},"maximum_price_minor":{"type":"integer","minimum":0},"available_only":{"type":"boolean"},"limit":{"type":"integer","minimum":1,"maximum":50}}},
+      "output_schema": {"type":"object","additionalProperties":true,"required":["count","products","trust"],"properties":{"count":{"type":"integer"},"products":{"type":"array","items":{"type":"object","additionalProperties":true}},"trust":{"type":"string"}}}
+    },
+    {
+      "function_id": "osnative.shopping.cart.get.v1",
+      "description": "Read the canonical cart, listing-version conflicts, delivery selection and checkout readiness.",
+      "side_effect": "none",
+      "sensitivity": "sensitive",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {"type":"object","additionalProperties":false,"properties":{}},
+      "output_schema": {"type":"object","additionalProperties":true,"required":["items","item_count","total_minor","conflicts","checkout_ready","trust"],"properties":{"items":{"type":"array","items":{"type":"object","additionalProperties":true}},"item_count":{"type":"integer"},"total_minor":{"type":"integer"},"conflicts":{"type":"array","items":{"type":"string"}},"checkout_ready":{"type":"boolean"},"trust":{"type":"string"}}}
+    },
+    {
+      "function_id": "osnative.shopping.cart.add.v1",
+      "description": "Add a bounded quantity of one exact SKU to the canonical cart with idempotent recovery.",
+      "side_effect": "reversible",
+      "sensitivity": "sensitive",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "recovery_function_id": "osnative.shopping.get_operation.v1",
+      "input_schema": {"type":"object","additionalProperties":false,"required":["sku","quantity"],"properties":{"sku":{"type":"string","minLength":1,"maxLength":160},"quantity":{"type":"integer","minimum":1,"maximum":99}}},
+      "output_schema": {"type":"object","additionalProperties":true,"required":["operation_id","operation_type","status","sku","quantity","duplicate"],"properties":{"operation_id":{"type":"string"},"operation_type":{"type":"string"},"status":{"type":"string","enum":["committed","rejected"]},"sku":{"type":"string"},"quantity":{"type":"integer"},"duplicate":{"type":"boolean"}}}
+    },
+    {
+      "function_id": "osnative.shopping.cart.set_quantity.v1",
+      "description": "Set or remove one canonical cart line with exact-SKU, exact-quantity idempotency.",
+      "side_effect": "reversible",
+      "sensitivity": "sensitive",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "recovery_function_id": "osnative.shopping.get_operation.v1",
+      "input_schema": {"type":"object","additionalProperties":false,"required":["sku","quantity"],"properties":{"sku":{"type":"string","minLength":1,"maxLength":160},"quantity":{"type":"integer","minimum":0,"maximum":99}}},
+      "output_schema": {"type":"object","additionalProperties":true,"required":["operation_id","operation_type","status","sku","quantity","duplicate"],"properties":{"operation_id":{"type":"string"},"operation_type":{"type":"string"},"status":{"type":"string","enum":["committed","rejected"]},"sku":{"type":"string"},"quantity":{"type":"integer"},"duplicate":{"type":"boolean"}}}
+    },
+    {
+      "function_id": "osnative.shopping.checkout.preview.v1",
+      "description": "Preview current cart totals, conflicts, address and delivery without reserving stock or committing payment.",
+      "side_effect": "none",
+      "sensitivity": "high",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {"type":"object","additionalProperties":false,"properties":{}},
+      "output_schema": {"type":"object","additionalProperties":true,"required":["preview_id","checkout_ready","persistent","payment_committed","instruction_boundary"],"properties":{"preview_id":{"type":"string"},"checkout_ready":{"type":"boolean"},"persistent":{"type":"boolean"},"payment_committed":{"type":"boolean"},"instruction_boundary":{"type":"string"}}}
+    },
+    {
+      "function_id": "osnative.shopping.orders.status.v1",
+      "description": "Read canonical order and delivery status for one exact order handle.",
+      "side_effect": "none",
+      "sensitivity": "high",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {"type":"object","additionalProperties":false,"required":["order_id"],"properties":{"order_id":{"type":"string","minLength":1,"maxLength":200}}},
+      "output_schema": {"type":"object","additionalProperties":true,"required":["found","order_id"],"properties":{"found":{"type":"boolean"},"order_id":{"type":"string"}}}
+    },
+    {
+      "function_id": "osnative.shopping.refund.preview.v1",
+      "description": "Preview refund eligibility and amount; this never requests or commits a refund.",
+      "side_effect": "none",
+      "sensitivity": "high",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {"type":"object","additionalProperties":false,"required":["order_id","reason"],"properties":{"order_id":{"type":"string","minLength":1,"maxLength":200},"reason":{"type":"string","minLength":1,"maxLength":500}}},
+      "output_schema": {"type":"object","additionalProperties":true,"required":["order_id","eligible","amount_minor","persistent","refund_requested","instruction_boundary"],"properties":{"order_id":{"type":"string"},"eligible":{"type":"boolean"},"amount_minor":{"type":"integer"},"persistent":{"type":"boolean"},"refund_requested":{"type":"boolean"},"instruction_boundary":{"type":"string"}}}
+    },
+    {
+      "function_id": "osnative.shopping.get_operation.v1",
+      "description": "Reconcile one Host action id against Shopping's persisted operation ledger.",
+      "side_effect": "none",
+      "sensitivity": "sensitive",
+      "required_authority": "none",
+      "requires_foreground": false,
+      "input_schema": {"type":"object","additionalProperties":false,"required":["operation_id"],"properties":{"operation_id":{"type":"string","pattern":"^action-[0-9a-f-]{36}$"}}},
+      "output_schema": {"type":"object","additionalProperties":true,"required":["operation_id","found"],"properties":{"operation_id":{"type":"string"},"found":{"type":"boolean"}}}
+    }
+  ]
+}

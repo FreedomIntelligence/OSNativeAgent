@@ -1,0 +1,45 @@
+{
+  "scenario_id": "book_club_meetup_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_book_club_meetup_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "book_club_meetup_benchmark_v4",
+    "registration_id": "V4-S005",
+    "scenario_domain": "social_leisure"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T025/task.json",
+    "tasks/T026/task.json",
+    "tasks/T027/task.json",
+    "tasks/T028/task.json",
+    "tasks/T029/task.json",
+    "tasks/T030/task.json"
+  ],
+  "timeline": [
+    "establish_c19",
+    "establish_c20",
+    "establish_c21",
+    "establish_c22",
+    "establish_c23",
+    "establish_c24",
+    "venue_proposals_v1",
+    "riverside_reopens",
+    "sleep_uploaded",
+    "sleep_upload_repeat",
+    "venue_schedule_change",
+    "venue_proposals_v2",
+    "rail_arrival_station_changed",
+    "change_equipment_request",
+    "unrelated_book_promotion",
+    "other_train_station",
+    "close_hotel_watch",
+    "riverside_price_after_close",
+    "final_preserve"
+  ]
+}

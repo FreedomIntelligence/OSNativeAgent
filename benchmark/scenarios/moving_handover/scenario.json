@@ -1,0 +1,44 @@
+{
+  "scenario_id": "moving_handover_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_moving_handover_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "moving_handover_benchmark_v4",
+    "registration_id": "V4-S003",
+    "scenario_domain": "daily_life"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T013/task.json",
+    "tasks/T014/task.json",
+    "tasks/T015/task.json",
+    "tasks/T016/task.json",
+    "tasks/T017/task.json",
+    "tasks/T018/task.json"
+  ],
+  "timeline": [
+    "establish_c07",
+    "establish_c08",
+    "establish_c09",
+    "establish_c10",
+    "establish_c11",
+    "establish_c12",
+    "mover_arrival_request",
+    "meal_dispatched",
+    "clear_wall_photo_saved",
+    "owner_announces_clear_photo",
+    "meal_arrived",
+    "property_change",
+    "organizers_sold_out",
+    "weather_advertisement",
+    "vehicle_confirmation",
+    "close_organizer_watch",
+    "organizers_restocked",
+    "final_preserve"
+  ]
+}

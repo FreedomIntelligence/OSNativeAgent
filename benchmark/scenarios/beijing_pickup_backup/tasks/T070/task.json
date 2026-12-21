@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t070",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T070",
+    "task_id": "v4_t070",
+    "title": "接驾等待与到达状态核对",
+    "challenge_family": "event_timing",
+    "pattern_group": "阶段相关的实时字段解释",
+    "apps": [
+      "DiDi"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "ride_hailing"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按实际接驾状态与司机ETA判断等待",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mdidi",
+        "label": "DiDi",
+        "roles": [
+          "event_source"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t070",
+    "establishment_node": "establish_c71",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

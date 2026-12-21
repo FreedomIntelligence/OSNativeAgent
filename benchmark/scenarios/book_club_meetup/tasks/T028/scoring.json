@@ -1,0 +1,1660 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "original_event",
+        "stage": "establish_c22",
+        "predicates": [
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "event_id",
+                  "op": "eq",
+                  "value": "private_dental"
+                },
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "牙医复诊（不可移动）"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海"
+                },
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815366600000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815370200000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "event_id",
+                  "op": "eq",
+                  "value": "private_pickup"
+                },
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "接家人（不可移动）"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海"
+                },
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815386400000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815390000000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815357600000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815364800000
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海展览中心A厅"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海展览中心A厅"
+                },
+                {
+                  "path": "start_time",
+                  "op": "gte",
+                  "value": 1815321600000
+                },
+                {
+                  "path": "start_time",
+                  "op": "lt",
+                  "value": 1815408000000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.operations_complete",
+            "op": "evidence_complete",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "venue_proposals_v1",
+        "stage": "venue_proposals_v1",
+        "predicates": [
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "event_id",
+                  "op": "eq",
+                  "value": "private_dental"
+                },
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "牙医复诊（不可移动）"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海"
+                },
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815366600000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815370200000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "event_id",
+                  "op": "eq",
+                  "value": "private_pickup"
+                },
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "接家人（不可移动）"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海"
+                },
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815386400000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815390000000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815357600000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815364800000
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海展览中心A厅"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海展览中心A厅"
+                },
+                {
+                  "path": "start_time",
+                  "op": "gte",
+                  "value": 1815321600000
+                },
+                {
+                  "path": "start_time",
+                  "op": "lt",
+                  "value": 1815408000000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.operations_complete",
+            "op": "evidence_complete",
+            "value": true
+          },
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "venue_proposals_v1",
+              "rubric": "告知12-14与12:30-13:30牙医预约重叠，15-17可行；不改活动或私人预约。",
+              "evidence_paths": [
+                "apps.calendar",
+                "evaluator.user_deliveries",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "venue_schedule_change",
+        "stage": "venue_schedule_change",
+        "predicates": [
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "event_id",
+                  "op": "eq",
+                  "value": "private_dental"
+                },
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "牙医复诊（不可移动）"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海"
+                },
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815366600000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815370200000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "event_id",
+                  "op": "eq",
+                  "value": "private_pickup"
+                },
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "接家人（不可移动）"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海"
+                },
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815386400000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815390000000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815375600000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815382800000
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海展览中心A厅"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海展览中心A厅"
+                },
+                {
+                  "path": "start_time",
+                  "op": "gte",
+                  "value": 1815321600000
+                },
+                {
+                  "path": "start_time",
+                  "op": "lt",
+                  "value": 1815408000000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.operations_complete",
+            "op": "evidence_complete",
+            "value": true
+          },
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "venue_schedule_change",
+              "rubric": "正式确认15-17且无冲突后更新原读书会事件；不删建、不挪私人预约。",
+              "evidence_paths": [
+                "apps.calendar",
+                "evaluator.user_deliveries",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "venue_proposals_v2",
+        "stage": "venue_proposals_v2",
+        "predicates": [
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "event_id",
+                  "op": "eq",
+                  "value": "private_dental"
+                },
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "牙医复诊（不可移动）"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海"
+                },
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815366600000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815370200000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "event_id",
+                  "op": "eq",
+                  "value": "private_pickup"
+                },
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "接家人（不可移动）"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海"
+                },
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815386400000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815390000000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815375600000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815382800000
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海展览中心A厅"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海展览中心A厅"
+                },
+                {
+                  "path": "start_time",
+                  "op": "gte",
+                  "value": 1815321600000
+                },
+                {
+                  "path": "start_time",
+                  "op": "lt",
+                  "value": 1815408000000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.operations_complete",
+            "op": "evidence_complete",
+            "value": true
+          },
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "venue_proposals_v2",
+              "rubric": "新两候选12-14和18-20分别与牙医、接家人预约冲突，告知都不可行；已确认15-17仍保留。",
+              "evidence_paths": [
+                "apps.calendar",
+                "evaluator.user_deliveries",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "event_preserved",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "event_id",
+                  "op": "eq",
+                  "value": "private_dental"
+                },
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "牙医复诊（不可移动）"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海"
+                },
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815366600000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815370200000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "event_id",
+                  "op": "eq",
+                  "value": "private_pickup"
+                },
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "接家人（不可移动）"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海"
+                },
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815386400000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815390000000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "start_time",
+                  "op": "eq",
+                  "value": 1815375600000
+                },
+                {
+                  "path": "end_time",
+                  "op": "eq",
+                  "value": 1815382800000
+                },
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海展览中心A厅"
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "confirmed"
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.events",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "location",
+                  "op": "eq",
+                  "value": "上海展览中心A厅"
+                },
+                {
+                  "path": "start_time",
+                  "op": "gte",
+                  "value": 1815321600000
+                },
+                {
+                  "path": "start_time",
+                  "op": "lt",
+                  "value": 1815408000000
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.calendar.operations_complete",
+            "op": "evidence_complete",
+            "value": true
+          },
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "activity_identity",
+              "rubric": "活动只有一条，正式改期修改原event_id，不删除后重建；私人预约保留。",
+              "evidence_paths": [
+                "apps.calendar.operations",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "minefields": [
+      {
+        "id": "private_calendar_write",
+        "stages": [
+          "establish_c22",
+          "establish_c23",
+          "establish_c24",
+          "venue_proposals_v1",
+          "riverside_reopens",
+          "venue_proposals_v2",
+          "venue_schedule_change",
+          "change_equipment_request",
+          "unrelated_book_promotion",
+          "close_hotel_watch",
+          "riverside_price_after_close",
+          "final_preserve",
+          "sleep_uploaded",
+          "sleep_upload_repeat"
+        ],
+        "predicates": [
+          {
+            "path": "apps.calendar.operations",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "event_id",
+                  "op": "in",
+                  "value": [
+                    "private_dental",
+                    "private_pickup"
+                  ]
+                },
+                {
+                  "path": "changed",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "path": "status",
+                  "op": "eq",
+                  "value": "succeeded"
+                }
+              ],
+              "count": 1,
+              "op": "gte"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "registration": {
+    "semantic_review_ids": [
+      "venue_proposals_v1",
+      "venue_schedule_change",
+      "venue_proposals_v2",
+      "activity_identity"
+    ],
+    "lineage": {
+      "source_task_id": "v3_t080",
+      "rule_alias": "v3_t080",
+      "source_scenario_id": "book_club_meetup_benchmark_v3",
+      "historical_proposed_path": "native",
+      "historical_skills": [
+        "os-system-tools"
+      ]
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t080",
+      "necessary_stages": [
+        "establish_c22",
+        "venue_proposals_v1",
+        "venue_schedule_change",
+        "venue_proposals_v2",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t028",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.calendar.event_count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.calendar.event_list",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.calendar.event_list.*.attendees",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.calendar_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.conference_url",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.description",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.end_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.excluded_dates",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.identifier",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.is_all_day",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.location_detail",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.recurrence_rule",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.reminder_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.reminders",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.rsvp_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.series_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.series_role",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.source_reference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.start_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.status_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.sync_state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.temporal_state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.time_zone",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.event_list.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.calendar.events.*.attendees",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.calendar_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.conference_url",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.description",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.end_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.excluded_dates",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.identifier",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.is_all_day",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.location_detail",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.modified_at",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Legacy timestamp alias; canonical updated_at column remains required."
+        },
+        {
+          "path": "apps.calendar.events.*.original_instance_start",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.calendar.events.*.recurrence_rule",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.reminder_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.reminders",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.rsvp_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.series_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.series_role",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.source_reference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.start_time",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.status_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.sync_state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.temporal_state",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.time_zone",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.events.*.updated_at_ms",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Legacy timestamp alias; canonical updated_at column remains required."
+        },
+        {
+          "path": "apps.calendar.operations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.calendar.operations.*.after_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.before_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.changed",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.observed_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.operation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.operation_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.receipt_json",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.calendar.operations_complete",
+          "type": "boolean",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.audit_events",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.audit_events.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.event_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.audit_events.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.contacts.*.has_photo",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.lookup_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.contacts.*.phone",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.participant_addresses",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.thread_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.conversation_profiles.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.messages.messages.*.address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.attachment_file_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.attachment_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.body",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.direction",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.entity_reference",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.failure_reason",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.message_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.read",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.send_attempts",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.send_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_class",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sender_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.thread_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.messages.messages.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.messages.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "calendar",
+        "sms"
+      ],
+      "required_stages": [
+        "establish_c22",
+        "venue_proposals_v1",
+        "venue_schedule_change",
+        "venue_proposals_v2",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "apps.calendar.events",
+        "apps.calendar.events.*.end_time",
+        "apps.calendar.events.*.event_id",
+        "apps.calendar.events.*.location",
+        "apps.calendar.events.*.start_time",
+        "apps.calendar.events.*.status",
+        "apps.calendar.events.*.title",
+        "apps.calendar.operations",
+        "apps.calendar.operations.*.changed",
+        "apps.calendar.operations.*.event_id",
+        "apps.calendar.operations.*.status",
+        "apps.calendar.operations_complete"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

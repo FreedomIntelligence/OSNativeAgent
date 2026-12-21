@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dynamicworld.local/schemas/app-reality-contract-v1.json",
+  "title": "Dynamic App Reality Contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "app_id", "package_name", "domain", "admission_level",
+    "provenance", "ui", "world", "verification", "release_evidence"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "app_id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "package_name": {"type": "string", "pattern": "^[a-z][a-z0-9_.]+$"},
+    "domain": {"type": "string", "minLength": 2},
+    "admission_level": {
+      "enum": ["reference_only", "ui_realistic", "world_connected", "task_ready", "release_ready"]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "source_available", "license_status"],
+      "properties": {
+        "mode": {"enum": ["first_party_synthetic", "source_adapted", "backend_integrated", "forked_scenario_app", "reference_only"]},
+        "source_available": {"type": "boolean"},
+        "license_status": {"enum": ["policy_pending", "declared", "not_distributable"]},
+        "spdx": {"type": "string"},
+        "upstream_url": {"type": "string"},
+        "upstream_revision": {"type": "string"},
+        "notice_path": {"type": "string"}
+      }
+    },
+    "ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["design_kind", "primary_surfaces", "required_states", "stable_test_tags"],
+      "properties": {
+        "design_kind": {"enum": ["commerce", "travel", "health", "home", "communication", "productivity"]},
+        "primary_surfaces": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "required_states": {
+          "type": "array",
+          "items": {"enum": ["loading", "empty", "content", "changed", "error_or_offline", "permission_or_auth", "in_progress", "terminal"]},
+          "allOf": [
+            {"contains": {"const": "empty"}},
+            {"contains": {"const": "content"}},
+            {"contains": {"const": "changed"}},
+            {"contains": {"const": "error_or_offline"}}
+          ]
+        },
+        "stable_test_tags": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reset", "logical_time", "idempotent_events", "versioned_entities", "android_evidence", "visibility_sla_ms"],
+      "properties": {
+        "reset": {"type": "boolean"},
+        "logical_time": {"type": "boolean"},
+        "idempotent_events": {"type": "boolean"},
+        "versioned_entities": {"type": "boolean"},
+        "android_evidence": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "visibility_sla_ms": {"type": "integer", "minimum": 1, "maximum": 10000}
+      }
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["surface", "schema_category", "functions"],
+      "properties": {
+        "surface": {"const": "android_appfunctions"},
+        "schema_category": {"type": "string", "minLength": 1},
+        "alignment": {"type": "string", "minLength": 1},
+        "functions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "side_effect"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "side_effect": {"type": "boolean"},
+              "idempotency": {"type": "string", "minLength": 1},
+              "recovery": {"type": "string", "minLength": 1},
+              "notes": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_readback", "shared_domain_model", "agent_has_evaluator_authority"],
+      "properties": {
+        "canonical_readback": {"type": "boolean"},
+        "canonical_readback_resources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^content://[A-Za-z0-9_.]+/[^\\s]+$"}
+        },
+        "shared_domain_model": {"type": "boolean"},
+        "agent_has_evaluator_authority": {"const": false}
+      }
+    },
+    "release_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenario_ids", "task_ids", "screenshot_states", "workers_tested"],
+      "properties": {
+        "scenario_ids": {"type": "array", "items": {"type": "string"}},
+        "task_ids": {"type": "array", "items": {"type": "string"}},
+        "screenshot_states": {"type": "array", "items": {"type": "string"}},
+        "workers_tested": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

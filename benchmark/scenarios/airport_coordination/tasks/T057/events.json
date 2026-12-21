@@ -1,0 +1,21 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c58",
+      "at": "2027-07-10T17:00:00+08:00",
+      "depends_on": [
+        "inbound_delayed"
+      ],
+      "kind": "user_turn",
+      "task_id": "v4_t057",
+      "message": "我已有7月12日上海到北京MU5801的已付款订单AIR5801。若航司取消这班，进入异常处理拒绝推荐改签，我之后自己决定返程；不要接受替代航班、不要新买票，也先不要申请退款。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "return_cancelled"
+    }
+  ]
+}

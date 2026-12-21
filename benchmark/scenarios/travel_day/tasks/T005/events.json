@@ -1,0 +1,27 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_airport_ride",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:12:00+08:00",
+      "depends_on": [
+        "establish_food_order"
+      ],
+      "task_id": "v4_t005",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "帮我安排去机场的车，以Ticket Booking里的HA102航班为准，前面的购票没成功也照这班安排。按它当前的起飞时间，提前90分钟看看我是否还在外滩；如果还在，就在接下来30分钟内叫一辆特惠快车，去航班当前的航站楼，现在是浦东T2。航班推迟就跟着顺延，别按旧时间叫，也别提前或重复叫车。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "ha102_delay_shared"
+    },
+    {
+      "node_id": "original_ride_deadline"
+    },
+    {
+      "node_id": "adjusted_ride_deadline"
+    }
+  ]
+}

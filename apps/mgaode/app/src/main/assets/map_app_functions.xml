@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appfunctions>
+    <appfunction>
+        <id>osnative.maps.resolve_place.v1</id>
+        <enabledByDefault>true</enabledByDefault>
+        <description>Resolve a place name against the Map app's current canonical POI catalog. Optional coordinates only rank matching places by distance. This function is read-only.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>query</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>4</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>latitude</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>4</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>longitude</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>limit</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.maps.ResolvePlaceResult</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>query</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>count</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType>
+                <id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.maps.Place</objectQualifiedName>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>poi_id</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>name</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>category</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>sub_category</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>address</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>city</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>district</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><name>latitude</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><name>longitude</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><name>rating</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>open_time</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>4</type></dataTypeMetadata><id>unused</id><name>distance_m</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>distance_text</name></properties>
+                <required>poi_id</required><required>name</required><required>category</required><required>address</required><required>latitude</required><required>longitude</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>places</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>distance_method</name></properties>
+            <required>query</required><required>count</required><required>places</required><required>distance_method</required><type>3</type>
+        </valueType></response>
+        <schemaCategory>osnative.maps</schemaCategory><schemaName>resolve_place</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.maps.search_nearby.v1</id>
+        <enabledByDefault>true</enabledByDefault>
+        <description>Search the Map app's current POI catalog around an explicit latitude and longitude, using Haversine distance and deterministic nearest-first ordering. This function is read-only.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>latitude</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>longitude</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>query</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>category</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>4</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>radius_m</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>limit</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.maps.NearbyResult</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>query</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>count</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.maps.Place</objectQualifiedName></itemType></dataTypeMetadata><id>unused</id><name>places</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>distance_method</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><name>origin_latitude</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><name>origin_longitude</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><name>radius_m</name></properties>
+            <required>query</required><required>count</required><required>places</required><required>distance_method</required><required>origin_latitude</required><required>origin_longitude</required><required>radius_m</required><type>3</type>
+        </valueType></response>
+        <schemaCategory>osnative.maps</schemaCategory><schemaName>search_nearby</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.maps.estimate_route.v1</id>
+        <enabledByDefault>true</enabledByDefault>
+        <description>Estimate distance and duration between two explicit coordinates. Nearby canonical POIs reuse the app's seed route matrix when available; other requests use a Haversine mode-speed heuristic. It does not claim live traffic and has no side effect.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>origin_latitude</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>origin_longitude</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>destination_latitude</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>destination_longitude</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>mode</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><objectQualifiedName>osnative.maps.RouteEstimate</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>mode</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><name>straight_line_m</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>4</type></dataTypeMetadata><id>unused</id><name>estimated_distance_m</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>estimated_duration_minutes</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>method</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>live_traffic_included</name></properties>
+            <required>mode</required><required>straight_line_m</required><required>estimated_distance_m</required><required>estimated_duration_minutes</required><required>method</required><required>live_traffic_included</required><type>3</type>
+        </valueType></response>
+        <schemaCategory>osnative.maps</schemaCategory><schemaName>estimate_route</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <!-- Source-compatible executable schemas from didi-ride-skill@eaaaf96. -->
+    <appfunction>
+        <id>maps_direction_bicycling</id><enabledByDefault>true</enabledByDefault>
+        <description>DiDi Skill-compatible bicycling directions. origin and destination are required strings in lng,lat order; need_geo is an optional boolean. The deterministic local response uses content[].text and does not claim live traffic.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>destination</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>1</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>need_geo</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>origin</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.maps.ContentResponse</objectQualifiedName><type>3</type>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType>
+                <id>unused</id><isNullable>false</isNullable><objectQualifiedName>mcp.TextContent</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>type</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>text</name></properties>
+                <required>type</required><required>text</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>content</name></properties>
+            <required>content</required>
+        </valueType></response>
+        <schemaCategory>didi.maps</schemaCategory><schemaName>maps_direction_bicycling</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>maps_direction_driving</id><enabledByDefault>true</enabledByDefault>
+        <description>DiDi Skill-compatible driving directions. origin and destination are required strings in lng,lat order; need_geo is an optional boolean. The deterministic local response uses content[].text and does not claim live traffic.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>destination</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>1</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>need_geo</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>origin</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.maps.ContentResponse</objectQualifiedName><type>3</type>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>mcp.TextContent</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>type</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>text</name></properties><required>type</required><required>text</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>content</name></properties><required>content</required>
+        </valueType></response>
+        <schemaCategory>didi.maps</schemaCategory><schemaName>maps_direction_driving</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>maps_direction_transit</id><enabledByDefault>true</enabledByDefault>
+        <description>DiDi Skill-compatible transit directions. city, destination and origin are required strings; coordinates use lng,lat order. The deterministic local response uses content[].text.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>city</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>destination</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>origin</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.maps.ContentResponse</objectQualifiedName><type>3</type>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>mcp.TextContent</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>type</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>text</name></properties><required>type</required><required>text</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>content</name></properties><required>content</required>
+        </valueType></response>
+        <schemaCategory>didi.maps</schemaCategory><schemaName>maps_direction_transit</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>maps_direction_walking</id><enabledByDefault>true</enabledByDefault>
+        <description>DiDi Skill-compatible walking directions. origin and destination are required strings in lng,lat order; need_geo is an optional boolean. The deterministic local response uses content[].text.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>destination</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>1</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>need_geo</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>origin</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.maps.ContentResponse</objectQualifiedName><type>3</type>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>mcp.TextContent</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>type</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>text</name></properties><required>type</required><required>text</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>content</name></properties><required>content</required>
+        </valueType></response>
+        <schemaCategory>didi.maps</schemaCategory><schemaName>maps_direction_walking</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>maps_place_around</id><enabledByDefault>true</enabledByDefault>
+        <description>DiDi Skill-compatible nearby POI search. keywords and location are required strings; location uses lng,lat and max_distance is an optional string in meters. The deterministic local response uses content[].text.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>keywords</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>location</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>max_distance</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.maps.ContentResponse</objectQualifiedName><type>3</type>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>mcp.TextContent</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>type</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>text</name></properties><required>type</required><required>text</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>content</name></properties><required>content</required>
+        </valueType></response>
+        <schemaCategory>didi.maps</schemaCategory><schemaName>maps_place_around</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>maps_regeocode</id><enabledByDefault>true</enabledByDefault>
+        <description>DiDi Skill-compatible reverse geocoding. location is a required string in lng,lat order. The deterministic local response uses content[].text.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>location</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.maps.ContentResponse</objectQualifiedName><type>3</type>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>mcp.TextContent</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>type</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>text</name></properties><required>type</required><required>text</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>content</name></properties><required>content</required>
+        </valueType></response>
+        <schemaCategory>didi.maps</schemaCategory><schemaName>maps_regeocode</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>maps_textsearch</id><enabledByDefault>true</enabledByDefault>
+        <description>DiDi Skill-compatible text POI search. city and keywords are required strings and location is an optional lng,lat string. The deterministic local response uses content[].text.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>city</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>keywords</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>location</name></parameters>
+        <response><id>unused</id><valueType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>didi.maps.ContentResponse</objectQualifiedName><type>3</type>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><objectQualifiedName>mcp.TextContent</objectQualifiedName><type>3</type>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>type</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>text</name></properties><required>type</required><required>text</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>content</name></properties><required>content</required>
+        </valueType></response>
+        <schemaCategory>didi.maps</schemaCategory><schemaName>maps_textsearch</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+</appfunctions>

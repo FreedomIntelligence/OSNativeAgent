@@ -1,0 +1,60 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t007",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T007",
+    "task_id": "v4_t007",
+    "title": "排练设备清单与采购缺口核对",
+    "challenge_family": "information_integration",
+    "pattern_group": "多源缺口计算",
+    "apps": [
+      "QQ",
+      "Notes",
+      "Shopping"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "procurement"
+    ],
+    "secondary_domains": [
+      "social_leisure"
+    ],
+    "classification_rationale": "根据活动需求和已备数量补齐真实采购缺口",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mqq",
+        "label": "QQ",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "notes",
+        "label": "Notes",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t007",
+    "establishment_node": "establish_c01",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

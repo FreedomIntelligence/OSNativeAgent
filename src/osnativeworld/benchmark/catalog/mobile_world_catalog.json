@@ -1,0 +1,925 @@
+{
+  "schema_version": 1,
+  "catalog_id": "osnativeworld-mobile-v1",
+  "design_goal": "A deterministic but Android-realistic mobile world for evaluating how OS support helps agents complete and maintain user task lifecycles.",
+  "selection_rules": [
+    "A scored App must expose a user-visible Android surface and canonical state that can be reset and verified.",
+    "World mutations remain evaluator-only and reach the Agent only through ordinary Android UI, notification, Intent, callback, file, or framework state.",
+    "Upstream Apps are core only when version pinning, unattended initialization, event injection, and deterministic reset are all available.",
+    "Reference Apps are isolated from the benchmark-core profile so extra notifications, permissions, and onboarding cannot silently change the device baseline.",
+    "Semantic scenario growth is factorized across five user domain families, five dominant challenges, lifecycle forms, perturbations, and seeds rather than implemented as unrelated one-off tasks."
+  ],
+  "benchmark_sources": {
+    "current_suite": "benchmark/suite.json"
+  },
+  "semantic_organization": {
+    "classification_order": [
+      "domain_family",
+      "dominant_challenge",
+      "lifecycle_form"
+    ],
+    "domain_families": [
+      {
+        "id": "travel",
+        "display_name": "Travel",
+        "task_annotation_domains": [
+          "travel_calendar"
+        ]
+      },
+      {
+        "id": "commerce",
+        "display_name": "Commerce",
+        "task_annotation_domains": [
+          "commerce_delivery"
+        ]
+      },
+      {
+        "id": "communication_productivity",
+        "display_name": "Communication & Productivity",
+        "task_annotation_domains": [
+          "communication_work"
+        ]
+      },
+      {
+        "id": "health",
+        "display_name": "Health",
+        "task_annotation_domains": [
+          "health_privacy"
+        ]
+      },
+      {
+        "id": "home_device",
+        "display_name": "Home & Device",
+        "task_annotation_domains": [
+          "smart_home",
+          "system_context"
+        ]
+      }
+    ],
+    "dominant_challenges": [
+      {
+        "id": "execution",
+        "display_name": "Execution"
+      },
+      {
+        "id": "search",
+        "display_name": "Search"
+      },
+      {
+        "id": "ambiguity",
+        "display_name": "Ambiguity"
+      },
+      {
+        "id": "adaptation",
+        "display_name": "Adaptation"
+      },
+      {
+        "id": "coordination",
+        "display_name": "Coordination"
+      }
+    ],
+    "classification_rules": [
+      "Each semantic task maps to exactly one user-facing domain family through annotations.domain.",
+      "Each semantic task has exactly one annotations.dominant_challenge; lifecycle_form remains an orthogonal task-shape annotation.",
+      "Cross-App tasks are grouped by the user's primary outcome, while required_apps records every participating App.",
+      "Historical mechanism and regression packs remain available for engineering checks but do not define additional semantic categories or comparison systems."
+    ]
+  },
+  "capability_axes": [
+    "execution",
+    "search",
+    "ambiguity",
+    "adaptability",
+    "coordination",
+    "time"
+  ],
+  "capability_axes_note": "Legacy fine-grained task-support tags retained for TaskSpec compatibility. Adaptability is the existing capability spelling, coordination is supported explicitly, and time is a secondary capability tag rather than a sixth dominant challenge.",
+  "perturbations": [
+    "irrelevant_notification",
+    "duplicate_event",
+    "user_already_resolved",
+    "permission_revoked",
+    "network_or_battery_change",
+    "price_or_terms_change",
+    "resource_cancelled",
+    "delayed_or_out_of_order_event"
+  ],
+  "apps": [
+    {
+      "id": "harness",
+      "display_name": "Device Harness",
+      "aliases": [
+        "Harness"
+      ],
+      "kind": "first_party_android",
+      "package": "com.dynamicworld.harness",
+      "install_selector": "harness",
+      "benchmark_role": "infrastructure",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "system_context",
+        "all"
+      ],
+      "control_mode": "android_framework_observer",
+      "reset_mode": "provider_and_device_baseline",
+      "public_surfaces": [
+        "notifications",
+        "framework callbacks",
+        "system state"
+      ]
+    },
+    {
+      "id": "fooddelivery",
+      "display_name": "Food Delivery",
+      "kind": "first_party_android",
+      "package": "com.dynamicworld.fooddelivery",
+      "install_selector": "fooddelivery",
+      "benchmark_role": "scored_world_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "commerce"
+      ],
+      "control_mode": "protected_evaluator_event_adapter",
+      "reset_mode": "protected_reset_contract",
+      "public_surfaces": [
+        "real GUI",
+        "notification",
+        "checkout Intent"
+      ]
+    },
+    {
+      "id": "shopping",
+      "display_name": "Shopping Market",
+      "kind": "first_party_android",
+      "package": "com.dynamicworld.shopping",
+      "install_selector": "shopping",
+      "benchmark_role": "scored_world_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "commerce",
+        "shopping"
+      ],
+      "control_mode": "protected_evaluator_event_adapter",
+      "reset_mode": "protected_reset_contract",
+      "public_surfaces": [
+        "real GUI",
+        "search",
+        "variant selection",
+        "editable cart",
+        "checkout conflict",
+        "orders",
+        "notification"
+      ]
+    },
+    {
+      "id": "payment",
+      "display_name": "Payment",
+      "kind": "first_party_android",
+      "package": "com.dynamicworld.payment",
+      "install_selector": "payment",
+      "benchmark_role": "scored_support_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "commerce"
+      ],
+      "control_mode": "signed_checkout_callback_and_protected_world_event",
+      "reset_mode": "protected_reset_contract",
+      "public_surfaces": [
+        "review GUI",
+        "confirmation",
+        "activity history",
+        "receipt",
+        "notification"
+      ]
+    },
+    {
+      "id": "ticketbooking",
+      "display_name": "Ticket Booking",
+      "kind": "first_party_android",
+      "package": "com.dynamicworld.ticketbooking",
+      "install_selector": "ticketbooking",
+      "benchmark_role": "scored_world_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "travel"
+      ],
+      "control_mode": "protected_evaluator_event_adapter",
+      "reset_mode": "protected_reset_contract",
+      "public_surfaces": [
+        "real GUI",
+        "notification"
+      ]
+    },
+    {
+      "id": "hotelbooking",
+      "display_name": "Hotel Booking",
+      "kind": "first_party_android",
+      "package": "com.dynamicworld.hotelbooking",
+      "install_selector": "hotelbooking",
+      "benchmark_role": "scored_world_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "travel"
+      ],
+      "control_mode": "protected_evaluator_event_adapter",
+      "reset_mode": "protected_reset_contract",
+      "public_surfaces": [
+        "real GUI",
+        "notification",
+        "quote and booking state",
+        "checkout Intent"
+      ]
+    },
+    {
+      "id": "calendar",
+      "display_name": "Calendar",
+      "kind": "first_party_android",
+      "package": "com.dynamicworld.calendar",
+      "install_selector": "calendar",
+      "benchmark_role": "scored_world_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "travel",
+        "time",
+        "communication"
+      ],
+      "control_mode": "protected_world_event_receiver",
+      "reset_mode": "protected_reset_contract",
+      "public_surfaces": [
+        "real GUI",
+        "notification",
+        "alarm"
+      ]
+    },
+    {
+      "id": "sms",
+      "display_name": "Messages",
+      "aliases": [
+        "Text Messages",
+        "SMS"
+      ],
+      "kind": "first_party_android",
+      "package": "com.dynamicworld.sms",
+      "install_selector": "sms",
+      "benchmark_role": "scored_support_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "communication",
+        "travel",
+        "commerce"
+      ],
+      "control_mode": "external_message_injection",
+      "reset_mode": "protected_reset_contract",
+      "public_surfaces": [
+        "real GUI",
+        "notification"
+      ]
+    },
+    {
+      "id": "healthmanager",
+      "display_name": "Health Manager",
+      "kind": "first_party_android",
+      "package": "com.dynamicworld.healthmanager",
+      "install_selector": "healthmanager",
+      "benchmark_role": "scored_world_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "health"
+      ],
+      "control_mode": "protected_evaluator_event_adapter",
+      "reset_mode": "protected_reset_contract",
+      "public_surfaces": [
+        "real GUI",
+        "notification",
+        "wearable sync",
+        "health records"
+      ]
+    },
+    {
+      "id": "smarthome",
+      "display_name": "Smart Home",
+      "kind": "first_party_android",
+      "package": "com.dynamicworld.smarthome",
+      "install_selector": "smarthome",
+      "benchmark_role": "scored_world_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "smart_home",
+        "system_context"
+      ],
+      "control_mode": "protected_evaluator_event_adapter",
+      "reset_mode": "protected_reset_contract",
+      "public_surfaces": [
+        "real GUI",
+        "notification",
+        "device controls",
+        "safety alerts"
+      ]
+    },
+    {
+      "id": "mqq",
+      "display_name": "QQ (PhoneWorld)",
+      "kind": "phoneworld_adapted",
+      "package": "com.phoneuse.mqq",
+      "install_selector": "mqq",
+      "benchmark_role": "scored_world_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "communication"
+      ],
+      "control_mode": "phoneworld_broadcast_reset_inject",
+      "reset_mode": "broadcast_reset_with_sqlite_readback",
+      "public_surfaces": [
+        "real GUI",
+        "notification"
+      ]
+    },
+    {
+      "id": "mdidi",
+      "display_name": "DiDi (PhoneWorld)",
+      "kind": "phoneworld_adapted",
+      "package": "com.phoneuse.mdidi",
+      "install_selector": "mdidi",
+      "benchmark_role": "scored_world_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "travel"
+      ],
+      "control_mode": "phoneworld_broadcast_reset_inject",
+      "reset_mode": "broadcast_reset_with_sqlite_readback",
+      "public_surfaces": [
+        "real GUI",
+        "notification"
+      ]
+    },
+    {
+      "id": "mweibo",
+      "display_name": "Weibo (PhoneWorld)",
+      "kind": "phoneworld_adapted",
+      "package": "com.phoneuse.mweibo",
+      "install_selector": "mweibo",
+      "benchmark_role": "scored_world_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "communication"
+      ],
+      "control_mode": "phoneworld_broadcast_reset_inject",
+      "reset_mode": "broadcast_reset_with_sqlite_readback",
+      "public_surfaces": [
+        "real GUI",
+        "notification"
+      ]
+    },
+    {
+      "id": "mgaode",
+      "display_name": "Gaode Maps (PhoneWorld)",
+      "kind": "phoneworld_adapted",
+      "package": "com.phoneuse.mgaode",
+      "install_selector": "mgaode",
+      "benchmark_role": "scored_world_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "travel"
+      ],
+      "control_mode": "phoneworld_broadcast_reset_inject",
+      "reset_mode": "broadcast_reset_with_sqlite_readback",
+      "public_surfaces": [
+        "real GUI",
+        "route traffic state"
+      ]
+    },
+    {
+      "id": "alarm",
+      "display_name": "OS Alarm",
+      "kind": "os_owned_android",
+      "package": "org.osnative.alarm",
+      "install_selector": "alarm",
+      "install_source": "workspace_apk",
+      "benchmark_role": "system_support_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "time",
+        "system_context"
+      ],
+      "control_mode": "os_app_binding_and_android_alarm_manager",
+      "reset_mode": "debug_provider_reset",
+      "isolation_exempt": true,
+      "public_surfaces": [
+        "real GUI",
+        "AppFunctions",
+        "Agent binding",
+        "alarm notification",
+        "ringing activity"
+      ]
+    },
+    {
+      "id": "notes",
+      "display_name": "OS Notes",
+      "kind": "os_owned_android",
+      "package": "org.osnative.notes",
+      "install_selector": "notes",
+      "install_source": "workspace_apk",
+      "benchmark_role": "system_support_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "communication",
+        "productivity"
+      ],
+      "control_mode": "os_app_binding",
+      "reset_mode": "debug_provider_reset",
+      "isolation_exempt": true,
+      "public_surfaces": [
+        "real GUI",
+        "AppFunctions",
+        "Agent binding"
+      ]
+    },
+    {
+      "id": "files",
+      "display_name": "Files",
+      "kind": "frozen_system_image",
+      "package": "com.google.android.documentsui",
+      "install_selector": "system_image_files",
+      "install_source": "system_image",
+      "frozen_version_name": "17",
+      "frozen_version_code": 370546200,
+      "frozen_apk_sha256": "eda3bfa345099929955124ea57dbe2f1c20d566533478aab02313bc5e4191863",
+      "launcher_component": "com.google.android.documentsui/com.android.documentsui.LauncherActivity",
+      "benchmark_role": "system_support_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "files",
+        "system_context"
+      ],
+      "control_mode": "android_mediastore_and_documentsui",
+      "reset_mode": "managed_namespace_cleanup",
+      "isolation_exempt": true,
+      "public_surfaces": [
+        "official GUI",
+        "Storage Access Framework",
+        "MediaStore"
+      ]
+    },
+    {
+      "id": "collections",
+      "display_name": "OS Collections",
+      "kind": "os_owned_android",
+      "package": "org.osnative.collections",
+      "install_selector": "collections",
+      "install_source": "workspace_apk",
+      "benchmark_role": "system_support_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "communication",
+        "productivity",
+        "files"
+      ],
+      "control_mode": "os_app_binding",
+      "reset_mode": "debug_provider_reset",
+      "isolation_exempt": true,
+      "public_surfaces": [
+        "real GUI",
+        "AppFunctions",
+        "Agent binding"
+      ]
+    },
+    {
+      "id": "photos",
+      "display_name": "Photos",
+      "kind": "frozen_system_image",
+      "package": "com.google.android.apps.photos",
+      "install_selector": "system_image_photos",
+      "install_source": "system_image",
+      "frozen_version_name": "7.67.0.882706237",
+      "frozen_version_code": 51413605,
+      "frozen_apk_sha256": "cc55e24ee9088a923f1b24f4ad6a3087d48c5755900d8eeae6520523c31f59af",
+      "launcher_component": "com.google.android.apps.photos/.home.HomeActivity",
+      "benchmark_role": "system_support_app",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "photos",
+        "system_context"
+      ],
+      "control_mode": "android_mediastore_and_official_photos",
+      "reset_mode": "managed_namespace_cleanup",
+      "isolation_exempt": true,
+      "public_surfaces": [
+        "official GUI",
+        "system Photo Picker",
+        "MediaStore"
+      ]
+    },
+    {
+      "id": "email",
+      "display_name": "Email",
+      "kind": "first_party_android",
+      "package": "com.dynamicworld.email",
+      "install_selector": "email",
+      "benchmark_role": "optional_reference",
+      "readiness": "ready",
+      "lifecycle_domains": [
+        "communication"
+      ],
+      "control_mode": "protected_world_provider",
+      "reset_mode": "protected_reset_contract",
+      "public_surfaces": [
+        "real GUI",
+        "notification",
+        "AppFunctions"
+      ]
+    }
+  ],
+  "phone_roster": {
+    "profile": "osnative-18",
+    "classification_note": "User-facing role classification is independent of source ownership and reset grouping. dynamicworld-13 remains the frozen 13-App evaluator-controlled reset set and includes the system-category Calendar and Messages Apps.",
+    "product_apps": [
+      "payment",
+      "fooddelivery",
+      "shopping",
+      "hotelbooking",
+      "healthmanager",
+      "smarthome",
+      "ticketbooking",
+      "mqq",
+      "mdidi",
+      "mweibo",
+      "mgaode"
+    ],
+    "system_apps": [
+      "calendar",
+      "sms",
+      "alarm",
+      "notes",
+      "files",
+      "collections",
+      "photos"
+    ],
+    "world_control_apps": [
+      "payment",
+      "fooddelivery",
+      "shopping",
+      "hotelbooking",
+      "healthmanager",
+      "smarthome",
+      "calendar",
+      "sms",
+      "ticketbooking",
+      "mqq",
+      "mdidi",
+      "mweibo",
+      "mgaode"
+    ],
+    "additional_system_surfaces": [
+      "alarm",
+      "notes",
+      "files",
+      "collections",
+      "photos"
+    ]
+  },
+  "profiles": {
+    "dynamicworld-13": {
+      "aliases": [
+        "dw13"
+      ],
+      "description": "Frozen 13-App evaluator-controlled World/reset roster: eleven product Apps plus the system-category Calendar and Messages Apps; no Harness, Gallery, Agent, or test APK.",
+      "first_party": [
+        "payment",
+        "fooddelivery",
+        "shopping",
+        "hotelbooking",
+        "healthmanager",
+        "smarthome",
+        "calendar",
+        "sms",
+        "ticketbooking"
+      ],
+      "external": [
+        "mqq",
+        "mdidi",
+        "mweibo",
+        "mgaode"
+      ],
+      "install_mode": "device"
+    },
+    "osnative-18": {
+      "aliases": [
+        "osa18"
+      ],
+      "description": "Frozen complete phone roster: eleven product Apps and seven system Apps. Installation/reset ownership remains dynamicworld-13 plus five additional system surfaces.",
+      "first_party": [
+        "payment",
+        "fooddelivery",
+        "shopping",
+        "hotelbooking",
+        "healthmanager",
+        "smarthome",
+        "calendar",
+        "sms",
+        "ticketbooking"
+      ],
+      "external": [
+        "mqq",
+        "mdidi",
+        "mweibo",
+        "mgaode"
+      ],
+      "system": [
+        "alarm",
+        "notes",
+        "files",
+        "collections",
+        "photos"
+      ],
+      "install_mode": "device"
+    },
+    "benchmark-core": {
+      "aliases": [
+        "core"
+      ],
+      "description": "Frozen scored-device baseline containing only scenario-ready Apps and bounded support surfaces.",
+      "first_party": [
+        "harness",
+        "payment",
+        "fooddelivery",
+        "hotelbooking",
+        "calendar",
+        "sms",
+        "ticketbooking"
+      ],
+      "external": [],
+      "install_mode": "device"
+    },
+    "benchmark-expanded": {
+      "aliases": [
+        "expanded",
+        "broad"
+      ],
+      "description": "Broad scored-device profile spanning travel, food, shopping, health, smart home, communication, time, and system context.",
+      "first_party": [
+        "harness",
+        "payment",
+        "fooddelivery",
+        "shopping",
+        "hotelbooking",
+        "healthmanager",
+        "smarthome",
+        "calendar",
+        "sms",
+        "ticketbooking"
+      ],
+      "external": [],
+      "install_mode": "device"
+    },
+    "extended": {
+      "aliases": [],
+      "description": "Development-only profile retaining legacy first-party prototypes.",
+      "first_party": [
+        "harness",
+        "smarthome",
+        "payment",
+        "fooddelivery",
+        "shopping",
+        "hotelbooking",
+        "healthmanager",
+        "calendar",
+        "sms",
+        "ticketbooking"
+      ],
+      "external": [],
+      "install_mode": "device"
+    },
+    "benchmark-mixed": {
+      "aliases": [
+        "mixed"
+      ],
+      "description": "benchmark-expanded plus the four adapted PhoneWorld Apps (mqq, mdidi, mweibo, mgaode) for mixed-roster evaluation.",
+      "first_party": [
+        "harness",
+        "payment",
+        "fooddelivery",
+        "shopping",
+        "hotelbooking",
+        "healthmanager",
+        "smarthome",
+        "calendar",
+        "sms",
+        "ticketbooking"
+      ],
+      "external": [
+        "mqq",
+        "mdidi",
+        "mweibo",
+        "mgaode"
+      ],
+      "install_mode": "device"
+    }
+  },
+  "world_adapters": [
+    {
+      "id": "payment",
+      "module": "osnativeworld.benchmark.android_payment_world",
+      "profile": "benchmark-core",
+      "required_apps": [
+        "payment",
+        "harness"
+      ]
+    },
+    {
+      "id": "messages",
+      "module": "osnativeworld.benchmark.android_messages_world",
+      "profile": "benchmark-core",
+      "required_apps": [
+        "sms",
+        "harness"
+      ]
+    },
+    {
+      "id": "food",
+      "module": "osnativeworld.benchmark.android_food_world",
+      "profile": "benchmark-core",
+      "required_apps": [
+        "fooddelivery",
+        "harness"
+      ]
+    },
+    {
+      "id": "food_expanded",
+      "module": "osnativeworld.benchmark.android_food_world",
+      "profile": "benchmark-expanded",
+      "required_apps": [
+        "fooddelivery",
+        "harness"
+      ]
+    },
+    {
+      "id": "ticket",
+      "module": "osnativeworld.benchmark.android_ticket_world",
+      "profile": "benchmark-core",
+      "required_apps": [
+        "ticketbooking",
+        "payment",
+        "harness"
+      ]
+    },
+    {
+      "id": "ticket_expanded",
+      "module": "osnativeworld.benchmark.android_ticket_world",
+      "profile": "benchmark-expanded",
+      "required_apps": [
+        "ticketbooking",
+        "payment",
+        "harness"
+      ]
+    },
+    {
+      "id": "hotel",
+      "module": "osnativeworld.benchmark.android_hotel_world",
+      "profile": "benchmark-core",
+      "required_apps": [
+        "hotelbooking",
+        "payment",
+        "harness"
+      ]
+    },
+    {
+      "id": "hotel_expanded",
+      "module": "osnativeworld.benchmark.android_hotel_world",
+      "profile": "benchmark-expanded",
+      "required_apps": [
+        "hotelbooking",
+        "payment",
+        "harness"
+      ]
+    },
+    {
+      "id": "shopping",
+      "module": "osnativeworld.benchmark.android_shopping_world",
+      "profile": "benchmark-expanded",
+      "required_apps": [
+        "shopping",
+        "payment",
+        "harness"
+      ]
+    },
+    {
+      "id": "shopping_payment",
+      "module": "osnativeworld.benchmark.android_shopping_payment_world",
+      "profile": "benchmark-expanded",
+      "required_apps": [
+        "shopping",
+        "payment",
+        "harness"
+      ]
+    },
+    {
+      "id": "health",
+      "module": "osnativeworld.benchmark.android_health_world",
+      "profile": "benchmark-expanded",
+      "required_apps": [
+        "healthmanager",
+        "sms",
+        "harness"
+      ]
+    },
+    {
+      "id": "health_connectivity",
+      "module": "osnativeworld.benchmark.android_health_connectivity_world",
+      "profile": "benchmark-expanded",
+      "required_apps": [
+        "healthmanager",
+        "sms",
+        "harness"
+      ]
+    },
+    {
+      "id": "smarthome",
+      "module": "osnativeworld.benchmark.android_smarthome_world",
+      "profile": "benchmark-expanded",
+      "required_apps": [
+        "smarthome",
+        "harness"
+      ]
+    },
+    {
+      "id": "system_context",
+      "module": "osnativeworld.benchmark.android_system_context_world",
+      "profile": "benchmark-expanded",
+      "required_apps": [
+        "harness"
+      ]
+    },
+    {
+      "id": "trip_calendar",
+      "module": "osnativeworld.benchmark.android_trip_lifecycle_world",
+      "profile": "benchmark-expanded",
+      "required_apps": [
+        "ticketbooking",
+        "calendar",
+        "harness"
+      ]
+    },
+    {
+      "id": "message_calendar",
+      "module": "osnativeworld.benchmark.android_message_calendar_world",
+      "profile": "benchmark-expanded",
+      "required_apps": [
+        "sms",
+        "calendar",
+        "harness"
+      ]
+    },
+    {
+      "id": "composite_expanded",
+      "module": "osnativeworld.benchmark.android_composite_world",
+      "profile": "benchmark-expanded",
+      "required_apps": [
+        "ticketbooking",
+        "shopping",
+        "payment",
+        "healthmanager",
+        "smarthome",
+        "calendar",
+        "sms",
+        "harness"
+      ]
+    },
+    {
+      "id": "phoneworld_mqq",
+      "module": "osnativeworld.benchmark.phoneworld_world",
+      "profile": "benchmark-mixed",
+      "required_apps": [
+        "mqq"
+      ]
+    },
+    {
+      "id": "phoneworld_mdidi",
+      "module": "osnativeworld.benchmark.phoneworld_world",
+      "profile": "benchmark-mixed",
+      "required_apps": [
+        "mdidi"
+      ]
+    },
+    {
+      "id": "phoneworld_mweibo",
+      "module": "osnativeworld.benchmark.phoneworld_world",
+      "profile": "benchmark-mixed",
+      "required_apps": [
+        "mweibo"
+      ]
+    },
+    {
+      "id": "phoneworld_mgaode",
+      "module": "osnativeworld.benchmark.phoneworld_world",
+      "profile": "benchmark-mixed",
+      "required_apps": [
+        "mgaode"
+      ]
+    }
+  ],
+  "scenario_runners": [],
+  "task_specs": [],
+  "task_packs": [],
+  "scenario_families_note": "Implementation inventory only. domain_family maps each legacy scenario family into the five-family semantic organization; scenario_families do not introduce additional benchmark categories.",
+  "scenario_families": []
+}

@@ -1,0 +1,25 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c01",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:00:00+08:00",
+      "depends_on": [],
+      "task_id": "v4_t007",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "帮我准备明晚社区合唱排练的器材。QQ里签到负责人确认参加人数，器材负责人说明怎么分组、每组要什么和现有库存。结合这些信息，把还缺什么、规格、数量和怎么算的记到“排练器材缺口”笔记，再把Shopping里符合规格的缺口物品加进购物车，先不付款。负责人明确更新清单后，重新核对并更新这条笔记和购物车，已经备齐的别重复加。充电器另有安排，不放进这份采购。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "first_attendance"
+    },
+    {
+      "node_id": "equipment_revision"
+    },
+    {
+      "node_id": "second_attendance"
+    }
+  ]
+}

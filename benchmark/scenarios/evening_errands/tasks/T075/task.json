@@ -1,0 +1,78 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t075",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "title": "退款与补买后的同一份净支出账",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "expense_ledger",
+      "payment_reconciliation"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按用户委托的业务目的归类，App与挑战类型单独登记。",
+    "challenge_family": "information_integration",
+    "apps": [
+      "Shopping",
+      "Food",
+      "Payment",
+      "Notes",
+      "Messages"
+    ],
+    "pattern_group": "退款与补买后的同一份净支出账",
+    "design_change": "add",
+    "id": "V4-T075",
+    "task_id": "v4_t075",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "fooddelivery",
+        "label": "Food",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "notes",
+        "label": "Notes",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t075",
+    "establishment_node": "establish_evening_ledger",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

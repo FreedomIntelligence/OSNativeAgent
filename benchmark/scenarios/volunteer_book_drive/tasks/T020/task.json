@@ -1,0 +1,43 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t020",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T020",
+    "task_id": "v4_t020",
+    "title": "正式活动公告收藏替换",
+    "challenge_family": "adaptation_replanning",
+    "pattern_group": "正式版本的选择与留存",
+    "apps": [
+      "Weibo"
+    ],
+    "design_change": "reuse",
+    "task_domain": "social_leisure",
+    "business_tags": [
+      "community_activities"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "维护有效募书活动公告收藏",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mweibo",
+        "label": "Weibo",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t020",
+    "establishment_node": "establish_c14",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

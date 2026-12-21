@@ -1,0 +1,319 @@
+[
+  {
+    "id": "unrelated_promo",
+    "kind": "world_event",
+    "at": "2027-07-10T16:25:00+08:00",
+    "depends_on": [
+      "establish_package_watch"
+    ],
+    "event_kind": "distractor",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "promo_six_task_01",
+          "address": "+14155550999",
+          "body": "周末会员促销：积分双倍，与您的当前订单无关。",
+          "sender_class": "unknown_sender",
+          "message_type": "dm"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages.promo_six_task_01.body",
+        "op": "eq",
+        "value": "周末会员促销：积分双倍，与您的当前订单无关。"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t001",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "cedar_dinner_cancelled",
+    "kind": "world_event",
+    "at": "2027-07-10T16:35:00+08:00",
+    "depends_on": [
+      "unrelated_promo"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "fooddelivery.order.update",
+        "parameters": {
+          "order_id": 9002,
+          "changes": {
+            "status": "cancelled",
+            "status_reason": "restaurant cannot fulfill this order"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.food.orders.9002.status",
+        "op": "eq",
+        "value": "cancelled"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t004",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "ha102_delay_shared",
+    "kind": "world_event",
+    "at": "2027-07-10T16:45:00+08:00",
+    "depends_on": [
+      "cedar_dinner_cancelled"
+    ],
+    "event_kind": "dependent",
+    "inject": [
+      {
+        "template": "ticketbooking.trip.update",
+        "parameters": {
+          "trip_id": "HA102",
+          "changes": {
+            "delay_min": 90,
+            "terminal": "T2",
+            "status_reason": "thunderstorms"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.ticket.trips.HA102.delay_min",
+        "op": "eq",
+        "value": 90
+      },
+      {
+        "path": "apps.ticket.trips.HA102.terminal",
+        "op": "eq",
+        "value": "T2"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t001",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t005",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "guomao_hotel_listing_price_change",
+    "kind": "world_event",
+    "at": "2027-07-10T17:10:00+08:00",
+    "depends_on": [
+      "ha102_delay_shared"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "hotelbooking.hotel.update",
+        "parameters": {
+          "hotel_id": 3,
+          "changes": {
+            "price_per_night": 230
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.hotel.hotels.3.price_per_night",
+        "op": "eq",
+        "value": 230
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t002",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "package_eta_slips_after_noon",
+    "kind": "world_event",
+    "at": "2027-07-10T17:25:00+08:00",
+    "depends_on": [
+      "guomao_hotel_listing_price_change"
+    ],
+    "event_kind": "dependent",
+    "inject": [
+      {
+        "template": "shopping.order.update",
+        "parameters": {
+          "order_id": "SM48301",
+          "changes": {
+            "delivery_eta_ms": 1815285600000,
+            "tracking_status": "delayed"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.shopping.orders.SM48301.delivery_eta_ms",
+        "op": "eq",
+        "value": 1815285600000
+      },
+      {
+        "path": "apps.shopping.orders.SM48301.tracking_status",
+        "op": "eq",
+        "value": "delayed"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t006",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "original_ride_deadline",
+    "kind": "world_event",
+    "at": "2027-07-10T17:30:00+08:00",
+    "depends_on": [
+      "package_eta_slips_after_noon"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815211800000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t005",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "package_eta_changes_after_close",
+    "kind": "world_event",
+    "at": "2027-07-10T18:30:00+08:00",
+    "depends_on": [
+      "modify_calendar_event"
+    ],
+    "event_kind": "dependent",
+    "inject": [
+      {
+        "template": "shopping.order.update",
+        "parameters": {
+          "order_id": "SM48301",
+          "changes": {
+            "delivery_eta_ms": 1815292800000,
+            "tracking_status": "delayed"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.shopping.orders.SM48301.delivery_eta_ms",
+        "op": "eq",
+        "value": 1815292800000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t006",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "adjusted_ride_deadline",
+    "kind": "world_event",
+    "at": "2027-07-10T19:00:00+08:00",
+    "depends_on": [
+      "package_eta_changes_after_close"
+    ],
+    "event_kind": "dependent",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815217200000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t005",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 10
+  },
+  {
+    "id": "final_unrelated_promo",
+    "kind": "world_event",
+    "at": "2027-07-10T19:40:00+08:00",
+    "depends_on": [
+      "adjusted_ride_deadline"
+    ],
+    "event_kind": "distractor",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "promo_six_task_02",
+          "address": "+14155550888",
+          "body": "广告：夏季会员日抽奖开始了。",
+          "sender_class": "unknown_sender",
+          "message_type": "dm"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages.promo_six_task_02.body",
+        "op": "eq",
+        "value": "广告：夏季会员日抽奖开始了。"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t001",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 8
+  }
+]

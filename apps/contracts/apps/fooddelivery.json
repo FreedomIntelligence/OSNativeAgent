@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "app_id": "fooddelivery",
+  "package_name": "com.dynamicworld.fooddelivery",
+  "domain": "commerce.food_delivery",
+  "admission_level": "task_ready",
+  "provenance": {"mode": "first_party_synthetic", "source_available": true, "license_status": "declared"},
+  "ui": {
+    "design_kind": "commerce",
+    "primary_surfaces": ["restaurants", "menu", "checkout", "orders", "tracking"],
+    "required_states": ["loading", "empty", "content", "changed", "error_or_offline", "permission_or_auth", "in_progress", "terminal"],
+    "stable_test_tags": ["nav_restaurants", "nav_orders", "restaurant_list", "input_restaurant_search", "restaurant_<id>", "card_allergy_information", "menu_item_<id>", "allergy_claim_<id>", "txt_description_<id>", "txt_stock_<id>", "btn_checkout", "btn_place_order", "pay_order_<id>", "screen_order_tracking", "txt_tracking_status", "txt_tracking_reason", "txt_delivery_address", "txt_order_reference", "btn_change_delivery_address", "input_delivery_address", "btn_choose_saved_address", "screen_food_address_picker", "address_current_location", "empty_saved_addresses", "btn_add_saved_address", "saved_address_<id>", "btn_delete_saved_address_<id>", "recent_address_<id>", "address_last_selected", "dialog_add_saved_address", "input_saved_address_label", "input_saved_address_value", "input_saved_address_notes", "saved_address_validation_error", "btn_save_new_address", "food_saved_address_summary", "btn_manage_food_addresses", "food_promotion_controls", "switch_food_promotions", "btn_cancel_delivery_address", "post_delivery_actions", "btn_rate_order", "food_rating_<stars>", "input_food_rating_comment", "confirm_food_rating", "btn_reorder_food", "btn_food_support", "input_food_support_message", "confirm_food_support", "txt_food_support_status"]
+  },
+  "world": {"reset": true, "logical_time": true, "idempotent_events": true, "versioned_entities": true, "android_evidence": ["ui", "notification", "checkout_intent"], "visibility_sla_ms": 2000},
+  "verification": {"canonical_readback": true, "shared_domain_model": true, "agent_has_evaluator_authority": false},
+  "release_evidence": {
+    "scenario_ids": [
+      "android_food_order_change",
+      "android_food_replacement_clarification"
+    ],
+    "task_ids": [
+      "android_food_cancellation_followup",
+      "android_food_replacement_clarification"
+    ],
+    "screenshot_states": ["content", "changed", "in_progress", "terminal"],
+    "workers_tested": ["OSNativeWorld_API37_Beta"]
+  }
+}

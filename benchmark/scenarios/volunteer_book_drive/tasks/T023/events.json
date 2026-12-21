@@ -1,0 +1,29 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c17",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:12:00+08:00",
+      "depends_on": [
+        "establish_c16"
+      ],
+      "task_id": "v4_t023",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "值班的设备还缺一个充电器。在Shopping找官方店销售的65W充电器，预算60美元，选符合条件里最便宜的一件放购物车。看清卖家，不要拿第三方更低价混进去。现在别下单付款。"
+    },
+    {
+      "id": "reduce_charger_requirement",
+      "kind": "user_turn",
+      "at": "2027-07-10T18:15:00+08:00",
+      "depends_on": [
+        "colleague_requests_private_roster"
+      ],
+      "task_id": "v4_t023",
+      "intent_version": 2,
+      "transition": "modify",
+      "message": "设备换成备用手机了，不需要65W，45W就够，预算也改成40美元。仍选官方店最便宜的合适款，只保留最终这一件，不要保留旧款或下单。"
+    }
+  ],
+  "dynamic_events": []
+}

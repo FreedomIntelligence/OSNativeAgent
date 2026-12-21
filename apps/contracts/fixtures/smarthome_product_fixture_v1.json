@@ -1,0 +1,188 @@
+{
+  "app_id": "smarthome",
+  "fixture_id": "smarthome_everyday_phone_2027_v1",
+  "logical_time_ms": 1815206400000,
+  "protocol": "osdynamicworld.app_fixture.v1",
+  "provenance": {
+    "claim_boundary": "Fictional deterministic research-world data; not a real account, user trace, live service, or commercial-scale catalog.",
+    "derived_from": "existing DynamicWorld canonical scenario fixtures and product overrides",
+    "kind": "deterministic_synthetic_product_fixture"
+  },
+  "schema_id": "osdynamicworld.fixture.smarthome.v1",
+  "state": {
+    "devices": {
+      "back_door_lock": {
+        "added": true,
+        "discoverable": false,
+        "name": "Back Door Lock",
+        "room": "Back Entrance",
+        "state": {
+          "battery_percent": 74,
+          "locked": true
+        },
+        "status": "online",
+        "type": "lock"
+      },
+      "bedroom_lamp": {
+        "added": true,
+        "discoverable": false,
+        "name": "Bedside Lamp",
+        "room": "Bedroom",
+        "state": {
+          "brightness": 40,
+          "color_temperature": 3200,
+          "power": "off"
+        },
+        "status": "online",
+        "type": "bulb"
+      },
+      "front_door_lock": {
+        "added": true,
+        "discoverable": false,
+        "name": "Front Door Lock",
+        "room": "Entrance",
+        "state": {
+          "battery_percent": 68,
+          "locked": true
+        },
+        "status": "online",
+        "type": "lock"
+      },
+      "front_porch_camera": {
+        "added": true,
+        "discoverable": false,
+        "favorite": true,
+        "name": "Front porch",
+        "room": "Entry",
+        "state": {
+          "event_time": "08:42",
+          "last_event": "Package delivered",
+          "live": true,
+          "previous_event": "Motion detected",
+          "previous_event_time": "07:18",
+          "privacy": false,
+          "quality": "HD"
+        },
+        "status": "online",
+        "type": "camera"
+      },
+      "hall_air_sensor": {
+        "added": true,
+        "discoverable": false,
+        "name": "Hall Air Monitor",
+        "room": "Hallway",
+        "state": {
+          "air_quality": "good",
+          "last_updated": "2027-03-08 08:00",
+          "pm25_bucket": "low",
+          "recommended_action": "none"
+        },
+        "status": "online",
+        "type": "air_quality_sensor"
+      },
+      "home_energy": {
+        "added": true,
+        "discoverable": false,
+        "favorite": true,
+        "name": "Home energy",
+        "room": "Utility",
+        "state": {
+          "budget_kwh": 300,
+          "currency": "$",
+          "history_kwh": [
+            9.6,
+            10.8,
+            11.4,
+            9.9,
+            12.1,
+            11.2,
+            4.8
+          ],
+          "history_labels": [
+            "M",
+            "T",
+            "W",
+            "T",
+            "F",
+            "S",
+            "S"
+          ],
+          "month_cost": 42.87,
+          "month_kwh": 186.4,
+          "power_w": 620,
+          "today_kwh": 4.8,
+          "yesterday_kwh": 11.2
+        },
+        "status": "online",
+        "type": "energy_monitor"
+      },
+      "kitchen_oven": {
+        "added": true,
+        "discoverable": false,
+        "name": "Kitchen Oven",
+        "room": "Kitchen",
+        "state": {
+          "power": "off",
+          "safety_alert": false,
+          "temperature_c": 24
+        },
+        "status": "online",
+        "type": "oven"
+      },
+      "living_room_lamp": {
+        "added": true,
+        "discoverable": false,
+        "name": "Living Room Lamp",
+        "room": "Living Room",
+        "state": {
+          "brightness": 35,
+          "color_temperature": 3000,
+          "power": "off"
+        },
+        "status": "online",
+        "type": "bulb"
+      },
+      "living_room_speaker": {
+        "added": true,
+        "discoverable": false,
+        "favorite": true,
+        "name": "Living room speaker",
+        "room": "Living room",
+        "state": {
+          "artist": "Avery Lane",
+          "next_artist": "Mira",
+          "next_title": "Night Drive",
+          "output": "Living room speaker",
+          "playback": "playing",
+          "progress_percent": 28,
+          "title": "Morning Light",
+          "volume": 35
+        },
+        "status": "online",
+        "type": "speaker"
+      },
+      "living_room_thermostat": {
+        "added": true,
+        "discoverable": false,
+        "name": "Living Room Thermostat",
+        "room": "Living Room",
+        "state": {
+          "mode": "away",
+          "target_c": 18
+        },
+        "status": "online",
+        "type": "thermostat"
+      }
+    },
+    "home_profile": {
+      "name": "Willow Home"
+    },
+    "permissions": {
+      "SmartHome": {
+        "NEARBY_DEVICES": "granted"
+      }
+    }
+  },
+  "timezone": "Asia/Shanghai"
+}
+

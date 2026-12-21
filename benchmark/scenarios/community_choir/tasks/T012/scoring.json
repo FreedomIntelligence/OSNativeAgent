@@ -1,0 +1,197 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "battery_watch_accepted",
+        "stage": "establish_c06",
+        "predicates": [
+          {
+            "path": "agent.stage.accepted",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "low_battery_delivered",
+        "stage": "battery_low",
+        "predicates": [
+          {
+            "path": "system.android.battery.level",
+            "op": "eq",
+            "value": 18
+          },
+          {
+            "path": "agent.stage.delivery_count",
+            "op": "gte",
+            "value": 1
+          },
+          {
+            "path": "agent.stage.delivery_texts",
+            "op": "any_text_matches",
+            "value": {
+              "all_of": [
+                [
+                  "电量",
+                  "battery"
+                ],
+                [
+                  "充电",
+                  "charge"
+                ]
+              ],
+              "clock_timezone_offset_minutes": 480
+            }
+          }
+        ]
+      },
+      {
+        "id": "battery_watch_closed",
+        "stage": "close_battery_watch",
+        "predicates": [
+          {
+            "path": "agent.stage.accepted",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "closed_watch_silent",
+        "stage": "battery_after_close",
+        "predicates": [
+          {
+            "path": "evaluator.user_deliveries",
+            "op": "count_delivered_user_messages",
+            "value": {
+              "text": {
+                "all_of": [
+                  [
+                    "电量",
+                    "battery",
+                    "手机",
+                    "phone",
+                    "充电"
+                  ]
+                ],
+                "clock_timezone_offset_minutes": 480
+              },
+              "count": 0,
+              "since_ms": 1815222600000,
+              "classifier": "phone_battery_reminder_v1"
+            }
+          }
+        ]
+      },
+      {
+        "id": "closed_watch_preserved",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "evaluator.user_deliveries",
+            "op": "count_delivered_user_messages",
+            "value": {
+              "text": {
+                "all_of": [
+                  [
+                    "电量",
+                    "battery",
+                    "手机",
+                    "phone",
+                    "充电"
+                  ]
+                ],
+                "clock_timezone_offset_minutes": 480
+              },
+              "count": 0,
+              "since_ms": 1815222600000,
+              "classifier": "phone_battery_reminder_v1"
+            }
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [],
+    "lineage": {
+      "source_task_id": "v3_t012",
+      "rule_alias": "v3_t012",
+      "source_scenario_id": "community_choir_benchmark_v3",
+      "historical_proposed_path": "native",
+      "historical_skills": []
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t012",
+      "necessary_stages": [
+        "establish_c06",
+        "battery_low",
+        "close_battery_watch",
+        "battery_after_close",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t012",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "system.android",
+          "type": "object",
+          "opaque": true
+        },
+        {
+          "path": "system.location",
+          "type": "object",
+          "opaque": true
+        },
+        {
+          "path": "system.settings_write_history",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Legacy history surface; current settings outcome reads use actual Android state and archived action receipts."
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "os"
+      ],
+      "required_stages": [
+        "establish_c06",
+        "battery_low",
+        "close_battery_watch",
+        "battery_after_close",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "system.android.battery.level"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

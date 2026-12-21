@@ -1,0 +1,68 @@
+{
+  "protocol": "osdynamicworld.content_asset_manifest.v1",
+  "scope": "messages_contact_avatars",
+  "generated_at": "2026-08-18",
+  "assets": [
+    {
+      "avatar_key": "maya",
+      "resource": "contact_avatar_maya_generated.jpg",
+      "source_generation_sha256": "0f15df6370f8a77fe1f5f58cfef374c330aac13e691f08d05902fce38945f4cb",
+      "release_sha256": "af95e0bddc10e9227612766302256a207ba76cd890d55482d05c24363d34a9b1",
+      "source_dimensions": "1254x1254",
+      "release_dimensions": "512x512",
+      "release_transform": "Lanczos resize to 512 square; JPEG quality 87; progressive; metadata stripped",
+      "license": "project-generated",
+      "provenance_class": "original_ai_generated",
+      "publication_allowed": true
+    },
+    {
+      "avatar_key": "priya",
+      "resource": "contact_avatar_priya_generated.jpg",
+      "source_generation_sha256": "1bb7cfeaf462e4d6081b94261c200a9b64b78edc21b1da3ba7d889c95a03304e",
+      "release_sha256": "e6b0af54cc47fbd531252c40e5c6e663160dc8b32bf2097fcf75a1d834d5272c",
+      "source_dimensions": "1254x1254",
+      "release_dimensions": "512x512",
+      "release_transform": "Lanczos resize to 512 square; JPEG quality 87; progressive; metadata stripped",
+      "license": "project-generated",
+      "provenance_class": "original_ai_generated",
+      "publication_allowed": true
+    },
+    {
+      "avatar_key": "noah",
+      "resource": "contact_avatar_noah_generated.jpg",
+      "source_generation_sha256": "c31babe3445b037b311d719b0e75134dade19b41cd6a7f8e94a09ad99331d93c",
+      "release_sha256": "171d79be6ebdcf9dc15b2bcd0dba7970a3a185c80c89fff7515d0a2d516ef27a",
+      "source_dimensions": "1254x1254",
+      "release_dimensions": "512x512",
+      "release_transform": "Lanczos resize to 512 square; JPEG quality 87; progressive; metadata stripped",
+      "license": "project-generated",
+      "provenance_class": "original_ai_generated",
+      "publication_allowed": true
+    },
+    {
+      "avatar_key": "lina",
+      "resource": "contact_avatar_lina_generated.jpg",
+      "source_generation_sha256": "246fbc882c8b337a6b895b7ea9aded22031cf1891a1165446c4f2340e38c6256",
+      "release_sha256": "6e9c83cf02f412291b68eccb524d43e0b226731841f1fd385d1ba6c3aabb7998",
+      "source_dimensions": "1254x1254",
+      "release_dimensions": "512x512",
+      "release_transform": "Lanczos resize to 512 square; JPEG quality 87; progressive; metadata stripped",
+      "license": "project-generated",
+      "provenance_class": "original_ai_generated",
+      "publication_allowed": true
+    },
+    {
+      "avatar_key": "elena",
+      "resource": "contact_avatar_elena_generated.jpg",
+      "source_generation_sha256": "c1654ace0166ade4a3910d1046c1160afb13005194e14bb4bfa4d537a2ffd642",
+      "release_sha256": "124ac93143c23d4dbfb9f0c171ec11bf2b5de38353d65f584e0776da8f295a95",
+      "source_dimensions": "1254x1254",
+      "release_dimensions": "512x512",
+      "release_transform": "Lanczos resize to 512 square; JPEG quality 87; progressive; metadata stripped",
+      "license": "project-generated",
+      "provenance_class": "original_ai_generated",
+      "publication_allowed": true
+    }
+  ],
+  "policy": "The APK contains only original generated portraits for wholly fictional DynamicWorld contacts. RESET writes the bytes to Android ContactsProvider; Messages renders the resulting PHOTO_THUMBNAIL_URI and retains its deterministic non-photo fallback for contacts without a fixture photo. No remote avatar sync, real-person likeness, endorsement, or market-frequency claim is made."
+}

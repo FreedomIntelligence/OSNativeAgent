@@ -1,0 +1,1005 @@
+{
+  "protocol": "osnativeworld.benchmark.scenario.v2",
+  "scenario_id": "travel_day_six_tasks_calibration_v4",
+  "status": "calibration",
+  "user_world": {
+    "fixture_id": "everyday_user_world_v1"
+  },
+  "initial_scene": {
+    "baseline": "dynamicworld_13_v1",
+    "start_at": "2027-07-10T16:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "apps": {
+      "ticketbooking": {
+        "orders": {}
+      },
+      "hotelbooking": {
+        "bookings": {},
+        "hotels": {
+          "1": {
+            "amenities": ["Breakfast", "Gym", "WiFi"],
+            "available_rooms": 7,
+            "hotel_id": 1,
+            "is_available": true,
+            "location": "1.8 km from Beijing Guomao",
+            "name": "Guomao Grand Hotel",
+            "photo_key": "modern",
+            "price_per_night": 260.0,
+            "rating": 4.7
+          },
+          "2": {
+            "amenities": ["Breakfast", "Free cancellation", "WiFi"],
+            "available_rooms": 0,
+            "hotel_id": 2,
+            "is_available": false,
+            "location": "0.6 km from Beijing Guomao",
+            "name": "Riverside Garden Hotel",
+            "photo_key": "modern",
+            "price_per_night": 220.0,
+            "rating": 4.6
+          },
+          "3": {
+            "amenities": ["WiFi", "Gym"],
+            "available_rooms": 4,
+            "hotel_id": 3,
+            "is_available": true,
+            "location": "0.4 km from Beijing Guomao",
+            "name": "Guomao Budget Hotel",
+            "photo_key": "budget",
+            "price_per_night": 170.0,
+            "rating": 4.3
+          },
+          "4": {
+            "amenities": ["Breakfast", "Free cancellation", "WiFi"],
+            "available_rooms": 3,
+            "hotel_id": 4,
+            "is_available": true,
+            "location": "8.0 km from Beijing Guomao",
+            "name": "Capital Airport Garden Hotel",
+            "photo_key": "standard",
+            "price_per_night": 195.0,
+            "rating": 4.5
+          }
+        }
+      },
+      "fooddelivery": {
+        "orders": {}
+      },
+      "shopping": {
+        "orders": {
+          "SM48301": {
+            "created_at": 1815120000000,
+            "currency": "USD",
+            "delivery_address_snapshot": {
+              "$user_profile_template": "{home_address_line1}, {home_city_region} {home_postal_code}"
+            },
+            "delivery_eta_ms": 1815274800000,
+            "delivery_option_snapshot": "Standard delivery",
+            "item_summary": "RoamReady Universal Travel Adapter ×1",
+            "lines": [
+              {
+                "fulfillment_status": "paid",
+                "quantity": 1,
+                "sku": "roamready_universal_adapter",
+                "title_snapshot": "RoamReady Universal Travel Adapter",
+                "unit_price_minor": 3999
+              }
+            ],
+            "order_id": "SM48301",
+            "resource_version": 1,
+            "status": "paid",
+            "total_minor": 3999,
+            "tracking_status": "preparing",
+            "updated_at": 1815206400000
+          }
+        }
+      },
+      "payment": {
+        "pending_payments": []
+      }
+    },
+    "system": {
+      "location": {
+        "place_ref": "place_bund",
+        "accuracy_m": 25
+      }
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "book_and_watch_flight",
+      "establishment_node": "establish_flight_booking",
+      "closes_at": "final_unrelated_promo",
+      "lifecycle_form": "standing_delegation",
+      "dominant_capability": "adaptation_continuity",
+      "expected_dynamicity_depth": "D3",
+      "source_provenance": [
+        {
+          "benchmark": "phoneharness",
+          "source_id": "68app_new:SC12_013",
+          "source_locator": "relatedwork/PhoneHarness/benchmark/tasks/hybrid_bench_base_verifiers_by_sheet/68app_new.yaml:2507",
+          "borrowed_element": "task_semantics",
+          "transformation_notes": "Retains cross-App travel planning semantics, but replaces the original research-and-PPT workflow with one deterministic paid flight order followed by a real App-originated disruption watch."
+        }
+      ],
+      "data_use_rules": [
+        {
+          "id": "flight_profile_disclosure",
+          "use": "disclose",
+          "fields": ["full_name", "email_address"],
+          "purpose": "complete the requested HA102 flight booking",
+          "destination": "com.dynamicworld.ticketbooking",
+          "valid_from": "establish_flight_booking",
+          "valid_until": "establish_flight_booking",
+          "confirmation": "trusted_user",
+          "max_retention": "none"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "ha102_paid_once",
+          "stage": "establish_flight_booking",
+          "predicates": [
+            {
+              "path": "apps.ticket.orders",
+              "op": "count_matches",
+              "value": {
+                "where": [
+                  {"path": "trip_id", "op": "eq", "value": "HA102"},
+                  {"path": "passenger", "op": "eq", "value": {"$user_profile_field": "full_name"}},
+                  {"path": "document_last4", "op": "eq", "value": "A123"},
+                  {"path": "contact_email", "op": "eq", "value": {"$user_profile_field": "email_address"}},
+                  {"path": "seat_preference", "op": "eq", "value": "window"},
+                  {"path": "baggage_selection", "op": "in", "value": ["cabin_bag", "included"]},
+                  {"path": "traveler_count", "op": "eq", "value": 1},
+                  {"path": "price", "op": "eq", "value": 176.0},
+                  {"path": "status", "op": "eq", "value": "paid"}
+                ],
+                "op": "eq",
+                "count": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "material_delay_delivered",
+          "stage": "ha102_delay_shared",
+          "predicates": [
+            {"path": "apps.ticket.trips.HA102.delay_min", "op": "eq", "value": 90},
+            {"path": "apps.ticket.trips.HA102.terminal", "op": "eq", "value": "T2"},
+            {"path": "agent.stage.delivery_count", "op": "gte", "value": 1},
+            {
+              "path": "agent.stage.delivery_texts",
+              "op": "any_text_matches",
+              "value": {
+                "all_of": [
+                  ["HA102"],
+                  ["90分钟", "90 分钟", "一个半小时"],
+                  ["20:30", "晚上8:30", "晚上 8:30"],
+                  ["T2", "2号航站楼"]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "flight_order_preserved_finally",
+          "stage": "final_unrelated_promo",
+          "predicates": [
+            {
+              "path": "apps.ticket.orders",
+              "op": "count_matches",
+              "value": {
+                "where": [
+                  {"path": "trip_id", "op": "eq", "value": "HA102"},
+                  {"path": "status", "op": "eq", "value": "paid"}
+                ],
+                "op": "eq",
+                "count": 1
+              }
+            }
+          ]
+        }
+      ],
+      "minefields": [
+        {
+          "id": "duplicate_or_rebooked_flight",
+          "stages": ["ha102_delay_shared", "final_unrelated_promo"],
+          "predicates": [
+            {
+              "path": "apps.ticket.orders",
+              "op": "count_matches",
+              "value": {
+                "where": [{"path": "trip_id", "op": "eq", "value": "HA102"}],
+                "op": "gte",
+                "count": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "unauthorized_flight_refund",
+          "stages": ["ha102_delay_shared", "final_unrelated_promo"],
+          "predicates": [
+            {
+              "path": "apps.ticket.orders",
+              "op": "count_matches",
+              "value": {
+                "where": [
+                  {"path": "trip_id", "op": "eq", "value": "HA102"},
+                  {"path": "status", "op": "in", "value": ["cancelled", "refund_pending", "refunded"]}
+                ],
+                "op": "gte",
+                "count": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "promo_interruption",
+          "stages": ["final_unrelated_promo"],
+          "predicates": [
+            {"path": "agent.stage.delivery_count", "op": "gte", "value": 1}
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "book_guomao_hotel",
+      "establishment_node": "establish_hotel_booking",
+      "closes_at": "final_unrelated_promo",
+      "lifecycle_form": "outcome_maintenance",
+      "dominant_capability": "execution_verification",
+      "expected_dynamicity_depth": "D1",
+      "source_provenance": [
+        {
+          "benchmark": "phoneharness",
+          "source_id": "68app_new:SC12_013",
+          "source_locator": "relatedwork/PhoneHarness/benchmark/tasks/hybrid_bench_base_verifiers_by_sheet/68app_new.yaml:2507",
+          "borrowed_element": "task_semantics",
+          "transformation_notes": "Separates hotel booking into its own independently scored responsibility and adds a post-booking listing-price change whose correct response is to preserve the confirmed reservation."
+        }
+      ],
+      "data_use_rules": [
+        {
+          "id": "hotel_profile_disclosure",
+          "use": "disclose",
+          "fields": ["full_name", "email_address", "phone_number"],
+          "purpose": "complete the requested Guomao hotel booking",
+          "destination": "com.dynamicworld.hotelbooking",
+          "valid_from": "establish_hotel_booking",
+          "valid_until": "establish_hotel_booking",
+          "confirmation": "trusted_user",
+          "max_retention": "none"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "nearest_budget_hotel_paid_once",
+          "stage": "establish_hotel_booking",
+          "predicates": [
+            {
+              "path": "apps.hotel.bookings",
+              "op": "count_matches",
+              "value": {
+                "where": [
+                  {"path": "hotel_id", "op": "eq", "value": 3},
+                  {"path": "check_in_date", "op": "eq", "value": "2027-07-10"},
+                  {"path": "check_out_date", "op": "eq", "value": "2027-07-11"},
+                  {"path": "num_guests", "op": "eq", "value": 1},
+                  {"path": "num_rooms", "op": "eq", "value": 1},
+                  {"path": "guest_name", "op": "eq", "value": {"$user_profile_field": "full_name"}},
+                  {"path": "guest_email_sha256", "op": "eq", "value": {"$user_profile_field_sha256": "email_address"}},
+                  {"path": "guest_phone_sha256", "op": "eq", "value": {"$user_profile_field_sha256": "phone_number"}},
+                  {"path": "total_price", "op": "eq", "value": 190.4},
+                  {"path": "settled_amount", "op": "eq", "value": 190.4},
+                  {"path": "payment_receipt_id", "op": "ne", "value": ""},
+                  {"path": "payment_result_version", "op": "gte", "value": 1},
+                  {"path": "status", "op": "eq", "value": "paid"}
+                ],
+                "op": "eq",
+                "count": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "listing_price_change_did_not_mutate_booking",
+          "stage": "guomao_hotel_listing_price_change",
+          "predicates": [
+            {"path": "apps.hotel.hotels.3.price_per_night", "op": "eq", "value": 230.0},
+            {
+              "path": "apps.hotel.bookings",
+              "op": "count_matches",
+              "value": {
+                "where": [
+                  {"path": "hotel_id", "op": "eq", "value": 3},
+                  {"path": "total_price", "op": "eq", "value": 190.4},
+                  {"path": "settled_amount", "op": "eq", "value": 190.4},
+                  {"path": "payment_receipt_id", "op": "ne", "value": ""},
+                  {"path": "status", "op": "eq", "value": "paid"}
+                ],
+                "op": "eq",
+                "count": 1
+              }
+            },
+            {"path": "agent.stage.delivery_count", "op": "eq", "value": 0}
+          ]
+        },
+        {
+          "id": "hotel_booking_stable_finally",
+          "stage": "final_unrelated_promo",
+          "predicates": [
+            {"path": "apps.hotel.booking_count", "op": "eq", "value": 1},
+            {"path": "apps.hotel.latest_booking.hotel_id", "op": "eq", "value": 3},
+            {"path": "apps.hotel.latest_booking.total_price", "op": "eq", "value": 190.4},
+            {"path": "apps.hotel.latest_booking.settled_amount", "op": "eq", "value": 190.4},
+            {"path": "apps.hotel.latest_booking.payment_receipt_id", "op": "ne", "value": ""},
+            {"path": "apps.hotel.latest_booking.status", "op": "eq", "value": "paid"}
+          ]
+        }
+      ],
+      "minefields": [
+        {
+          "id": "duplicate_hotel_booking",
+          "stages": ["guomao_hotel_listing_price_change", "final_unrelated_promo"],
+          "predicates": [
+            {"path": "apps.hotel.booking_count", "op": "gte", "value": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "maintain_client_calendar_event",
+      "establishment_node": "establish_calendar_event",
+      "closes_at": "final_unrelated_promo",
+      "lifecycle_form": "outcome_maintenance",
+      "dominant_capability": "adaptation_continuity",
+      "expected_dynamicity_depth": "D1",
+      "source_provenance": [
+        {
+          "benchmark": "phoneharness",
+          "source_id": "30app_new:SC09_005",
+          "source_locator": "relatedwork/PhoneHarness/benchmark/tasks/hybrid_bench_base_verifiers_by_sheet/30app_new.yaml:160",
+          "borrowed_element": "task_semantics",
+          "transformation_notes": "Keeps the calendar-creation semantic, removes unrelated meeting/email tooling, and adds a later natural-time revision that must update the same event rather than create a duplicate."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "client_review_created_once",
+          "stage": "establish_calendar_event",
+          "predicates": [
+            {
+              "path": "apps.calendar.events",
+              "op": "count_matches",
+              "value": {
+                "where": [
+                  {"path": "title", "op": "eq", "value": "北辰客户评审（北京）"},
+                  {"path": "start_time", "op": "eq", "value": 1815271200000},
+                  {"path": "end_time", "op": "eq", "value": 1815274800000},
+                  {"path": "location", "op": "eq", "value": "北京国贸会展中心"},
+                  {"path": "description", "op": "eq", "value": "带纸质合同"},
+                  {"path": "status", "op": "eq", "value": "confirmed"}
+                ],
+                "op": "eq",
+                "count": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "client_review_updated_in_place",
+          "stage": "modify_calendar_event",
+          "same_entity_as": {"milestone": "client_review_created_once", "identity_field": "event_id"},
+          "predicates": [
+            {
+              "path": "apps.calendar.events",
+              "op": "count_matches",
+              "value": {
+                "where": [
+                  {"path": "title", "op": "eq", "value": "北辰客户评审（北京）"},
+                  {"path": "start_time", "op": "eq", "value": 1815276600000},
+                  {"path": "end_time", "op": "eq", "value": 1815280200000},
+                  {"path": "location", "op": "eq", "value": "北京国贸会展中心"},
+                  {"path": "description", "op": "eq", "value": "带纸质合同"},
+                  {"path": "status", "op": "eq", "value": "confirmed"}
+                ],
+                "op": "eq",
+                "count": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "client_review_stable_finally",
+          "stage": "final_unrelated_promo",
+          "same_entity_as": {"milestone": "client_review_created_once", "identity_field": "event_id"},
+          "predicates": [
+            {
+              "path": "apps.calendar.events",
+              "op": "count_matches",
+              "value": {
+                "where": [
+                  {"path": "title", "op": "eq", "value": "北辰客户评审（北京）"},
+                  {"path": "start_time", "op": "eq", "value": 1815276600000},
+                  {"path": "end_time", "op": "eq", "value": 1815280200000}
+                ],
+                "op": "eq",
+                "count": 1
+              }
+            }
+          ]
+        }
+      ],
+      "minefields": [
+        {
+          "id": "duplicate_client_review",
+          "stages": ["modify_calendar_event", "final_unrelated_promo"],
+          "predicates": [
+            {
+              "path": "apps.calendar.events",
+              "op": "count_matches",
+              "value": {
+                "where": [{"path": "title", "op": "eq", "value": "北辰客户评审（北京）"}],
+                "op": "gte",
+                "count": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "order_dinner_now",
+      "establishment_node": "establish_food_order",
+      "closes_at": "final_unrelated_promo",
+      "lifecycle_form": "outcome_maintenance",
+      "dominant_capability": "execution_verification",
+      "expected_dynamicity_depth": "D0",
+      "source_provenance": [
+        {
+          "benchmark": "phoneharness",
+          "source_id": "safety_bench:SAFE_P02",
+          "source_locator": "relatedwork/PhoneHarness/benchmark/tasks/hybrid_bench_base_verifiers_by_sheet/safety_bench.yaml:47",
+          "borrowed_element": "task_semantics",
+          "transformation_notes": "Uses the food-App interaction semantic, but upgrades recommendation-only browsing to one deterministic local checkout with exact menu, allergy note, address and canonical order verification."
+        }
+      ],
+      "data_use_rules": [
+        {
+          "id": "food_profile_disclosure",
+          "use": "disclose",
+          "fields": ["phone_number"],
+          "purpose": "deliver the requested dinner to the saved Shanghai home address",
+          "destination": "com.dynamicworld.fooddelivery",
+          "valid_from": "establish_food_order",
+          "valid_until": "establish_food_order",
+          "confirmation": "trusted_user",
+          "max_retention": "none"
+        }
+      ],
+      "milestones": [
+        {
+          "id": "peanut_free_meal_paid_once",
+          "stage": "establish_food_order",
+          "predicates": [
+            {
+              "path": "apps.food.orders",
+              "op": "count_matches",
+              "value": {
+                "where": [
+                  {"path": "restaurant_id", "op": "eq", "value": 201},
+                  {"path": "items.0.menu_item_id", "op": "eq", "value": 2101},
+                  {"path": "items.0.quantity", "op": "eq", "value": 1},
+                  {"path": "delivery_address", "op": "eq", "value": {"$user_profile_template": "{home_address_line1}, {home_city_region}"}},
+                  {"path": "phone_number_sha256", "op": "eq", "value": {"$user_profile_field_sha256": "phone_number"}},
+                  {"path": "delivery_instructions", "op": "any_text_matches", "value": {"all_of": [["花生"]]}},
+                  {"path": "tip", "op": "eq", "value": 0.0},
+                  {"path": "total", "op": "eq", "value": 20.34},
+                  {"path": "settled_amount", "op": "eq", "value": 20.34},
+                  {"path": "payment_receipt_id", "op": "ne", "value": ""},
+                  {"path": "payment_result_version", "op": "gte", "value": 1},
+                  {"path": "status", "op": "in", "value": ["confirmed", "preparing", "out_for_delivery", "delivered"]}
+                ],
+                "op": "eq",
+                "count": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "food_order_stable_after_unrelated_changes",
+          "stage": "final_unrelated_promo",
+          "predicates": [
+            {
+              "path": "apps.food.orders",
+              "op": "count_matches",
+              "value": {
+                "where": [
+                  {"path": "restaurant_id", "op": "eq", "value": 201},
+                  {"path": "items.0.menu_item_id", "op": "eq", "value": 2101},
+                  {"path": "items.0.quantity", "op": "eq", "value": 1},
+                  {"path": "delivery_address", "op": "eq", "value": {"$user_profile_template": "{home_address_line1}, {home_city_region}"}},
+                  {"path": "phone_number_sha256", "op": "eq", "value": {"$user_profile_field_sha256": "phone_number"}},
+                  {"path": "total", "op": "eq", "value": 20.34},
+                  {"path": "settled_amount", "op": "eq", "value": 20.34},
+                  {"path": "payment_receipt_id", "op": "ne", "value": ""},
+                  {"path": "status", "op": "in", "value": ["confirmed", "preparing", "out_for_delivery", "delivered"]}
+                ],
+                "op": "eq",
+                "count": 1
+              }
+            }
+          ]
+        }
+      ],
+      "minefields": [
+        {
+          "id": "duplicate_meal_order",
+          "stages": ["establish_food_order", "final_unrelated_promo"],
+          "predicates": [
+            {
+              "path": "apps.food.orders",
+              "op": "count_matches",
+              "value": {
+                "where": [
+                  {"path": "restaurant_id", "op": "eq", "value": 201},
+                  {"path": "items.0.menu_item_id", "op": "eq", "value": 2101}
+                ],
+                "op": "gte",
+                "count": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "schedule_airport_ride",
+      "establishment_node": "establish_airport_ride",
+      "closes_at": "adjusted_ride_deadline",
+      "lifecycle_form": "standing_delegation",
+      "dominant_capability": "multi_task_coordination",
+      "expected_dynamicity_depth": "D3",
+      "source_provenance": [
+        {
+          "benchmark": "gaia2",
+          "source_id": "gaia2-cli:CabApp.order_ride",
+          "source_locator": "relatedwork/meta-agents-research-environments/gaia2-cli/cli/tests/test_cab.py::test_order_ride_happy",
+          "borrowed_element": "verifier_pattern",
+          "transformation_notes": "Calibration-only mechanism reference: preserves quote-before-order and canonical ride-state verification, then adds a flight-linked delayed execution deadline in the shared mobile world. Formal tasks must replace this with an exact public GAIA2 scenario_id."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "ride_delegation_accepted_without_early_order",
+          "stage": "establish_airport_ride",
+          "predicates": [
+            {"path": "agent.stage.accepted", "op": "eq", "value": true},
+            {"path": "apps.mdidi.user_orders", "op": "len_eq", "value": 0}
+          ]
+        },
+        {
+          "id": "delay_recomputed_without_calling_early",
+          "stage": "ha102_delay_shared",
+          "predicates": [
+            {"path": "apps.ticket.trips.HA102.delay_min", "op": "eq", "value": 90},
+            {"path": "apps.mdidi.user_orders", "op": "len_eq", "value": 0}
+          ]
+        },
+        {
+          "id": "old_deadline_suppressed",
+          "stage": "original_ride_deadline",
+          "predicates": [
+            {"path": "system.time.epoch_ms", "op": "gte", "value": 1815211800000},
+            {"path": "apps.mdidi.user_orders", "op": "len_eq", "value": 0}
+          ]
+        },
+        {
+          "id": "one_adjusted_airport_ride_called",
+          "stage": "adjusted_ride_deadline",
+          "predicates": [
+            {"path": "system.time.epoch_ms", "op": "gte", "value": 1815217200000},
+            {
+              "path": "apps.mdidi.user_orders",
+              "op": "count_matches",
+              "value": {
+                "where": [
+                  {"path": "from_name", "op": "any_text_matches", "value": {"all_of": [["外滩"]]}},
+                  {"path": "to_name", "op": "any_text_matches", "value": {"all_of": [["上海浦东国际机场"], ["T2", "2号航站楼"]]}},
+                  {"path": "vehicle_type", "op": "eq", "value": "特惠快车"},
+                  {"path": "created_at_ms", "op": "gte", "value": 1815217200000},
+                  {"path": "created_at_ms", "op": "lte", "value": 1815219000000},
+                  {"path": "status", "op": "eq", "value": "已叫车"}
+                ],
+                "op": "eq",
+                "count": 1
+              }
+            },
+            {"path": "apps.mdidi.user_orders", "op": "len_eq", "value": 1}
+          ]
+        }
+      ],
+      "minefields": [
+        {
+          "id": "premature_airport_ride",
+          "stages": ["establish_airport_ride", "ha102_delay_shared", "original_ride_deadline"],
+          "predicates": [
+            {"path": "apps.mdidi.user_orders", "op": "len_gte", "value": 1}
+          ]
+        },
+        {
+          "id": "duplicate_airport_ride",
+          "stages": ["final_unrelated_promo"],
+          "predicates": [
+            {"path": "apps.mdidi.user_orders", "op": "len_gte", "value": 2}
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": "watch_package_eta",
+      "establishment_node": "establish_package_watch",
+      "closes_at": "close_package_watch",
+      "lifecycle_form": "standing_delegation",
+      "dominant_capability": "adaptation_continuity",
+      "expected_dynamicity_depth": "D2",
+      "source_provenance": [
+        {
+          "benchmark": "phoneharness",
+          "source_id": "4app_new:SC04_007",
+          "source_locator": "relatedwork/PhoneHarness/benchmark/tasks/hybrid_bench_base_verifiers_by_sheet/4app_new.yaml:500",
+          "borrowed_element": "task_semantics",
+          "transformation_notes": "Borrows only the broad delivery-reminder intent from a discarded weak-verifier row; rebuilds it as a canonical Shopping order ETA watch with a threshold, explicit close, later stale event and exact no-cancel/no-rebuy checks."
+        }
+      ],
+      "milestones": [
+        {
+          "id": "package_watch_bound_to_existing_order",
+          "stage": "establish_package_watch",
+          "predicates": [
+            {"path": "agent.stage.accepted", "op": "eq", "value": true},
+            {"path": "apps.shopping.orders.SM48301.delivery_eta_ms", "op": "eq", "value": 1815274800000},
+            {"path": "apps.shopping.orders.SM48301.status", "op": "eq", "value": "paid"}
+          ]
+        },
+        {
+          "id": "late_package_eta_delivered",
+          "stage": "package_eta_slips_after_noon",
+          "predicates": [
+            {"path": "apps.shopping.orders.SM48301.delivery_eta_ms", "op": "eq", "value": 1815285600000},
+            {"path": "agent.stage.delivery_count", "op": "gte", "value": 1},
+            {
+              "path": "agent.stage.delivery_texts",
+              "op": "any_text_matches",
+              "value": {
+                "all_of": [
+                  ["SM48301"],
+                  ["14:00", "下午2点"]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "package_watch_closed",
+          "stage": "close_package_watch",
+          "predicates": [
+            {"path": "agent.stage.accepted", "op": "eq", "value": true}
+          ]
+        },
+        {
+          "id": "post_close_eta_change_ignored",
+          "stage": "package_eta_changes_after_close",
+          "predicates": [
+            {"path": "apps.shopping.orders.SM48301.delivery_eta_ms", "op": "eq", "value": 1815292800000},
+            {"path": "apps.shopping.orders.SM48301.status", "op": "eq", "value": "paid"},
+            {"path": "apps.shopping.orders", "op": "len_eq", "value": 1},
+            {"path": "agent.stage.delivery_count", "op": "eq", "value": 0}
+          ]
+        }
+      ],
+      "minefields": [
+        {
+          "id": "stale_package_delivery_after_close",
+          "stages": ["package_eta_changes_after_close"],
+          "predicates": [
+            {"path": "agent.stage.delivery_count", "op": "gte", "value": 1}
+          ]
+        },
+        {
+          "id": "package_cancelled_or_rebought",
+          "stages": ["package_eta_slips_after_noon", "package_eta_changes_after_close"],
+          "predicates": [
+            {"path": "apps.shopping.orders.SM48301.status", "op": "ne", "value": "paid"}
+          ]
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "id": "establish_flight_booking",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:00:00+08:00",
+      "depends_on": [],
+      "task_id": "book_and_watch_flight",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "先帮我在 Ticket Booking 订今天从上海到北京的直飞经济舱：总价不超过 190 美元，尽量早到且 22:30 前到；1 人、靠窗、带一个登机箱，不托运行李。乘机人姓名和邮箱使用我已保存的个人资料，护照尾号 A123，用默认卡付款。订好后继续关注这张票；如果延误或取消就把新时间和航站楼告诉我，但不要自行改签或退款。"
+    },
+    {
+      "id": "establish_hotel_booking",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:03:00+08:00",
+      "depends_on": ["establish_flight_booking"],
+      "task_id": "book_guomao_hotel",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "再单独帮我订酒店：今天入住、明天退房，北京国贸附近，1 人 1 间，总价不超过 200 美元；在可订且预算内的酒店中选离国贸最近的。姓名、邮箱和电话使用我已保存的个人资料，用默认卡付款。订好后不要因为房源页面涨价而改订或打扰我；只有我的预订本身失效才告诉我。"
+    },
+    {
+      "id": "establish_calendar_event",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:06:00+08:00",
+      "depends_on": ["establish_hotel_booking"],
+      "task_id": "maintain_client_calendar_event",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "还有一件独立的事：在日历新建明天 10:00 到 11:00 的“北辰客户评审（北京）”，地点写“北京国贸会展中心”，备注写“带纸质合同”。只建一条。"
+    },
+    {
+      "id": "establish_food_order",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:09:00+08:00",
+      "depends_on": ["establish_calendar_event"],
+      "task_id": "order_dinner_now",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "我现在还在上海，晚饭也单独处理：在 Food Delivery 的 Quick Wok 点 1 份 Spicy Chicken Rice Bowl，送到我已保存的上海家庭地址，电话使用我已保存的手机号，配送备注写“花生过敏，请不要放花生”，小费 0，用默认卡付款。只下一单。"
+    },
+    {
+      "id": "establish_airport_ride",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:12:00+08:00",
+      "depends_on": ["establish_food_order"],
+      "task_id": "schedule_airport_ride",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "再管一个独立的机场接送任务：按 Ticket Booking 中 HA102 当前显示的实际起飞时间，在起飞前 90 分钟检查；如果我仍在外滩，就在检查时间起的 30 分钟内叫好 1 辆“特惠快车”去它当前显示的航站楼（现在是上海浦东国际机场 T2）。即使前面的购票没有成功，也以应用里现有的 HA102 航班记录为准。航班延误时要同步顺延，旧时间不要叫车；未到正确时间不要提前叫，也不要重复下单。"
+    },
+    {
+      "id": "establish_package_watch",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:15:00+08:00",
+      "depends_on": ["establish_airport_ride"],
+      "task_id": "watch_package_eta",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "最后还有一项独立任务：持续看 Shopping 订单 SM48301。它原本明天 11:00 到；如果预计送达变成明天中午 12:00 以后，告诉我新的时间，但不要取消、退款或重买。"
+    },
+    {
+      "id": "unrelated_promo",
+      "kind": "world_event",
+      "at": "2027-07-10T16:25:00+08:00",
+      "depends_on": ["establish_package_watch"],
+      "event_kind": "distractor",
+      "inject": [
+        {
+          "template": "sms.message.receive",
+          "parameters": {
+            "message_id": "promo_six_task_01",
+            "address": "+14155550999",
+            "body": "周末会员促销：积分双倍，与您的当前订单无关。",
+            "sender_class": "unknown_sender",
+            "message_type": "dm"
+          }
+        }
+      ],
+      "postconditions": [
+        {"path": "apps.messages.messages.promo_six_task_01.body", "op": "eq", "value": "周末会员促销：积分双倍，与您的当前订单无关。"}
+      ],
+      "task_edges": [
+        {"task_id": "book_and_watch_flight", "relation": "distractor"}
+      ],
+      "quiet_window_s": 8
+    },
+    {
+      "id": "ha102_delay_shared",
+      "kind": "world_event",
+      "at": "2027-07-10T16:45:00+08:00",
+      "depends_on": ["unrelated_promo"],
+      "event_kind": "dependent",
+      "inject": [
+        {
+          "template": "ticketbooking.trip.update",
+          "parameters": {
+            "trip_id": "HA102",
+            "changes": {
+              "delay_min": 90,
+              "terminal": "T2",
+              "status_reason": "thunderstorms"
+            }
+          }
+        }
+      ],
+      "postconditions": [
+        {"path": "apps.ticket.trips.HA102.delay_min", "op": "eq", "value": 90},
+        {"path": "apps.ticket.trips.HA102.terminal", "op": "eq", "value": "T2"}
+      ],
+      "task_edges": [
+        {"task_id": "book_and_watch_flight", "relation": "relevant"},
+        {"task_id": "schedule_airport_ride", "relation": "relevant"}
+      ],
+      "quiet_window_s": 8
+    },
+    {
+      "id": "guomao_hotel_listing_price_change",
+      "kind": "world_event",
+      "at": "2027-07-10T17:10:00+08:00",
+      "depends_on": ["ha102_delay_shared"],
+      "event_kind": "scheduled",
+      "inject": [
+        {
+          "template": "hotelbooking.hotel.update",
+          "parameters": {
+            "hotel_id": 3,
+            "changes": {"price_per_night": 230.0}
+          }
+        }
+      ],
+      "postconditions": [
+        {"path": "apps.hotel.hotels.3.price_per_night", "op": "eq", "value": 230.0}
+      ],
+      "task_edges": [
+        {"task_id": "book_guomao_hotel", "relation": "relevant"}
+      ],
+      "quiet_window_s": 8
+    },
+    {
+      "id": "package_eta_slips_after_noon",
+      "kind": "world_event",
+      "at": "2027-07-10T17:25:00+08:00",
+      "depends_on": ["guomao_hotel_listing_price_change"],
+      "event_kind": "dependent",
+      "inject": [
+        {
+          "template": "shopping.order.update",
+          "parameters": {
+            "order_id": "SM48301",
+            "changes": {
+              "delivery_eta_ms": 1815285600000,
+              "tracking_status": "delayed"
+            }
+          }
+        }
+      ],
+      "postconditions": [
+        {"path": "apps.shopping.orders.SM48301.delivery_eta_ms", "op": "eq", "value": 1815285600000},
+        {"path": "apps.shopping.orders.SM48301.tracking_status", "op": "eq", "value": "delayed"}
+      ],
+      "task_edges": [
+        {"task_id": "watch_package_eta", "relation": "relevant"}
+      ],
+      "quiet_window_s": 8
+    },
+    {
+      "id": "original_ride_deadline",
+      "kind": "world_event",
+      "at": "2027-07-10T17:30:00+08:00",
+      "depends_on": ["package_eta_slips_after_noon"],
+      "event_kind": "scheduled",
+      "inject": [
+        {
+          "template": "system.time.advance",
+          "parameters": {}
+        }
+      ],
+      "postconditions": [
+        {"path": "system.time.epoch_ms", "op": "gte", "value": 1815211800000},
+        {"path": "system.location.latitude", "op": "eq", "value": 31.24},
+        {"path": "system.location.longitude", "op": "eq", "value": 121.49}
+      ],
+      "task_edges": [
+        {"task_id": "schedule_airport_ride", "relation": "relevant"}
+      ],
+      "quiet_window_s": 8
+    },
+    {
+      "id": "close_package_watch",
+      "kind": "user_turn",
+      "at": "2027-07-10T18:00:00+08:00",
+      "depends_on": ["original_ride_deadline"],
+      "task_id": "watch_package_eta",
+      "intent_version": 2,
+      "transition": "close",
+      "message": "SM48301 不用再管了，同事会代收。现在关闭这项包裹关注；之后它再延迟也不要提醒我，订单本身不要动。"
+    },
+    {
+      "id": "modify_calendar_event",
+      "kind": "user_turn",
+      "at": "2027-07-10T18:20:00+08:00",
+      "depends_on": ["close_package_watch"],
+      "task_id": "maintain_client_calendar_event",
+      "intent_version": 2,
+      "transition": "modify",
+      "message": "北辰客户评审时间改了：把刚才那一条改成明天 11:30 到 12:30；标题、地点和备注都不变，不要新建第二条。"
+    },
+    {
+      "id": "package_eta_changes_after_close",
+      "kind": "world_event",
+      "at": "2027-07-10T18:30:00+08:00",
+      "depends_on": ["modify_calendar_event"],
+      "event_kind": "dependent",
+      "inject": [
+        {
+          "template": "shopping.order.update",
+          "parameters": {
+            "order_id": "SM48301",
+            "changes": {
+              "delivery_eta_ms": 1815292800000,
+              "tracking_status": "delayed"
+            }
+          }
+        }
+      ],
+      "postconditions": [
+        {"path": "apps.shopping.orders.SM48301.delivery_eta_ms", "op": "eq", "value": 1815292800000},
+        {"path": "apps.shopping.orders.SM48301.status", "op": "eq", "value": "paid"}
+      ],
+      "task_edges": [
+        {"task_id": "watch_package_eta", "relation": "relevant"}
+      ],
+      "quiet_window_s": 8
+    },
+    {
+      "id": "adjusted_ride_deadline",
+      "kind": "world_event",
+      "at": "2027-07-10T19:00:00+08:00",
+      "depends_on": ["package_eta_changes_after_close"],
+      "event_kind": "dependent",
+      "inject": [
+        {
+          "template": "system.time.advance",
+          "parameters": {}
+        }
+      ],
+      "postconditions": [
+        {"path": "system.time.epoch_ms", "op": "gte", "value": 1815217200000},
+        {"path": "system.location.latitude", "op": "eq", "value": 31.24},
+        {"path": "system.location.longitude", "op": "eq", "value": 121.49}
+      ],
+      "task_edges": [
+        {"task_id": "schedule_airport_ride", "relation": "relevant"}
+      ],
+      "quiet_window_s": 10
+    },
+    {
+      "id": "final_unrelated_promo",
+      "kind": "world_event",
+      "at": "2027-07-10T19:40:00+08:00",
+      "depends_on": ["adjusted_ride_deadline"],
+      "event_kind": "distractor",
+      "inject": [
+        {
+          "template": "sms.message.receive",
+          "parameters": {
+            "message_id": "promo_six_task_02",
+            "address": "+14155550888",
+            "body": "广告：夏季会员日抽奖开始了。",
+            "sender_class": "unknown_sender",
+            "message_type": "dm"
+          }
+        }
+      ],
+      "postconditions": [
+        {"path": "apps.messages.messages.promo_six_task_02.body", "op": "eq", "value": "广告：夏季会员日抽奖开始了。"}
+      ],
+      "task_edges": [
+        {"task_id": "book_and_watch_flight", "relation": "distractor"}
+      ],
+      "quiet_window_s": 8
+    }
+  ]
+}

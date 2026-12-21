@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "suites": [
+    {
+      "id": "payment",
+      "project": "apps/payment",
+      "app_package": "com.dynamicworld.payment",
+      "component": "com.dynamicworld.payment.test/com.dynamicworld.payment.CommerceReliabilityInstrumentation",
+      "app_apk": "apps/payment/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/payment/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {
+        "commerceReliabilityInstrumentation": "true"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "bundle",
+        "key": "commerce_reliability",
+        "value": "passed",
+        "positive_integer_fields": [
+          "checks"
+        ]
+      }
+    },
+    {
+      "id": "shopping",
+      "project": "apps/shopping",
+      "app_package": "com.dynamicworld.shopping",
+      "component": "com.dynamicworld.shopping.test/com.dynamicworld.shopping.domain.CommerceReliabilityInstrumentation",
+      "app_apk": "apps/shopping/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/shopping/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {
+        "commerceReliabilityInstrumentation": "true"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "bundle",
+        "key": "commerce_reliability",
+        "value": "passed",
+        "positive_integer_fields": [
+          "checks"
+        ]
+      }
+    },
+    {
+      "id": "ticketbooking",
+      "project": "apps/ticketbooking",
+      "app_package": "com.dynamicworld.ticketbooking",
+      "component": "com.dynamicworld.ticketbooking.test/com.dynamicworld.ticketbooking.CommerceReliabilityInstrumentation",
+      "app_apk": "apps/ticketbooking/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/ticketbooking/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {
+        "commerceReliabilityInstrumentation": "true"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "bundle",
+        "key": "commerce_reliability",
+        "value": "passed",
+        "positive_integer_fields": [
+          "checks"
+        ]
+      }
+    },
+    {
+      "id": "fooddelivery",
+      "project": "apps/fooddelivery",
+      "app_package": "com.dynamicworld.fooddelivery",
+      "component": "com.dynamicworld.fooddelivery.test/com.dynamicworld.fooddelivery.domain.FoodCommerceDurabilityInstrumentation",
+      "app_apk": "apps/fooddelivery/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/fooddelivery/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {
+        "commerceDurabilityInstrumentation": "true"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "json",
+        "key": "food_commerce_report",
+        "path": [
+          "ok"
+        ],
+        "nonempty_array_fields": [
+          "checks"
+        ]
+      }
+    },
+    {
+      "id": "hotelbooking",
+      "project": "apps/hotelbooking",
+      "app_package": "com.dynamicworld.hotelbooking",
+      "component": "com.dynamicworld.hotelbooking.test/com.dynamicworld.hotelbooking.domain.HotelCommerceDurabilityInstrumentation",
+      "app_apk": "apps/hotelbooking/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/hotelbooking/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {
+        "commerceDurabilityInstrumentation": "true"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "json",
+        "key": "hotel_commerce_report",
+        "path": [
+          "ok"
+        ],
+        "nonempty_array_fields": [
+          "checks"
+        ]
+      }
+    },
+    {
+      "id": "mqq",
+      "project": "apps/mqq",
+      "app_package": "com.phoneuse.mqq",
+      "component": "com.phoneuse.mqq.test/com.phoneuse.mqq.data.ReliabilityInstrumentation",
+      "app_apk": "apps/mqq/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/mqq/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {
+        "appReliabilityInstrumentation": "true"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "bundle",
+        "key": "reliability",
+        "value": "passed",
+        "positive_integer_fields": [
+          "sql_cases"
+        ]
+      }
+    },
+    {
+      "id": "mweibo",
+      "project": "apps/mweibo",
+      "app_package": "com.phoneuse.mweibo",
+      "component": "com.phoneuse.mweibo.test/com.phoneuse.mweibo.data.ReliabilityInstrumentation",
+      "app_apk": "apps/mweibo/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/mweibo/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {
+        "appReliabilityInstrumentation": "true"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "bundle",
+        "key": "reliability",
+        "value": "passed",
+        "positive_integer_fields": [
+          "sql_cases"
+        ]
+      }
+    },
+    {
+      "id": "mdidi",
+      "project": "apps/mdidi",
+      "app_package": "com.phoneuse.mdidi",
+      "component": "com.phoneuse.mdidi.test/com.phoneuse.mdidi.data.ReliabilityInstrumentation",
+      "app_apk": "apps/mdidi/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/mdidi/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {
+        "appReliabilityInstrumentation": "true"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "bundle",
+        "key": "reliability",
+        "value": "passed",
+        "positive_integer_fields": [
+          "cases"
+        ]
+      }
+    },
+    {
+      "id": "mgaode-search",
+      "project": "apps/mgaode",
+      "app_package": "com.phoneuse.mgaode",
+      "component": "com.phoneuse.mgaode.test/androidx.test.runner.AndroidJUnitRunner",
+      "app_apk": "apps/mgaode/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/mgaode/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {},
+      "arguments": {
+        "class": "com.phoneuse.mgaode.data.SearchVisibilityTest"
+      },
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "junit",
+        "minimum_tests": 1
+      }
+    },
+    {
+      "id": "alarm",
+      "project": "apps/osagent",
+      "app_package": "org.osnative.alarm",
+      "component": "org.osnative.alarm.test/org.osnative.alarm.AlarmDurabilityInstrumentation",
+      "app_apk": "apps/alarm/app/build/outputs/apk/debug/alarm-debug.apk",
+      "test_apk": "apps/alarm/app/build/outputs/apk/androidTest/debug/alarm-debug-androidTest.apk",
+      "gradle_properties": {
+        "alarmTestInstrumentationRunner": "org.osnative.alarm.AlarmDurabilityInstrumentation"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "json",
+        "key": "alarm_durability_report",
+        "path": [
+          "ok"
+        ],
+        "nonempty_array_fields": [
+          "checks"
+        ]
+      },
+      "build_tasks": [
+        ":alarm:testDebugUnitTest",
+        ":alarm:assembleDebug",
+        ":alarm:assembleDebugAndroidTest"
+      ]
+    },
+    {
+      "id": "healthmanager",
+      "project": "apps/healthmanager",
+      "app_package": "com.dynamicworld.healthmanager",
+      "component": "com.dynamicworld.healthmanager.test/com.dynamicworld.reliability.DomainReliabilityInstrumentation",
+      "app_apk": "apps/healthmanager/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/healthmanager/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {
+        "domainReliabilityInstrumentation": "true"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "bundle",
+        "key": "domain_reliability",
+        "value": "passed",
+        "positive_integer_fields": [
+          "checks"
+        ]
+      }
+    },
+    {
+      "id": "smarthome",
+      "project": "apps/smarthome",
+      "app_package": "com.dynamicworld.smarthome",
+      "component": "com.dynamicworld.smarthome.test/com.dynamicworld.reliability.DomainReliabilityInstrumentation",
+      "app_apk": "apps/smarthome/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/smarthome/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {
+        "domainReliabilityInstrumentation": "true"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "bundle",
+        "key": "domain_reliability",
+        "value": "passed",
+        "positive_integer_fields": [
+          "checks"
+        ]
+      }
+    },
+    {
+      "id": "notes",
+      "project": "apps/osagent",
+      "app_package": "org.osnative.notes",
+      "component": "org.osnative.notes.test/com.dynamicworld.reliability.DomainReliabilityInstrumentation",
+      "app_apk": "apps/notes/app/build/outputs/apk/debug/notes-debug.apk",
+      "test_apk": "apps/notes/app/build/outputs/apk/androidTest/debug/notes-debug-androidTest.apk",
+      "gradle_properties": {
+        "domainReliabilityInstrumentation": "true"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "bundle",
+        "key": "domain_reliability",
+        "value": "passed",
+        "positive_integer_fields": [
+          "checks"
+        ]
+      },
+      "build_tasks": [
+        ":notes:testDebugUnitTest",
+        ":notes:assembleDebug",
+        ":notes:assembleDebugAndroidTest"
+      ]
+    },
+    {
+      "id": "collections",
+      "project": "apps/osagent",
+      "app_package": "org.osnative.collections",
+      "component": "org.osnative.collections.test/com.dynamicworld.reliability.DomainReliabilityInstrumentation",
+      "app_apk": "apps/collections/app/build/outputs/apk/debug/collections-debug.apk",
+      "test_apk": "apps/collections/app/build/outputs/apk/androidTest/debug/collections-debug-androidTest.apk",
+      "gradle_properties": {
+        "domainReliabilityInstrumentation": "true"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "bundle",
+        "key": "domain_reliability",
+        "value": "passed",
+        "positive_integer_fields": [
+          "checks"
+        ]
+      },
+      "build_tasks": [
+        ":collections:testDebugUnitTest",
+        ":collections:assembleDebug",
+        ":collections:assembleDebugAndroidTest"
+      ]
+    },
+    {
+      "id": "agent-boundary",
+      "project": "apps/osagent",
+      "app_package": "org.osnative.agent",
+      "component": "org.osnative.agent.test/org.osnative.agent.security.PrivateWorldBoundaryInstrumentation",
+      "app_apk": "apps/osagent/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/osagent/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {
+        "testInstrumentationRunner": "org.osnative.agent.security.PrivateWorldBoundaryInstrumentation"
+      },
+      "arguments": {},
+      "default": true,
+      "resets_app": false,
+      "success": {
+        "kind": "json",
+        "key": "boundary_report",
+        "path": [
+          "ok"
+        ],
+        "nonempty_array_fields": [
+          "checks"
+        ]
+      }
+    },
+    {
+      "id": "email-isolated",
+      "project": "apps/email",
+      "app_package": "com.dynamicworld.email",
+      "component": "com.dynamicworld.email.test/com.dynamicworld.email.domain.EmailReliabilityInstrumentation",
+      "app_apk": "apps/email/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/email/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {
+        "appReliabilityInstrumentation": "true"
+      },
+      "arguments": {},
+      "default": false,
+      "resets_app": false,
+      "success": {
+        "kind": "bundle",
+        "key": "email_reliability",
+        "value": "passed",
+        "positive_integer_fields": [
+          "checks"
+        ]
+      }
+    },
+    {
+      "id": "email-domain-reset",
+      "project": "apps/email",
+      "app_package": "com.dynamicworld.email",
+      "component": "com.dynamicworld.email.test/androidx.test.runner.AndroidJUnitRunner",
+      "app_apk": "apps/email/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/email/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {},
+      "arguments": {
+        "class": "com.dynamicworld.email.domain.EmailRepositoryInstrumentationTest"
+      },
+      "default": false,
+      "resets_app": true,
+      "success": {
+        "kind": "junit",
+        "minimum_tests": 1
+      }
+    },
+    {
+      "id": "sms-transport",
+      "project": "apps/sms",
+      "app_package": "com.dynamicworld.sms",
+      "component": "com.dynamicworld.sms.test/com.dynamicworld.sms.testing.SmsTransportInstrumentation",
+      "app_apk": "apps/sms/app/build/outputs/apk/debug/app-debug.apk",
+      "test_apk": "apps/sms/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "gradle_properties": {},
+      "arguments": {},
+      "default": false,
+      "resets_app": false,
+      "success": {
+        "kind": "json",
+        "key": "contract_report",
+        "path": [
+          "passed"
+        ],
+        "nonempty_array_fields": [
+          "checks"
+        ]
+      }
+    }
+  ]
+}

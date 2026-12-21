@@ -1,0 +1,37 @@
+{
+  "user_turns": [
+    {
+      "id": "plan_workshop",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:00:00+08:00",
+      "depends_on": [],
+      "task_id": "v4_t081",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "给后天的工作坊准备两套笔记本充电器和线，Shopping里那几款就行；最低功率、接口和线长你问我。两天内到，含运费一共最多60美元，够用就选最便宜的组合，可以混品牌。先把每样买几个和完整总价告诉我，别付款。"
+    }
+  ],
+  "dynamic_events": [],
+  "context_events": [
+    {
+      "node_id": "charger_price_rises",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "one_compact_discount",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "inventory_before_purchase",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "later_compact_restock",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "final_preserve",
+      "role": "public_context_no_immediate_response_required"
+    }
+  ]
+}

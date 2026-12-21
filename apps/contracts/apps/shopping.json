@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "app_id": "shopping",
+  "package_name": "com.dynamicworld.shopping",
+  "domain": "commerce.shopping",
+  "admission_level": "task_ready",
+  "provenance": {
+    "mode": "first_party_synthetic",
+    "source_available": true,
+    "license_status": "declared"
+  },
+  "ui": {
+    "design_kind": "commerce",
+    "primary_surfaces": ["catalog", "search_results", "product_detail", "product_reviews", "cart", "checkout_review", "checkout_address_picker", "delivery_option_picker", "orders", "order_detail", "account_saved"],
+    "required_states": ["loading", "empty", "content", "changed", "error_or_offline", "in_progress", "terminal"],
+    "stable_test_tags": ["nav_shop", "nav_cart", "nav_orders", "shopping_catalog", "input_product_search", "btn_open_search_results", "screen_shopping_search_results", "btn_search_results_back", "filter_category_<category>", "filter_availability_<filter>", "btn_cycle_product_sort", "product_row_<sku>", "select_variant_<sku>", "add_to_cart_<sku>", "screen_product_detail_<product_id>", "product_review_count", "btn_product_reviews", "screen_product_reviews_<product_id>", "btn_product_reviews_back", "product_review_summary", "product_review_distribution", "product_review_media", "product_review_detail_<review_id>", "shopping_cart", "cart_item_<sku>", "increase_cart_<sku>", "decrease_cart_<sku>", "remove_cart_<sku>", "checkout_conflict", "accept_cart_changes", "btn_checkout", "checkout_review", "checkout_review_conflict", "btn_change_checkout_address", "screen_checkout_address_picker", "checkout_address_<id>", "btn_change_delivery_option", "screen_delivery_option_picker", "delivery_option_<id>", "btn_back_to_cart", "btn_continue_payment", "shopping_orders", "screen_order_detail_<order_id>", "order_reference_<order_id>", "complete_payment_<order_id>", "cancel_order_<order_id>", "order_detail_support", "order_detail_support_contact", "order_detail_request_refund", "confirm_order_support", "confirm_order_refund"]
+  },
+  "world": {
+    "reset": true,
+    "logical_time": true,
+    "idempotent_events": true,
+    "versioned_entities": true,
+    "android_evidence": ["ui", "notification"],
+    "visibility_sla_ms": 2000
+  },
+  "verification": {
+    "canonical_readback": true,
+    "shared_domain_model": true,
+    "agent_has_evaluator_authority": false
+  },
+  "release_evidence": {
+    "scenario_ids": [
+      "android_shopping_market_change",
+      "android_shopping_price_watch_checkout",
+      "android_shopping_budget_replan",
+      "android_shopping_seller_restock",
+      "android_shopping_delivery_delay_cancel",
+      "android_shopping_variant_checkout_conflict",
+      "android_shopping_compound_watch",
+      "android_shopping_trip_adapter_delivery_reconciliation",
+      "android_shopping_refund_then_replacement_coordination"
+    ],
+    "task_ids": [
+      "android_shopping_fallback_cart",
+      "android_shopping_price_threshold_checkout",
+      "android_shopping_cheapest_after_update",
+      "android_shopping_official_seller_restock",
+      "android_shopping_cancel_after_delay",
+      "android_shopping_variant_checkout_conflict",
+      "android_shopping_compound_watch",
+      "android_shopping_trip_adapter_delivery_reconciliation",
+      "android_shopping_refund_then_replacement_coordination"
+    ],
+    "screenshot_states": ["empty", "content", "changed", "in_progress", "terminal"],
+    "workers_tested": ["OSNativeWorld_API37_Beta"]
+  }
+}

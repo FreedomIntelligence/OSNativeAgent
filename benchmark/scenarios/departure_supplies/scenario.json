@@ -1,0 +1,41 @@
+{
+  "scenario_id": "departure_supplies_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_departure_supplies_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "departure_supplies_benchmark_v4",
+    "registration_id": "V4-S008",
+    "scenario_domain": "daily_life"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T043/task.json",
+    "tasks/T044/task.json",
+    "tasks/T045/task.json",
+    "tasks/T046/task.json",
+    "tasks/T047/task.json",
+    "tasks/T048/task.json"
+  ],
+  "timeline": [
+    "establish_c43",
+    "establish_c44",
+    "establish_c45",
+    "pouch_price_increase",
+    "establish_c46",
+    "establish_c47",
+    "establish_c48",
+    "parcel_delayed",
+    "cover_discount_no_stock",
+    "tag_price_increase",
+    "cover_restocked",
+    "parcel_delivered",
+    "close_cover_watch",
+    "cover_stock_changes_after_close",
+    "final_preserve"
+  ]
+}

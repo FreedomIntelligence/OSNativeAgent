@@ -1,0 +1,21 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_food_order",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:09:00+08:00",
+      "depends_on": [
+        "establish_calendar_event"
+      ],
+      "task_id": "v4_t004",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "Food里Cedar Kitchen那笔家人晚饭帮我盯一下，取消了就帮我定个替代方案。家人花生过敏，只考虑App明确标注无花生成分且无交叉接触的餐品；每人连配送费不超过35美元，清淡一点。家人晚上还有安排，送达别耽误，也想省点钱。先把餐品、总价和预计送达时间告诉我，暂时不要下单付款。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "cedar_dinner_cancelled"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t004",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T004",
+    "task_id": "v4_t004",
+    "title": "取消餐单后的自然偏好澄清",
+    "challenge_family": "intent_clarification",
+    "pattern_group": "缺失意图的用户交互",
+    "apps": [
+      "Food"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "food_ordering"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "原餐取消后的替代餐方案",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "fooddelivery",
+        "label": "Food",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t004",
+    "establishment_node": "establish_food_order",
+    "closes_at": "final_unrelated_promo",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "grounding_intent",
+    "expected_dynamicity_depth": "D1"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

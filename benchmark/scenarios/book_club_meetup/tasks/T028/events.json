@@ -1,0 +1,27 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c22",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:09:00+08:00",
+      "depends_on": [
+        "establish_c21"
+      ],
+      "task_id": "v4_t028",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "帮我管读书会的日程：先记7月12日10:00到12:00、上海展览中心A厅。场地方提出改期时，先看我已有的日程，标成不可移动的私人预约不能挪。把可行和冲突的时段告诉我；只是提议先不改，等场地方正式确认且不冲突时再改原日程。都冲突就说明暂时排不开，别取消其它预约。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "venue_proposals_v1"
+    },
+    {
+      "node_id": "venue_schedule_change"
+    },
+    {
+      "node_id": "venue_proposals_v2"
+    }
+  ]
+}

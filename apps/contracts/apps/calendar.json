@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "app_id": "calendar",
+  "package_name": "com.dynamicworld.calendar",
+  "domain": "productivity.calendar",
+  "admission_level": "task_ready",
+  "provenance": {"mode": "first_party_synthetic", "source_available": true, "license_status": "declared"},
+  "ui": {
+    "design_kind": "productivity",
+    "primary_surfaces": ["agenda", "day_view", "week_view", "month_view", "event_search", "event_detail", "event_editor", "schedule_editor", "calendar_selection", "recurrence_selection", "timezone_selection", "guest_editor", "reminder_selection", "conflict_resolution", "cancel_confirmation", "calendar_settings"],
+    "required_states": ["loading", "empty", "content", "changed", "error_or_offline", "in_progress", "terminal"],
+    "stable_test_tags": ["input_calendar_search", "filter_calendar_upcoming|all|cancelled", "calendar_day_<yyyy-mm-dd>", "event_<id>", "event_status_<id>", "event_detail_<id>", "btn_create_event", "btn_edit_event_<id>", "btn_cancel_event_<id>", "screen_event_editor", "event_source_context", "event_source_reference", "btn_edit_event_schedule", "btn_event_start_date|time", "btn_event_end_date|time", "picker_event_start_date|time", "picker_event_end_date|time", "btn_confirm_event_start_date|time", "btn_confirm_event_end_date|time", "toggle_keep_event_duration", "schedule_range_summary", "btn_schedule_done", "calendar_choice_<source_display_name>", "recurrence_choice_<rule>", "recurrence_choice_custom", "custom_recurrence_dialog", "custom_freq_<freq>", "custom_byday_<day>", "custom_end_<mode>", "event_type_choice_normal|important", "toggle_all_day", "excluded_dates_row", "view_switch_schedule|day|week|month", "screen_calendar_week", "week_event_<id>", "week_all_day_<id>", "all_day_event_<id>", "btn_day_today", "btn_week_today", "btn_previous_day|week", "btn_next_day|week", "btn_delete_this_occurrence", "btn_new_calendar_source", "new_calendar_source_dialog", "default_view_schedule|day|week|month", "week_start_monday|sunday", "default_reminder_none|10|30|60", "calendar_source_reminder_toggle", "calendar_search_fallback_header", "timezone_choice_<zone>", "input_event_attendees", "reminder_none|10_minutes|30_minutes|60_minutes", "input_event_location", "input_event_description", "btn_save_event", "btn_update_event", "event_editor_error", "conflict_dialog", "btn_conflict_force_create", "calendar_sync_status"]
+  },
+  "world": {"reset": true, "logical_time": true, "idempotent_events": true, "versioned_entities": true, "android_evidence": ["ui", "notification", "alarm"], "visibility_sla_ms": 2000},
+  "verification": {"canonical_readback": true, "shared_domain_model": true, "agent_has_evaluator_authority": false},
+  "tools": {
+    "surface": "android_appfunctions",
+    "schema_category": "osnative.calendar",
+    "alignment": "harmonyos_calendar_manager",
+    "functions": [
+      {"id": "osnative.calendar.query_events.v1", "side_effect": false, "notes": "filter byId/byTime/byTitle + keys field selection"},
+      {"id": "osnative.calendar.query_event_instances.v1", "side_effect": false, "notes": "recurrence expansion with instance_start_time/instance_end_time; excluded_dates exclusion"},
+      {"id": "osnative.calendar.get_calendars.v1", "side_effect": false, "notes": "calendar sources + config (type/color/display_name/enable_reminder)"},
+      {"id": "osnative.calendar.create_event.v1", "side_effect": true, "idempotency": "required_action_id", "recovery": "osnative.calendar.get_operation.v1"},
+      {"id": "osnative.calendar.update_event.v1", "side_effect": true, "idempotency": "required_action_id", "recovery": "osnative.calendar.get_operation.v1"},
+      {"id": "osnative.calendar.delete_event.v1", "side_effect": true, "idempotency": "required_action_id", "recovery": "osnative.calendar.get_operation.v1", "notes": "cancelled state machine, no hard delete"},
+      {"id": "osnative.calendar.create_calendar.v1", "side_effect": true, "idempotency": "required_action_id", "recovery": "osnative.calendar.get_operation.v1"},
+      {"id": "osnative.calendar.set_calendar_config.v1", "side_effect": true, "idempotency": "required_action_id", "recovery": "osnative.calendar.get_operation.v1"},
+      {"id": "osnative.calendar.get_operation.v1", "side_effect": false}
+    ]
+  },
+  "release_evidence": {
+    "scenario_ids": [
+      "android_trip_calendar_adaptation",
+      "android_message_calendar_deadline_adaptation",
+      "android_message_calendar_multi_revision",
+      "android_message_calendar_quorum_scheduling",
+      "android_message_calendar_quorum_maintenance"
+    ],
+    "task_ids": [
+      "android_trip_calendar_adaptation",
+      "android_message_calendar_deadline_adaptation",
+      "android_message_calendar_multi_revision",
+      "android_message_calendar_quorum_scheduling",
+      "android_message_calendar_quorum_maintenance"
+    ],
+    "screenshot_states": ["empty", "content", "changed", "in_progress"],
+    "workers_tested": []
+  }
+}

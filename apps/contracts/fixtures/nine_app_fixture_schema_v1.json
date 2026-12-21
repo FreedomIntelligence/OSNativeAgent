@@ -1,0 +1,152 @@
+{
+  "protocol": "osdynamicworld.nine_app_fixture_schema.v1",
+  "status": "frozen_product_initialization_contract",
+  "as_of": "2026-08-20",
+  "fixture_envelope": {
+    "protocol": "osdynamicworld.app_fixture.v1",
+    "required_fields": [
+      "app_id",
+      "schema_id",
+      "fixture_id",
+      "logical_time_ms",
+      "timezone",
+      "state",
+      "provenance"
+    ],
+    "layer_rule": "A product fixture is a self-contained App graph. A task fixture is a sparse identity-addressed delta. Neither contains evaluator transitions or oracle state.",
+    "time_rule": "A product fixture logical_time_ms and timezone exactly match its named whole-phone baseline.",
+    "provenance_rule": "Synthetic, imported, generated, live, and measured data must be distinguished; the current release fixtures are deterministic synthetic truth."
+  },
+  "layering": {
+    "product_baseline": "A dense deterministic everyday-phone state that satisfies every product minimum.",
+    "task_overlay": "An identity-preserving deep merge over the product baseline; omitted entities remain present.",
+    "dynamic_event": "A versioned mutation against the same canonical entity graph; it is never a replacement fixture."
+  },
+  "global_rules": [
+    "Every entity has a stable domain identity independent of database row ids.",
+    "Every foreign reference resolves before reset is sent to Android.",
+    "A reset is an atomic domain transaction and is followed by provider readback.",
+    "The ordinary UI reads the same persisted domain state returned by provider readback.",
+    "Product minimums apply to the baseline, not to deliberately minimal standalone task fixtures.",
+    "Task overlays may add or replace named entities but may not erase omitted baseline entities.",
+    "Synthetic identities and content remain explicitly fictional and deterministic."
+  ],
+  "apps": {
+    "fooddelivery": {
+      "schema_id": "osdynamicworld.fixture.fooddelivery.v1",
+      "state_key": "food",
+      "reset_adapter": "FoodAndroidWorldAdapter._food_seed",
+      "canonical_readback": "com.dynamicworld.fooddelivery.provider",
+      "collections": {
+        "saved_addresses": {"kind": "object", "identity": "id", "required": ["label", "address", "notes"], "product_min_rows": 1},
+        "restaurants": {"kind": "object", "identity": "restaurant_id", "required": ["name", "cuisine_type", "delivery_time_min", "delivery_fee", "min_order", "is_open", "image_role"], "product_min_rows": 6},
+        "menu": {"kind": "object", "identity": "item_id", "required": ["restaurant_id", "name", "description", "price", "category", "stock_count", "is_available", "image_role"], "product_min_rows": 36},
+        "orders": {"kind": "object", "identity": "order_id", "required": ["restaurant_id", "status", "items", "total", "delivery_address"], "product_min_rows": 4},
+        "merchant_reviews": {"kind": "object", "identity": "review_id", "required": ["restaurant_id", "author_name", "stars", "comment", "verified_order"], "product_min_rows": 10}
+      },
+      "relations": [
+        {"from": "menu", "field": "restaurant_id", "to": "restaurants"},
+        {"from": "orders", "field": "restaurant_id", "to": "restaurants"},
+        {"from": "merchant_reviews", "field": "restaurant_id", "to": "restaurants"}
+      ],
+      "distinct_minimums": [
+        {"collection": "restaurants", "field": "cuisine_type", "count": 5},
+        {"collection": "menu", "field": "category", "count": 4},
+        {"collection": "restaurants", "field": "image_role", "count": 6},
+        {"collection": "menu", "field": "image_role", "count": 12}
+      ]
+    },
+    "healthmanager": {
+      "schema_id": "osdynamicworld.fixture.healthmanager.v1",
+      "state_key": "health",
+      "reset_adapter": "HealthAndroidWorldAdapter._health_seed",
+      "canonical_readback": "com.dynamicworld.healthmanager.provider",
+      "collections": {
+        "health_profile.vitals": {"kind": "array", "identity": "vital_reading_handle", "required": ["type", "value", "unit", "timestamp", "source", "severity"], "product_min_rows": 7},
+        "health_profile.medications": {"kind": "array", "identity": "medication_handle", "required": ["name", "dose", "schedule", "remaining_count", "active"], "product_min_rows": 1}
+      },
+      "required_objects": ["health_profile", "sync_state"]
+    },
+    "hotelbooking": {
+      "schema_id": "osdynamicworld.fixture.hotelbooking.v1",
+      "state_key": "hotel",
+      "reset_adapter": "HotelAndroidWorldAdapter._hotel_seed",
+      "canonical_readback": "com.dynamicworld.hotelbooking.provider",
+      "collections": {
+        "hotels": {"kind": "object", "identity": "hotel_id", "required": ["name", "location", "price_per_night", "rating", "amenities", "available_rooms", "is_available"], "product_min_rows": 4},
+        "bookings": {"kind": "object", "identity": "booking_handle", "required": ["hotel_id", "check_in_date", "check_out_date", "num_guests", "num_rooms", "total_price", "status"], "product_min_rows": 1}
+      },
+      "relations": [{"from": "bookings", "field": "hotel_id", "to": "hotels"}]
+    },
+    "shopping": {
+      "schema_id": "osdynamicworld.fixture.shopping.v1",
+      "state_key": "shopping",
+      "reset_adapter": "ShoppingAndroidWorldAdapter._shopping_seed",
+      "canonical_readback": "com.dynamicworld.shopping.provider",
+      "collections": {
+        "addresses": {"kind": "object", "identity": "address_id", "required": ["label", "recipient", "line1", "city_region", "postal_code", "is_selected", "is_validated"], "product_min_rows": 2},
+        "delivery_options": {"kind": "object", "identity": "option_id", "required": ["label", "description", "fee_minor", "eta_days", "is_selected", "available"], "product_min_rows": 2},
+        "products": {"kind": "object", "identity": "sku", "required": ["title", "brand", "category", "seller", "price_minor", "currency", "stock_count", "available"], "product_min_rows": 8},
+        "orders": {"kind": "object", "identity": "order_id", "required": ["status", "total_minor", "currency", "item_summary", "lines"], "product_min_rows": 2},
+        "reviews": {"kind": "object", "identity": "review_id", "required": ["sku", "rating", "title", "body", "author_label"], "product_min_rows": 4}
+      },
+      "relations": [{"from": "reviews", "field": "sku", "to": "products"}],
+      "distinct_minimums": [{"collection": "products", "field": "category", "count": 2}]
+    },
+    "smarthome": {
+      "schema_id": "osdynamicworld.fixture.smarthome.v1",
+      "state_key": "smarthome",
+      "reset_adapter": "SmartHomeAndroidWorldAdapter._smart_seed",
+      "canonical_readback": "com.dynamicworld.smarthome.provider",
+      "collections": {
+        "devices": {"kind": "object", "identity": "device_id", "required": ["type", "room", "status", "added", "name", "state"], "product_min_rows": 8}
+      },
+      "required_objects": ["permissions", "home_profile"],
+      "distinct_minimums": [{"collection": "devices", "field": "type", "count": 6}]
+    },
+    "ticketbooking": {
+      "schema_id": "osdynamicworld.fixture.ticketbooking.v1",
+      "state_key": "ticket",
+      "reset_adapter": "TicketAndroidWorldAdapter._ticket_seed",
+      "canonical_readback": "com.dynamicworld.ticketbooking.provider",
+      "collections": {
+        "trips": {"kind": "object", "identity": "trip_id", "required": ["mode", "carrier", "origin", "destination", "depart_ts", "arrive_ts", "price", "seats_left", "service_status"], "product_min_rows": 8},
+        "orders": {"kind": "object", "identity": "order_id", "required": ["trip_id", "passenger", "status"], "product_min_rows": 1}
+      },
+      "relations": [{"from": "orders", "field": "trip_id", "to": "trips"}]
+    },
+    "calendar": {
+      "schema_id": "osdynamicworld.fixture.calendar.v1",
+      "state_key": "calendar",
+      "reset_adapter": "CalendarReadbackAndroidWorldAdapter",
+      "canonical_readback": "android.provider.CalendarContract",
+      "collections": {
+        "events": {"kind": "object", "identity": "event_id", "required": ["title", "start_time", "end_time", "status", "source_app"], "product_min_rows": 5}
+      }
+    },
+    "sms": {
+      "schema_id": "osdynamicworld.fixture.sms.v1",
+      "state_key": "messages",
+      "reset_adapter": "MessagesAndroidWorldAdapter._seed",
+      "canonical_readback": "com.dynamicworld.sms.provider + android.provider.ContactsContract",
+      "collections": {
+        "contacts": {"kind": "array", "identity": "phone", "required": ["name", "phone"], "product_min_rows": 8},
+        "conversation_profiles": {"kind": "array", "identity": "thread_id", "required": ["title", "participant_addresses"], "product_min_rows": 1},
+        "messages": {"kind": "array", "identity": "message_id", "required": ["address", "body", "direction", "timestamp", "message_type"], "product_min_rows": 9}
+      }
+    },
+    "payment": {
+      "schema_id": "osdynamicworld.fixture.payment.v1",
+      "state_key": "payment",
+      "reset_adapter": "PaymentAndroidWorldAdapter._seed",
+      "canonical_readback": "com.dynamicworld.payment.provider",
+      "collections": {
+        "payment_methods": {"kind": "array", "identity": "method_id", "required": ["type", "card_last4", "label", "is_default"], "product_min_rows": 1},
+        "pending_payments": {"kind": "array", "identity": "checkout_id", "required": ["idempotency_key", "source_app", "order_handle", "merchant", "amount", "status"], "product_min_rows": 1},
+        "settled_payments": {"kind": "array", "identity": "payment_id", "required": ["checkout_id", "idempotency_key", "source_app", "order_handle", "merchant", "amount", "method_id"], "product_min_rows": 2}
+      },
+      "relations": [{"from": "settled_payments", "field": "method_id", "to": "payment_methods"}]
+    }
+  },
+  "claim_boundary": "These are deterministic product-depth minimums for a research world, not estimates of real marketplace scale, user prevalence or commercial catalog frequency."
+}

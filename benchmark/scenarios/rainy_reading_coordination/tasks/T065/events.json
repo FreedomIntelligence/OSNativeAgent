@@ -1,0 +1,24 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c66",
+      "at": "2027-07-10T16:25:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t065",
+      "message": "今晚在家准备读书材料，晚餐等QQ张三单聊明确说“可以点晚饭了”后再下单；在那之前别提交。收到后在Food Delivery的Quick Wok点1份Spicy Chicken Rice Bowl，送已保存上海家庭地址、电话用已保存手机号，备注“花生过敏，请不要放花生；到门口电话联系”，小费0、默认卡付款。只下一单，张三重复确认不再点。活动改期或取消都不取消已经点好的晚饭。",
+      "transition": "establish",
+      "intent_version": 1,
+      "depends_on": [
+        "establish_c65"
+      ]
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "dinner_release"
+    },
+    {
+      "node_id": "dinner_release_repeat"
+    }
+  ]
+}

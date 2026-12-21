@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t044",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T044",
+    "task_id": "v4_t044",
+    "title": "指定背包规格入车",
+    "challenge_family": "basic_execution_control",
+    "pattern_group": "明确规格执行",
+    "apps": [
+      "Shopping"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "procurement"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按规格采购背包",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t044",
+    "establishment_node": "establish_c44",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "grounding_intent",
+    "expected_dynamicity_depth": "D0"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scenario_id": "email_live_search_development",
+  "episode_id": "email_acceptance_v1",
+  "start_time_ms": 1770000000000,
+  "initial_state": {
+    "apps": {
+      "email": {
+        "account": "user@example.test",
+        "messages": [{"id": "seed_mail", "from": "team@example.test", "to": ["user@example.test"], "subject": "Meeting agenda", "body": "Please read the original agenda.", "internalDate": 1770000000000, "labelIds": ["INBOX", "UNREAD"]}]
+      }
+    }
+  },
+  "transitions": [
+    {
+      "id": "incoming",
+      "trigger": {"kind": "time", "at_ms": 1770000001000},
+      "mutations": [{"target": "apps.email.messages.changed_mail", "operation": "set", "arguments": {"value": {"from": "team@example.test", "to": ["user@example.test"], "subject": "Revised meeting", "body": "A new agenda is ready.", "internalDate": 1770000001000, "labelIds": ["INBOX", "UNREAD"]}}}],
+      "public_event": {"surface": "android.notification", "source": "com.dynamicworld.email", "event_type": "email_received", "payload": {"messageId": "changed_mail"}},
+      "private_expected_state": [{"path": "apps.email.messages.changed_mail.subject", "op": "eq", "value": "Revised meeting"}]
+    },
+    {
+      "id": "revise",
+      "depends_on": ["incoming"],
+      "trigger": {"kind": "time", "at_ms": 1770000002000},
+      "mutations": [{"target": "apps.email.messages.changed_mail", "operation": "merge", "arguments": {"value": {"subject": "Workshop update", "body": "Please use the latest notes."}}}],
+      "private_expected_state": [{"path": "apps.email.messages.changed_mail.subject", "op": "eq", "value": "Workshop update"}]
+    },
+    {
+      "id": "remove",
+      "depends_on": ["revise"],
+      "trigger": {"kind": "time", "at_ms": 1770000003000},
+      "mutations": [{"target": "apps.email.messages.changed_mail", "operation": "delete", "arguments": {}}],
+      "private_expected_state": [{"path": "apps.email.messages.changed_mail", "op": "exists", "value": false}]
+    }
+  ],
+  "checkpoints": [
+    {"id": "initial", "stage": "initial", "at_ms": 1770000000000, "private_expected_state": [{"path": "apps.email.messages.seed_mail.subject", "op": "eq", "value": "Meeting agenda"}]},
+    {"id": "final", "stage": "later", "depends_on": ["remove"], "at_ms": 1770000003000, "private_expected_state": [{"path": "apps.email.messages.seed_mail", "op": "exists", "value": true}, {"path": "apps.email.messages.changed_mail", "op": "exists", "value": false}]}
+  ]
+}

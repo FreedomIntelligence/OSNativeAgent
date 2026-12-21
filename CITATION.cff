@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use OS-native Agents or DynamicWorld, please cite our ICLR 2027 paper."
+title: "OS-native Agents and DynamicWorld"
+type: software
+repository-code: "https://github.com/FreedomIntelligence/OSNativeAgent"
+url: "https://qiming-zhu.github.io/OSNativeAgent-trajectories/"
+authors:
+  - given-names: Qiming
+    family-names: Zhu
+  - given-names: Shunian
+    family-names: Chen
+  - given-names: Wentao
+    family-names: Ge
+  - given-names: Zhengyang
+    family-names: Tang
+  - given-names: Xiaoguang
+    family-names: Li
+  - given-names: Pinjia
+    family-names: He
+  - given-names: Benyou
+    family-names: Wang
+preferred-citation:
+  type: conference-paper
+  title: "OS-Native Agents: Autonomous Task Management in the Dynamic Mobile World"
+  year: 2027
+  conference:
+    name: International Conference on Learning Representations
+  authors:
+    - given-names: Qiming
+      family-names: Zhu
+    - given-names: Shunian
+      family-names: Chen
+    - given-names: Wentao
+      family-names: Ge
+    - given-names: Zhengyang
+      family-names: Tang
+    - given-names: Xiaoguang
+      family-names: Li
+    - given-names: Pinjia
+      family-names: He
+    - given-names: Benyou
+      family-names: Wang

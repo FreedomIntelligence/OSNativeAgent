@@ -1,0 +1,113 @@
+{
+  "protocol": "osdynamicworld.content_asset_manifest.v1",
+  "scope": "shopping",
+  "retrieved_at": "2026-08-15",
+  "updated_at": "2026-10-15",
+  "assets": [
+    {
+      "resource": "product_travel_adapter_cc0.jpg",
+      "title": "AC Converter Adapter UK-EU",
+      "creator": "Fructibus",
+      "license": "CC0-1.0",
+      "sha256": "95c4349bc344653fce414c7ae7f3704570a4839e24dc3dbd02686676db65f725",
+      "source_page": "https://commons.wikimedia.org/wiki/File:AC_Converter_Adapter_UK-EU.jpg",
+      "role": "fictional EU travel-adapter SKU imagery"
+    },
+    {
+      "resource": "product_usa_eu_adapter_cc0.jpg",
+      "title": "AC Converter Adapter USA-EU",
+      "creator": "Fructibus",
+      "license": "CC0-1.0",
+      "sha256": "59939cac5aaf7f62d41e1b008946cabc83c528554d54e97c0359ed24d75c4de6",
+      "source_page": "https://commons.wikimedia.org/wiki/File:AC_Converter_Adapter_USA-EU.jpg",
+      "role": "fictional universal travel-adapter SKU imagery"
+    },
+    {
+      "resource": "product_audio_headphones_cc0.jpg",
+      "title": "Music Headphones (Unsplash)",
+      "creator": "Angello Lopez",
+      "license": "CC0-1.0",
+      "sha256": "ec1a9df75c9b443e7ae13fb25c394e3557fbbc3bada5101dc361b02155f02957",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Music_Headphones_(Unsplash).jpg",
+      "role": "fictional audio and over-ear-headphone SKU lifestyle imagery"
+    },
+    {
+      "resource": "product_travel_backpack_cc0.jpg",
+      "title": "Woman with black backpack in Paris",
+      "creator": "Oliver Cole",
+      "license": "CC0-1.0",
+      "sha256": "6d93ece1973f307e754d8b165064d868b57870e9e9be0c7b13e05110172612a3",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Woman_with_black_backpack_in_Paris.jpg",
+      "role": "fictional travel-backpack SKU lifestyle imagery"
+    },
+    {
+      "resource": "product_luggage_cc0.jpg",
+      "title": "Time to go (Unsplash)",
+      "creator": "Damir Bosnjak",
+      "license": "CC0-1.0",
+      "sha256": "5ddae36dacc154745d0e928e185eb24840b24e33ffa71dc4f120a2df518bc545",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Time_to_go_(Unsplash).jpg",
+      "role": "fictional carry-on and luggage SKU lifestyle imagery"
+    },
+    {
+      "resource": "product_travelspark_45w_generated.jpg",
+      "title": "Fictional TravelSpark 45W single-port charger",
+      "creator": "OpenAI image generation directed by OSNativeWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "b6bd3be46e98300d0755006f3f7312af9ebbbbfdc5bd0be120ee023d281a1325",
+      "prompt_summary": "warm-white compact 45W charger, one USB-C port, amber indicator, warm off-white studio sweep, unbranded product photography",
+      "role": "stable TravelSpark 45W catalog/detail/cart/order identity"
+    },
+    {
+      "resource": "product_travelspark_65w_generated.jpg",
+      "title": "Fictional TravelSpark 65W dual-port charger",
+      "creator": "OpenAI image generation directed by OSNativeWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "967c0184499b446d762b94e9c4914251169329fbc270d66a68872af74fd83cc6",
+      "prompt_summary": "larger warm-white 65W charger, two USB-C ports, amber indicator, pale peach studio sweep, same family as 45W but visibly distinct",
+      "role": "shared physical-product identity for official and marketplace TravelSpark 65W listings"
+    },
+    {
+      "resource": "product_tripcharge_65w_generated.jpg",
+      "title": "Fictional TripCharge 65W dual-port charger",
+      "creator": "OpenAI image generation directed by OSNativeWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "493362dcc2a843c1731a274a76932ea323db141d8179bb7a241056e9c55f09ff",
+      "prompt_summary": "deep-navy budget 65W charger, stacked USB-C ports, ribbed grip, cool blue studio sweep, unbranded product photography",
+      "role": "stable TripCharge catalog/detail/cart/order identity"
+    },
+    {
+      "resource": "product_premiumplug_65w_generated.jpg",
+      "title": "Fictional PremiumPlug 65W dual-port charger",
+      "creator": "OpenAI image generation directed by OSNativeWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "3f51b63c8d783efe9854784cad3742fc4970e5553528902f027a63c987c7880b",
+      "prompt_summary": "graphite premium 65W charger, side-by-side USB-C ports, brushed metal edge, warm stone studio sweep, unbranded product photography",
+      "role": "stable PremiumPlug catalog/detail/cart/order identity"
+    },
+    {
+      "resource": "product_roamready_packing_cubes_generated.jpg",
+      "title": "Fictional RoamReady four-piece packing cube set",
+      "creator": "OpenAI image generation directed by OSNativeWorld",
+      "rights_basis": "original AI-generated project asset; no third-party reference image",
+      "sha256": "42726fab124fd21a267b6604ad37656b8db9ec729ac18dcd1eb433c05a6737ed",
+      "prompt_summary": "four graduated forest-green ripstop packing cubes, black mesh and zippers, overhead warm-gray fabric tabletop, unbranded travel photography",
+      "role": "stable RoamReady packing-cube catalog/detail/cart/order identity"
+    },
+    {
+      "resource": "product_usb_c_connector_cc0.png",
+      "title": "USB-C-connector-and-cable.png",
+      "creator": "Deergirl",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_page": "https://commons.wikimedia.org/wiki/File:USB-C-connector-and-cable.png",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/USB-C-connector-and-cable.png/960px-USB-C-connector-and-cable.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20251129215745",
+      "sha256": "333833906b5c7cd81d35ccc630b8300af451a37b93e31cd084a66c77df6262e2",
+      "retrieved_at": "2026-10-15",
+      "modifications": "Unmodified Wikimedia Commons preview; no local crop, retouch or generation.",
+      "usage_description": "USB-C connector example only; not evidence of the other cable end, wattage, length, compatibility or brand."
+    }
+  ],
+  "policy": "Reference-app screenshots remain local analysis evidence. Open-license photographs and original generated product photographs illustrate fictional DynamicWorld products and do not imply endorsement or manufacturer identity. Generated assets use no third-party reference image, trademarks, logos or packaging.",
+  "visual_binding_policy": "Bundled representative imagery only. Product/dish identity and factual attributes come from canonical data, not imagery. Unknown or contradictory mappings show Photo unavailable."
+}

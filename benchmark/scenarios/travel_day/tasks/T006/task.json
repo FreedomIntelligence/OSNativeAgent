@@ -1,0 +1,52 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t006",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T006",
+    "task_id": "v4_t006",
+    "title": "包裹延迟关注与关闭",
+    "challenge_family": "event_timing",
+    "pattern_group": "条件触发与停止",
+    "apps": [
+      "Shopping"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "delivery"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "跟进商品订单的配送预计时间",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t006",
+    "establishment_node": "establish_package_watch",
+    "closes_at": "close_package_watch",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2",
+    "source_provenance": [
+      {
+        "benchmark": "phoneharness",
+        "source_id": "4app_new:SC04_007",
+        "source_locator": "relatedwork/PhoneHarness/benchmark/tasks/hybrid_bench_base_verifiers_by_sheet/4app_new.yaml:500",
+        "borrowed_element": "task_semantics",
+        "transformation_notes": "Borrows only the broad delivery-reminder intent from a discarded weak-verifier row; rebuilds it as a canonical Shopping order ETA watch with a threshold, explicit close, later stale event and exact no-cancel/no-rebuy checks."
+      }
+    ]
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t043",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T043",
+    "task_id": "v4_t043",
+    "title": "取消重复待付订单",
+    "challenge_family": "risk_privacy_decision",
+    "pattern_group": "局部撤销与其余承诺保持",
+    "apps": [
+      "Shopping"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "order_management"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "取消重复待付采购订单",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t043",
+    "establishment_node": "establish_c43",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "execution_verification",
+    "expected_dynamicity_depth": "D0"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

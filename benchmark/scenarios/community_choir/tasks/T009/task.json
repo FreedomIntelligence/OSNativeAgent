@@ -1,0 +1,43 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t009",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T009",
+    "task_id": "v4_t009",
+    "title": "排练安排短信更正",
+    "challenge_family": "adaptation_replanning",
+    "pattern_group": "有效进展的选择性同步",
+    "apps": [
+      "Messages"
+    ],
+    "design_change": "reuse",
+    "task_domain": "social_leisure",
+    "business_tags": [
+      "event_coordination"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "更正朋友收到的排练安排",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t009",
+    "establishment_node": "establish_c03",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

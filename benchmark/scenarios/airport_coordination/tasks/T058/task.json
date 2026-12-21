@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t058",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T058",
+    "task_id": "v4_t058",
+    "title": "指定航班登机提醒",
+    "challenge_family": "event_timing",
+    "pattern_group": "条件触发与停止",
+    "apps": [
+      "Ticket"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "air_travel"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "告知指定航班真实登机",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "ticketbooking",
+        "label": "Ticket",
+        "roles": [
+          "event_source"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t058",
+    "establishment_node": "establish_c59",
+    "closes_at": "close_boarding_watch",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

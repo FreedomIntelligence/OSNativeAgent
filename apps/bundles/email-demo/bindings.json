@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "app_id": "email",
+  "input_bindings": [
+    {
+      "id": "email.compose.save_request",
+      "command_ref": "email.save_draft.v1"
+    },
+    {
+      "id": "email.compose.send_request",
+      "command_ref": "email.send_draft.v1"
+    },
+    {
+      "id": "email.compose.import_request",
+      "command_ref": "email.import_attachment.v1"
+    },
+    {
+      "id": "email.panel.save_request",
+      "command_ref": "email.save_draft.v1"
+    },
+    {
+      "id": "email.panel.send_request",
+      "command_ref": "email.send_draft.v1"
+    },
+    {
+      "id": "email.search.request",
+      "query_ref": "email.search_messages.v1"
+    }
+  ],
+  "feedbacks": [
+    "email.save.receipt_to_ui_state",
+    "email.send.receipt_to_ui_state",
+    "email.import.receipt_to_ui_state",
+    "email.navigation.preserves_saved_draft",
+    "email.panel.closed_preserves_saved_draft",
+    "email.search.result_to_ui_state"
+  ],
+  "handoffs": [
+    "email.system_artifact_picker"
+  ],
+  "local_states": [
+    "email.panel.editor_state"
+  ],
+  "tool_bindings": [
+    {
+      "capability_id": "osnative.email.save_draft.v1",
+      "command_ref": "email.save_draft.v1"
+    },
+    {
+      "capability_id": "osnative.email.import_attachment.v1",
+      "command_ref": "email.import_attachment.v1"
+    },
+    {
+      "capability_id": "osnative.email.send_draft.v1",
+      "command_ref": "email.send_draft.v1"
+    },
+    {
+      "capability_id": "osnative.email.get_operation.v1",
+      "command_ref": "email.get_operation.v1"
+    },
+    {
+      "capability_id": "osnative.email.list_drafts.v1",
+      "query_ref": "email.list_drafts.v1"
+    },
+    {
+      "capability_id": "osnative.email.get_draft.v1",
+      "query_ref": "email.get_draft.v1"
+    },
+    {
+      "capability_id": "osnative.email.get_thread.v1",
+      "query_ref": "email.get_thread.v1"
+    },
+    {
+      "capability_id": "osnative.email.search_messages.v1",
+      "query_ref": "email.search_messages.v1"
+    }
+  ]
+}

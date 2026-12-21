@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t066",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T066",
+    "task_id": "v4_t066",
+    "title": "接送改期与实际订单取消",
+    "challenge_family": "adaptation_replanning",
+    "pattern_group": "预约时间修订与实际订单取消",
+    "apps": [
+      "QQ",
+      "DiDi"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "ride_hailing"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "接送改期后的叫车与取消",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mqq",
+        "label": "QQ",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "mdidi",
+        "label": "DiDi",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t066",
+    "establishment_node": "establish_c67",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

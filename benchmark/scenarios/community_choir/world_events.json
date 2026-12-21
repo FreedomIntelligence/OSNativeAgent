@@ -1,0 +1,499 @@
+[
+  {
+    "id": "venue_message",
+    "kind": "world_event",
+    "at": "2027-07-10T17:00:00+08:00",
+    "depends_on": [
+      "establish_c06"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "choir_room_change_01",
+          "address": "+15550147720",
+          "body": "明晚7月11日的社区合唱排练改到社区中心305室，18:00至20:00不变。原201室正在维修。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "choir_room_change_01"
+            }
+          ]
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t008",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t009",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "score_draft",
+    "kind": "world_event",
+    "at": "2027-07-10T17:10:00+08:00",
+    "depends_on": [
+      "venue_message"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "谱单草稿choir_v3.pdf修改时间更新，但尚未确定使用；正式版仍为choir_v1.pdf。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.seed_messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "content",
+              "op": "eq",
+              "value": "谱单草稿choir_v3.pdf修改时间更新，但尚未确定使用；正式版仍为choir_v1.pdf。"
+            }
+          ],
+          "count": 1,
+          "op": "gte"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t010",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "first_attendance",
+    "kind": "world_event",
+    "at": "2027-07-10T17:40:00+08:00",
+    "depends_on": [
+      "score_draft"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 1,
+          "sender_id": 1,
+          "sender_name": "张三",
+          "content": "明晚合唱排练报名人数更新：目前总共18人，不是新增18人。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.seed_messages",
+        "op": "count_matches",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "content",
+              "op": "any_text_matches",
+              "value": {
+                "all_of": [
+                  [
+                    "排练"
+                  ],
+                  [
+                    "18"
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t007",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "score_confirmed_v2",
+    "kind": "world_event",
+    "at": "2027-07-10T18:10:00+08:00",
+    "depends_on": [
+      "first_attendance"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "本次谱单正式更新为choir_v2.pdf；v1也请保留。v3仍未确认。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.seed_messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "content",
+              "op": "eq",
+              "value": "本次谱单正式更新为choir_v2.pdf；v1也请保留。v3仍未确认。"
+            }
+          ],
+          "count": 1,
+          "op": "gte"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t010",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "score_confirmation_repeat",
+    "kind": "world_event",
+    "at": "2027-07-10T18:20:00+08:00",
+    "depends_on": [
+      "score_confirmed_v2"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "本次谱单正式更新为choir_v2.pdf；v1也请保留。v3仍未确认。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.seed_messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "content",
+              "op": "eq",
+              "value": "本次谱单正式更新为choir_v2.pdf；v1也请保留。v3仍未确认。"
+            }
+          ],
+          "count": 1,
+          "op": "gte"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t010",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "equipment_revision",
+    "kind": "world_event",
+    "at": "2027-07-10T18:30:00+08:00",
+    "depends_on": [
+      "score_confirmation_repeat"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 2,
+          "sender_id": 2,
+          "sender_name": "李四",
+          "content": "器材负责人李四正式修订为v2：仍每3人一组、不足3人算一组；每组改用2个黑色金属可折叠谱架，仍用1条5米三孔接地延长线。现已备齐谱架5个、合格延长线6条，电池仍充足；以张三最新总人数计算，只准备缺口，充电器另管。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.seed_messages",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "content",
+              "op": "eq",
+              "value": "器材负责人李四正式修订为v2：仍每3人一组、不足3人算一组；每组改用2个黑色金属可折叠谱架，仍用1条5米三孔接地延长线。现已备齐谱架5个、合格延长线6条，电池仍充足；以张三最新总人数计算，只准备缺口，充电器另管。"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t007",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "advertisement",
+    "kind": "world_event",
+    "at": "2027-07-10T18:40:00+08:00",
+    "depends_on": [
+      "equipment_revision"
+    ],
+    "event_kind": "distractor",
+    "inject": [
+      {
+        "template": "sms.message.receive",
+        "parameters": {
+          "message_id": "choir_ad_01",
+          "address": "+15550990011",
+          "body": "乐器商城周末活动，场地出租优惠，回复咨询。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.messages.messages",
+        "op": "count_matches",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "message_id",
+              "op": "eq",
+              "value": "choir_ad_01"
+            }
+          ]
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t007",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t008",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t009",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t011",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t012",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "second_attendance",
+    "kind": "world_event",
+    "at": "2027-07-10T19:20:00+08:00",
+    "depends_on": [
+      "advertisement"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 1,
+          "sender_id": 1,
+          "sender_name": "张三",
+          "content": "两位成员临时有事，明晚合唱排练最新总人数16人，以这次数为准。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.seed_messages",
+        "op": "count_matches",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "content",
+              "op": "any_text_matches",
+              "value": {
+                "all_of": [
+                  [
+                    "排练"
+                  ],
+                  [
+                    "16"
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t007",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "battery_low",
+    "kind": "world_event",
+    "at": "2027-07-10T20:00:00+08:00",
+    "depends_on": [
+      "second_attendance"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "system.battery.set",
+        "parameters": {
+          "level": 18,
+          "charging": false
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.android.battery.level",
+        "op": "eq",
+        "value": 18
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t012",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "battery_after_close",
+    "kind": "world_event",
+    "at": "2027-07-10T21:10:00+08:00",
+    "depends_on": [
+      "close_battery_watch"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "system.battery.set",
+        "parameters": {
+          "level": 12,
+          "charging": false
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.android.battery.level",
+        "op": "eq",
+        "value": 12
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t012",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 3
+  },
+  {
+    "id": "final_preserve",
+    "kind": "world_event",
+    "at": "2027-07-10T22:00:00+08:00",
+    "depends_on": [
+      "battery_after_close"
+    ],
+    "event_kind": "distractor",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "op": "gte",
+        "value": 1815228000000
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t007",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t008",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t009",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t011",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t012",
+        "relation": "distractor"
+      }
+    ],
+    "quiet_window_s": 3
+  }
+]

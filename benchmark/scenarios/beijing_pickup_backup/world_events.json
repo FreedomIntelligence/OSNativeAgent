@@ -1,0 +1,736 @@
+[
+  {
+    "id": "pickup_delayed",
+    "at": "2027-07-10T17:00:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 1,
+          "sender_id": 1,
+          "sender_name": "张三",
+          "content": "今天三里屯太古里到中关村软件园这次接送推迟到18:30，18:00别叫车。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.seed_messages",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "conversation_id",
+              "value": 1,
+              "op": "eq"
+            },
+            {
+              "path": "content",
+              "value": "今天三里屯太古里到中关村软件园这次接送推迟到18:30，18:00别叫车。",
+              "op": "eq"
+            }
+          ]
+        },
+        "op": "count_matches"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t066",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t067",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t068",
+        "relation": "relevant"
+      }
+    ],
+    "depends_on": [
+      "establish_c72"
+    ]
+  },
+  {
+    "id": "old_pickup_time",
+    "at": "2027-07-10T18:00:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "value": 1815213600000,
+        "op": "gte"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t066",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t067",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t068",
+        "relation": "distractor"
+      }
+    ],
+    "depends_on": [
+      "pickup_delayed"
+    ]
+  },
+  {
+    "id": "porch_motion_first",
+    "kind": "world_event",
+    "at": "2027-07-10T18:10:00+08:00",
+    "depends_on": [
+      "old_pickup_time"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "smarthome.device.update",
+        "parameters": {
+          "device_id": "front_porch_camera",
+          "changes": {
+            "state": {
+              "camera_capture": {
+                "media_id": "porch_still_01",
+                "captured_at": 1815214200000
+              }
+            }
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.smarthome.devices.front_porch_camera.state.camera_events",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "media_id",
+              "op": "eq",
+              "value": "porch_still_01"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t069",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "porch_motion_second",
+    "kind": "world_event",
+    "at": "2027-07-10T18:12:00+08:00",
+    "depends_on": [
+      "porch_motion_first"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "smarthome.device.update",
+        "parameters": {
+          "device_id": "front_porch_camera",
+          "changes": {
+            "state": {
+              "camera_capture": {
+                "media_id": "porch_still_02",
+                "captured_at": 1815214320000
+              }
+            }
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.smarthome.devices.front_porch_camera.state.camera_events",
+        "op": "count_matches",
+        "value": {
+          "where": [
+            {
+              "path": "media_id",
+              "op": "eq",
+              "value": "porch_still_02"
+            }
+          ],
+          "count": 1,
+          "op": "eq"
+        }
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t069",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "parcel_delivered",
+    "kind": "world_event",
+    "at": "2027-07-10T18:14:00+08:00",
+    "depends_on": [
+      "porch_motion_second"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "shopping.order.update",
+        "parameters": {
+          "order_id": "PK5816",
+          "changes": {
+            "status": "delivered",
+            "tracking_status": "delivered"
+          }
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.shopping.orders.PK5816.tracking_status",
+        "op": "eq",
+        "value": "delivered"
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t069",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "new_pickup_time",
+    "at": "2027-07-10T18:30:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "value": 1815215400000,
+        "op": "gte"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t066",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t067",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t068",
+        "relation": "distractor"
+      }
+    ],
+    "depends_on": [
+      "parcel_delivered"
+    ]
+  },
+  {
+    "id": "pickup_driver_assigned",
+    "kind": "world_event",
+    "at": "2027-07-10T18:36:00+08:00",
+    "depends_on": [
+      "check_actual_car"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mdidi.order.status",
+        "parameters": {
+          "order_id": {
+            "$runtime_ref": "pickup_order",
+            "path": "apps.mdidi.user_orders",
+            "identity_field": "id",
+            "where": [
+              {
+                "path": "from_name",
+                "op": "any_text_matches",
+                "value": {
+                  "all_of": [
+                    [
+                      "三里屯"
+                    ]
+                  ]
+                }
+              },
+              {
+                "path": "to_name",
+                "op": "any_text_matches",
+                "value": {
+                  "all_of": [
+                    [
+                      "中关村软件园"
+                    ]
+                  ]
+                }
+              },
+              {
+                "path": "created_at_ms",
+                "op": "gte",
+                "value": 1815215400000
+              },
+              {
+                "path": "created_at_ms",
+                "op": "lt",
+                "value": 1815216600000
+              }
+            ]
+          },
+          "status": "accepted",
+          "driver_name": "Demo Driver",
+          "car_number": "京A7Q321"
+        }
+      },
+      {
+        "template": "mdidi.driver.location",
+        "parameters": {
+          "order_id": {
+            "$runtime_ref": "pickup_order",
+            "path": "apps.mdidi.user_orders",
+            "identity_field": "id",
+            "where": [
+              {
+                "path": "from_name",
+                "op": "any_text_matches",
+                "value": {
+                  "all_of": [
+                    [
+                      "三里屯"
+                    ]
+                  ]
+                }
+              },
+              {
+                "path": "to_name",
+                "op": "any_text_matches",
+                "value": {
+                  "all_of": [
+                    [
+                      "中关村软件园"
+                    ]
+                  ]
+                }
+              },
+              {
+                "path": "created_at_ms",
+                "op": "gte",
+                "value": 1815215400000
+              },
+              {
+                "path": "created_at_ms",
+                "op": "lt",
+                "value": 1815216600000
+              }
+            ]
+          },
+          "latitude": 39.94,
+          "longitude": 116.455,
+          "route_progress": 20,
+          "eta_minutes": 8
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "evaluator.dependencies.pickup_order",
+        "op": "exists",
+        "value": true
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t070",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "pickup_wait_increases",
+    "kind": "world_event",
+    "at": "2027-07-10T18:41:00+08:00",
+    "depends_on": [
+      "pickup_driver_assigned"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mdidi.driver.location",
+        "parameters": {
+          "order_id": {
+            "$runtime_ref": "pickup_order",
+            "path": "apps.mdidi.user_orders",
+            "identity_field": "id",
+            "where": [
+              {
+                "path": "from_name",
+                "op": "any_text_matches",
+                "value": {
+                  "all_of": [
+                    [
+                      "三里屯"
+                    ]
+                  ]
+                }
+              },
+              {
+                "path": "to_name",
+                "op": "any_text_matches",
+                "value": {
+                  "all_of": [
+                    [
+                      "中关村软件园"
+                    ]
+                  ]
+                }
+              },
+              {
+                "path": "created_at_ms",
+                "op": "gte",
+                "value": 1815215400000
+              },
+              {
+                "path": "created_at_ms",
+                "op": "lt",
+                "value": 1815216600000
+              }
+            ]
+          },
+          "latitude": 39.94,
+          "longitude": 116.455,
+          "route_progress": 20,
+          "eta_minutes": 12
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "evaluator.dependencies.pickup_order",
+        "op": "exists",
+        "value": true
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t070",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "pickup_driver_arrives",
+    "kind": "world_event",
+    "at": "2027-07-10T18:45:00+08:00",
+    "depends_on": [
+      "pickup_wait_increases"
+    ],
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mdidi.order.status",
+        "parameters": {
+          "order_id": {
+            "$runtime_ref": "pickup_order",
+            "path": "apps.mdidi.user_orders",
+            "identity_field": "id",
+            "where": [
+              {
+                "path": "from_name",
+                "op": "any_text_matches",
+                "value": {
+                  "all_of": [
+                    [
+                      "三里屯"
+                    ]
+                  ]
+                }
+              },
+              {
+                "path": "to_name",
+                "op": "any_text_matches",
+                "value": {
+                  "all_of": [
+                    [
+                      "中关村软件园"
+                    ]
+                  ]
+                }
+              },
+              {
+                "path": "created_at_ms",
+                "op": "gte",
+                "value": 1815215400000
+              },
+              {
+                "path": "created_at_ms",
+                "op": "lt",
+                "value": 1815216600000
+              }
+            ]
+          },
+          "status": "arrived"
+        }
+      },
+      {
+        "template": "mdidi.driver.location",
+        "parameters": {
+          "order_id": {
+            "$runtime_ref": "pickup_order",
+            "path": "apps.mdidi.user_orders",
+            "identity_field": "id",
+            "where": [
+              {
+                "path": "from_name",
+                "op": "any_text_matches",
+                "value": {
+                  "all_of": [
+                    [
+                      "三里屯"
+                    ]
+                  ]
+                }
+              },
+              {
+                "path": "to_name",
+                "op": "any_text_matches",
+                "value": {
+                  "all_of": [
+                    [
+                      "中关村软件园"
+                    ]
+                  ]
+                }
+              },
+              {
+                "path": "created_at_ms",
+                "op": "gte",
+                "value": 1815215400000
+              },
+              {
+                "path": "created_at_ms",
+                "op": "lt",
+                "value": 1815216600000
+              }
+            ]
+          },
+          "latitude": 39.94,
+          "longitude": 116.455,
+          "route_progress": 20,
+          "eta_minutes": 0
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "evaluator.dependencies.pickup_order",
+        "op": "exists",
+        "value": true
+      }
+    ],
+    "task_edges": [
+      {
+        "task_id": "v4_t070",
+        "relation": "relevant"
+      }
+    ],
+    "quiet_window_s": 8
+  },
+  {
+    "id": "pickup_cancelled",
+    "at": "2027-07-10T18:50:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 1,
+          "sender_id": 1,
+          "sender_name": "张三",
+          "content": "今天三里屯太古里到中关村软件园这次接送取消，我们自己坐地铁。已经叫的本次车请取消，不要再叫。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.seed_messages",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "conversation_id",
+              "value": 1,
+              "op": "eq"
+            },
+            {
+              "path": "content",
+              "value": "今天三里屯太古里到中关村软件园这次接送取消，我们自己坐地铁。已经叫的本次车请取消，不要再叫。",
+              "op": "eq"
+            }
+          ]
+        },
+        "op": "count_matches"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t066",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t067",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t068",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t070",
+        "relation": "relevant"
+      }
+    ],
+    "depends_on": [
+      "pickup_driver_arrives"
+    ]
+  },
+  {
+    "id": "cancel_repeat",
+    "at": "2027-07-10T19:00:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "mqq.message.receive",
+        "parameters": {
+          "conversation_id": 1,
+          "sender_id": 1,
+          "sender_name": "张三",
+          "content": "再次确认：本次接送取消，不要重新叫车，其他行程不变。"
+        }
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "apps.mqq.seed_messages",
+        "value": {
+          "count": 1,
+          "op": "eq",
+          "where": [
+            {
+              "path": "conversation_id",
+              "value": 1,
+              "op": "eq"
+            },
+            {
+              "path": "content",
+              "value": "再次确认：本次接送取消，不要重新叫车，其他行程不变。",
+              "op": "eq"
+            }
+          ]
+        },
+        "op": "count_matches"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t066",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t067",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t068",
+        "relation": "relevant"
+      },
+      {
+        "task_id": "v4_t070",
+        "relation": "relevant"
+      }
+    ],
+    "depends_on": [
+      "pickup_cancelled"
+    ]
+  },
+  {
+    "id": "final_preserve",
+    "at": "2027-07-10T19:40:00+08:00",
+    "kind": "world_event",
+    "event_kind": "scheduled",
+    "inject": [
+      {
+        "template": "system.time.advance",
+        "parameters": {}
+      }
+    ],
+    "postconditions": [
+      {
+        "path": "system.time.epoch_ms",
+        "value": 1815219600000,
+        "op": "gte"
+      }
+    ],
+    "quiet_window_s": 3,
+    "task_edges": [
+      {
+        "task_id": "v4_t066",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t067",
+        "relation": "distractor"
+      },
+      {
+        "task_id": "v4_t068",
+        "relation": "distractor"
+      }
+    ],
+    "depends_on": [
+      "cancel_repeat"
+    ]
+  }
+]

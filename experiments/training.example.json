@@ -1,0 +1,10 @@
+{
+  "serial": "emulator-5554",
+  "deployment": "host",
+  "agent_model": null,
+  "user_model": null,
+  "turn_timeout_s": 1800,
+  "scoring": "program-only",
+  "validation": "standard",
+  "output_root": "results"
+}

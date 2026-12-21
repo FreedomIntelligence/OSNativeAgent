@@ -1,0 +1,78 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t088",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "title": "候选到取消的同一份课程安排历史",
+    "task_domain": "work_learning",
+    "business_tags": [
+      "courses"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按用户委托的业务目的归类，App与挑战类型单独登记。",
+    "challenge_family": "adaptation_replanning",
+    "apps": [
+      "Notes",
+      "Calendar",
+      "Messages",
+      "QQ"
+    ],
+    "pattern_group": "候选到取消的同一份课程安排历史",
+    "design_change": "add",
+    "composition_tags": [
+      "versioned_result",
+      "authority_revision",
+      "partial_cancellation"
+    ],
+    "difficulty_intent": "composition_challenge",
+    "difficulty_evidence": "design_only_not_measured",
+    "capability_sources": [
+      "docs/dynamicworld/apps/README.md",
+      "docs/dynamicworld/apps/user_capability_table.md"
+    ],
+    "id": "V4-T088",
+    "task_id": "v4_t088",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "notes",
+        "label": "Notes",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "calendar",
+        "label": "Calendar",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "mqq",
+        "label": "QQ",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t088",
+    "establishment_node": "establish_course_note",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appfunctions>
+    <appfunction>
+        <id>osnative.notes.create.v1</id>
+        <enabledByDefault>true</enabledByDefault>
+        <description>Create one durable OS Note through the same canonical domain used by the visible Notes UI and frozen system-tool binding.</description>
+        <osNativeSideEffect>true</osNativeSideEffect>
+        <osNativeIdempotencyMode>HOST_ACTION_ID</osNativeIdempotencyMode>
+        <osNativeRecoveryFunctionId>osnative.notes.get_operation.v1</osNativeRecoveryFunctionId>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>title</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>content</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><type>8</type></itemType></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>tags</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>1</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>pinned</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.notes.Note</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>entityId</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>title</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>content</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><type>8</type></itemType></dataTypeMetadata><id>unused</id><name>tags</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>pinned</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>createdDate</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>modifiedDate</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>resourceVersion</name></properties>
+            <required>entityId</required><required>title</required><required>content</required><required>tags</required><required>pinned</required><required>createdDate</required><required>modifiedDate</required><required>resourceVersion</required>
+        </valueType></response>
+        <schemaCategory>osnative.notes</schemaCategory><schemaName>create</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.notes.search.v1</id>
+        <enabledByDefault>true</enabledByDefault>
+        <description>Search the canonical OS Notes visible in the Launcher UI. This function has no side effect.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>query</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.notes.SearchResult</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>count</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType>
+                <id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.notes.Note</objectQualifiedName>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>entityId</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>title</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>content</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><type>8</type></itemType></dataTypeMetadata><id>unused</id><name>tags</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>pinned</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>createdDate</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>modifiedDate</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>resourceVersion</name></properties>
+                <required>entityId</required><required>title</required><required>content</required><required>tags</required><required>pinned</required><required>createdDate</required><required>modifiedDate</required><required>resourceVersion</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>notes</name></properties>
+            <required>count</required><required>notes</required>
+        </valueType></response>
+        <schemaCategory>osnative.notes</schemaCategory><schemaName>search</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.notes.append.v1</id>
+        <enabledByDefault>true</enabledByDefault>
+        <description>Append text to one canonical OS Note without replacing its existing content.</description>
+        <osNativeSideEffect>true</osNativeSideEffect>
+        <osNativeIdempotencyMode>HOST_ACTION_ID</osNativeIdempotencyMode>
+        <osNativeRecoveryFunctionId>osnative.notes.get_operation.v1</osNativeRecoveryFunctionId>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>entityId</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>text</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.notes.Note</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>entityId</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>title</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>content</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><type>8</type></itemType></dataTypeMetadata><id>unused</id><name>tags</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>pinned</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>createdDate</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>modifiedDate</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>resourceVersion</name></properties>
+            <required>entityId</required><required>title</required><required>content</required><required>tags</required><required>pinned</required><required>createdDate</required><required>modifiedDate</required><required>resourceVersion</required>
+        </valueType></response>
+        <schemaCategory>osnative.notes</schemaCategory><schemaName>append</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.notes.get_operation.v1</id>
+        <enabledByDefault>true</enabledByDefault>
+        <description>Reconcile one prior OS Notes mutation by Host action id without repeating its side effect.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>operationId</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.notes.OperationResult</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>operationId</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>found</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>operationType</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>actor</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>committedAt</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>resultJson</name></properties>
+            <required>operationId</required><required>found</required>
+        </valueType></response>
+        <schemaCategory>osnative.notes</schemaCategory><schemaName>get_operation</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+</appfunctions>

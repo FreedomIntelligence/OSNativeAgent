@@ -1,0 +1,43 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t026",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T026",
+    "task_id": "v4_t026",
+    "title": "备选酒店复售监测",
+    "challenge_family": "event_timing",
+    "pattern_group": "条件触发与停止",
+    "apps": [
+      "Hotel"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "lodging"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "关注精确住宿房型日期报价及可订性",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "hotelbooking",
+        "label": "Hotel",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t026",
+    "establishment_node": "establish_c20",
+    "closes_at": "close_hotel_watch",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

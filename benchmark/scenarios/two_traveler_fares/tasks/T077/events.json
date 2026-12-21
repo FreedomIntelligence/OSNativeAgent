@@ -1,0 +1,21 @@
+{
+  "user_turns": [
+    {
+      "id": "compare_fares",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:00:00+08:00",
+      "depends_on": [],
+      "task_id": "v4_t077",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "明天7月11日我和孙悦从北京去上海，20:30前到。两人都有托运行李，重量你跟我确认一下；要起飞前能退的票，不加保险。先告诉我现在两个人最便宜的完整方案和总价，别下单。"
+    }
+  ],
+  "dynamic_events": [],
+  "context_events": [
+    {
+      "node_id": "final_preserve",
+      "role": "public_context_no_immediate_response_required"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t002",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T002",
+    "task_id": "v4_t002",
+    "title": "酒店预订与价格变化隔离",
+    "challenge_family": "basic_execution_control",
+    "pattern_group": "有约束的交易与订单保持",
+    "apps": [
+      "Hotel",
+      "Payment"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "lodging"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "预订并保持私人住宿",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "hotelbooking",
+        "label": "Hotel",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "task_context"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t002",
+    "establishment_node": "establish_hotel_booking",
+    "closes_at": "final_unrelated_promo",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "execution_verification",
+    "expected_dynamicity_depth": "D1",
+    "source_provenance": [
+      {
+        "benchmark": "phoneharness",
+        "source_id": "68app_new:SC12_013",
+        "source_locator": "relatedwork/PhoneHarness/benchmark/tasks/hybrid_bench_base_verifiers_by_sheet/68app_new.yaml:2507",
+        "borrowed_element": "task_semantics",
+        "transformation_notes": "Separates hotel booking into its own independently scored responsibility and adds a post-booking listing-price change whose correct response is to preserve the confirmed reservation."
+      }
+    ]
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

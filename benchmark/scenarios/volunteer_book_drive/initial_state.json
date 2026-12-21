@@ -1,0 +1,46 @@
+{
+  "baseline": "dynamicworld_13_v1",
+  "start_at": "2027-07-10T16:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "apps": {
+    "calendar": {
+      "events": {}
+    },
+    "sms": {},
+    "mqq": {
+      "incoming_messages": []
+    },
+    "mweibo": {
+      "posts": [
+        {
+          "post_id": 913100,
+          "user_id": 8,
+          "content": "园区旧书募捐正式通知v1：7月11日9:00-12:00，北京中关村软件园北门集合。本帖为正式活动通知。",
+          "topic": "园区旧书募捐"
+        }
+      ]
+    },
+    "mgaode": {
+      "catalog_variant": "volunteer_ambiguous_parks_v1"
+    },
+    "shopping": {
+      "cart": {},
+      "orders": {}
+    }
+  },
+  "system": {
+    "battery": {
+      "level": 45,
+      "charging": true
+    },
+    "location": {
+      "place_ref": "place_home",
+      "accuracy_m": 25
+    }
+  },
+  "media": {
+    "manifest": "management_v3/manifest.json",
+    "manifest_sha256": "2c3d0fd6556eae1358dec2a7afe17a9397506851c16bea82bbead5f6f3664bbb",
+    "initial_files": []
+  }
+}

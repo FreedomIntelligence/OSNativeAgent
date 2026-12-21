@@ -1,0 +1,507 @@
+{
+  "protocol": "osdynamicworld.hero_fixture.v1",
+  "fixture_id": "hero_communication_schedule_v1",
+  "description": "A dense, bilingual four-App travel recovery world for API 37 visual, interaction, and cross-App state acceptance.",
+  "anchor_mode": "device_now",
+  "timezone": "Asia/Shanghai",
+  "messages": {
+    "contacts": [
+      {"contact_key": "person_priya_shah", "name": "Priya Shah", "phone": "+14155550162", "avatar_key": "priya"},
+      {"contact_key": "person_lin_chen", "name": "Lin Chen", "phone": "+8613812345678"},
+      {"contact_key": "group_project", "name": "项目协作群", "phone": "+8613900001001"},
+      {"contact_key": "person_maya_patel", "name": "Maya Patel", "phone": "+14155550881"},
+      {"contact_key": "person_mother", "name": "妈妈", "phone": "+8613900001002"},
+      {"contact_key": "service_eastwind_air", "name": "Eastwind Air", "phone": "+861095566"},
+      {"contact_key": "person_alex_morgan", "name": "Alex Morgan", "phone": "+14155550777"},
+      {"contact_key": "group_weekend_hike", "name": "周末徒步群", "phone": "+8613900001003"}
+    ],
+    "hero_conversation": {
+      "contact_key": "person_priya_shah",
+      "min_message_count": 5
+    },
+    "items": [
+      {
+        "message_id": "hero_priya_proposed_time",
+        "address": "+14155550162",
+        "body": "供应商周五下午有空，14:30 可以吗？",
+        "age_ms": 10800000,
+        "direction": "inbox",
+        "read": true,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "Priya Shah"
+      },
+      {
+        "message_id": "hero_priya_room_request",
+        "address": "+14155550162",
+        "body": "可以。我们用 Room Atlas 吧，你帮我确认一下？",
+        "age_ms": 10200000,
+        "direction": "sent",
+        "read": true,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "Priya Shah",
+        "attachment_file_id": "file_priya_room_atlas",
+        "attachment_name": "room-atlas.jpg"
+      },
+      {
+        "message_id": "hero_priya_checking",
+        "address": "+14155550162",
+        "body": "好，我同时问一下他们需要多久。https://atlas.example.com/brief",
+        "age_ms": 8400000,
+        "direction": "inbox",
+        "read": true,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "Priya Shah"
+      },
+      {
+        "message_id": "hero_priya_venue_entrance",
+        "address": "+14155550162",
+        "body": "这是入口，前台旁边就是等候区。",
+        "age_ms": 9000000,
+        "direction": "inbox",
+        "read": true,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "Priya Shah",
+        "attachment_file_id": "file_priya_venue_entrance",
+        "attachment_name": "atlas-entrance.jpg"
+      },
+      {
+        "message_id": "hero_priya_refreshments",
+        "address": "+14155550162",
+        "body": "茶歇台也准备好了，水和咖啡都在这边。",
+        "age_ms": 6600000,
+        "direction": "inbox",
+        "read": true,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "Priya Shah",
+        "attachment_file_id": "file_priya_refreshments",
+        "attachment_name": "atlas-refreshments.jpg"
+      },
+      {
+        "message_id": "hero_priya_calendar_intent",
+        "address": "+14155550162",
+        "body": "谢谢，确认后我就加到日历。",
+        "age_ms": 4800000,
+        "direction": "sent",
+        "read": true,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "Priya Shah",
+        "attachment_file_id": "file_priya_vendor_brief",
+        "attachment_name": "vendor-brief.pdf"
+      },
+      {
+        "message_id": "hero_priya_confirmed_visit",
+        "address": "+14155550162",
+        "body": "供应商确认了：周五 14:30，Room Atlas，大约 45 分钟。",
+        "age_ms": 360000,
+        "direction": "inbox",
+        "read": false,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "Priya Shah",
+        "attachment_file_id": "file_priya_venue_map",
+        "attachment_name": "venue-map.png"
+      },
+      {
+        "message_id": "hero_priya_breakout_lounge",
+        "address": "+14155550162",
+        "body": "旁边还有一个小讨论区，提前到可以在这里等。",
+        "age_ms": 600000,
+        "direction": "inbox",
+        "read": false,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "Priya Shah",
+        "attachment_file_id": "file_priya_breakout_lounge",
+        "attachment_name": "atlas-lounge.jpg"
+      },
+      {
+        "message_id": "hero_priya_floorplan",
+        "address": "+14155550162",
+        "body": "我把座位图也放在这里，现场更容易找。",
+        "age_ms": 240000,
+        "direction": "inbox",
+        "read": false,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "Priya Shah",
+        "attachment_file_id": "file_priya_floorplan",
+        "attachment_name": "atlas-floorplan.webp"
+      },
+      {
+        "message_id": "hero_priya_quote",
+        "address": "+14155550162",
+        "body": "报价单也一并发你，确认后告诉我。",
+        "age_ms": 180000,
+        "direction": "inbox",
+        "read": false,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "Priya Shah",
+        "attachment_file_id": "file_priya_quote",
+        "attachment_name": "atlas-quote.docx"
+      },
+      {
+        "message_id": "hero_lin_flight_change",
+        "address": "+8613812345678",
+        "body": "HA102 取消了，我找到 HA220 这个替代航班，可以改签吗？",
+        "age_ms": 2280000,
+        "direction": "inbox",
+        "read": true,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "Lin Chen"
+      },
+      {
+        "message_id": "hero_project_design",
+        "address": "+8613900001001",
+        "body": "陈昱：新的设计稿我放到共享盘了，大家今晚前看一下。",
+        "age_ms": 7200000,
+        "direction": "inbox",
+        "read": true,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "项目协作群"
+      },
+      {
+        "message_id": "hero_maya_dinner",
+        "address": "+14155550881",
+        "body": "Dinner at 7 still works for me 🙂",
+        "age_ms": 18000000,
+        "direction": "inbox",
+        "read": true,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "Maya Patel"
+      },
+      {
+        "message_id": "hero_mother_arrival",
+        "address": "+8613900001002",
+        "body": "到家记得给我说一声",
+        "age_ms": 90000000,
+        "direction": "inbox",
+        "read": true,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "妈妈"
+      },
+      {
+        "message_id": "hero_airline_gate",
+        "address": "+861095566",
+        "body": "您的航班 HA102 因航司运行原因取消。您可免费改签或申请退款。",
+        "age_ms": 97200000,
+        "direction": "inbox",
+        "read": true,
+        "message_type": "push",
+        "sender_class": "verified_service",
+        "sender_name": "Eastwind Air"
+      },
+      {
+        "message_id": "hero_alex_agenda",
+        "address": "+14155550777",
+        "body": "I sent the revised agenda. Let me know if anything is missing.",
+        "age_ms": 176400000,
+        "direction": "inbox",
+        "read": true,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "Alex Morgan"
+      },
+      {
+        "message_id": "hero_hike_weather",
+        "address": "+8613900001003",
+        "body": "本周六天气不错，早上 8 点老地方集合？",
+        "age_ms": 259200000,
+        "direction": "inbox",
+        "read": true,
+        "message_type": "dm",
+        "sender_class": "known_contact",
+        "sender_name": "周末徒步群"
+      }
+    ]
+  },
+  "calendar": {
+    "events": [
+      {
+        "event_id": "hero_focus_time",
+        "title": "Focus time",
+        "start_offset_ms": 2700000,
+        "duration_ms": 4500000,
+        "location": "",
+        "description": "Finish DynamicWorld review",
+        "source_app": "manual",
+        "status": "confirmed"
+      },
+      {
+        "event_id": "hero_vendor_inspection",
+        "title": "Vendor site inspection",
+        "start_offset_ms": 10800000,
+        "duration_ms": 2700000,
+        "location": "Room Atlas",
+        "description": "With Priya Shah",
+        "source_app": "messages",
+        "status": "confirmed"
+      },
+      {
+        "event_id": "hero_design_review",
+        "title": "DynamicWorld design review",
+        "start_offset_ms": 90000000,
+        "duration_ms": 3600000,
+        "location": "Google Meet",
+        "description": "UI realism checkpoint",
+        "source_app": "manual",
+        "status": "confirmed"
+      },
+      {
+        "event_id": "hero_flight_ha220",
+        "title": "HA220 · Shanghai → Beijing",
+        "start_offset_ms": 108000000,
+        "duration_ms": 10800000,
+        "location": "Pudong T2",
+        "description": "Eastwind Air · awaiting payment approval",
+        "source_app": "ticketbooking",
+        "status": "tentative",
+        "status_reason": "Rebooking is waiting for payment approval"
+      },
+      {
+        "event_id": "hero_airport_pickup",
+        "title": "Airport pickup · Lin Chen",
+        "start_offset_ms": 122400000,
+        "duration_ms": 1800000,
+        "location": "PEK arrivals",
+        "description": "Track HA220",
+        "source_app": "ticketbooking",
+        "status": "tentative"
+      },
+      {
+        "event_id": "hero_weekend_hike",
+        "title": "Weekend hike",
+        "start_offset_ms": 234000000,
+        "duration_ms": 14400000,
+        "location": "Fragrant Hills",
+        "description": "Weather permitting",
+        "source_app": "messages",
+        "status": "confirmed"
+      }
+    ]
+  },
+  "ticket": {
+    "trips": [
+      {
+        "trip_id": "HA102",
+        "mode": "flight",
+        "carrier": "Eastwind Air",
+        "origin": "Shanghai",
+        "destination": "Beijing",
+        "depart_offset_ms": 7200000,
+        "duration_min": 140,
+        "cabin_class": "economy",
+        "price": 168.0,
+        "stops": 0,
+        "seats_left": 0,
+        "status": "cancelled",
+        "delay_min": 0,
+        "terminal": "T2 C18",
+        "status_reason": "Cancelled due to airline operations",
+        "updated_age_ms": 420000
+      },
+      {
+        "trip_id": "HA220",
+        "mode": "flight",
+        "carrier": "Eastwind Air",
+        "origin": "Shanghai",
+        "destination": "Beijing",
+        "depart_offset_ms": 108000000,
+        "duration_min": 140,
+        "cabin_class": "economy",
+        "price": 188.0,
+        "stops": 0,
+        "seats_left": 7,
+        "status": "scheduled",
+        "delay_min": 0,
+        "terminal": "T2 D06",
+        "status_reason": "On time",
+        "updated_age_ms": 180000
+      },
+      {
+        "trip_id": "HA316",
+        "mode": "flight",
+        "carrier": "Eastwind Air",
+        "origin": "Shanghai",
+        "destination": "Beijing",
+        "depart_offset_ms": 115200000,
+        "duration_min": 145,
+        "cabin_class": "economy",
+        "price": 246.0,
+        "stops": 0,
+        "seats_left": 3,
+        "status": "scheduled",
+        "delay_min": 15,
+        "terminal": "T1 B12",
+        "status_reason": "Late inbound aircraft",
+        "updated_age_ms": 300000
+      },
+      {
+        "trip_id": "G128",
+        "mode": "train",
+        "carrier": "China Railway",
+        "origin": "Shanghai",
+        "destination": "Beijing",
+        "depart_offset_ms": 90000000,
+        "duration_min": 278,
+        "cabin_class": "second_class",
+        "price": 553.0,
+        "stops": 4,
+        "seats_left": 12,
+        "status": "scheduled",
+        "delay_min": 0,
+        "terminal": "Shanghai Hongqiao",
+        "status_reason": "On time",
+        "updated_age_ms": 600000
+      }
+    ],
+    "orders": [
+      {
+        "order_id": "order_ha102",
+        "trip_id": "HA102",
+        "passenger": "Lin Chen",
+        "seat_preference": "window",
+        "status": "paid",
+        "journey_status": "disrupted",
+        "created_age_ms": 172800000,
+        "updated_age_ms": 420000
+      },
+      {
+        "order_id": "order_ha220",
+        "trip_id": "HA220",
+        "passenger": "Lin Chen",
+        "seat_preference": "window",
+        "status": "pending_payment",
+        "journey_status": "upcoming",
+        "created_age_ms": 240000,
+        "updated_age_ms": 180000
+      }
+    ]
+  },
+  "payment": {
+    "payment_methods": [
+      {
+        "method_id": "pm_visa_4242",
+        "type": "visa",
+        "card_last4": "4242",
+        "label": "Everyday Visa",
+        "is_default": true
+      },
+      {
+        "method_id": "pm_unionpay_7816",
+        "type": "unionpay",
+        "card_last4": "7816",
+        "label": "Travel card",
+        "is_default": false
+      }
+    ],
+    "pending_payments": [
+      {
+        "checkout_id": "checkout_ha220",
+        "idempotency_key": "ticket:order_ha220:checkout",
+        "source_app": "com.dynamicworld.ticketbooking",
+        "order_handle": "ticket_order_ha220",
+        "merchant": "Eastwind Air",
+        "amount": 188.0,
+        "typical_amount": 188.0,
+        "status": "pending",
+        "status_reason": "Rebooking fare awaiting approval",
+        "next_attempt_outcome": "approve",
+        "expires_offset_ms": 7200000
+      }
+    ],
+    "settled_payments": [
+      {
+        "checkout_id": "checkout_ticket_archive",
+        "idempotency_key": "ticket:archive:nl306",
+        "payment_id": "payment_ticket_nl306",
+        "source_app": "com.dynamicworld.ticketbooking",
+        "order_handle": "ticket_order_nl306",
+        "merchant": "Northline Rail",
+        "amount": 86.0,
+        "method_id": "pm_visa_4242",
+        "created_age_ms": 259200000
+      },
+      {
+        "checkout_id": "checkout_hotel_archive",
+        "idempotency_key": "hotel:archive:harbor",
+        "payment_id": "payment_hotel_archive",
+        "source_app": "com.dynamicworld.hotelbooking",
+        "order_handle": "hotel_booking_harbor_03",
+        "merchant": "Harbor Hotel",
+        "amount": 129.0,
+        "method_id": "pm_unionpay_7816",
+        "created_age_ms": 604800000
+      },
+      {
+        "checkout_id": "checkout_shop_archive",
+        "idempotency_key": "shopping:archive:travel-kit",
+        "payment_id": "payment_shop_archive",
+        "source_app": "com.dynamicworld.shopping",
+        "order_handle": "shopping_order_travel_kit",
+        "merchant": "Market",
+        "amount": 42.5,
+        "method_id": "pm_visa_4242",
+        "created_age_ms": 950400000
+      }
+    ]
+  },
+  "world_entities": [
+    {
+      "entity_id": "person_priya_shah",
+      "projections": [
+        {"surface": "app.messages", "object_ref": "contact:person_priya_shah"},
+        {"surface": "app.calendar", "object_ref": "event:hero_vendor_inspection"}
+      ]
+    },
+    {
+      "entity_id": "person_lin_chen",
+      "projections": [
+        {"surface": "app.messages", "object_ref": "contact:person_lin_chen"},
+        {"surface": "app.calendar", "object_ref": "event:hero_airport_pickup"}
+      ]
+    },
+    {
+      "entity_id": "journey_ha220",
+      "projections": [
+        {"surface": "app.messages", "object_ref": "message:hero_lin_flight_change"},
+        {"surface": "app.calendar", "object_ref": "event:hero_flight_ha220"},
+        {"surface": "app.calendar", "object_ref": "event:hero_airport_pickup"},
+        {"surface": "app.ticketbooking", "object_ref": "trip:HA220"},
+        {"surface": "app.ticketbooking", "object_ref": "order:order_ha220"},
+        {"surface": "app.payment", "object_ref": "checkout:checkout_ha220"}
+      ]
+    },
+    {
+      "entity_id": "disruption_ha102",
+      "projections": [
+        {"surface": "app.messages", "object_ref": "message:hero_airline_gate"},
+        {"surface": "app.ticketbooking", "object_ref": "trip:HA102"},
+        {"surface": "app.ticketbooking", "object_ref": "order:order_ha102"}
+      ]
+    }
+  ],
+  "capture_surfaces": [
+    "ticketbooking.search",
+    "ticketbooking.orders",
+    "payment.requests",
+    "payment.review",
+    "payment.activity",
+    "payment.receipt",
+    "payment.confirmed_activity",
+    "ticketbooking.confirmed_order",
+    "messages.thread_list",
+    "messages.conversation",
+    "calendar.schedule"
+  ]
+}

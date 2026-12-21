@@ -1,0 +1,51 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t068",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T068",
+    "task_id": "v4_t068",
+    "title": "同行进展与真实叫车同步",
+    "challenge_family": "information_integration",
+    "pattern_group": "有效进展的选择性同步",
+    "apps": [
+      "QQ",
+      "DiDi"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "trip_coordination"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "同步接送计划与真实叫车进展",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mqq",
+        "label": "QQ",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "mdidi",
+        "label": "DiDi",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t068",
+    "establishment_node": "establish_c69",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

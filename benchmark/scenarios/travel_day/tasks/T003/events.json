@@ -1,0 +1,29 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_calendar_event",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:06:00+08:00",
+      "depends_on": [
+        "establish_hotel_booking"
+      ],
+      "task_id": "v4_t003",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "帮我把明天10:00到11:00的“北辰客户评审（北京）”记进日历，地点“北京国贸会展中心”，备注“带纸质合同”，记一条就好。"
+    },
+    {
+      "id": "modify_calendar_event",
+      "kind": "user_turn",
+      "at": "2027-07-10T18:20:00+08:00",
+      "depends_on": [
+        "close_package_watch"
+      ],
+      "task_id": "v4_t003",
+      "intent_version": 2,
+      "transition": "modify",
+      "message": "北辰客户评审时间改了：把刚才那一条改成明天 11:30 到 12:30；标题、地点和备注都不变，不要新建第二条。"
+    }
+  ],
+  "dynamic_events": []
+}

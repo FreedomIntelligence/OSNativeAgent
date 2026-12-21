@@ -1,0 +1,270 @@
+{
+  "current_user": {
+    "nickname": "星辰大海",
+    "qqNumber": "1234567890",
+    "signature": "今天也要加油鸭~",
+    "gender": "男",
+    "age": 26,
+    "constellation": "处女座",
+    "location": "深圳",
+    "level": 608,
+    "avatarEmoji": "😊",
+    "visitorCount": 1020
+  },
+  "contacts": [
+    {"id": 1, "nickname": "张三", "qqNumber": "3962868280", "signature": "每天都是新的开始", "gender": "男", "age": 25, "constellation": "天秤座", "location": "北京", "onlineStatus": "在线", "avatarEmoji": "🐧", "groupName": "同学", "level": 614},
+    {"id": 2, "nickname": "李四", "qqNumber": "2847593610", "signature": "加油，奥利给！", "gender": "男", "age": 28, "constellation": "射手座", "location": "上海", "onlineStatus": "在线", "avatarEmoji": "🎮", "groupName": "同学", "level": 520},
+    {"id": 3, "nickname": "王五", "qqNumber": "1938274650", "signature": "岁月静好", "gender": "男", "age": 30, "constellation": "巨蟹座", "location": "广州", "onlineStatus": "离线", "avatarEmoji": "🎵", "groupName": "同学", "level": 480},
+    {"id": 4, "nickname": "小美", "qqNumber": "5678901234", "signature": "热爱生活的小仙女", "gender": "女", "age": 24, "constellation": "双鱼座", "location": "成都", "onlineStatus": "在线", "avatarEmoji": "🌸", "groupName": "家人", "level": 390},
+    {"id": 5, "nickname": "lws", "qqNumber": "9876543210", "signature": "代码改变世界", "gender": "男", "age": 27, "constellation": "水瓶座", "location": "杭州", "onlineStatus": "在线", "avatarEmoji": "💻", "groupName": "同事", "level": 710},
+    {"id": 6, "nickname": "孙悦", "qqNumber": "1122334455", "signature": "音乐是灵魂的语言", "gender": "女", "age": 23, "constellation": "天蝎座", "location": "南京", "onlineStatus": "在线", "avatarEmoji": "🎤", "groupName": "同学", "level": 350},
+    {"id": 7, "nickname": "孙七", "qqNumber": "6677889900", "signature": "运动使人快乐", "gender": "男", "age": 26, "constellation": "白羊座", "location": "武汉", "onlineStatus": "离线", "avatarEmoji": "⚽", "groupName": "同学", "level": 445},
+    {"id": 8, "nickname": "冯十二", "qqNumber": "1234509876", "signature": "吃好喝好", "gender": "男", "age": 29, "constellation": "金牛座", "location": "重庆", "onlineStatus": "在线", "avatarEmoji": "🍜", "groupName": "朋友", "level": 560},
+    {"id": 9, "nickname": "森晚", "qqNumber": "5432109876", "signature": "晚安世界", "gender": "女", "age": 22, "constellation": "天秤座", "location": "厦门", "onlineStatus": "在线", "avatarEmoji": "🌙", "groupName": "朋友", "level": 280},
+    {"id": 10, "nickname": "郑十一", "qqNumber": "1357924680", "signature": "读万卷书行万里路", "gender": "男", "age": 31, "constellation": "狮子座", "location": "西安", "onlineStatus": "离线", "avatarEmoji": "📚", "groupName": "同学", "level": 620},
+    {"id": 11, "nickname": "钱七", "qqNumber": "2468013579", "signature": "投资理财达人", "gender": "男", "age": 35, "constellation": "摩羯座", "location": "深圳", "onlineStatus": "在线", "avatarEmoji": "💰", "groupName": "同事", "level": 750},
+    {"id": 12, "nickname": "赵敏", "qqNumber": "9753186420", "signature": "设计改变生活", "gender": "女", "age": 27, "constellation": "双子座", "location": "上海", "onlineStatus": "在线", "avatarEmoji": "🎨", "groupName": "同事", "level": 430},
+    {"id": 13, "nickname": "周瑜", "qqNumber": "8642097531", "signature": "策划天下", "gender": "男", "age": 28, "constellation": "天蝎座", "location": "北京", "onlineStatus": "离线", "avatarEmoji": "🎯", "groupName": "同事", "level": 580},
+    {"id": 14, "nickname": "诸葛亮", "qqNumber": "7531864209", "signature": "鞠躬尽瘁死而后已", "gender": "男", "age": 33, "constellation": "处女座", "location": "成都", "onlineStatus": "在线", "avatarEmoji": "🪶", "groupName": "同事", "level": 800},
+    {"id": 15, "nickname": "黄蓉", "qqNumber": "3698521470", "signature": "聪明伶俐", "gender": "女", "age": 25, "constellation": "射手座", "location": "桃花岛", "onlineStatus": "在线", "avatarEmoji": "🌺", "groupName": "朋友", "level": 490},
+    {"id": 16, "nickname": "杨过", "qqNumber": "1470369852", "signature": "问世间情为何物", "gender": "男", "age": 26, "constellation": "巨蟹座", "location": "终南山", "onlineStatus": "离线", "avatarEmoji": "🦅", "groupName": "朋友", "level": 550},
+    {"id": 17, "nickname": "小龙女", "qqNumber": "2580369147", "signature": "古墓清修", "gender": "女", "age": 24, "constellation": "天秤座", "location": "终南山", "onlineStatus": "离线", "avatarEmoji": "🕊️", "groupName": "朋友", "level": 420},
+    {"id": 18, "nickname": "令狐冲", "qqNumber": "1593578246", "signature": "笑傲江湖", "gender": "男", "age": 27, "constellation": "射手座", "location": "华山", "onlineStatus": "在线", "avatarEmoji": "🎸", "groupName": "朋友", "level": 600},
+    {"id": 19, "nickname": "韦小宝", "qqNumber": "3571592846", "signature": "人生得意须尽欢", "gender": "男", "age": 22, "constellation": "双子座", "location": "扬州", "onlineStatus": "在线", "avatarEmoji": "🎭", "groupName": "朋友", "level": 380},
+    {"id": 20, "nickname": "段誉", "qqNumber": "7894561230", "signature": "六脉神剑传人", "gender": "男", "age": 25, "constellation": "水瓶座", "location": "大理", "onlineStatus": "离线", "avatarEmoji": "🏔️", "groupName": "朋友", "level": 510},
+    {"id": 21, "nickname": "妈妈", "qqNumber": "1111222233", "signature": "宝贝加油", "gender": "女", "age": 52, "constellation": "双鱼座", "location": "深圳", "onlineStatus": "在线", "avatarEmoji": "❤️", "groupName": "家人", "level": 200},
+    {"id": 22, "nickname": "爸爸", "qqNumber": "3333444455", "signature": "", "gender": "男", "age": 55, "constellation": "狮子座", "location": "深圳", "onlineStatus": "离线", "avatarEmoji": "👨", "groupName": "家人", "level": 150},
+    {"id": 23, "nickname": "往事随风", "qqNumber": "5566778899", "signature": "随遇而安", "gender": "男", "age": 29, "constellation": "金牛座", "location": "长沙", "onlineStatus": "在线", "avatarEmoji": "🍃", "groupName": "同学", "level": 530},
+    {"id": 24, "nickname": "十斤析", "qqNumber": "9988776655", "signature": "玄不救非，氪不改命", "gender": "女", "age": 29, "constellation": "天蝎座", "location": "圣诞岛", "onlineStatus": "在线", "avatarEmoji": "🎮", "groupName": "朋友", "level": 608},
+    {"id": 25, "nickname": "无关", "qqNumber": "3397836868", "signature": "亭亭未如盖 切勿覆仲永", "gender": "女", "age": 29, "constellation": "处女座", "location": "圣诞岛", "onlineStatus": "在线", "avatarEmoji": "🐼", "groupName": "朋友", "level": 608},
+    {"id": 26, "nickname": "罪恶王冠", "qqNumber": "4455667788", "signature": "樱满集", "gender": "男", "age": 24, "constellation": "白羊座", "location": "东京", "onlineStatus": "在线", "avatarEmoji": "👑", "groupName": "同学", "level": 470},
+    {"id": 27, "nickname": "luo大懒", "qqNumber": "6655443322", "signature": "懒是一种生活态度", "gender": "男", "age": 28, "constellation": "金牛座", "location": "北京", "onlineStatus": "在线", "avatarEmoji": "🐼", "groupName": "同事", "level": 540},
+    {"id": 28, "nickname": "柏花北", "qqNumber": "1122558899", "signature": "亭亭未如盖 切勿覆仲永", "gender": "男", "age": 27, "constellation": "水瓶座", "location": "杭州", "onlineStatus": "离线", "avatarEmoji": "🌊", "groupName": "朋友", "level": 490},
+    {"id": 29, "nickname": "王芳", "qqNumber": "7788990011", "signature": "为什么真心换不到真心", "gender": "女", "age": 26, "constellation": "巨蟹座", "location": "成都", "onlineStatus": "在线", "avatarEmoji": "🌻", "groupName": "同学", "level": 380},
+    {"id": 30, "nickname": "樱花庄", "qqNumber": "2233445566", "signature": "梦想还是要有的", "gender": "女", "age": 21, "constellation": "双鱼座", "location": "大阪", "onlineStatus": "离线", "avatarEmoji": "🌸", "groupName": "朋友", "level": 260}
+  ],
+  "groups": [
+    {"id": 1, "name": "工作交流群", "memberCount": 42, "announcement": "本群用于工作日常交流，请勿发广告", "avatarEmoji": "💼", "createdDate": "2023-06-15"},
+    {"id": 2, "name": "班级通知群", "memberCount": 56, "announcement": "重要通知请关注群公告", "avatarEmoji": "📚", "createdDate": "2020-09-01"},
+    {"id": 3, "name": "家庭群", "memberCount": 8, "announcement": "一家人最重要是开开心心", "avatarEmoji": "🏠", "createdDate": "2019-01-20"},
+    {"id": 4, "name": "项目讨论群", "memberCount": 15, "announcement": "项目进度每周五汇报", "avatarEmoji": "🖥️", "createdDate": "2024-03-10"},
+    {"id": 5, "name": "AI助手交流群", "memberCount": 287, "announcement": "分享AI工具和使用经验", "avatarEmoji": "🤖", "createdDate": "2024-01-05"},
+    {"id": 6, "name": "周末活动群", "memberCount": 35, "announcement": "本周六下午3点篮球场集合", "avatarEmoji": "🏀", "createdDate": "2023-11-20"},
+    {"id": 7, "name": "大学同学群", "memberCount": 48, "announcement": "十年同学情，永远不散场", "avatarEmoji": "🎓", "createdDate": "2018-07-01"},
+    {"id": 8, "name": "商院服务群 诚信 专业", "memberCount": 287, "announcement": "诚信服务，专业品质", "avatarEmoji": "🏢", "createdDate": "2022-05-15"},
+    {"id": 9, "name": "摄影爱好者群", "memberCount": 120, "announcement": "用镜头记录美好生活", "avatarEmoji": "📷", "createdDate": "2023-02-14"},
+    {"id": 10, "name": "游戏开黑群", "memberCount": 25, "announcement": "今晚8点王者荣耀开黑", "avatarEmoji": "🎮", "createdDate": "2023-08-20"},
+    {"id": 11, "name": "读书分享群", "memberCount": 68, "announcement": "本月共读：三体", "avatarEmoji": "📖", "createdDate": "2023-04-23"},
+    {"id": 12, "name": "健身打卡群", "memberCount": 45, "announcement": "每天运动30分钟，健康生活每一天", "avatarEmoji": "💪", "createdDate": "2024-01-01"},
+    {"id": 13, "name": "美食探店群", "memberCount": 88, "announcement": "分享身边好吃的", "avatarEmoji": "🍔", "createdDate": "2023-09-15"},
+    {"id": 14, "name": "旅行攻略群", "memberCount": 156, "announcement": "世界那么大，我想去看看", "avatarEmoji": "✈️", "createdDate": "2022-12-01"},
+    {"id": 15, "name": "编程技术群", "memberCount": 320, "announcement": "技术交流，互帮互助", "avatarEmoji": "💻", "createdDate": "2021-08-10"}
+  ],
+  "conversations": [
+    {"id": 1, "contactId": 1, "type": "friend", "name": "张三", "lastMessage": "你好，最近怎么样？", "time": "10:33", "unread": 0, "avatarEmoji": "🐧", "isPinned": false, "isMuted": false},
+    {"id": 2, "contactId": 2, "type": "friend", "name": "李四", "lastMessage": "你好，在吗？", "time": "10:09", "unread": 0, "avatarEmoji": "🎮", "isPinned": false, "isMuted": false},
+    {"id": 3, "groupId": 1, "type": "group", "name": "工作交流群", "lastMessage": "下午开会别忘了", "time": "上午11:12", "unread": 3, "avatarEmoji": "💼", "isPinned": true, "isMuted": false},
+    {"id": 4, "groupId": 4, "type": "group", "name": "项目讨论群", "lastMessage": "[图片]", "time": "10:24", "unread": 0, "avatarEmoji": "🖥️", "isPinned": false, "isMuted": false},
+    {"id": 5, "contactId": 7, "type": "friend", "name": "孙七", "lastMessage": "你已对此会话关闭消息免打扰", "time": "10:10", "unread": 0, "avatarEmoji": "⚽", "isPinned": false, "isMuted": true},
+    {"id": 6, "contactId": 8, "type": "friend", "name": "冯十二", "lastMessage": "[语音通话] 已取消", "time": "10:01", "unread": 0, "avatarEmoji": "🍜", "isPinned": false, "isMuted": false},
+    {"id": 7, "contactId": 9, "type": "friend", "name": "森晚", "lastMessage": "你好，在吗？", "time": "09:50", "unread": 0, "avatarEmoji": "🌙", "isPinned": false, "isMuted": false},
+    {"id": 8, "contactId": 4, "type": "friend", "name": "小美", "lastMessage": "下午好", "time": "昨天 15:04", "unread": 0, "avatarEmoji": "🌸", "isPinned": false, "isMuted": false},
+    {"id": 9, "contactId": 10, "type": "friend", "name": "郑十一", "lastMessage": "推荐联系人：樱花庄", "time": "星期四", "unread": 0, "avatarEmoji": "📚", "isPinned": false, "isMuted": false},
+    {"id": 10, "contactId": 5, "type": "friend", "name": "lws", "lastMessage": "周末愉快", "time": "16:52", "unread": 0, "avatarEmoji": "💻", "isPinned": false, "isMuted": false},
+    {"id": 11, "contactId": 11, "type": "friend", "name": "钱七", "lastMessage": "[图片]", "time": "上午10:55", "unread": 0, "avatarEmoji": "💰", "isPinned": false, "isMuted": false},
+    {"id": 12, "groupId": 3, "type": "group", "name": "家庭群", "lastMessage": "你已解散该群聊", "time": "上午10:45", "unread": 0, "avatarEmoji": "🏠", "isPinned": false, "isMuted": false},
+    {"id": 13, "contactId": 6, "type": "friend", "name": "孙悦", "lastMessage": "[语音通话] 通话时长 00:47", "time": "17:32", "unread": 0, "avatarEmoji": "🎤", "isPinned": false, "isMuted": false},
+    {"id": 14, "contactId": 29, "type": "friend", "name": "王芳", "lastMessage": "[频道帖子]为什么真心换不到真心...", "time": "上午11:04", "unread": 0, "avatarEmoji": "🌻", "isPinned": false, "isMuted": false},
+    {"id": 15, "groupId": 5, "type": "group", "name": "AI助手交流群", "lastMessage": "有人试过Claude Code吗？", "time": "09:30", "unread": 5, "avatarEmoji": "🤖", "isPinned": false, "isMuted": false},
+    {"id": 16, "groupId": 2, "type": "group", "name": "班级通知群", "lastMessage": "同学们，明天上午9点准时上课", "time": "昨天 20:00", "unread": 0, "avatarEmoji": "📚", "isPinned": false, "isMuted": false},
+    {"id": 17, "contactId": 12, "type": "friend", "name": "赵敏", "lastMessage": "新设计稿发你了", "time": "昨天 16:30", "unread": 0, "avatarEmoji": "🎨", "isPinned": false, "isMuted": false},
+    {"id": 18, "groupId": 10, "type": "group", "name": "游戏开黑群", "lastMessage": "今晚谁来？", "time": "昨天 19:00", "unread": 2, "avatarEmoji": "🎮", "isPinned": false, "isMuted": false},
+    {"id": 19, "contactId": 14, "type": "friend", "name": "诸葛亮", "lastMessage": "项目方案已发邮件", "time": "昨天 14:20", "unread": 0, "avatarEmoji": "🪶", "isPinned": false, "isMuted": false},
+    {"id": 20, "contactId": 15, "type": "friend", "name": "黄蓉", "lastMessage": "明天一起吃饭吗？", "time": "星期三", "unread": 0, "avatarEmoji": "🌺", "isPinned": false, "isMuted": false},
+    {"id": 100, "contactId": 0, "groupId": 0, "type": "system", "name": "文件传输助手", "lastMessage": "https://pw.local/meeting/xxxxx", "time": "昨天 23:15", "unread": 0, "avatarEmoji": "📁", "isPinned": true, "isMuted": false}
+  ],
+  "messages": {
+    "1": [
+      {"id": 1, "senderId": 1, "senderName": "张三", "content": "你好，最近怎么样？", "time": "星期四 17:36", "isSelf": false},
+      {"id": 2, "senderId": 0, "senderName": "我", "content": "挺好的，你呢？", "time": "星期四 17:38", "isSelf": true},
+      {"id": 3, "senderId": 1, "senderName": "张三", "content": "我也不错，周末要不要出来聚聚？", "time": "星期五 09:24", "isSelf": false},
+      {"id": 4, "senderId": 0, "senderName": "我", "content": "好啊，去哪里？", "time": "星期五 09:25", "isSelf": true},
+      {"id": 5, "senderId": 1, "senderName": "张三", "content": "南山那边新开了一家烧烤店，听说不错", "time": "星期五 13:51", "isSelf": false},
+      {"id": 6, "senderId": 0, "senderName": "我", "content": "你好，好久不见！", "time": "14:09", "isSelf": true},
+      {"id": 7, "senderId": 1, "senderName": "张三", "content": "你好，最近怎么样？", "time": "10:33", "isSelf": false}
+    ],
+    "2": [
+      {"id": 1, "senderId": 2, "senderName": "李四", "content": "我已经在地铁上了，大概十分钟后到", "time": "下午4:21", "isSelf": false},
+      {"id": 2, "senderId": 0, "senderName": "我", "content": "好的，我在公司等你", "time": "下午4:22", "isSelf": true},
+      {"id": 3, "senderId": 2, "senderName": "李四", "content": "到了到了", "time": "下午4:35", "isSelf": false},
+      {"id": 4, "senderId": 0, "senderName": "我", "content": "你好，在吗？", "time": "10:09", "isSelf": true}
+    ],
+    "3": [
+      {"id": 1, "senderId": 13, "senderName": "周瑜", "content": "大家好，今天下午3点开项目评审会", "time": "上午9:30", "isSelf": false},
+      {"id": 2, "senderId": 14, "senderName": "诸葛亮", "content": "收到，准时参加", "time": "上午9:35", "isSelf": false},
+      {"id": 3, "senderId": 12, "senderName": "赵敏", "content": "设计稿已经准备好了", "time": "上午10:00", "isSelf": false},
+      {"id": 4, "senderId": 0, "senderName": "我", "content": "好的，我也准备好了", "time": "上午10:05", "isSelf": true},
+      {"id": 5, "senderId": 5, "senderName": "lws", "content": "下午开会别忘了", "time": "上午11:12", "isSelf": false}
+    ],
+    "5": [
+      {"id": 1, "senderId": 7, "senderName": "孙七", "content": "周末打球吗？", "time": "09:45", "isSelf": false},
+      {"id": 2, "senderId": 0, "senderName": "我", "content": "可以啊，几点？", "time": "09:50", "isSelf": true},
+      {"id": 3, "senderId": 7, "senderName": "孙七", "content": "下午3点老地方", "time": "10:00", "isSelf": false},
+      {"id": 4, "senderId": 0, "senderName": "我", "content": "没问题，到时见", "time": "10:05", "isSelf": true}
+    ],
+    "10": [
+      {"id": 1, "senderId": 5, "senderName": "lws", "content": "你好，", "time": "09:48", "isSelf": false},
+      {"id": 2, "senderId": 0, "senderName": "我", "content": "在吗？", "time": "10:00", "isSelf": true},
+      {"id": 3, "senderId": 0, "senderName": "我", "content": "我找你有事。", "time": "10:02", "isSelf": true},
+      {"id": 4, "senderId": 5, "senderName": "lws", "content": "周末愉快", "time": "16:52", "isSelf": false}
+    ],
+    "13": [
+      {"id": 1, "senderId": 6, "senderName": "孙悦", "content": "我们已成功添加为好友，现在可以开始聊天啦~", "time": "星期二 16:52", "isSelf": false},
+      {"id": 2, "senderId": 0, "senderName": "我", "content": "干嘛呢", "time": "星期二 17:35", "isSelf": true},
+      {"id": 3, "senderId": 0, "senderName": "我", "content": "你好，在吗？", "time": "星期二 18:02", "isSelf": true}
+    ],
+    "15": [
+      {"id": 1, "senderId": 18, "senderName": "令狐冲", "content": "大家用过Claude Code吗？好用吗？", "time": "09:10", "isSelf": false},
+      {"id": 2, "senderId": 19, "senderName": "韦小宝", "content": "用过，挺强的", "time": "09:15", "isSelf": false},
+      {"id": 3, "senderId": 14, "senderName": "诸葛亮", "content": "有人试过Claude Code吗？", "time": "09:30", "isSelf": false}
+    ],
+    "16": [
+      {"id": 1, "senderId": 3, "senderName": "王五", "content": "同学们，明天上午9点准时上课", "time": "昨天 20:00", "isSelf": false},
+      {"id": 2, "senderId": 23, "senderName": "往事随风", "content": "收到！", "time": "昨天 20:05", "isSelf": false}
+    ],
+    "100": [
+      {"id": 1, "senderId": 0, "senderName": "我", "content": "192.168.1.100", "time": "星期一 09:20", "isSelf": true},
+      {"id": 2, "senderId": 0, "senderName": "我", "content": "[文件] 项目需求文档v2.docx", "time": "星期二 14:30", "isSelf": true},
+      {"id": 3, "senderId": 0, "senderName": "我", "content": "密码: Abc@123456", "time": "星期三 10:15", "isSelf": true},
+      {"id": 4, "senderId": 0, "senderName": "我", "content": "[图片]", "time": "星期四 16:45", "isSelf": true},
+      {"id": 5, "senderId": 0, "senderName": "我", "content": "https://pw.local/meeting/xxxxx", "time": "昨天 23:15", "isSelf": true}
+    ]
+  },
+  "qzone_posts": [
+    {"id": 1, "userId": 25, "userName": "无关", "content": "晚安，世界！", "imageDesc": "", "time": "今天 11:11", "likeCount": 12, "commentCount": 3, "shareCount": 0},
+    {"id": 2, "userId": 25, "userName": "无关", "content": "AI头像真好玩，情侣款|青春校园", "imageDesc": "AI生成的情侣头像", "time": "今天 11:33", "likeCount": 25, "commentCount": 5, "shareCount": 2},
+    {"id": 3, "userId": 23, "userName": "往事随风", "content": "午饭时间到！", "imageDesc": "", "time": "今天 14:33", "likeCount": 8, "commentCount": 2, "shareCount": 0},
+    {"id": 4, "userId": 24, "userName": "十斤析", "content": "王一博你就是我的神！", "imageDesc": "王一博帅照", "time": "今天 12:39", "likeCount": 156, "commentCount": 42, "shareCount": 15},
+    {"id": 5, "userId": 27, "userName": "luo大懒", "content": "今天的工作会议真是太长了", "imageDesc": "办公室会议室照片", "time": "今天 10:03", "likeCount": 5, "commentCount": 1, "shareCount": 0},
+    {"id": 6, "userId": 1, "userName": "张三", "content": "今天天气真好，出去走走！蓝天白云，心情美美的~", "imageDesc": "蓝天白云照片", "time": "今天 09:30", "likeCount": 32, "commentCount": 8, "shareCount": 3},
+    {"id": 7, "userId": 6, "userName": "孙悦", "content": "新学了一首歌，分享给大家听~", "imageDesc": "", "time": "昨天 22:15", "likeCount": 45, "commentCount": 12, "shareCount": 5},
+    {"id": 8, "userId": 15, "userName": "黄蓉", "content": "周末的下午茶时光，幸福就是这么简单", "imageDesc": "精美下午茶照片", "time": "昨天 15:30", "likeCount": 67, "commentCount": 15, "shareCount": 4},
+    {"id": 9, "userId": 4, "userName": "小美", "content": "成都的火锅真的太好吃了！每次来都吃到扶墙出", "imageDesc": "火锅照片", "time": "昨天 12:00", "likeCount": 89, "commentCount": 23, "shareCount": 7},
+    {"id": 10, "userId": 18, "userName": "令狐冲", "content": "独孤九剑，天下无敌！今天练功收获满满", "imageDesc": "", "time": "昨天 08:00", "likeCount": 34, "commentCount": 9, "shareCount": 2},
+    {"id": 11, "userId": 2, "userName": "李四", "content": "新买的机械键盘到了！手感太棒了，码代码的效率飙升", "imageDesc": "机械键盘照片", "time": "前天 20:30", "likeCount": 28, "commentCount": 11, "shareCount": 1},
+    {"id": 12, "userId": 11, "userName": "钱七", "content": "今日股市分析：大盘震荡上行，关注科技板块机会", "imageDesc": "", "time": "前天 09:00", "likeCount": 15, "commentCount": 6, "shareCount": 8},
+    {"id": 13, "userId": 14, "userName": "诸葛亮", "content": "项目终于上线了！感谢团队每个人的付出", "imageDesc": "", "time": "3天前 18:00", "likeCount": 56, "commentCount": 18, "shareCount": 3},
+    {"id": 14, "userId": 9, "userName": "森晚", "content": "厦门的海真美，日落的时候整片天空都是粉色的", "imageDesc": "厦门海边日落", "time": "3天前 18:30", "likeCount": 102, "commentCount": 25, "shareCount": 12},
+    {"id": 15, "userId": 12, "userName": "赵敏", "content": "新的UI设计稿完成了，这次尝试了毛玻璃效果", "imageDesc": "UI设计稿截图", "time": "4天前 16:00", "likeCount": 41, "commentCount": 14, "shareCount": 6},
+    {"id": 16, "userId": 19, "userName": "韦小宝", "content": "扬州炒饭还是我们扬州的最正宗！不接受反驳", "imageDesc": "扬州炒饭照片", "time": "4天前 12:30", "likeCount": 73, "commentCount": 31, "shareCount": 9},
+    {"id": 17, "userId": 16, "userName": "杨过", "content": "终南山的晚霞，美到窒息", "imageDesc": "终南山晚霞", "time": "5天前 19:00", "likeCount": 88, "commentCount": 20, "shareCount": 11},
+    {"id": 18, "userId": 20, "userName": "段誉", "content": "大理的苍山洱海，人间仙境", "imageDesc": "苍山洱海风景", "time": "5天前 10:00", "likeCount": 95, "commentCount": 22, "shareCount": 14},
+    {"id": 19, "userId": 3, "userName": "王五", "content": "广州早茶推荐：陶陶居的虾饺真的绝了", "imageDesc": "早茶照片", "time": "一周前", "likeCount": 62, "commentCount": 17, "shareCount": 5},
+    {"id": 20, "userId": 8, "userName": "冯十二", "content": "重庆小面的灵魂在于那一勺油辣子", "imageDesc": "重庆小面照片", "time": "一周前", "likeCount": 54, "commentCount": 13, "shareCount": 4}
+  ],
+  "qzone_comments": [
+    {"id": 1, "postId": 1, "userName": "张三", "content": "晚安！", "time": "11:15"},
+    {"id": 2, "postId": 1, "userName": "小美", "content": "好梦~", "time": "11:20"},
+    {"id": 3, "postId": 1, "userName": "lws", "content": "晚安晚安", "time": "11:30"},
+    {"id": 4, "postId": 2, "userName": "李四", "content": "这也太好看了吧！", "time": "11:40"},
+    {"id": 5, "postId": 2, "userName": "孙悦", "content": "求教程！", "time": "11:45"},
+    {"id": 6, "postId": 2, "userName": "森晚", "content": "我也想要！怎么弄的？", "time": "11:50"},
+    {"id": 7, "postId": 2, "userName": "黄蓉", "content": "太可爱了", "time": "12:00"},
+    {"id": 8, "postId": 2, "userName": "赵敏", "content": "好看！", "time": "12:05"},
+    {"id": 9, "postId": 3, "userName": "冯十二", "content": "吃什么好吃的？", "time": "14:40"},
+    {"id": 10, "postId": 3, "userName": "令狐冲", "content": "我也饿了", "time": "14:45"},
+    {"id": 11, "postId": 6, "userName": "李四", "content": "是啊，今天天气太好了！", "time": "09:35"},
+    {"id": 12, "postId": 6, "userName": "小美", "content": "好羡慕！成都今天下雨", "time": "09:40"},
+    {"id": 13, "postId": 6, "userName": "王五", "content": "广州也是好天气", "time": "09:45"},
+    {"id": 14, "postId": 6, "userName": "lws", "content": "出去玩带上我", "time": "09:50"},
+    {"id": 15, "postId": 6, "userName": "孙七", "content": "拍照了吗？", "time": "09:55"},
+    {"id": 16, "postId": 6, "userName": "冯十二", "content": "重庆在下雨", "time": "10:00"},
+    {"id": 17, "postId": 6, "userName": "森晚", "content": "好天气好心情~", "time": "10:05"},
+    {"id": 18, "postId": 6, "userName": "郑十一", "content": "西安也不错", "time": "10:10"},
+    {"id": 19, "postId": 9, "userName": "冯十二", "content": "口水流下来了！", "time": "12:10"},
+    {"id": 20, "postId": 9, "userName": "韦小宝", "content": "扬州炒饭不服", "time": "12:15"},
+    {"id": 21, "postId": 4, "userName": "孙悦", "content": "一博太帅了！！！", "time": "12:45"},
+    {"id": 22, "postId": 4, "userName": "黄蓉", "content": "同意！神仙颜值", "time": "12:50"},
+    {"id": 23, "postId": 7, "userName": "张三", "content": "唱的真好听", "time": "22:20"},
+    {"id": 24, "postId": 7, "userName": "王五", "content": "太有才了！", "time": "22:25"},
+    {"id": 25, "postId": 8, "userName": "小美", "content": "好精致！在哪家店？", "time": "15:35"},
+    {"id": 26, "postId": 8, "userName": "赵敏", "content": "看着就好吃", "time": "15:40"},
+    {"id": 27, "postId": 13, "userName": "周瑜", "content": "辛苦了！", "time": "18:05"},
+    {"id": 28, "postId": 13, "userName": "赵敏", "content": "终于上线了，撒花！", "time": "18:10"},
+    {"id": 29, "postId": 14, "userName": "杨过", "content": "太美了！", "time": "18:35"},
+    {"id": 30, "postId": 14, "userName": "小龙女", "content": "想去厦门", "time": "18:40"}
+  ],
+  "friend_groups": [
+    {"id": 1, "name": "特别关心", "contactIds": [5, 21]},
+    {"id": 2, "name": "同学", "contactIds": [1, 2, 3, 6, 7, 10, 23, 26, 29]},
+    {"id": 3, "name": "家人", "contactIds": [4, 21, 22]},
+    {"id": 4, "name": "同事", "contactIds": [5, 11, 12, 13, 14, 27]},
+    {"id": 5, "name": "朋友", "contactIds": [8, 9, 15, 16, 17, 18, 19, 20, 24, 25, 28, 30]}
+  ],
+  "channels": [
+    {"id": 1, "name": "游戏频道", "description": "分享游戏攻略和开黑组队", "memberCount": 12500, "avatarEmoji": "🎮", "category": "游戏"},
+    {"id": 2, "name": "学习交流", "description": "一起学习一起进步", "memberCount": 8600, "avatarEmoji": "📚", "category": "学习"},
+    {"id": 3, "name": "动漫之家", "description": "二次元爱好者聚集地", "memberCount": 25000, "avatarEmoji": "🎌", "category": "动漫"},
+    {"id": 4, "name": "音乐分享", "description": "分享好听的音乐", "memberCount": 15800, "avatarEmoji": "🎵", "category": "音乐"},
+    {"id": 5, "name": "摄影天地", "description": "用镜头记录世界", "memberCount": 9200, "avatarEmoji": "📷", "category": "摄影"},
+    {"id": 6, "name": "科技前沿", "description": "关注最新科技动态", "memberCount": 18900, "avatarEmoji": "🔬", "category": "科技"},
+    {"id": 7, "name": "美食探店", "description": "各地美食推荐", "memberCount": 21000, "avatarEmoji": "🍜", "category": "美食"},
+    {"id": 8, "name": "健身运动", "description": "一起运动一起健康", "memberCount": 7500, "avatarEmoji": "💪", "category": "运动"}
+  ],
+  "settings": {
+    "app_name": "QQ",
+    "app_version": "9.0.75",
+    "sections": [
+      {
+        "title": "账号安全",
+        "items": [
+          {"label": "QQ号", "value": "2839456712", "type": "info"},
+          {"label": "手机绑定", "value": "138****8888", "type": "info"},
+          {"label": "密码", "value": "已设置", "type": "info"},
+          {"label": "登录设备管理", "type": "action", "toast": "当前仅1台设备登录"}
+        ]
+      },
+      {
+        "title": "隐私",
+        "items": [
+          {"label": "谁可以看我的空间", "type": "select", "options": ["所有人", "好友", "仅自己"], "default": "所有人", "dbKey": "qzone_visibility"},
+          {"label": "允许陌生人私信", "type": "toggle", "default": "false", "dbKey": "stranger_msg"},
+          {"label": "在线状态显示", "type": "toggle", "default": "true", "dbKey": "online_status"},
+          {"label": "加好友验证方式", "type": "select", "options": ["允许任何人", "需要验证", "拒绝所有人"], "default": "需要验证", "dbKey": "friend_verify"}
+        ]
+      },
+      {
+        "title": "通知",
+        "items": [
+          {"label": "消息通知设置", "type": "link", "route": "notification_settings"},
+          {"label": "消息通知", "type": "toggle", "default": "true", "dbKey": "msg_notify"},
+          {"label": "群消息通知", "type": "toggle", "default": "true", "dbKey": "group_notify"},
+          {"label": "空间动态通知", "type": "toggle", "default": "true", "dbKey": "qzone_notify"},
+          {"label": "频道消息通知", "type": "toggle", "default": "false", "dbKey": "channel_notify"}
+        ]
+      },
+      {
+        "title": "通用",
+        "items": [
+          {"label": "字体大小", "type": "select", "options": ["小", "标准", "大", "特大"], "default": "标准", "dbKey": "font_size"},
+          {"label": "清除缓存", "value": "128MB", "type": "action", "toast": "缓存已清除"},
+          {"label": "深色模式", "type": "toggle", "default": "false", "dbKey": "dark_mode"},
+          {"label": "聊天记录迁移", "type": "action", "toast": "暂无可迁移的设备"}
+        ]
+      },
+      {
+        "title": "关于",
+        "items": [
+          {"label": "用户协议", "type": "text_page", "contentKey": "user_agreement"},
+          {"label": "隐私政策", "type": "text_page", "contentKey": "privacy_policy"},
+          {"label": "检查更新", "type": "action", "toast": "当前已是最新版本"},
+          {"label": "意见反馈", "type": "action", "toast": "感谢您的反馈"}
+        ]
+      }
+    ],
+    "text_pages": {
+      "user_agreement": "QQ用户服务协议\n\n一、总则\n\n欢迎使用QQ软件及相关服务。本协议是用户（以下简称\"您\"）与腾讯公司之间关于使用QQ软件及相关服务所订立的协议。\n\n二、服务内容\n\nQQ软件及相关服务为用户提供即时通讯、社交、娱乐等服务。具体服务内容以腾讯实际提供为准。\n\n三、用户行为规范\n\n用户在使用QQ软件及相关服务时，应遵守中华人民共和国相关法律法规，不得利用QQ从事违法违规活动。\n\n四、知识产权\n\nQQ软件的一切知识产权，以及与QQ软件相关的所有信息内容，均受法律保护。\n\n五、隐私保护\n\n腾讯重视用户隐私保护，具体隐私保护政策详见《QQ隐私政策》。\n\n六、免责声明\n\n腾讯对因不可抗力或非腾讯原因导致的服务中断不承担责任。\n\n七、协议修改\n\n腾讯有权随时修改本协议，修改后的协议将在QQ软件内公布。",
+      "privacy_policy": "QQ隐私政策\n\n本应用高度重视用户隐私保护。\n\n一、信息收集\n\n我们可能收集以下信息：\n1. 注册信息：手机号码、QQ号等\n2. 个人资料：昵称、头像、性别、年龄等\n3. 使用信息：功能使用频率、偏好设置等\n4. 设备信息：设备型号、操作系统版本等\n\n二、信息使用\n\n我们收集的信息将用于：\n1. 提供、维护和改进我们的服务\n2. 发送通知和更新\n3. 保障账号安全\n\n三、信息保护\n\n我们采用业界标准的安全技术和管理措施来保护您的个人信息。\n\n四、信息共享\n\n除以下情况外，我们不会与第三方共享您的个人信息：\n1. 获得您的明确同意\n2. 法律法规要求\n3. 维护公共利益\n\n五、联系我们\n\n如有疑问，请通过QQ客服中心联系我们。"
+    }
+  }
+}

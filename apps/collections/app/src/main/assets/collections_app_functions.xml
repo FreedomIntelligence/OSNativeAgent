@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appfunctions>
+    <appfunction>
+        <id>osnative.collections.add.v1</id>
+        <enabledByDefault>true</enabledByDefault>
+        <description>Add one durable OS Collection item through the same canonical domain used by the visible Collections UI and frozen system-tool binding.</description>
+        <osNativeSideEffect>true</osNativeSideEffect>
+        <osNativeIdempotencyMode>HOST_ACTION_ID</osNativeIdempotencyMode>
+        <osNativeRecoveryFunctionId>osnative.collections.get_operation.v1</osNativeRecoveryFunctionId>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>dataType</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>content</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>uri</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>sourceAppBundleName</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>title</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.collections.Collection</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>itemId</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>dataType</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>content</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>uri</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>title</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>linkUrl</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>sourceAppBundleName</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>createdAt</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>updatedAt</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>resourceVersion</name></properties>
+            <required>itemId</required><required>dataType</required><required>content</required><required>uri</required><required>title</required><required>linkUrl</required><required>sourceAppBundleName</required><required>createdAt</required><required>updatedAt</required><required>resourceVersion</required>
+        </valueType></response>
+        <schemaCategory>osnative.collections</schemaCategory><schemaName>add</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.collections.query.v1</id>
+        <enabledByDefault>true</enabledByDefault>
+        <description>Search canonical OS Collection items visible in the Launcher UI. This function has no side effect.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>queryAll</name></parameters>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>false</isRequired><name>query</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.collections.QueryResult</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>count</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType>
+                <id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.collections.Collection</objectQualifiedName>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>itemId</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>dataType</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>content</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>uri</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>title</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>linkUrl</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>sourceAppBundleName</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>createdAt</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>updatedAt</name></properties>
+                <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>resourceVersion</name></properties>
+                <required>itemId</required><required>dataType</required><required>content</required><required>uri</required><required>title</required><required>linkUrl</required><required>sourceAppBundleName</required><required>createdAt</required><required>updatedAt</required><required>resourceVersion</required>
+            </itemType></dataTypeMetadata><id>unused</id><name>items</name></properties>
+            <required>count</required><required>items</required>
+        </valueType></response>
+        <schemaCategory>osnative.collections</schemaCategory><schemaName>query</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.collections.delete.v1</id>
+        <enabledByDefault>true</enabledByDefault>
+        <description>Delete canonical OS Collection items by stable item id.</description>
+        <osNativeSideEffect>true</osNativeSideEffect>
+        <osNativeIdempotencyMode>HOST_ACTION_ID</osNativeIdempotencyMode>
+        <osNativeRecoveryFunctionId>osnative.collections.get_operation.v1</osNativeRecoveryFunctionId>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><type>8</type></itemType></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>itemIds</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.collections.DeleteResult</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>deleted</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>10</type><itemType><id>unused</id><isNullable>false</isNullable><type>8</type></itemType></dataTypeMetadata><id>unused</id><name>itemIds</name></properties>
+            <required>deleted</required><required>itemIds</required>
+        </valueType></response>
+        <schemaCategory>osnative.collections</schemaCategory><schemaName>delete</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+
+    <appfunction>
+        <id>osnative.collections.get_operation.v1</id>
+        <enabledByDefault>true</enabledByDefault>
+        <description>Reconcile one prior OS Collections mutation by Host action id without repeating its side effect.</description>
+        <osNativeSideEffect>false</osNativeSideEffect>
+        <parameters><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><isRequired>true</isRequired><name>operationId</name></parameters>
+        <response><id>unused</id><valueType>
+            <id>unused</id><isNullable>false</isNullable><type>3</type><objectQualifiedName>osnative.collections.OperationResult</objectQualifiedName>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>operationId</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>false</isNullable><type>1</type></dataTypeMetadata><id>unused</id><name>found</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>operationType</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>actor</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>6</type></dataTypeMetadata><id>unused</id><name>committedAt</name></properties>
+            <properties><dataTypeMetadata><id>unused</id><isNullable>true</isNullable><type>8</type></dataTypeMetadata><id>unused</id><name>resultJson</name></properties>
+            <required>operationId</required><required>found</required>
+        </valueType></response>
+        <schemaCategory>osnative.collections</schemaCategory><schemaName>get_operation</schemaName><schemaVersion>1</schemaVersion>
+    </appfunction>
+</appfunctions>

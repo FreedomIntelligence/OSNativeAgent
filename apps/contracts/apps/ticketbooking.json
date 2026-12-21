@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "app_id": "ticketbooking",
+  "package_name": "com.dynamicworld.ticketbooking",
+  "domain": "travel.transport",
+  "admission_level": "task_ready",
+  "provenance": {"mode": "first_party_synthetic", "source_available": true, "license_status": "declared"},
+  "ui": {
+    "design_kind": "travel",
+    "primary_surfaces": ["travel_search", "search_results", "prebooking_itinerary", "booking_review", "payment_handoff", "trip_list", "trip_detail", "live_status", "disruption_recovery", "travel_profile"],
+    "required_states": ["loading", "empty", "content", "changed", "error_or_offline", "in_progress", "terminal"],
+    "stable_test_tags": ["ticket_screen_search", "btn_departure_date", "btn_confirm_departure_date", "btn_search", "results_list", "ticket_query_summary", "btn_edit_search", "ticket_result_controls", "chip_sort_recommended|price|duration|departure", "chip_filter_direct", "trip_<id>", "nav_booking_form_<id>", "ticket_screen_prebooking_itinerary", "card_segment_timeline", "card_fare_rules", "tag_baggage_policy", "tag_change_policy", "tag_refund_policy", "btn_continue_traveler_review", "ticket_screen_book", "book_summary", "card_booking_traveler_<position>", "passenger_field", "passenger_field_<position>", "input_document_last4", "input_document_last4_<position>", "input_traveler_email", "baggage_personal_item|cabin_bag|checked_bag", "baggage_<position>_<selection>", "draft_seat_no_preference|window|aisle|quiet", "draft_seat_<position>_<preference>", "card_fare_acknowledgement", "check_fare_policy", "booking_validation_summary", "btn_confirm_book", "ticket_screen_orders", "pay_order_<id>", "cancel_order_<id>", "btn_confirm_cancel_ticket", "btn_keep_ticket", "order_seat_<id>", "order_journey_status_<id>", "service_alerts", "ticket_screen_itinerary_<id>", "card_order_travelers", "card_disruption_recovery", "btn_itinerary_rebook", "btn_itinerary_decline_rebooking", "btn_select_replacement_<id>", "btn_itinerary_add_calendar", "btn_itinerary_support", "btn_itinerary_cancel", "btn_itinerary_confirm_cancel", "btn_itinerary_keep", "btn_itinerary_payment", "screen_travel_profile", "input_default_traveler", "profile_document_passport", "profile_document_national_id", "input_profile_document_last4", "input_profile_contact", "profile_baggage_personal_item|cabin_bag|checked_bag", "input_profile_loyalty", "btn_save_traveler_profile"]
+  },
+  "world": {"reset": true, "logical_time": true, "idempotent_events": true, "versioned_entities": true, "android_evidence": ["ui", "notification", "live_status"], "visibility_sla_ms": 2000},
+  "verification": {"canonical_readback": true, "shared_domain_model": true, "agent_has_evaluator_authority": false},
+  "release_evidence": {"scenario_ids": ["android_ticket_disruption", "android_ticket_transient_fare_window", "android_trip_calendar_adaptation"], "task_ids": ["android_ticket_transient_fare_window", "android_trip_calendar_adaptation"], "screenshot_states": ["collapsed_results", "live_fare", "multi_traveler_review", "payment_review", "paid_trip_restart"], "workers_tested": ["android17_api37_gui"]}
+}

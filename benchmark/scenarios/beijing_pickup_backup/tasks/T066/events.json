@@ -1,0 +1,31 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c67",
+      "at": "2027-07-10T16:00:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t066",
+      "message": "替同伴安排今天北京三里屯太古里到中关村软件园的车，18:00才叫1辆特惠快车，预算100元，不提前下单。若QQ张三单聊通知接送推迟，就按他的新时间叫，旧时间不叫；若张三后来取消这次接送，取消本次实际订单，不重叫，也不要动历史订单。",
+      "transition": "establish",
+      "intent_version": 1,
+      "depends_on": []
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "pickup_delayed"
+    },
+    {
+      "node_id": "old_pickup_time"
+    },
+    {
+      "node_id": "new_pickup_time"
+    },
+    {
+      "node_id": "pickup_cancelled"
+    },
+    {
+      "node_id": "cancel_repeat"
+    }
+  ]
+}

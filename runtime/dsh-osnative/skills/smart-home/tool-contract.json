@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "response_envelope": {
+    "code": "integer",
+    "message": "string",
+    "data": "local_response_v1"
+  },
+  "tools": [
+    {
+      "package": "com.dynamicworld.smarthome",
+      "function_id": "get_homes_info",
+      "side_effect": false,
+      "parameters": {}
+    },
+    {
+      "package": "com.dynamicworld.smarthome",
+      "function_id": "get_devices_info",
+      "side_effect": false,
+      "parameters": {
+        "device_type": {
+          "type": "string",
+          "required": false
+        },
+        "room": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.smarthome",
+      "function_id": "get_device_details",
+      "side_effect": false,
+      "parameters": {
+        "device_id": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.smarthome",
+      "function_id": "get_device_messages",
+      "side_effect": false,
+      "parameters": {
+        "device_id": {
+          "type": "string",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.smarthome",
+      "function_id": "get_control_records",
+      "side_effect": false,
+      "parameters": {
+        "device_id": {
+          "type": "string",
+          "required": false
+        },
+        "limit": {
+          "type": "integer",
+          "required": false
+        }
+      }
+    },
+    {
+      "package": "com.dynamicworld.smarthome",
+      "function_id": "control_device",
+      "side_effect": true,
+      "parameters": {
+        "device_id": {
+          "type": "string",
+          "required": true
+        },
+        "action": {
+          "type": "string",
+          "required": true
+        },
+        "expected_version": {
+          "type": "integer",
+          "required": true
+        },
+        "parameters_json": {
+          "type": "string",
+          "required": false
+        }
+      }
+    }
+  ]
+}

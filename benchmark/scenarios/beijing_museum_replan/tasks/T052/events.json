@@ -1,0 +1,21 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c53",
+      "at": "2027-07-11T07:00:00+08:00",
+      "depends_on": [
+        "transit_disrupted"
+      ],
+      "kind": "user_turn",
+      "task_id": "v4_t052",
+      "message": "在日历建“故宫参观”，今天7月11日10:00到12:00，地点故宫博物院。我还没买票；如果协调人从+15550148853发短信说活动取消，就取消这条日程，不要取消其他日程。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "museum_meetup_cancelled"
+    }
+  ]
+}

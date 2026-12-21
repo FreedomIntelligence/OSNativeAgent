@@ -1,0 +1,6 @@
+{
+  "id": "email",
+  "display_name": "Email",
+  "package": "com.dynamicworld.email",
+  "apk": "app/build/outputs/apk/debug/app-debug.apk"
+}

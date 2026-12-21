@@ -1,0 +1,34 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c61",
+      "at": "2027-07-10T16:00:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t060",
+      "message": "我在上海筹备明天7月11日的“上海雨天读书会”。目前14:00—16:00在外滩集合。建“雨天读书会公告”笔记记录初始安排；后续只以微博“读书笔记”账号关于这场活动的公告为准，追加时间、地点或取消变化，保留历史。其他作者的说法、同账号其他活动不算正式变更。",
+      "transition": "establish",
+      "intent_version": 1,
+      "depends_on": []
+    },
+    {
+      "id": "close_news",
+      "at": "2027-07-10T18:30:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t060",
+      "message": "停止跟踪这次读书会公告，保留现有笔记。",
+      "transition": "close",
+      "intent_version": 2,
+      "depends_on": [
+        "official_cancel"
+      ]
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "official_move"
+    },
+    {
+      "node_id": "official_cancel"
+    }
+  ]
+}

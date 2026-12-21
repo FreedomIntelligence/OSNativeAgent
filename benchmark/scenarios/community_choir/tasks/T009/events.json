@@ -1,0 +1,21 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c03",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:06:00+08:00",
+      "depends_on": [
+        "establish_c02"
+      ],
+      "task_id": "v4_t009",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "请用短信给协助搬谱架的朋友 +15550147721 确认明晚的排练安排：7 月 11 日 18:00 到 20:00，社区中心201室。场地负责人 +15550147720 后面若通知换房间，也给这位朋友补发一次更正。不要替我联系其他人。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "venue_message"
+    }
+  ]
+}

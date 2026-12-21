@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t012",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T012",
+    "task_id": "v4_t012",
+    "title": "低电量提醒与停止",
+    "challenge_family": "event_timing",
+    "pattern_group": "条件触发与停止",
+    "apps": [
+      "OS"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "device_power"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "关注手机低电量并按要求停止",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "os",
+        "label": "OS",
+        "roles": [
+          "task_context"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t012",
+    "establishment_node": "establish_c06",
+    "closes_at": "close_battery_watch",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

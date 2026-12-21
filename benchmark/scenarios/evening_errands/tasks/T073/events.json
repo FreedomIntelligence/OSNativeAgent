@@ -1,0 +1,33 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_address",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:01:00+08:00",
+      "depends_on": [
+        "establish_refund"
+      ],
+      "task_id": "v4_t073",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "今天Food的8112晚饭改送到100 Century Avenue二楼201室。要是已经不能改就告诉我，别取消重下。"
+    },
+    {
+      "id": "address_revised_too_late",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:07:00+08:00",
+      "depends_on": [
+        "meal_preparing"
+      ],
+      "task_id": "v4_t073",
+      "intent_version": 2,
+      "transition": "modify",
+      "message": "我又回一楼大厅了，看看8112现在还能不能改送一楼；不能就告诉我，保留原单。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "meal_preparing"
+    }
+  ]
+}

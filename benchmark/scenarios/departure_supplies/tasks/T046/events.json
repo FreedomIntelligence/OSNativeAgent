@@ -1,0 +1,24 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c46",
+      "kind": "user_turn",
+      "at": "2027-07-10T17:00:00+08:00",
+      "depends_on": [
+        "pouch_price_increase"
+      ],
+      "task_id": "v4_t046",
+      "message": "帮我留意购物订单PK4402。如果物流显示延迟（delayed），替我联系一次客服问问情况，不用取消或退款；后来送到了再告诉我一声。",
+      "intent_version": 1,
+      "transition": "establish"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "parcel_delayed"
+    },
+    {
+      "node_id": "parcel_delivered"
+    }
+  ]
+}

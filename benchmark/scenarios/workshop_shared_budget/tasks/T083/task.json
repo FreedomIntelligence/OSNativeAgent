@@ -1,0 +1,69 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t083",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "title": "报价与真实支付分开的工作坊采购账",
+    "task_domain": "work_learning",
+    "business_tags": [
+      "work_materials"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按用户委托的业务目的归类，App与挑战类型单独登记。",
+    "challenge_family": "information_integration",
+    "apps": [
+      "Shopping",
+      "Payment",
+      "Notes"
+    ],
+    "pattern_group": "报价与真实支付分开的工作坊采购账",
+    "design_change": "add",
+    "composition_tags": [
+      "quote_vs_settlement",
+      "shared_budget_ledger",
+      "stale_message"
+    ],
+    "difficulty_intent": "composition_challenge",
+    "difficulty_evidence": "design_only_not_measured",
+    "capability_sources": [
+      "docs/dynamicworld/apps/README.md",
+      "docs/dynamicworld/apps/user_capability_table.md"
+    ],
+    "id": "V4-T083",
+    "task_id": "v4_t083",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "notes",
+        "label": "Notes",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t083",
+    "establishment_node": "establish_workshop_ledger",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

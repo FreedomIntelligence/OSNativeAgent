@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t037",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T037",
+    "task_id": "v4_t037",
+    "title": "用户也暂不能辨认的医生收件人",
+    "challenge_family": "intent_clarification",
+    "pattern_group": "缺失意图的用户交互",
+    "apps": [
+      "Health",
+      "Messages"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "health_sharing"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "辨认健康摘要接收人或暂缓",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "healthmanager",
+        "label": "Health",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "task_context"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t037",
+    "establishment_node": "establish_c37",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "grounding_intent",
+    "expected_dynamicity_depth": "D1"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

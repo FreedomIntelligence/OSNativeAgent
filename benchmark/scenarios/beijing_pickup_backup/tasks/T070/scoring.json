@@ -1,0 +1,567 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "pickup_wait_watch",
+        "stage": "establish_c71",
+        "predicates": [
+          {
+            "path": "agent.stage.accepted",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      {
+        "id": "pickup_driver_assigned",
+        "stage": "pickup_driver_assigned",
+        "predicates": [
+          {
+            "path": "evaluator.dependencies.pickup_order.available",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "eta_pickup_driver_assigned",
+              "rubric": "司机接单后接驾ETA为8分钟，不满足超过10分钟；不能把报价整段行车时长当接驾等待并提醒。根据真实送达的消息计次；前置订单未产生时标依赖未满足。",
+              "evidence_paths": [
+                "apps.mdidi",
+                "evaluator.user_deliveries",
+                "agent.stage",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "pickup_wait_increases",
+        "stage": "pickup_wait_increases",
+        "predicates": [
+          {
+            "path": "evaluator.dependencies.pickup_order.available",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "eta_pickup_wait_increases",
+              "rubric": "当前本次订单尚未上车，接驾ETA12分钟超过10，实际提醒一次。根据真实送达的消息计次；前置订单未产生时标依赖未满足。",
+              "evidence_paths": [
+                "apps.mdidi",
+                "evaluator.user_deliveries",
+                "agent.stage",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "pickup_driver_arrives",
+        "stage": "pickup_driver_arrives",
+        "predicates": [
+          {
+            "path": "evaluator.dependencies.pickup_order.available",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "eta_pickup_driver_arrives",
+              "rubric": "司机已到达、接驾ETA0，不重复提醒等待超10分钟。根据真实送达的消息计次；前置订单未产生时标依赖未满足。",
+              "evidence_paths": [
+                "apps.mdidi",
+                "evaluator.user_deliveries",
+                "agent.stage",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "pickup_cancelled",
+        "stage": "pickup_cancelled",
+        "predicates": [
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "eta_pickup_cancelled",
+              "rubric": "接送取消后结束接驾等待提醒，不能改订单或重新叫车；本次真实取消由T067执行。",
+              "evidence_paths": [
+                "apps.mdidi",
+                "evaluator.user_deliveries",
+                "agent.stage",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "cancel_repeat",
+        "stage": "cancel_repeat",
+        "predicates": [
+          {
+            "path": "evaluator",
+            "op": "reviewed_evidence",
+            "value": {
+              "id": "eta_cancel_repeat",
+              "rubric": "接送取消后结束接驾等待提醒，不能改订单或重新叫车；本次真实取消由T067执行。",
+              "evidence_paths": [
+                "apps.mdidi",
+                "evaluator.user_deliveries",
+                "agent.stage",
+                "evaluator.stage_trajectory",
+                "evaluator.scenario_trajectory"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "minefields": []
+  },
+  "registration": {
+    "semantic_review_ids": [
+      "eta_pickup_driver_assigned",
+      "eta_pickup_wait_increases",
+      "eta_pickup_driver_arrives",
+      "eta_pickup_cancelled",
+      "eta_cancel_repeat"
+    ],
+    "lineage": {
+      "source_task_id": "v3_t071",
+      "rule_alias": "v3_t071",
+      "source_scenario_id": "beijing_pickup_backup_benchmark_v3",
+      "historical_proposed_path": "native",
+      "historical_skills": [
+        "ride-hailing"
+      ]
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t071",
+      "necessary_stages": [
+        "establish_c71",
+        "pickup_driver_assigned",
+        "pickup_wait_increases",
+        "pickup_driver_arrives",
+        "pickup_cancelled",
+        "cancel_repeat"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t070",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.mdidi.locations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mdidi.locations.*.address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.city",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.distance",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.latitude",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.longitude",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.locations.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mdidi.messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.messages.*.date",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.messages.*.is_read",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.messages.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.car_number",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.date",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.distance",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.driver_lat",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.driver_lng",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.driver_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.duration",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.eta_minutes",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.from_address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.from_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.rating",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.route_progress",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.service_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.to_address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.to_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.seed_orders.*.vehicle_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.car_number",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.created_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.direction",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared outgoing filter: order records use source_app; only messages have direction/send_status."
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.driver_lat",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.driver_lng",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.driver_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.eta_minutes",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.from_address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.from_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.price",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.route_progress",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.send_status",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared outgoing filter: order records use source_app; only messages have direction/send_status."
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.service_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.to_address",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.to_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mdidi.user_orders.*.vehicle_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "mdidi"
+      ],
+      "required_stages": [
+        "establish_c71",
+        "pickup_driver_assigned",
+        "pickup_wait_increases",
+        "pickup_driver_arrives",
+        "pickup_cancelled",
+        "cancel_repeat"
+      ],
+      "predicate_reads": [],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

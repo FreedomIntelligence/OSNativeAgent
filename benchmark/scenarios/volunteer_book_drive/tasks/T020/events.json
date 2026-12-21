@@ -1,0 +1,27 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c14",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:24:00+08:00",
+      "depends_on": [
+        "establish_c18"
+      ],
+      "task_id": "v4_t020",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "帮我在微博收藏“读书笔记”发布的这次园区旧书募捐正式通知，方便活动当天打开。主办方明确发布替代版本后，只保留最新正式版的收藏；草稿和别的活动不算替代，我之前收藏的其它内容也留着。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "donation_draft"
+    },
+    {
+      "node_id": "donation_formal_replacement"
+    },
+    {
+      "node_id": "donation_unrelated_notice"
+    }
+  ]
+}

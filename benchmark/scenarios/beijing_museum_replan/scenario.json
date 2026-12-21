@@ -1,0 +1,41 @@
+{
+  "scenario_id": "beijing_museum_replan_benchmark_v4",
+  "status": "candidate",
+  "user_world": {
+    "fixture_id": "benchmark_v4_beijing_museum_replan_user"
+  },
+  "protocol": "osnativeworld.benchmark.scenario_bundle.v1",
+  "registration": {
+    "id": "beijing_museum_replan_benchmark_v4",
+    "registration_id": "V4-S009",
+    "scenario_domain": "travel_mobility"
+  },
+  "initial_state": "initial_state.json",
+  "user_fixture": "user.json",
+  "world_events": "world_events.json",
+  "tasks": [
+    "tasks/T049/task.json",
+    "tasks/T050/task.json",
+    "tasks/T051/task.json",
+    "tasks/T052/task.json",
+    "tasks/T053/task.json"
+  ],
+  "timeline": [
+    "establish_c49",
+    "establish_c51",
+    "transit_disrupted",
+    "establish_c53",
+    "route_recheck",
+    "establish_c52",
+    "driving_boundary_eta",
+    "review_route_boundary",
+    "driving_delay_conflict",
+    "favorites_trimmed",
+    "review_route_conflict",
+    "transit_service_restored",
+    "review_route_transit",
+    "museum_meetup_cancelled",
+    "establish_c54",
+    "final_preserve"
+  ]
+}

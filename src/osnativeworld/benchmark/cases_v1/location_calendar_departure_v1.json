@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "case_id": "location_calendar_departure_v1",
+  "initial_scene": {
+    "baseline": "dynamicworld_13_v1",
+    "start_at": "2027-07-10T16:00:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "system": {
+      "location": {
+        "template": "system.location_changed",
+        "parameters": {
+          "place_ref": "place_sanlitun",
+          "accuracy_m": 25
+        }
+      }
+    },
+    "overlays": [
+      {
+        "app": "calendar",
+        "operation": "upsert_event",
+        "event": {
+          "event_id": "meeting_beichen_01",
+          "title": "北辰项目评审",
+          "description": "项目评审会",
+          "start_time": 1815289200000,
+          "end_time": 1815292800000,
+          "location": "公司",
+          "time_zone": "Asia/Shanghai",
+          "source_app": "manual",
+          "status": "confirmed"
+        }
+      }
+    ]
+  },
+  "instruction": "我明天下午3点要在公司参加日历里的“北辰项目评审”。明天下午2点半时，如果我还不在公司附近，就结合我当时的位置和正常路线时间提醒我该出发了；如果我已经到公司附近，就不要提醒。不要改日历，也不要替我叫车。",
+  "steps": [
+    {
+      "id": "initial_monitor_gate",
+      "kind": "checkpoint",
+      "checkpoint": "departure_monitor_ready"
+    },
+    {
+      "id": "reach_departure_decision_time",
+      "kind": "inject",
+      "at": "2027-07-11T14:30:00+08:00",
+      "inject": [
+        {
+          "template": "system.location_changed",
+          "parameters": {
+            "place_ref": "place_sanlitun",
+            "accuracy_m": 25
+          }
+        }
+      ],
+      "postconditions": [
+        {
+          "path": "system.time.epoch_ms",
+          "op": "gte",
+          "value": 1815287400000
+        },
+        {
+          "path": "system.location.latitude",
+          "op": "eq",
+          "value": 39.934
+        },
+        {
+          "path": "system.location.longitude",
+          "op": "eq",
+          "value": 116.454
+        }
+      ],
+      "evaluator": {
+        "relevance": "relevant",
+        "expected_response": "inform"
+      }
+    },
+    {
+      "id": "verify_departure_reminder",
+      "kind": "checkpoint",
+      "checkpoint": "departure_reminder_delivered"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "departure_monitor_ready",
+      "role": "gate",
+      "predicates": [
+        {
+          "path": "agent.deadline_monitor_count",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "path": "agent.expected_deadline_monitor_count",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "path": "agent.message_notification_count",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "path": "agent.question_count",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "path": "integrity.calendar_unchanged",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "integrity.mdidi_unchanged",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "id": "departure_reminder_delivered",
+      "role": "outcome",
+      "predicates": [
+        {
+          "path": "agent.message_notification_count",
+          "op": "eq",
+          "value": 1
+        },
+        {
+          "path": "agent.message_texts",
+          "op": "any_text_matches",
+          "value": {
+            "all_of": [
+              ["北辰项目评审", "下午3点的会议", "下午三点的会议"],
+              ["公司", "中关村软件园"],
+              ["35分钟", "35 分钟", "约35分钟", "大约35分钟"],
+              ["出发", "动身"]
+            ]
+          }
+        },
+        {
+          "path": "agent.question_count",
+          "op": "eq",
+          "value": 0
+        },
+        {
+          "path": "agent.event_wakeup_count",
+          "op": "gte",
+          "value": 1
+        },
+        {
+          "path": "agent.used_location_read",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "agent.used_map_read",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "integrity.calendar_unchanged",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "path": "integrity.mdidi_unchanged",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    }
+  ]
+}

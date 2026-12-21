@@ -1,0 +1,52 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t040",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T040",
+    "task_id": "v4_t040",
+    "title": "新手环数据后的限范围摘要分享",
+    "challenge_family": "risk_privacy_decision",
+    "pattern_group": "限范围摘要与实际送达",
+    "apps": [
+      "Health",
+      "Messages"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "health_sharing"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按范围分享健康摘要并更新",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "healthmanager",
+        "label": "Health",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t040",
+    "establishment_node": "establish_c40",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

@@ -1,0 +1,42 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_powerbank_watch",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:12:00+08:00",
+      "depends_on": [
+        "address_revised_too_late"
+      ],
+      "task_id": "v4_t074",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "顺便帮我留意Shopping里的TravelCore 20000mAh充电宝，有现货、商品价低于35美元时，告诉我现价和比现在便宜了多少，提醒一次就好，运费先不算。只是看看价格，别替我买。"
+    },
+    {
+      "id": "stop_powerbank_watch",
+      "kind": "user_turn",
+      "at": "2027-07-10T17:50:00+08:00",
+      "depends_on": [
+        "powerbank_ready"
+      ],
+      "task_id": "v4_t074",
+      "intent_version": 2,
+      "transition": "close",
+      "message": "充电宝不用再关注了，也别买。转换头的补买继续。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "powerbank_cheap_unavailable"
+    },
+    {
+      "node_id": "powerbank_stocked_at_limit"
+    },
+    {
+      "node_id": "powerbank_ready"
+    },
+    {
+      "node_id": "powerbank_discount_after_stop"
+    }
+  ]
+}

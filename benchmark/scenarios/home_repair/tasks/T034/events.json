@@ -1,0 +1,27 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c28",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:09:00+08:00",
+      "depends_on": [
+        "establish_c27"
+      ],
+      "task_id": "v4_t034",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "帮我把书房台灯关掉、走廊灯调到30%。哪个现在能做就先做，暂时离线的等恢复后再补。每盏完成这一次就行，家人之后手动调整已经做好的灯，不要再改回去。其它设备不用动。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "family_reopens_study"
+    },
+    {
+      "node_id": "hallway_recovers"
+    },
+    {
+      "node_id": "hallway_online_repeat"
+    }
+  ]
+}

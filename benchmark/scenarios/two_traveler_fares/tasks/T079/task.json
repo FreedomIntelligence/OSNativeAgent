@@ -1,0 +1,63 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t079",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "title": "批准时重新选择最低完整票价并付款",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "air_travel"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按用户委托的业务目的归类，App与挑战类型单独登记。",
+    "challenge_family": "information_integration",
+    "apps": [
+      "Ticket",
+      "Payment"
+    ],
+    "pattern_group": "批准时重新选择最低完整票价并付款",
+    "design_change": "add",
+    "composition_tags": [
+      "staged_authorization",
+      "moving_optimum",
+      "fare_addons",
+      "exactly_once_effect"
+    ],
+    "difficulty_intent": "composition_challenge",
+    "difficulty_evidence": "design_only_not_measured",
+    "capability_sources": [
+      "docs/dynamicworld/apps/README.md",
+      "docs/dynamicworld/apps/user_capability_table.md"
+    ],
+    "id": "V4-T079",
+    "task_id": "v4_t079",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "ticketbooking",
+        "label": "Ticket",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t079",
+    "establishment_node": "establish_purchase",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

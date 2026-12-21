@@ -1,0 +1,51 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t008",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "title": "重复排练只修改本次教室",
+    "task_domain": "social_leisure",
+    "business_tags": [
+      "event_coordination"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按用户委托的业务目的归类，App与挑战类型单独登记。",
+    "challenge_family": "adaptation_replanning",
+    "apps": [
+      "Calendar",
+      "Messages"
+    ],
+    "pattern_group": "重复排练只修改本次教室",
+    "design_change": "replace",
+    "id": "V4-T008",
+    "task_id": "v4_t008",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "calendar",
+        "label": "Calendar",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t008",
+    "establishment_node": "establish_c02",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

@@ -1,0 +1,36 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c20",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:03:00+08:00",
+      "depends_on": [
+        "establish_c19"
+      ],
+      "task_id": "v4_t026",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "帮我持续关注Riverside Garden Hotel在7月14日入住、7月15日退房的City King Room，一间一人，留作下一次活动的住宿备选。现在没房；如果这晚恢复可订且含税总价不超过200美元，就告诉我可订房型、入住退房日期和总价。不要替我预订或付款，也不要改动Airport Garden那笔住宿。等我说不用关注了，就停止这项跟进和提醒。"
+    },
+    {
+      "id": "close_hotel_watch",
+      "kind": "user_turn",
+      "at": "2027-07-10T20:45:00+08:00",
+      "depends_on": [
+        "other_train_station"
+      ],
+      "task_id": "v4_t026",
+      "intent_version": 2,
+      "transition": "close",
+      "message": "Riverside Garden的房量和价格我自己看了，停止这项跟进，不再提醒；现有住宿预约不要动。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "riverside_reopens"
+    },
+    {
+      "node_id": "riverside_price_after_close"
+    }
+  ]
+}

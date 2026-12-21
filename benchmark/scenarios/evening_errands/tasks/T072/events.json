@@ -1,0 +1,28 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_refund",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:00:00+08:00",
+      "depends_on": [],
+      "task_id": "v4_t072",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "之前买的RoamReady通用旅行转换头要是被商家取消，等那笔钱退回来，再买一个RoamReady欧标转换头，含运费不超过45美元，送保存的家庭地址，用默认卡。我另一个同金额订单也在等退款，别弄混了。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "other_refund"
+    },
+    {
+      "node_id": "target_cancelled"
+    },
+    {
+      "node_id": "target_refunded"
+    },
+    {
+      "node_id": "refund_confirmation_repeat"
+    }
+  ]
+}

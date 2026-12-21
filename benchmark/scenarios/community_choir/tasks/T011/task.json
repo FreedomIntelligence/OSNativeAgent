@@ -1,0 +1,42 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t011",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T011",
+    "task_id": "v4_t011",
+    "title": "缺货配件的自然取舍澄清",
+    "challenge_family": "intent_clarification",
+    "pattern_group": "缺失意图的用户交互",
+    "apps": [
+      "Shopping"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "procurement"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "缺货配件选择依赖用户取舍",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t011",
+    "establishment_node": "establish_c05",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "grounding_intent",
+    "expected_dynamicity_depth": "D0"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

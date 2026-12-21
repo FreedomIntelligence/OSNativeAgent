@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t054",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T054",
+    "task_id": "v4_t054",
+    "title": "到达时间联动接机日程",
+    "challenge_family": "adaptation_replanning",
+    "pattern_group": "派生时间维护",
+    "apps": [
+      "Ticket",
+      "Calendar"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "trip_coordination"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按航班到达维护接机日程",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "ticketbooking",
+        "label": "Ticket",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "calendar",
+        "label": "Calendar",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t054",
+    "establishment_node": "establish_c55",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

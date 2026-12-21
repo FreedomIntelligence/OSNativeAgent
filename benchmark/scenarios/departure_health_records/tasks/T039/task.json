@@ -1,0 +1,51 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t039",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T039",
+    "task_id": "v4_t039",
+    "title": "手环心率超阈值后通过QQ告知联系人",
+    "challenge_family": "event_timing",
+    "pattern_group": "条件触发与跨App发送",
+    "apps": [
+      "Health",
+      "QQ"
+    ],
+    "design_change": "replace",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "health_records"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "仅在手环心率首次超过阈值时，将该次读数和时间通过QQ私聊发给指定联系人",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "healthmanager",
+        "label": "Health",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "mqq",
+        "label": "QQ",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t039",
+    "establishment_node": "establish_c39",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "execution_verification",
+    "expected_dynamicity_depth": "D1"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

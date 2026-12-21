@@ -1,0 +1,75 @@
+PhoneWorld Research License
+
+Copyright (c) 2026 PhoneWorld Authors
+
+APK ARTIFACT PROVENANCE: The PhoneWorld APK artifacts are personal academic research resources independently developed and maintained by authors Yuxuan Liu, using personal research resources. Tencent-affiliated collaborators used personal-provided environments for research rollout, training, and evaluation only. The APK artifacts are not Tencent products, commercial services, or app-distribution artifacts.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to use
+the Software solely for NON-COMMERCIAL ACADEMIC RESEARCH purposes, subject to
+the following conditions:
+
+1. ATTRIBUTION: Any publication or technical report that uses PhoneWorld
+   benchmark results, environments, or data must cite the PhoneWorld paper.
+
+2. NO REDISTRIBUTION: The PhoneWorld APK files and associated mock app binaries
+   may not be redistributed to third parties without prior written consent from
+   the authors. Each user must obtain access independently.
+
+3. NO COMMERCIAL USE: The Software may not be used for commercial purposes,
+   including but not limited to: commercial model evaluation services, paid API
+   testing, or commercial training data generation.
+
+4. CODE REUSE: The runner scripts (run_task.py, run_benchmark.py, model_adapters.py)
+   may be freely modified and reused for research purposes.
+
+5. TASK DEFINITIONS: The benchmark task JSON files (tasks/ and tasks_train/) may
+   be freely used and cited for research purposes.
+
+5b. APP SOURCE CODE: The source code under apps_source/ (the "Research Source
+   Edition") may be viewed, modified, extended, and compiled for non-commercial
+   academic research purposes, including but not limited to: modifying synthetic
+   data, extending database schemas, creating custom tasks, developing verifiers,
+   and compiling custom research APKs for agent training. Source-form
+   redistribution and public forks are permitted solely for non-commercial
+   academic research, provided that this license, TRADEMARKS.md, and all
+   attribution notices are retained, and modified files are clearly identified
+   as modified. Redistribution of compiled APKs remains prohibited unless
+   separately authorized by the authors. Users must not:
+   (a) publish compiled APKs to consumer app stores;
+   (b) present compiled APKs as real commercial products;
+   (c) remove Research Mock identification from compiled APKs;
+   (d) connect mock apps to real commercial accounts or services;
+   (e) use the source for commercial evaluation services or paid training data.
+
+5c. MEDIA ASSETS: Visual materials in apps_source/ (images, videos, icons) are
+   provided as contextual elements for research environments. The PhoneWorld
+   license does NOT grant rights to any third-party trademarks, photographs,
+   product packaging, brand logos, or other visual content that may appear
+   incidentally. All such rights remain with their respective owners. Rights
+   holders may request removal through the project takedown process.
+
+6. TRADEMARK DISCLAIMER: The mock apps are simplified simulations created
+   solely for academic benchmarking of mobile GUI agents. They are NOT
+   affiliated with, endorsed by, or connected to any real app or company.
+   All trademarks and brand names belong to their respective owners.
+
+7. INDEMNIFICATION: The Licensee assumes full responsibility for their use
+   of the Software. In the event of any third-party claim, dispute, or legal
+   action arising from the Licensee's use, redistribution, or misuse of the
+   Software, the Licensee shall bear sole liability and shall indemnify and
+   hold harmless the authors and their affiliated institutions from any
+   damages, costs, or legal fees.
+
+8. BREACH CONSEQUENCES: Unauthorized redistribution of the APK files may
+   expose the Licensee to legal liability from third-party rights holders.
+   The authors expressly disclaim any responsibility for consequences arising
+   from the Licensee's violation of this agreement.
+
+For commercial licensing or redistribution rights, contact the authors.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR THEIR AFFILIATED INSTITUTIONS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY ARISING FROM THE LICENSEE'S USE OR MISUSE OF THE SOFTWARE.

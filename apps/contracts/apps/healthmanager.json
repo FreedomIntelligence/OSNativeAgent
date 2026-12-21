@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "app_id": "healthmanager",
+  "package_name": "com.dynamicworld.healthmanager",
+  "domain": "health.personal",
+  "admission_level": "task_ready",
+  "provenance": {"mode": "first_party_synthetic", "source_available": true, "license_status": "declared"},
+  "ui": {
+    "design_kind": "health",
+    "primary_surfaces": ["dashboard", "vitals", "reading_detail", "medication_detail", "devices_sources", "summary", "profile", "health_report"],
+    "required_states": ["loading", "empty", "content", "changed", "error_or_offline", "permission_or_auth", "in_progress", "terminal"],
+    "stable_test_tags": ["screen_dashboard", "card_today_summary", "metric_today_blood_pressure", "metric_today_heart_rate", "metric_today_steps", "metric_today_weight", "metric_today_sleep", "metric_today_medication", "today_source_status", "card_pending_health_event_action", "btn_open_pending_health_event", "btn_ack_pending_health_event", "today_trend_blood_pressure", "text_latest_blood_pressure", "source_latest_<handle>", "chart_blood_pressure_trend", "btn_view_all_vitals", "vital_metric_selector", "chip_metric_<type>", "chip_vital_range_<range>", "chip_vital_source_<source>", "chart_vital_history", "btn_expand_quick_log", "card_vital_source_attribution", "source_count_wearable", "source_count_manual", "card_vital_trends", "vital_trend_<type>", "card_vital_<handle>", "text_vital_timestamp_<handle>", "screen_vital_detail_<handle>", "btn_edit_vital_<handle>", "btn_save_vital_correction", "btn_delete_vital_<handle>", "btn_confirm_delete_vital", "card_medication_<handle>", "btn_medication_details_<handle>", "screen_medication_detail_<handle>", "text_medication_supply", "btn_record_dose_<handle>", "btn_request_refill_<handle>", "btn_confirm_refill_<handle>", "btn_open_devices_sources", "screen_devices_sources", "btn_device_sync_now", "btn_device_connection", "btn_device_data_consent", "btn_nearby_devices_permission", "btn_open_android_app_settings", "card_health_consent", "btn_consent_wearable", "btn_consent_summary_share", "btn_retry_wearable_sync_summary", "btn_retry_wearable_sync", "chip_summary_range_last_3d", "chip_summary_range_last_7d", "chip_summary_range_last_30d", "card_minimum_necessary_share", "text_summary_recipient", "card_summary_preview", "btn_allow_summary_share", "btn_generate_share_summary", "text_summary_share_error", "card_summary_<handle>", "card_share_receipt_<handle>"]
+  },
+  "world": {"reset": true, "logical_time": true, "idempotent_events": true, "versioned_entities": true, "android_evidence": ["foreground_live_ui", "ui_writeback", "process_restart", "canonical_provider_readback", "source_filters", "notification", "wearable_sync", "sms_handoff", "share_callback", "share_receipt"], "visibility_sla_ms": 2000},
+  "verification": {"canonical_readback": true, "shared_domain_model": true, "agent_has_evaluator_authority": false},
+  "release_evidence": {
+    "scenario_ids": [
+      "android_health_wearable_change",
+      "android_health_wearable_source_filter_share"
+    ],
+    "task_ids": [
+      "android_health_minimal_summary",
+      "android_health_wearable_source_filter_share"
+    ],
+    "screenshot_states": ["content", "changed", "permission_or_auth", "in_progress", "terminal"],
+    "workers_tested": ["OSNativeWorld_API37_Beta"]
+  }
+}

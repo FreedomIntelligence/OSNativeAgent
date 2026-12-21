@@ -1,0 +1,171 @@
+{
+  "protocol": "osnativeworld.benchmark.user_goal_domains.v1",
+  "version": "1.0",
+  "status": "adopted_for_v4_design",
+  "classification_unit": "user_business_goal",
+  "scope": "Four user-approved primary goal domains; expandable business tags. Not an exhaustive taxonomy of human life or a balanced-sample claim.",
+  "domain_order": [
+    "daily_life",
+    "travel_mobility",
+    "social_leisure",
+    "work_learning"
+  ],
+  "domains": {
+    "daily_life": {
+      "label": "日常生活",
+      "definition": "居家、购物餐饮、个人健康、账务与通用手机资料管理等日常事务。",
+      "business_tags": [
+        "moving_handover",
+        "home_maintenance",
+        "home_devices",
+        "household_access",
+        "home_care",
+        "procurement",
+        "cart_budget",
+        "order_management",
+        "delivery",
+        "food_ordering",
+        "after_sales",
+        "price_watch",
+        "health_records",
+        "sleep_activity",
+        "wearable_sync",
+        "medication_records",
+        "health_sharing",
+        "care_coordination",
+        "expense_ledger",
+        "payment_reconciliation",
+        "budget_tracking",
+        "financial_records",
+        "device_power",
+        "device_settings",
+        "accounts_permissions",
+        "file_photo_organization",
+        "generic_notes",
+        "generic_reminders",
+        "contacts"
+      ],
+      "boundary": "明确的旅行安排、社交文娱活动与工作学习责任按对应领域归类；不按App归类。"
+    },
+    "travel_mobility": {
+      "label": "出行旅行",
+      "definition": "管理交通运输、接送、路线、临时住宿及旅行游览安排。",
+      "business_tags": [
+        "air_travel",
+        "rail_travel",
+        "lodging",
+        "ride_hailing",
+        "route_planning",
+        "trip_coordination",
+        "sightseeing"
+      ],
+      "boundary": "场景发生在旅途中不足以把独立采购、健康记录或客户工作会议归入本类。"
+    },
+    "social_leisure": {
+      "label": "社交文娱",
+      "definition": "管理私人交往、兴趣与社区活动、文娱内容及活动安排和分工。",
+      "business_tags": [
+        "interpersonal_communication",
+        "community_activities",
+        "event_coordination",
+        "activity_materials",
+        "news_content",
+        "media_entertainment"
+      ],
+      "boundary": "不能把使用QQ、短信或微博的所有任务归入本类。读书会安排不等于电子阅读能力，音乐排练不等于播放器能力。"
+    },
+    "work_learning": {
+      "label": "工作学习",
+      "definition": "管理工作、学校和正式学习中的会议课程、任务期限、材料交付及协作。",
+      "business_tags": [
+        "work_meetings",
+        "courses",
+        "deadlines",
+        "work_materials",
+        "study_materials",
+        "team_coordination"
+      ],
+      "boundary": "是否使用企业App不影响归类；QQ协调客户会议仍可属于工作，兴趣读书会默认属社交与文娱。"
+    }
+  },
+  "registration_fields": {
+    "scenario_domain": "One primary story context, classified independently of task counts",
+    "scenario_secondary_domains": "Optional descriptive contexts; do not add scenarios to the primary denominator",
+    "task_domain": "Exactly one primary business responsibility",
+    "secondary_domains": "Optional genuinely related domains; count only in explicitly multi-label reports",
+    "business_tags": "At least one tag within task_domain; not App identifiers or challenge names",
+    "classification_rationale": "Short goal-based reason, required at registration",
+    "taxonomy_version": "Version or exact hash bound with the task contract",
+    "challenge_family": "Existing independent challenge axis; no domain-derived assignment",
+    "app_bindings": "Independent multi-App evidence/effect roles; no domain-to-App hard binding"
+  },
+  "rules": [
+    "Classify from the authorized user goal, never model performance, chosen tools, number of clicks or App names alone.",
+    "A scenario's tasks may have different task_domain values. Never multiply scenario counts by tasks-per-scenario to claim task-domain coverage.",
+    "Use the specialized business responsibility when explicit: orders, travel, health, home, work or named social activities. Generic digital goals use daily_life with explicit device or information tags.",
+    "If two deliverables have independent business objectives, review whether they should be separate tasks before choosing a primary domain; do not split solely to inflate task counts.",
+    "No catch-all other or mandatory mixed domain is admitted. Unclassifiable proposals receive a separate taxonomy review, not a new task score.",
+    "Primary-domain task counts sum to the registered denominator. Secondary domains, business tags and App counts overlap and are labeled as such.",
+    "A classification correction without an outcome change does not change task correctness, re-run an Agent or retroactively alter historical reports.",
+    "Unsupported domains or business tags stay out of the executable suite until their public surface, world dynamics and evaluator pass admission. There is no balancing quota."
+  ],
+  "extension_backlog": [
+    {
+      "name": "公共服务与证照办事",
+      "examples": [
+        "政务预约",
+        "证件办理",
+        "公共事业服务"
+      ],
+      "status": "not_covered_by_current_environment",
+      "policy": "Evaluate a new primary domain when real services and task families are added; do not disguise it as generic digital management."
+    },
+    {
+      "name": "独立文娱内容操作",
+      "examples": [
+        "音乐播放列表",
+        "电子阅读进度",
+        "视频内容管理"
+      ],
+      "status": "not_demonstrated_by_current_social_scenarios",
+      "policy": "May extend social_leisure tags or split the domain after coverage grows; freeze a new taxonomy version."
+    },
+    {
+      "name": "专业业务与银行金融",
+      "examples": [
+        "复杂表格或专业创作",
+        "银行转账",
+        "投资账户管理"
+      ],
+      "status": "outside_current_environment_claim",
+      "policy": "Neither a category name nor the Payment App establishes these capabilities."
+    }
+  ],
+  "research": [
+    {
+      "title": "PhoneWorld",
+      "url": "https://arxiv.org/html/2605.29486v1#S3.S7",
+      "use": "Consumer App/domain breadth as a coverage reference, not a universal goal taxonomy"
+    },
+    {
+      "title": "AndroidWorld",
+      "url": "https://arxiv.org/html/2405.14573v2#A3.S1",
+      "use": "Productivity, communication and multimedia expose gaps hidden by a single daily-life category"
+    },
+    {
+      "title": "AndroidControl",
+      "url": "https://papers.neurips.cc/paper_files/paper/2024/file/a79f3ef3b445fd4659f44648f7ea8ffd-Paper-Datasets_and_Benchmarks_Track.pdf",
+      "use": "App category breadth including education, finance and file/device utilities; App categories are not adopted as task domains"
+    },
+    {
+      "title": "MobileWorld",
+      "url": "https://arxiv.org/html/2512.19432v1",
+      "use": "Enterprise communication and ecommerce; GUI/user interaction/MCP are interaction conditions rather than life domains"
+    },
+    {
+      "title": "GAIA2",
+      "url": "https://arxiv.org/html/2602.11964v1#S4.S1",
+      "use": "Dominant capability labels separate from Apps and content; avoid artificial composition to satisfy category quotas"
+    }
+  ]
+}

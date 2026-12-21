@@ -1,0 +1,61 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t072",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "title": "对应退款到账后唯一补买",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "after_sales"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按用户委托的业务目的归类，App与挑战类型单独登记。",
+    "challenge_family": "information_integration",
+    "apps": [
+      "Shopping",
+      "Payment",
+      "Messages"
+    ],
+    "pattern_group": "对应退款到账后唯一补买",
+    "design_change": "add",
+    "id": "V4-T072",
+    "task_id": "v4_t072",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "payment",
+        "label": "Payment",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "event_source",
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t072",
+    "establishment_node": "establish_refund",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

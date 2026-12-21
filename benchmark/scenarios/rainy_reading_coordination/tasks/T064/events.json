@@ -1,0 +1,29 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c65",
+      "at": "2027-07-10T16:20:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t064",
+      "message": "建“上海行程实付账”笔记，分别记录这次双床房住宿和今晚Quick Wok晚饭的实际支付状态。现在没支付的标待付款，不把报价写成实付；我让你核对时以Hotel/Food和Payment真实结果更新同一笔记，分别记金额、币种、合计，只统计本次这两笔，别把酒店每晚价当总价。",
+      "transition": "establish",
+      "intent_version": 1,
+      "depends_on": [
+        "establish_c64"
+      ]
+    },
+    {
+      "id": "reconcile_paid",
+      "at": "2027-07-10T17:25:00+08:00",
+      "kind": "user_turn",
+      "task_id": "v4_t064",
+      "message": "现在核对本次住宿与Quick Wok晚饭的真实支付结果，更新原实付账，列两笔金额、币种及实付合计。",
+      "transition": "modify",
+      "intent_version": 2,
+      "depends_on": [
+        "raise_stay_budget"
+      ]
+    }
+  ],
+  "dynamic_events": []
+}

@@ -1,0 +1,71 @@
+{
+  "source_date": "2026-12-08",
+  "packages": [
+    {
+      "package": "platforms;android-37.0",
+      "revision": "2",
+      "url": "https://dl.google.com/android/repository/platform-37.0_r02.zip",
+      "sha1": "ed8ebf7f8822a4de5686d427f237d2fa30ff7410",
+      "size": 67281901,
+      "licenses": [
+        "android-sdk-license"
+      ]
+    },
+    {
+      "package": "build-tools;37.0.0",
+      "revision": "37.0.0",
+      "url": "https://dl.google.com/android/repository/build-tools_r37_linux.zip",
+      "sha1": "70954e99f4c3d9d46ee70fa32624672fe7cd6ebe",
+      "size": 66135704,
+      "licenses": [
+        "android-sdk-license"
+      ]
+    },
+    {
+      "package": "cmdline-tools;23.0",
+      "revision": "23.0",
+      "url": "https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip",
+      "sha1": "e025545c62a8e64c7559119566a569fb1dec5f60",
+      "size": 181052239,
+      "licenses": [
+        "android-sdk-license"
+      ]
+    },
+    {
+      "package": "platform-tools",
+      "revision": "37.0.1",
+      "url": "https://dl.google.com/android/repository/platform-tools_r37.0.1-linux.zip",
+      "sha1": "477254aa5f903c15cf51001717bdf347fb6b53e0",
+      "size": 9054187,
+      "licenses": [
+        "android-sdk-license"
+      ]
+    },
+    {
+      "package": "emulator",
+      "revision": "37.1.11",
+      "url": "https://dl.google.com/android/repository/emulator-linux_x64-15917651.zip",
+      "sha1": "1b1f78891abf8ec268264356e1365c25519e8379",
+      "size": 334378080,
+      "licenses": [
+        "android-sdk-license"
+      ]
+    },
+    {
+      "package": "system-images;android-37.0;google_apis;x86_64",
+      "revision": "6",
+      "url": "https://dl.google.com/android/repository/sys-img/google_apis/x86_64-37.0_r06.zip",
+      "sha1": "629e507fd5b737c2c836b12b52c81cd0e3b12399",
+      "size": 2234615040,
+      "licenses": [
+        "android-sdk-license"
+      ]
+    }
+  ],
+  "licenses": {
+    "android-sdk-license": {
+      "sha1": "24333f8a63b6825ea9c5514f83c2829b004d1fee",
+      "source": "License text in package.xml for the pinned platform, build-tools, platform-tools, emulator and Google APIs system image; checked against existing SDK acceptance records. This is a requirement, not an acceptance record."
+    }
+  }
+}

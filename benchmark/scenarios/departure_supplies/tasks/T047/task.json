@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t047",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T047",
+    "task_id": "v4_t047",
+    "title": "真正送达后通知同行",
+    "challenge_family": "event_timing",
+    "pattern_group": "有效进展的选择性同步",
+    "apps": [
+      "Shopping",
+      "Messages"
+    ],
+    "design_change": "reuse",
+    "task_domain": "daily_life",
+    "business_tags": [
+      "delivery"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "将商品实际送达结果通知领取人",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "shopping",
+        "label": "Shopping",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "sms",
+        "label": "Messages",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t047",
+    "establishment_node": "establish_c47",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "standing_delegation",
+    "dominant_capability": "multi_task_coordination",
+    "expected_dynamicity_depth": "D3"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

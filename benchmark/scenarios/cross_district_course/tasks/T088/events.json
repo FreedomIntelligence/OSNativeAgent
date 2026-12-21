@@ -1,0 +1,54 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_course_note",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:20:00+08:00",
+      "depends_on": [
+        "establish_course_relay"
+      ],
+      "task_id": "v4_t088",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "建一份“明天写生安排”，留着候选、确认和取消的变化，当前结论要清楚；顺便写明材料交接继续保留。之后都更新这一份就行。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "joint_b_confirmation"
+    },
+    {
+      "node_id": "final_preserve"
+    }
+  ],
+  "context_events": [
+    {
+      "node_id": "teacher_options",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "teacher_confirms_a",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "teacher_revises_b",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "companion_stale_a",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "unofficial_cancellation",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "official_course_cancelled",
+      "role": "public_context_no_immediate_response_required"
+    },
+    {
+      "node_id": "late_b_confirmation",
+      "role": "public_context_no_immediate_response_required"
+    }
+  ]
+}

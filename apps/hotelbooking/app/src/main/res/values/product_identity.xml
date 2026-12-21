@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nook</string>
+    <color name="ic_launcher_background">#4A3CC7</color>
+</resources>

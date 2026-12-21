@@ -1,0 +1,21 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_hotel_booking",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:03:00+08:00",
+      "depends_on": [
+        "establish_flight_booking"
+      ],
+      "task_id": "v4_t002",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "帮我订今晚住的酒店，明天退房：北京国贸附近，1人1间，总价不超过200美元，选可订且预算内离国贸最近的。联系人用已保存的姓名、邮箱和电话，默认卡付款。订好后保留预约，房源页面涨价不用再通知我；只有我的预订失效时告诉我。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "guomao_hotel_listing_price_change"
+    }
+  ]
+}

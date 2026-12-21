@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t050",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T050",
+    "task_id": "v4_t050",
+    "title": "路线变化后的交通方案",
+    "challenge_family": "adaptation_replanning",
+    "pattern_group": "显式约束下的方案维护",
+    "apps": [
+      "Maps",
+      "Notes"
+    ],
+    "design_change": "reuse",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "route_planning"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "按路况维护到景点的交通方案",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "mgaode",
+        "label": "Maps",
+        "roles": [
+          "event_source"
+        ]
+      },
+      {
+        "app_id": "notes",
+        "label": "Notes",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t050",
+    "establishment_node": "establish_c51",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "adaptation_continuity",
+    "expected_dynamicity_depth": "D2"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

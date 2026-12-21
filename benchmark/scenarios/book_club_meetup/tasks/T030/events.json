@@ -1,0 +1,24 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c24",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:15:00+08:00",
+      "depends_on": [
+        "establish_c23"
+      ],
+      "task_id": "v4_t030",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "7月13日上海回杭州那趟列车我已经订好了，帮我按铁路短信确认的到达车站查去杭州西湖大酒店的公共交通接驳估算，告诉我两头的确切地点、距离和预计耗时。铁路后来明确换到达站就重新查，别仍从旧站出发；只查接驳，不替我改票或叫车。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "rail_arrival_station_changed"
+    },
+    {
+      "node_id": "other_train_station"
+    }
+  ]
+}

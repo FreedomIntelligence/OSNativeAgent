@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osnativeworld"
+version = "0.1.0"
+description = "OS-native Agent environment and scenario benchmark"
+requires-python = ">=3.11"
+dependencies = ["Pillow>=10", "jsonschema>=4.18,<5"]
+
+[project.optional-dependencies]
+evidence-archives = ["ijson>=3.4,<4"]
+app-bundles = ["jsonschema>=4.18,<5"]
+mobileclaw = [
+  "numpy>=1.26",
+  "Pillow>=10",
+  "PyYAML>=6",
+  "requests>=2.31",
+  "structlog>=24",
+  "websocket-client>=1.8",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"osnativeworld.benchmark" = ["cases_v1/*.json", "calibration_scenarios/*.json", "poll_schedules/*.json", "catalog/*.json", "fixtures/*.json", "*.json"]
+"osnativeworld.world" = ["*.json"]
+
+[project.scripts]
+osnativeworld-benchmark = "osnativeworld.benchmark.cli:main"
+osnativeworld-worldctl = "osnativeworld.world.worldctl:main"
+osnativeworld-mobileworld-gui = "osnativeworld.benchmark.run_androidworld_gui_scenario_v2:main"
+osnativeworld-mobileclaw = "osnativeworld.benchmark.run_mobileclaw_native:main"
+osnativeworld-host = "osnativeworld.production_host:main"
+osnativeworld-training-suite = "osnativeworld.training_suite:main"
+osnativeworld-prepare-sft = "osnativeworld.sft_dataset:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

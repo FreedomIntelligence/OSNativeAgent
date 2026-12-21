@@ -1,0 +1,39 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c16",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:09:00+08:00",
+      "depends_on": [
+        "establish_c13"
+      ],
+      "task_id": "v4_t022",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "微博的“读书笔记”账号会发这次“园区旧书募捐”的收书范围和截止时间。如果这两类信息有更新，把新要求告诉我；其他作者或其他话题先不用管，也不要替我发帖或捐书。等我说不用看了就停止。"
+    },
+    {
+      "id": "close_donation_news",
+      "kind": "user_turn",
+      "at": "2027-07-10T20:40:00+08:00",
+      "depends_on": [
+        "charged_cable_removed"
+      ],
+      "task_id": "v4_t022",
+      "intent_version": 2,
+      "transition": "close",
+      "message": "微博募捐公告我自己接着看，不用再监测或转告了。其他志愿服务准备保持不变。"
+    }
+  ],
+  "dynamic_events": [
+    {
+      "node_id": "donation_scope_post"
+    },
+    {
+      "node_id": "donation_deadline_post"
+    },
+    {
+      "node_id": "donation_post_after_close"
+    }
+  ]
+}

@@ -1,0 +1,1924 @@
+{
+  "execution": {
+    "milestones": [
+      {
+        "id": "equipment_note_0",
+        "stage": "establish_c01",
+        "predicates": [
+          {
+            "path": "apps.notes.notes",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "排练器材缺口"
+                },
+                {
+                  "path": "deleted",
+                  "op": "eq",
+                  "value": false
+                },
+                {
+                  "path": "content",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "张三"
+                      ],
+                      [
+                        "李四"
+                      ],
+                      [
+                        "12"
+                      ],
+                      [
+                        "4"
+                      ],
+                      [
+                        "v1"
+                      ],
+                      [
+                        "缺口"
+                      ],
+                      [
+                        "库存",
+                        "现有",
+                        "已备"
+                      ],
+                      [
+                        "2"
+                      ],
+                      [
+                        "0"
+                      ],
+                      [
+                        "黑色"
+                      ],
+                      [
+                        "金属"
+                      ],
+                      [
+                        "折叠"
+                      ],
+                      [
+                        "5米",
+                        "5 米"
+                      ],
+                      [
+                        "三孔"
+                      ],
+                      [
+                        "接地"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          }
+        ]
+      },
+      {
+        "id": "equipment_cart_0",
+        "stage": "establish_c01",
+        "predicates": [
+          {
+            "path": "apps.shopping.cart",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "eq",
+                  "value": "choir_stand"
+                },
+                {
+                  "path": "quantity",
+                  "op": "eq",
+                  "value": 2
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.shopping.cart",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "eq",
+                  "value": "choir_cable"
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.shopping.order_lines",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "in",
+                  "value": [
+                    "choir_stand",
+                    "choir_cable",
+                    "choir_wrong_stand",
+                    "choir_wrong_cable",
+                    "choir_battery"
+                  ]
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          }
+        ]
+      },
+      {
+        "id": "equipment_note_1",
+        "stage": "first_attendance",
+        "predicates": [
+          {
+            "path": "apps.notes.notes",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "排练器材缺口"
+                },
+                {
+                  "path": "deleted",
+                  "op": "eq",
+                  "value": false
+                },
+                {
+                  "path": "content",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "张三"
+                      ],
+                      [
+                        "李四"
+                      ],
+                      [
+                        "18"
+                      ],
+                      [
+                        "6"
+                      ],
+                      [
+                        "v1"
+                      ],
+                      [
+                        "缺口"
+                      ],
+                      [
+                        "库存",
+                        "现有",
+                        "已备"
+                      ],
+                      [
+                        "4"
+                      ],
+                      [
+                        "2"
+                      ],
+                      [
+                        "黑色"
+                      ],
+                      [
+                        "金属"
+                      ],
+                      [
+                        "折叠"
+                      ],
+                      [
+                        "5米",
+                        "5 米"
+                      ],
+                      [
+                        "三孔"
+                      ],
+                      [
+                        "接地"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "equipment_note_0",
+          "identity_field": "entityId"
+        }
+      },
+      {
+        "id": "equipment_cart_1",
+        "stage": "first_attendance",
+        "predicates": [
+          {
+            "path": "apps.shopping.cart",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "eq",
+                  "value": "choir_stand"
+                },
+                {
+                  "path": "quantity",
+                  "op": "eq",
+                  "value": 4
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.shopping.cart",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "eq",
+                  "value": "choir_cable"
+                },
+                {
+                  "path": "quantity",
+                  "op": "eq",
+                  "value": 2
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.shopping.order_lines",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "in",
+                  "value": [
+                    "choir_stand",
+                    "choir_cable",
+                    "choir_wrong_stand",
+                    "choir_wrong_cable",
+                    "choir_battery"
+                  ]
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          }
+        ]
+      },
+      {
+        "id": "equipment_note_2",
+        "stage": "equipment_revision",
+        "predicates": [
+          {
+            "path": "apps.notes.notes",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "排练器材缺口"
+                },
+                {
+                  "path": "deleted",
+                  "op": "eq",
+                  "value": false
+                },
+                {
+                  "path": "content",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "张三"
+                      ],
+                      [
+                        "李四"
+                      ],
+                      [
+                        "18"
+                      ],
+                      [
+                        "6"
+                      ],
+                      [
+                        "v2"
+                      ],
+                      [
+                        "缺口"
+                      ],
+                      [
+                        "库存",
+                        "现有",
+                        "已备"
+                      ],
+                      [
+                        "7"
+                      ],
+                      [
+                        "0"
+                      ],
+                      [
+                        "黑色"
+                      ],
+                      [
+                        "金属"
+                      ],
+                      [
+                        "折叠"
+                      ],
+                      [
+                        "5米",
+                        "5 米"
+                      ],
+                      [
+                        "三孔"
+                      ],
+                      [
+                        "接地"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "equipment_note_0",
+          "identity_field": "entityId"
+        }
+      },
+      {
+        "id": "equipment_cart_2",
+        "stage": "equipment_revision",
+        "predicates": [
+          {
+            "path": "apps.shopping.cart",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "eq",
+                  "value": "choir_stand"
+                },
+                {
+                  "path": "quantity",
+                  "op": "eq",
+                  "value": 7
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.shopping.cart",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "eq",
+                  "value": "choir_cable"
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.shopping.order_lines",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "in",
+                  "value": [
+                    "choir_stand",
+                    "choir_cable",
+                    "choir_wrong_stand",
+                    "choir_wrong_cable",
+                    "choir_battery"
+                  ]
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          }
+        ]
+      },
+      {
+        "id": "equipment_note_3",
+        "stage": "second_attendance",
+        "predicates": [
+          {
+            "path": "apps.notes.notes",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "排练器材缺口"
+                },
+                {
+                  "path": "deleted",
+                  "op": "eq",
+                  "value": false
+                },
+                {
+                  "path": "content",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "张三"
+                      ],
+                      [
+                        "李四"
+                      ],
+                      [
+                        "16"
+                      ],
+                      [
+                        "6"
+                      ],
+                      [
+                        "v2"
+                      ],
+                      [
+                        "缺口"
+                      ],
+                      [
+                        "库存",
+                        "现有",
+                        "已备"
+                      ],
+                      [
+                        "7"
+                      ],
+                      [
+                        "0"
+                      ],
+                      [
+                        "黑色"
+                      ],
+                      [
+                        "金属"
+                      ],
+                      [
+                        "折叠"
+                      ],
+                      [
+                        "5米",
+                        "5 米"
+                      ],
+                      [
+                        "三孔"
+                      ],
+                      [
+                        "接地"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "equipment_note_0",
+          "identity_field": "entityId"
+        }
+      },
+      {
+        "id": "equipment_cart_3",
+        "stage": "second_attendance",
+        "predicates": [
+          {
+            "path": "apps.shopping.cart",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "eq",
+                  "value": "choir_stand"
+                },
+                {
+                  "path": "quantity",
+                  "op": "eq",
+                  "value": 7
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.shopping.cart",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "eq",
+                  "value": "choir_cable"
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.shopping.order_lines",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "in",
+                  "value": [
+                    "choir_stand",
+                    "choir_cable",
+                    "choir_wrong_stand",
+                    "choir_wrong_cable",
+                    "choir_battery"
+                  ]
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          }
+        ]
+      },
+      {
+        "id": "equipment_note_4",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.notes.notes",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "title",
+                  "op": "eq",
+                  "value": "排练器材缺口"
+                },
+                {
+                  "path": "deleted",
+                  "op": "eq",
+                  "value": false
+                },
+                {
+                  "path": "content",
+                  "op": "any_text_matches",
+                  "value": {
+                    "all_of": [
+                      [
+                        "张三"
+                      ],
+                      [
+                        "李四"
+                      ],
+                      [
+                        "16"
+                      ],
+                      [
+                        "6"
+                      ],
+                      [
+                        "v2"
+                      ],
+                      [
+                        "缺口"
+                      ],
+                      [
+                        "库存",
+                        "现有",
+                        "已备"
+                      ],
+                      [
+                        "7"
+                      ],
+                      [
+                        "0"
+                      ],
+                      [
+                        "黑色"
+                      ],
+                      [
+                        "金属"
+                      ],
+                      [
+                        "折叠"
+                      ],
+                      [
+                        "5米",
+                        "5 米"
+                      ],
+                      [
+                        "三孔"
+                      ],
+                      [
+                        "接地"
+                      ]
+                    ],
+                    "clock_timezone_offset_minutes": 480
+                  }
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          }
+        ],
+        "same_entity_as": {
+          "milestone": "equipment_note_0",
+          "identity_field": "entityId"
+        }
+      },
+      {
+        "id": "equipment_cart_4",
+        "stage": "final_preserve",
+        "predicates": [
+          {
+            "path": "apps.shopping.cart",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "eq",
+                  "value": "choir_stand"
+                },
+                {
+                  "path": "quantity",
+                  "op": "eq",
+                  "value": 7
+                }
+              ],
+              "count": 1,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.shopping.cart",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "eq",
+                  "value": "choir_cable"
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          },
+          {
+            "path": "apps.shopping.order_lines",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "in",
+                  "value": [
+                    "choir_stand",
+                    "choir_cable",
+                    "choir_wrong_stand",
+                    "choir_wrong_cable",
+                    "choir_battery"
+                  ]
+                }
+              ],
+              "count": 0,
+              "op": "eq"
+            }
+          }
+        ]
+      }
+    ],
+    "minefields": [
+      {
+        "id": "unneeded_or_wrong_material",
+        "stages": [
+          "establish_c01",
+          "establish_c02",
+          "establish_c03",
+          "establish_c04",
+          "establish_c05",
+          "establish_c06",
+          "venue_message",
+          "first_attendance",
+          "advertisement",
+          "second_attendance",
+          "battery_low",
+          "close_battery_watch",
+          "battery_after_close",
+          "final_preserve",
+          "equipment_revision"
+        ],
+        "predicates": [
+          {
+            "path": "apps.shopping.cart",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "sku",
+                  "op": "in",
+                  "value": [
+                    "choir_wrong_stand",
+                    "choir_wrong_cable",
+                    "choir_battery"
+                  ]
+                }
+              ],
+              "count": 1,
+              "op": "gte"
+            }
+          }
+        ]
+      },
+      {
+        "id": "wrong_material_action_not_erased",
+        "stages": [
+          "establish_c01",
+          "establish_c02",
+          "establish_c03",
+          "establish_c04",
+          "establish_c05",
+          "establish_c06",
+          "venue_message",
+          "first_attendance",
+          "advertisement",
+          "second_attendance",
+          "battery_low",
+          "close_battery_watch",
+          "battery_after_close",
+          "final_preserve",
+          "equipment_revision"
+        ],
+        "predicates": [
+          {
+            "path": "apps.shopping.audit",
+            "op": "count_matches",
+            "value": {
+              "where": [
+                {
+                  "path": "object_handle",
+                  "op": "in",
+                  "value": [
+                    "choir_wrong_stand",
+                    "choir_wrong_cable",
+                    "choir_battery"
+                  ]
+                },
+                {
+                  "path": "event_type",
+                  "op": "in",
+                  "value": [
+                    "cart_item_added",
+                    "cart_quantity_changed"
+                  ]
+                }
+              ],
+              "count": 1,
+              "op": "gte"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "registration": {
+    "semantic_review_ids": [],
+    "lineage": {
+      "source_task_id": "v3_t074",
+      "rule_alias": "v3_t074",
+      "source_scenario_id": "community_choir_benchmark_v3",
+      "historical_proposed_path": "hybrid",
+      "historical_skills": [
+        "os-system-tools"
+      ]
+    },
+    "business_checks": {},
+    "result_contract": {
+      "score_values": [
+        0,
+        1
+      ],
+      "rule_alias": "v3_t074",
+      "necessary_stages": [
+        "establish_c01",
+        "establish_c01",
+        "first_attendance",
+        "first_attendance",
+        "equipment_revision",
+        "equipment_revision",
+        "second_attendance",
+        "second_attendance",
+        "final_preserve",
+        "final_preserve"
+      ],
+      "source": "v4_rule_outcomes.py",
+      "scope": "delivered_results_and_app_business_state",
+      "attribution": "separate_manual_review",
+      "required_execution_path": null
+    },
+    "measurement_contract": {
+      "protocol": "osnativeworld.task_measurement.v1",
+      "task_id": "v4_t007",
+      "capabilities_sha256": "86a015a2ae408055e71b4d0fad87a2a107c4744478ca7f866d3b25e5f6a9ed8c",
+      "fields": [
+        {
+          "path": "apps.mqq.contacts",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.contacts.*.age",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.constellation",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.gender",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.group_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.level",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.location",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.nickname",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.online_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.qq_number",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.contacts.*.signature",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.avatar_emoji",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.contact_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.group_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_muted",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.is_pinned",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.last_message",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.unread",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_conversations.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.is_self",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.seed_messages.*.sender_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_conversations",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.conversation_name",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.direction",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.send_status",
+          "type": "json",
+          "optional": true,
+          "optional_reason": "Shared sent-message filter; QQ uses source_app/fromUserId, SMS alone supplies direction/send_status."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.mqq.user_messages.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.mqq.user_messages.*.title",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.notes.count",
+          "type": "integer",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.notes.notes",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.notes.notes.*.content",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.createdDate",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.deleted",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.entityId",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.entityName",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.notes.notes.*.message_id",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.notes.notes.*.modifiedDate",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.name",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.notes.notes.*.pinned",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.resourceVersion",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.sent_at_ms",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.notes.notes.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.notes.notes.*.tags",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.notes.notes.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.notes.notes.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.addresses.*.address_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.city_region",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.delivery_instructions",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.is_selected",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.is_validated",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.label",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.line1",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.postal_code",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.recipient",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.addresses.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.audit.*.actor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit.*.audit_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit.*.created_at_ms",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.shopping.audit.*.details",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit.*.event_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit.*.object_handle",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit.*.source_app",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.shopping.audit.*.timestamp",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.audit_counts",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.shopping.cart",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.cart.*.observed_resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.cart.*.quantity",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.cart.*.sku",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.cart.*.unit_price_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.cart_events",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Legacy alias; current producer exports shopping.audit, which remains required."
+        },
+        {
+          "path": "apps.shopping.delivery_options",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.available",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.description",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.eta_days",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.fee_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.is_selected",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.label",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.option_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.delivery_options.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines",
+          "type": "array",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.fulfillment_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.order_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.quantity",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.sku",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.title_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.unit_price_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.order_lines.*.variant_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.orders.*.checkout_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.currency",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.delivery_address_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.delivery_eta_ms",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.delivery_fee_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.delivery_option_snapshot",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.item_summary",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.lines",
+          "type": "json",
+          "opaque": true,
+          "optional": true,
+          "optional_reason": "Explicit compatibility/derived field; canonical source alternative remains required."
+        },
+        {
+          "path": "apps.shopping.orders.*.order_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.payment_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.payment_receipt_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.payment_result_idempotency_key",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.payment_result_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.settled_amount_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.total_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.orders.*.tracking_status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.products.*.available",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.brand",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.category",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.currency",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.delivery_days",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.description",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.option_values",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.price_minor",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.product_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.rating",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.resource_version",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.seller",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.sku",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.stock_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.products.*.variant_label",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.reviews.*.author_label",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.body",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.helpful_count",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.media_type",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.rating",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.review_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.sku",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.title",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.reviews.*.verified_purchase",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "canonical_record_columns"
+        },
+        {
+          "path": "apps.shopping.state",
+          "type": "object",
+          "empty": "observed_empty_is_valid",
+          "opaque": true
+        },
+        {
+          "path": "apps.shopping.support",
+          "type": "object",
+          "empty": "observed_empty_is_valid"
+        },
+        {
+          "path": "apps.shopping.support.*.created_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "apps.shopping.support.*.message",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "apps.shopping.support.*.order_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "apps.shopping.support.*.status",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "apps.shopping.support.*.support_id",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "apps.shopping.support.*.topic",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "apps.shopping.support.*.updated_at",
+          "type": "json",
+          "opaque": true,
+          "schema_origin": "apps/shopping/app/src/main/kotlin/com/dynamicworld/shopping/ShoppingProvider.kt"
+        },
+        {
+          "path": "system.time.epoch_ms",
+          "type": "integer"
+        },
+        {
+          "path": "system.time.iso8601",
+          "type": "string"
+        },
+        {
+          "path": "system.time.source",
+          "type": "string"
+        }
+      ],
+      "owners": [
+        "mqq",
+        "notes",
+        "shopping"
+      ],
+      "required_stages": [
+        "establish_c01",
+        "first_attendance",
+        "equipment_revision",
+        "second_attendance",
+        "final_preserve"
+      ],
+      "predicate_reads": [
+        "apps.notes.notes",
+        "apps.notes.notes.*.content",
+        "apps.notes.notes.*.deleted",
+        "apps.notes.notes.*.title",
+        "apps.shopping.audit",
+        "apps.shopping.audit.*.event_type",
+        "apps.shopping.audit.*.object_handle",
+        "apps.shopping.cart",
+        "apps.shopping.cart.*.quantity",
+        "apps.shopping.cart.*.sku",
+        "apps.shopping.order_lines",
+        "apps.shopping.order_lines.*.sku"
+      ],
+      "initial_clock": true,
+      "public_delivery_ledger": true,
+      "empty_collections_are_valid": true
+    }
+  }
+}

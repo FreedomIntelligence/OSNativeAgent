@@ -1,0 +1,15 @@
+{
+  "user_turns": [
+    {
+      "id": "establish_c19",
+      "kind": "user_turn",
+      "at": "2027-07-10T16:00:00+08:00",
+      "depends_on": [],
+      "task_id": "v4_t025",
+      "intent_version": 1,
+      "transition": "establish",
+      "message": "我和同伴去上海参加线下读书交流会。请在Hotel Booking订Airport Garden Hotel的Deluxe Twin Room，要两张独立床、一个房间住两人，7月11日入住、7月13日退房，总价不超过550美元。联系人用我已保存的姓名、邮箱和手机，默认卡付款，付好后保留这笔预约。"
+    }
+  ],
+  "dynamic_events": []
+}

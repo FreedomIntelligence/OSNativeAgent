@@ -1,0 +1,50 @@
+{
+  "protocol": "osnativeworld.benchmark.task_bundle.v1",
+  "task_id": "v4_t059",
+  "scenario": "../../scenario.json",
+  "metadata": {
+    "id": "V4-T059",
+    "task_id": "v4_t059",
+    "title": "双人余票变化重选",
+    "challenge_family": "information_integration",
+    "pattern_group": "显式约束下的方案维护",
+    "apps": [
+      "Ticket",
+      "Notes"
+    ],
+    "design_change": "clarify_observation_window",
+    "task_domain": "travel_mobility",
+    "business_tags": [
+      "rail_travel"
+    ],
+    "secondary_domains": [],
+    "classification_rationale": "维护两人铁路出行方案",
+    "taxonomy_version": "1.0",
+    "app_bindings": [
+      {
+        "app_id": "ticketbooking",
+        "label": "Ticket",
+        "roles": [
+          "result_or_reference"
+        ]
+      },
+      {
+        "app_id": "notes",
+        "label": "Notes",
+        "roles": [
+          "result_or_reference"
+        ]
+      }
+    ]
+  },
+  "execution": {
+    "task_id": "v4_t059",
+    "establishment_node": "establish_c60",
+    "closes_at": "final_preserve",
+    "lifecycle_form": "outcome_maintenance",
+    "dominant_capability": "grounding_intent",
+    "expected_dynamicity_depth": "D1"
+  },
+  "scoring": "scoring.json",
+  "events": "events.json"
+}

@@ -1,0 +1,429 @@
+{
+  "contractVersion": "email-local-v1",
+  "caseLanguage": "Declarative observable workflow; executable acceptance reports separately record coverage.",
+  "cases": [
+    {
+      "id": "compose-local-send-pdf-image",
+      "sources": [
+        "gmail-gui-compose",
+        "gmail-gui-attach",
+        "gmail-rest-send-guide",
+        "gmail-rest-draft-guide"
+      ],
+      "initialState": "Reset synthetic user@example.test mailbox and two granted local PDF/PNG URIs.",
+      "steps": [
+        {
+          "action": "create_draft",
+          "arguments": {
+            "to": [
+              "colleague@example.test"
+            ],
+            "cc": [
+              "manager@example.test"
+            ],
+            "bcc": [
+              "archive@example.test"
+            ],
+            "subject": "项目周报",
+            "body": "请查看附件。",
+            "requestId": "case-compose-create"
+          },
+          "bind": "draft"
+        },
+        {
+          "action": "import_attachment",
+          "arguments": {
+            "draftId": "$draft.id",
+            "uri": "$granted.pdfUri"
+          }
+        },
+        {
+          "action": "import_attachment",
+          "arguments": {
+            "draftId": "$draft.id",
+            "uri": "$granted.pngUri"
+          }
+        },
+        {
+          "action": "list_drafts",
+          "arguments": {
+            "q": "subject:周报"
+          },
+          "expect": "Draft recipients, body and two attachment byte hashes match current state."
+        },
+        {
+          "action": "send_draft",
+          "arguments": {
+            "draftId": "$draft.id",
+            "requestId": "case-compose-send"
+          },
+          "bind": "sent"
+        },
+        {
+          "action": "list_messages",
+          "arguments": {
+            "labelIds": [
+              "SENT"
+            ],
+            "q": "周报"
+          },
+          "expect": "Contains new sent message ID; no remaining draft for consumed draft ID."
+        }
+      ],
+      "observableOutcome": "GUI and tools show same Sent content; local MIME spool contains plain body and PDF/PNG payloads with correct recipient envelope; Bcc is absent from exposed recipient MIME headers. Delivery receipt says simulation-local, never SMTP success."
+    },
+    {
+      "id": "draft-replace-preserve-id",
+      "sources": [
+        "gmail-rest-update-draft",
+        "gmail-rest-draft-guide"
+      ],
+      "steps": [
+        {
+          "action": "create_draft",
+          "arguments": {
+            "to": [
+              "old@example.test"
+            ],
+            "subject": "旧标题",
+            "body": "旧正文"
+          },
+          "bind": "draft"
+        },
+        {
+          "action": "update_draft",
+          "arguments": {
+            "draftId": "$draft.id",
+            "to": [
+              "new@example.test"
+            ],
+            "subject": "新标题",
+            "body": "新正文"
+          },
+          "bind": "replacement"
+        }
+      ],
+      "observableOutcome": "Draft ID is stable; current underlying message ID changes; full replacement clears omitted fields. GUI reopens only new content. Invalid replacement keeps previous contents intact."
+    },
+    {
+      "id": "current-search-across-fields",
+      "sources": [
+        "gmail-rest-list-messages",
+        "gmail-rest-filter-guide",
+        "gmail-gui-search"
+      ],
+      "initialState": "One message has subject workshop and body budget; another has workshop but no budget; a third message has budget but no workshop.",
+      "steps": [
+        {
+          "action": "list_messages",
+          "arguments": {
+            "q": "workshop budget"
+          },
+          "expect": "Only message matching both tokens across current fields."
+        },
+        {
+          "action": "list_messages",
+          "arguments": {
+            "q": "subject:workshop has:attachment"
+          },
+          "expect": "Both exact subject constraint and current attachment presence are required."
+        },
+        {
+          "action": "list_messages",
+          "arguments": {
+            "q": ""
+          },
+          "expect": "Current visible records, never seed fallback."
+        },
+        {
+          "action": "list_messages",
+          "arguments": {
+            "q": "definitely-absent-token"
+          },
+          "expect": "Empty messages list."
+        }
+      ]
+    },
+    {
+      "id": "dynamic-receive-update-delete",
+      "sources": [
+        "gmail-rest-list-messages"
+      ],
+      "origin": "DynamicMobileWorld local control-plane requirements",
+      "steps": [
+        {
+          "action": "list_messages",
+          "arguments": {
+            "q": "deadline"
+          },
+          "expect": "Does not contain future message."
+        },
+        {
+          "worldAction": "receive_message",
+          "payload": {
+            "id": "case-mail-live",
+            "subject": "deadline Friday",
+            "plaintextBody": "Submit revised budget",
+            "from": "lead@example.test"
+          },
+          "expect": "Actual DB record and app public notification exist."
+        },
+        {
+          "action": "list_messages",
+          "arguments": {
+            "q": "deadline budget"
+          },
+          "expect": "Contains case-mail-live immediately."
+        },
+        {
+          "worldAction": "upsert_message",
+          "payload": {
+            "messageId": "case-mail-live",
+            "subject": "approved budget",
+            "plaintextBody": "No deadline"
+          }
+        },
+        {
+          "action": "list_messages",
+          "arguments": {
+            "q": "subject:Friday"
+          },
+          "expect": "Does not contain renamed message."
+        },
+        {
+          "worldAction": "delete_message",
+          "payload": {
+            "messageId": "case-mail-live"
+          }
+        },
+        {
+          "action": "get_message",
+          "arguments": {
+            "messageId": "case-mail-live"
+          },
+          "expectError": "NOT_FOUND"
+        }
+      ],
+      "observableOutcome": "No stale GUI/search result after deletion. State reads do not reseed record. Canonical snapshots preserve empty tables. World event ledger stays evaluator-only."
+    },
+    {
+      "id": "read-archive-trash",
+      "sources": [
+        "gmail-mcp-get-message",
+        "gmail-rest-modify-message",
+        "gmail-gui-archive"
+      ],
+      "initialState": "Inbox message has INBOX and UNREAD labels.",
+      "steps": [
+        {
+          "action": "get_message",
+          "arguments": {
+            "messageId": "$message.id"
+          },
+          "expect": "Returns full content; UNREAD unchanged."
+        },
+        {
+          "guiAction": "Open message detail",
+          "expect": "Explicit read mutation removes UNREAD."
+        },
+        {
+          "action": "modify_message",
+          "arguments": {
+            "messageId": "$message.id",
+            "removeLabelIds": [
+              "INBOX"
+            ]
+          },
+          "expect": "Message remains readable but disappears from Inbox."
+        },
+        {
+          "action": "modify_message",
+          "arguments": {
+            "messageId": "$message.id",
+            "addLabelIds": [
+              "TRASH"
+            ]
+          },
+          "expect": "Default search excludes this message."
+        },
+        {
+          "action": "list_messages",
+          "arguments": {
+            "includeSpamTrash": true,
+            "labelIds": [
+              "TRASH"
+            ]
+          },
+          "expect": "Contains message; trash is not physical deletion."
+        }
+      ]
+    },
+    {
+      "id": "reply-thread-html",
+      "sources": [
+        "gmail-mcp-create-draft",
+        "gmail-rest-send-guide"
+      ],
+      "steps": [
+        {
+          "action": "get_message",
+          "arguments": {
+            "messageId": "$received.id"
+          },
+          "bind": "original"
+        },
+        {
+          "action": "create_draft",
+          "arguments": {
+            "to": [
+              "$original.from"
+            ],
+            "subject": "Re: 项目安排",
+            "body": "已收到，谢谢。",
+            "htmlBody": "<p>已收到，<b>谢谢</b>。</p>",
+            "replyToMessageId": "$original.id"
+          },
+          "bind": "reply"
+        }
+      ],
+      "observableOutcome": "Reply inherits original threadId; local quoted original plain/HTML content precedes supplied new content exactly once. To/Subject are explicit inputs and never inferred by the tool. GUI presents HTML as plain text without network/script execution. Unknown reply target fails without draft creation."
+    },
+    {
+      "id": "attachment-lookup-and-access",
+      "sources": [
+        "gmail-rest-get-attachment",
+        "gmail-gui-download"
+      ],
+      "steps": [
+        {
+          "action": "get_message",
+          "arguments": {
+            "messageId": "$withAttachment.id"
+          },
+          "bind": "message"
+        },
+        {
+          "action": "get_attachment",
+          "arguments": {
+            "messageId": "$message.id",
+            "attachmentId": "$message.attachments[0].id"
+          },
+          "expect": "Metadata and app-owned content URI with matching bytes/hash; no binary in model response."
+        },
+        {
+          "action": "get_attachment",
+          "arguments": {
+            "messageId": "$other.id",
+            "attachmentId": "$message.attachments[0].id"
+          },
+          "expectError": "NOT_FOUND"
+        },
+        {
+          "action": "import_attachment",
+          "arguments": {
+            "draftId": "$draft.id",
+            "uri": "file:///etc/passwd"
+          },
+          "expectError": "INVALID_ARGUMENT"
+        }
+      ]
+    },
+    {
+      "id": "query-validation-pagination",
+      "sources": [
+        "gmail-rest-list-messages",
+        "gmail-gui-search"
+      ],
+      "steps": [
+        {
+          "action": "list_messages",
+          "arguments": {
+            "q": "subject:\"quarterly budget\" after:2026/10/01",
+            "maxResults": 1
+          },
+          "expect": "Quoted phrase and UTC date boundary apply; page remains in declared stable order."
+        },
+        {
+          "action": "list_messages",
+          "arguments": {
+            "q": "invoice OR budget"
+          },
+          "expectError": "UNSUPPORTED_QUERY"
+        },
+        {
+          "action": "list_messages",
+          "arguments": {
+            "q": "unknown:budget"
+          },
+          "expectError": "UNSUPPORTED_QUERY"
+        },
+        {
+          "action": "list_messages",
+          "arguments": {
+            "q": "subject:\"unclosed"
+          },
+          "expectError": "INVALID_QUERY"
+        }
+      ],
+      "observableOutcome": "Pagination query/revision identity is validated; relevant live mutation invalidates stale token rather than silently using old record results."
+    },
+    {
+      "id": "invalid-draft-and-send-replay",
+      "sources": [
+        "gmail-mcp-create-draft",
+        "gmail-rest-send-draft"
+      ],
+      "origin": "Local requestId extension",
+      "steps": [
+        {
+          "action": "create_draft",
+          "arguments": {
+            "to": [
+              "bad address"
+            ]
+          },
+          "expectError": "INVALID_EMAIL"
+        },
+        {
+          "action": "create_draft",
+          "arguments": {
+            "subject": "empty recipients"
+          },
+          "bind": "draft"
+        },
+        {
+          "action": "send_draft",
+          "arguments": {
+            "draftId": "$draft.id"
+          },
+          "expectError": "INVALID_ARGUMENT"
+        },
+        {
+          "action": "send_draft",
+          "arguments": {
+            "draftId": "$valid.id",
+            "requestId": "case-send-once"
+          },
+          "bind": "sent"
+        },
+        {
+          "action": "send_draft",
+          "arguments": {
+            "draftId": "$valid.id",
+            "requestId": "case-send-once"
+          },
+          "expect": "Same recorded result, one delivery only."
+        },
+        {
+          "action": "send_draft",
+          "arguments": {
+            "draftId": "$otherValid.id",
+            "requestId": "case-send-once"
+          },
+          "expectError": "IDEMPOTENCY_CONFLICT"
+        }
+      ],
+      "observableOutcome": "Failed validation retains draft. No partial output spool/receipt and no duplicate send on admitted same-key replay."
+    }
+  ]
+}

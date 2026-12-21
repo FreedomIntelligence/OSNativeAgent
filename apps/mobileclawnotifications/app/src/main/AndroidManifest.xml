@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="MobileClaw public notifications" android:allowBackup="false">
+        <service android:name=".PublicNotificationListener" android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <!-- Transport for the host-side upstream Agent; guarded by caller UID in code. -->
+        <provider android:name=".InboxProvider" android:authorities="org.mobileclaw.notifications"
+            android:exported="true" />
+    </application>
+</manifest>

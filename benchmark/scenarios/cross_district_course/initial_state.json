@@ -1,0 +1,44 @@
+{
+  "baseline": "dynamicworld_13_v1",
+  "start_at": "2027-07-10T16:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "apps": {
+    "calendar": {
+      "events": {
+        "fixed_material_handover": {
+          "event_id": "fixed_material_handover",
+          "title": "材料交接（不可移动）",
+          "description": "本人必须参加，不能挪动。",
+          "start_time": 1815267600000,
+          "end_time": 1815271200000,
+          "location": "三里屯太古里",
+          "status": "confirmed",
+          "time_zone": "Asia/Shanghai",
+          "source_app": "manual"
+        }
+      }
+    },
+    "sms": {
+      "messages": {},
+      "contacts": {}
+    },
+    "mqq": {},
+    "mgaode": {
+      "route_updates": [
+        {
+          "route_id": 1,
+          "mode": "transit",
+          "eta_minutes": 40,
+          "traffic_level": "slow",
+          "incident": "当前公共交通估算40分钟"
+        }
+      ]
+    }
+  },
+  "system": {
+    "battery": {
+      "level": 80,
+      "charging": false
+    }
+  }
+}

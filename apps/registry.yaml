@@ -1,0 +1,223 @@
+schema_version: 1
+
+status_definitions:
+  core_infrastructure: required by every Android experiment; not a benchmark task App
+  active_primary: part of the current paper's main end-to-end or Dynamic World path
+  active_support: useful and tested, but currently supports rather than defines the main path
+
+default_profile:
+  - calendar
+  - fooddelivery
+  - payment
+  - ticketbooking
+  - hotelbooking
+  - sms
+
+expanded_profile:
+  - calendar
+  - fooddelivery
+  - shopping
+  - payment
+  - ticketbooking
+  - hotelbooking
+  - healthmanager
+  - smarthome
+  - sms
+
+additional_system_profile:
+  - alarm
+  - notes
+  - files
+  - collections
+  - photos
+
+# The osnative-18 install and reset profile in the benchmark catalog.
+target_osnative_18:
+  world_control_profile: dynamicworld-13
+  product_app_count: 11
+  system_app_count: 7
+  world_control_app_count: 13
+  additional_system_surface_count: 5
+  total_app_count: 18
+  product_apps:
+    - payment
+    - fooddelivery
+    - shopping
+    - hotelbooking
+    - healthmanager
+    - smarthome
+    - ticketbooking
+    - mqq
+    - mdidi
+    - mweibo
+    - mgaode
+  system_apps:
+    - calendar
+    - sms
+    - alarm
+    - notes
+    - files
+    - collections
+    - photos
+  additional_system_surfaces:
+    - id: alarm
+      package: org.osnative.alarm
+      source: workspace_apk
+      state: complete
+    - id: notes
+      package: org.osnative.notes
+      source: workspace_apk
+      state: complete
+    - id: files
+      package: com.google.android.documentsui
+      source: frozen_api37_system_image
+      state: complete
+    - id: collections
+      package: org.osnative.collections
+      source: workspace_apk
+      state: complete
+    - id: photos
+      package: com.google.android.apps.photos
+      source: frozen_api37_system_image
+      state: complete
+
+external_profiles:
+  benchmark_core: []
+
+authoritative_environment_catalog: ../src/osnativeworld/benchmark/catalog/mobile_world_catalog.json
+
+modules:
+  - id: alarm
+    kind: os_system_application
+    package: org.osnative.alarm
+    status: active_support
+    reason: Launcher-visible OS Alarm owner shared by UI, frozen Agent binding, AppFunctions, AlarmManager scheduling, boot recovery, and ringing notification.
+
+  - id: notes
+    kind: os_system_application
+    package: org.osnative.notes
+    status: active_support
+    reason: Launcher-visible Notes owner with one canonical store shared by full UI, AppFunctions, evaluator readback, and the three frozen Agent methods.
+
+  - id: files
+    kind: frozen_system_image_application
+    package: com.google.android.documentsui
+    status: active_support
+    reason: Official API 37 DocumentsUI v17 surface over SAF and MediaStore; device version and base APK hash are pinned by the osnative-18 catalog.
+
+  - id: collections
+    kind: os_system_application
+    package: org.osnative.collections
+    status: active_support
+    reason: Launcher-visible global Collections owner with text, link, image, and file UI backed by the same canonical state used by AppFunctions and Agent binding.
+
+  - id: photos
+    kind: frozen_system_image_application
+    package: com.google.android.apps.photos
+    status: active_support
+    reason: Official Google Photos 7.67 product surface over MediaStore and Photo Picker; unsupported portable metadata is weakened explicitly rather than mocked.
+
+  - id: systemstate
+    kind: android_library
+    package: com.dynamicworld.systemstate
+    status: core_infrastructure
+    reason: Shared real Android system-state integration used by multiple Apps.
+
+  - id: dynamicworld
+    kind: android_library
+    package: com.dynamicworld.dynamicworld
+    status: core_infrastructure
+    reason: Shared world-event transport, relative time, OS wake scheduling, and state-machine support.
+
+  - id: designsystem
+    kind: android_library
+    package: com.dynamicworld.designsystem
+    status: core_infrastructure
+    reason: Shared Compose typography, layout, status, card, and empty-state primitives; contains no task or evaluator state.
+
+  - id: fooddelivery
+    kind: android_application
+    package: com.dynamicworld.fooddelivery
+    status: active_primary
+    reason: Real GUI checkout, Payment handoff, protected evaluator mutation, notification ingress, and Dynamic World adapter.
+    reality_contract: contracts/apps/fooddelivery.json
+
+  - id: payment
+    kind: android_application
+    package: com.dynamicworld.payment
+    status: active_support
+    reason: Human-visible payment review/confirmation and versioned commerce receipts for FoodDelivery.
+    reality_contract: contracts/apps/payment.json
+
+  - id: ticketbooking
+    kind: android_application
+    package: com.dynamicworld.ticketbooking
+    status: active_primary
+    reason: Real delay/cancellation transitions, versioned trip state, ordinary notification, and Dynamic World adapter.
+    reality_contract: contracts/apps/ticketbooking.json
+
+  - id: calendar
+    kind: system_application_world_controlled
+    package: com.dynamicworld.calendar
+    status: active_primary
+    reason: Time-sensitive intent lifecycle, alarms, relative-time UI, world events, provider, and smoke coverage.
+    reality_contract: contracts/apps/calendar.json
+
+  - id: hotelbooking
+    kind: android_application
+    package: com.dynamicworld.hotelbooking
+    status: active_primary
+    reason: Versioned domain/provider/quote contract plus deterministic hotel inventory, booking mutation, notification, and Dynamic World scenario.
+    reality_contract: contracts/apps/hotelbooking.json
+
+  - id: shopping
+    kind: android_application
+    package: com.dynamicworld.shopping
+    status: active_primary
+    reason: Source-controlled marketplace with search, stock, price, cart, order, delivery, deterministic reset/event injection, and canonical verifier state.
+    reality_contract: contracts/apps/shopping.json
+
+  - id: sms
+    kind: system_application_world_controlled
+    package: com.dynamicworld.sms
+    status: active_support
+    reason: Mature external-event injection and notification-to-Core ingress path; useful as an activation source.
+    reality_contract: contracts/apps/sms.json
+
+  - id: healthmanager
+    kind: android_application
+    package: com.dynamicworld.healthmanager
+    status: active_primary
+    reason: Real health UI with deterministic wearable sync, vital, medication supply events, provider readback, and Dynamic World scenario.
+    reality_contract: contracts/apps/healthmanager.json
+
+  - id: smarthome
+    kind: android_application
+    package: com.dynamicworld.smarthome
+    status: active_primary
+    reason: Real device controls plus deterministic connectivity, battery, safety-alert events, provider readback, and Dynamic World scenario.
+    reality_contract: contracts/apps/smarthome.json
+
+  - id: mqq
+    kind: phoneworld_adapted
+    package: com.phoneuse.mqq
+    status: active_support
+    reason: Adapted messaging product App; working source lives in apps/mqq and exposes controlled incoming-message changes.
+
+  - id: mdidi
+    kind: phoneworld_adapted
+    package: com.phoneuse.mdidi
+    status: active_primary
+    reason: Adapted ride-hailing product App; working source lives in apps/mdidi and exposes controlled ride-state and driver-location changes.
+
+  - id: mweibo
+    kind: phoneworld_adapted
+    package: com.phoneuse.mweibo
+    status: active_support
+    reason: Adapted social-feed product App; working source lives in apps/mweibo and exposes controlled post and hot-search changes.
+
+  - id: mgaode
+    kind: phoneworld_adapted
+    package: com.phoneuse.mgaode
+    status: active_support
+    reason: Adapted map product App; working source lives in apps/mgaode and exposes deterministic route ETA and traffic changes.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="notes_add" type="id" />
+    <item name="notes_search" type="id" />
+    <item name="notes_list" type="id" />
+    <item name="notes_status" type="id" />
+    <item name="note_card" type="id" />
+    <item name="note_title" type="id" />
+    <item name="note_content" type="id" />
+    <item name="note_pin" type="id" />
+    <item name="note_edit" type="id" />
+    <item name="note_delete" type="id" />
+</resources>
